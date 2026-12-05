@@ -151,6 +151,7 @@ function smartWeight(id, Q) {
     [/^rec_caucus_congress\.adv\d$/, 4], [/^rec_caucus_congress\.back\d$/, Q.capital >= 3 ? 1.5 : 0.2], [/^rec_caucus_congress\.stay_out$/, 3],
     [/^chancellery\.ceasefire$/, Q.war && (Q.war_ratio || 2) < 0.9 ? 6 : 2],
     [/^ca_road_\w+\.\w+$/, 6], [/^ca_disunity\.\w+$/, 3], [/^chancellery\.w_\w+$/, 2],
+    [/^sa_coalition\.more_time$/, Q.terms_open ? 4 : 0.2], [/^rec_republic_union\.encourage$/, 3], [/^rec_republic_union\.oppose$/, 0.5], [/^rec_splinter_returns\.home$/, 4], [/^rec_splinter_returns\.welcome$/, 2],
     [/^sa_(finance|judiciary|security|rimaffairs)\.patronage_\d$/, Q.capital <= 1 ? 4 : 0.5], [/^sa_security\.demobilise$/, Q.treasury <= 0 ? 3 : 0.2], [/^shuffle_leadership$/, (Q.n_advisors || 0) < 3 ? 6 : 0.3],
     // the lore events
     [/labyrinth\.judicials$/, Q.judicial_forces >= 4 ? 6 : 1], [/labyrinth\.council$/, 4], [/hostage_crisis\.measured$/, Q.capital >= 2 ? 5 : 1],
@@ -271,6 +272,9 @@ const PAL_OFFICE = Q => Q.pal_chancellor || Q.puppet_chancellor;
 const ROAD_STEPS = {convene: 1, charter: 2, ratify: 3, congress: 1, homecoming: 3, movement: 1, mediation: 2, accord: 3, raise: 1, oath: 2, seize: 3};
 const ROAD_STEP_OF = (f, st) => (f === 'rimward' && st === 'charter') ? 2 : ROAD_STEPS[st];
 const PREMISES = [
+  [/^rec_coalition_terms$/, Q => Q.rc_in_govt || Q.terms_missed || Q.terms_met, 'coalition terms reported out of government'],
+  [/^rec_republic_union(\.\w+)?$/, Q => Q.parties.indexOf('mod') >= 0 && (Q.parties.indexOf('ind') >= 0 || Q.union_done), 'a union of a bloc that is gone'],
+  [/^rec_splinter_returns(\.\w+)?$/, Q => Q.parties.indexOf(SW.reunionParent(Q) || 'rim') >= 0 && (Q.parties.indexOf('rfc') >= 0 || Q.reunion_done), 'a splinter returning to a bloc that is gone'],
   [/^ca_road_(inst|rimward|pacifist|hawk)$/, Q => true, ''],
   [/^ca_road_(inst|rimward|pacifist|hawk)\.(\w+)$/, Q => { const m = /^ca_road_(\w+)\.(\w+)$/.exec(Q._sim_scene || ''); return !m || !ROAD_STEP_OF(m[1], m[2]) || [ROAD_STEP_OF(m[1], m[2]) - 1, ROAD_STEP_OF(m[1], m[2])].indexOf(Q['road_' + m[1]]) >= 0; }, 'a road step before the one it needs'],
   [/^chancellery\.w_review$/, Q => Q.rc_lead === 'inst', 'a wing\'s Chancellery option under another wing'],
@@ -435,6 +439,7 @@ const PORK_AT_EXPEL = new WeakMap();
 const COMMITTEE_HITS = {}, PORK_KINDS = {};
 function checkPremises(id, Q, game, out) {
   Q._sim_scene = id;
+  for (const tid of SW.termsOpen(Q)) if (!(Q.govt_blocs || []).includes(SW.COALITION_TERMS[tid].bloc) || !(Q.govt_blocs || []).includes('rc')) { out['coalition terms open for a partner out of government'] = (out['coalition terms open for a partner out of government'] || 0) + 1; break; }
   { const m = /^ca_road_(inst|rimward|pacifist|hawk)$/.exec(id); if (m && Q.rc_lead !== m[1]) out['a road card under another wing'] = (out['a road card under another wing'] || 0) + 1; }
   for (const k in Q) if (/^(inst|rimward|pacifist|hawk)_dissent$/.test(k) && Q[k] !== undefined) { out['faction dissent written'] = (out['faction dissent written'] || 0) + 1; delete Q[k]; break; }
   if (/^sa_\w+\.(patronage_\d|demobilise)$/.test(id)) { const k = id.replace(/_\d$/, ''); COMMITTEE_HITS[k] = (COMMITTEE_HITS[k] || 0) + 1; PORK_KINDS[id] = 1; }
@@ -555,6 +560,7 @@ function playOne(gameIndex) {
         if (Q.date >= 60 && !trace.rim60) trace.rim60 = Q.rim_wing || '';
         if (Q.time !== trace._ltr) { trace._ltr = Q.time; for (const w in SW.WINGS) if (!(Q['rad_' + w] >= 0 && Q['rad_' + w] <= 100)) { premHit('radicalism outside 0-100'); break; } }
         if (game.scenes[eng.state.sceneId] && game.scenes[eng.state.sceneId].isCard) trace.cardPlays[eng.state.sceneId] = (trace.cardPlays[eng.state.sceneId] || 0) + 1;
+        if (process.env.FORCE_MERGERS && Q.date >= 30 && !Q.union_done && Q.parties.includes('ind') && !Q.finale) { SW.unionVote(Q, 'stay'); if (!Q.union_passed) SW.blocJoin(Q, 'ind', 'mod', 'Republic Union'); }
         if (Q.time === lastTime) sameTimeSteps++; else { sameTimeSteps = 0; lastTime = Q.time; }
         if (sameTimeSteps > 400) { resolve({stuck: 'loop at ' + eng.state.sceneId, Q, steps, visits}); return; }
         if (sc.isHand) {
@@ -671,6 +677,9 @@ function playOne(gameIndex) {
       audit.contests.push(Q.leadership_contests || 0);
       audit.congresses = audit.congresses || []; audit.congresses.push(Q.congresses || 0);
       audit.pork = (audit.pork || 0) + (Q.pork_count || 0);
+      audit.bp = audit.bp || {ripples: 0, games: 0, set: 0, met: 0, missed: 0, extended: 0, union: 0, unionPassed: 0, reunion: {}};
+      { const c = audit.bp; c.games++; c.ripples += Q.ripples || 0; c.set += Q.terms_set || 0; c.met += Q.terms_met || 0; c.missed += Q.terms_missed || 0; c.extended += Q.terms_extended || 0;
+        if (Q.union_done) c.union++; if (Q.union_passed) c.unionPassed++; if (Q.reunion_done) c.reunion[Q.reunion_to || '?'] = (c.reunion[Q.reunion_to || '?'] || 0) + 1; }
       audit.cw = audit.cw || {lead60: {}, leadWar: {}, leadEnd: {}, led: {}, ledPre: {}, roads: {}, roadEnd: {}, walk: {}, walkN: 0};
       { const c = audit.cw, inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
         if (t.lead60) inc(c.lead60, t.lead60); if (t.leadWar) inc(c.leadWar, t.leadWar); inc(c.leadEnd, Q.rc_lead || 'none');
@@ -776,6 +785,8 @@ function playOne(gameIndex) {
   if (audit.enfWhere) origLog('audit: enfranchised games, where/sep: ' + Object.keys(audit.enfWhere).slice(0, 12).join(' | '));
   origLog('audit: enfranchised before 22 BBY in ' + audit.enf + ' games; avg seceded ' + avg(audit.enfSeceded) + '%; war in ' + audit.enfWar);
   origLog('audit: congresses by reason ' + JSON.stringify(CG_WHY));
+  if (audit.bp) origLog('audit: politics between blocs: ripples ' + audit.bp.ripples + ' in ' + audit.bp.games + ' games; coalition terms set ' + audit.bp.set + ', met ' + audit.bp.met + ', missed ' + audit.bp.missed + ', extended ' + audit.bp.extended +
+    '; Republic Union offered ' + audit.bp.union + ', formed ' + audit.bp.unionPassed + '; splinters returned to ' + JSON.stringify(audit.bp.reunion));
   if (audit.cw) origLog('audit: our wings: leading at month 60 ' + JSON.stringify(audit.cw.lead60) + ', at the war ' + JSON.stringify(audit.cw.leadWar) + ', at the end ' + JSON.stringify(audit.cw.leadEnd) + '; ever led (games) ' + JSON.stringify(audit.cw.led) + ', before the war ' + JSON.stringify(audit.cw.ledPre) +
     '; roads ' + JSON.stringify(audit.cw.roads) + '; road endings ' + JSON.stringify(audit.cw.roadEnd) + '; our walkouts ' + audit.cw.walkN + ' ' + JSON.stringify(CW_WALK));
   if (audit.bl) {

@@ -323,6 +323,30 @@ After a congress, a defeated wing with at least a fifth of the delegates, far fr
 
 A new party takes the breakaway slot the Rim Freedom Caucus would use, and votes and governs as its old bloc would, by its own wing's views. Only one can exist at a time. If the slot is taken, a would-be founder joins the nearest bloc: the Free Traders and the Constitutional Hawks the Core Moderates, the Neutralists the Rimward Coalition.
 
+**Ripples**
+
+When a congress hands a bloc to a new ruling wing, like-minded wings in other blocs take heart and gain delegates, and their rivals take alarm and close ranks. For example:
+
+• *Ruusan Republicans* take the Moderates: the Neutralists and the Rim Populists take heart.
+
+• *Old Families*: the Human-Firsters and the Corporatists take heart; the Rim Radicals take alarm.
+
+• *Hutt-space Machine* takes the Rim: the Corporatists take heart; the Old Families take alarm.
+
+• *Confederates* take the guilds: the Rim Radicals and the Isolationists take heart.
+
+• *Human-Firsters* take the Security Bloc: the New Order and the Old Families take heart; the Rim Radicals take alarm.
+
+• *New Order* takes Palpatine's bloc: the Human-Firsters and the Old Families take heart; the Rim Populists take alarm.
+
+• When one of our wings takes the lead of the Caucus: the Rimward wing lifts the Rim Populists (Rim relations up, the Core Moderates cooler), the Hawks the Constitutional Hawks (the Security Bloc warmer, the Independents cooler), the Pacifists the Neutralists (the Independents warmer, the Security Bloc cooler), and the Institutionalists the Ruusan Republicans (the Moderates warmer).
+
+**Mergers**
+
+• *The Republic Union.* If the Core Moderates and the Independents both fall below 10% of the Senate, neither holds the Chancellery and they do not already govern together, the Moderates under the Ruusan Republicans or the Core Establishment and the Independents under the Brokers or the Neutralists, and the two blocs are on warm terms, they vote on joining. We can encourage it (1 capital), stay out or discourage it. If it passes, the Independents fold into the Moderates, who take the name Republic Union and the Independents' chairs and place in government. It is put to them once.
+
+• *A splinter returns.* A breakaway party that holds under 6% of the Senate, at least two years after it was founded, may rejoin the bloc it left once that bloc is led by its own wing or one close to it in ideology (for a party founded by our own Rimward wing, the Rimward Coalition under its Populists or its Radicals). The wing that left returns to its old bloc. If it was our Rimward wing, Onaconda Farr is our advisor and its relations with us are warm, we can spend 2 capital to bring it home to the Caucus instead, as Farr's own return would.
+
 @lib_meters
 is-special: true
 go-to: menu
@@ -659,6 +683,8 @@ Every bloc's support in every region drifts toward a natural level. Faith grows 
 **A Senate that cannot govern.** If no coalition can reach a majority, or if a government falls apart (a coalition collapse, or the bureaucrats bringing it down), voters lose faith in the system itself: Palpatine's bloc gains across the galaxy, separatism rises on the Rim and the corporate worlds, and faith falls.
 
 **Mending ties.** The Inter-bloc Relations card courts one bloc, brokers talks between two blocs whose coldness blocks a coalition we could lead, or hosts a summit for a whole coalition. Better still is to **deliver**: meeting a bloc leader's demand, passing a budget that funds what a bloc wants (relief for the Rim, defence for the Security Bloc, subsidies for the guilds and the Core, repayment for the Moderates and Independents), or keeping a pledge for a full term earns far more goodwill than any courtesy.
+
+**Partners' terms.** A bloc from the edges (the Rimward Coalition, the Rim Freedom Caucus, the Security Bloc, the guilds or Palpatine's bloc) that joins a government of ours while below friendly, or under a leader of firmness 0.7 or more, sets one demand, or two if cold or under a hardliner: the Rim the Relief Act or a relief budget within a year, and a step for its rights within eighteen months; the Security Bloc a defence budget or more Judicial Forces within a year, and the hyperlanes cleared within eighteen months; the guilds no new regulation or trade taxes for eighteen months, and a regulation cut; Palpatine's bloc our votes for his next emergency powers; the Rim Freedom Caucus a step toward ending slavery. A demand already met is not made. Met, it is delivered (relations +8). Missed, or broken, the coalition's mood worsens by 2 and the partner's relations fall by 6. Coalition Affairs can buy six more months on a demand, once (1 capital, relations −3). Terms lapse if the partner leaves the government, and a partner with open terms makes no ultimatum.
 
 **Leaders.** A bloc's leader decides how firmly it holds its line, how it leans on each kind of vote, and which blocs it refuses to govern with. See *Leaders and their views*.
 

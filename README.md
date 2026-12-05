@@ -80,6 +80,9 @@ artwork, music or footage is included; all images are original abstract art.*
   forcing an emergency congress first. Palpatine's agents and the guilds' money work the grievances, anti-reform
   ministries can repeal reforms, the Rim starts under the Hutt-space Machine, and Palpatine's own bloc drifts to its
   New Order or its Personality Cult.
+- **Politics between blocs.** A new ruling wing ripples across the Senate: like-minded wings in other blocs take heart, and
+  their rivals take alarm. Partners from the edges join our governments on terms, with deadlines. Weakened centre blocs can
+  unite as a Republic Union, and a small breakaway party can go home to the bloc it left.
 - **The Chancellery** is an office of its own, with its own screen. It gathers twelve named powers over the game, from
   the gavel and the Senate Guard to emergency decrees, the Bureau of Intelligence and the HoloNet; reforms check them
   for good. Our own Chancellor can rule by decree, at a price: the precedent wears away faith, serves the next
