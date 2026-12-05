@@ -27,6 +27,15 @@
     csc_outcome: 'How Coruscant\'s last election ended (ours, theirs, none, federal)', csc_opt_n: 'Coruscant governments the Caucus could form', csc_alt: 'The government that forms on Coruscant without us',
     csc_result_html: 'Text: Coruscant\'s election result', csc_parties: 'The blocs with seats on Coruscant', csf_loyalty: 'Coruscant Security Force loyalty to the Republic (0-1)', csf_word: 'Text: the Security Force\'s loyalty',
     csc_lead_name: 'Text: the bloc leading Coruscant\'s government',
+    circle_formed: 'Palpatine\'s circle has formed (1/0)', circle_phase: 'His circle: 1 consolidation, 2 rivalry', circle_formed_date: 'When his circle formed (month)',
+    circle_news_ready: 'The circle forming is to be announced (1/0)', circle_news: 'What the circle news is', circle_clash_timer: 'Turns until the next quarrel in his circle',
+    circle_clash_ready: 'A quarrel in his circle is to be shown (1/0)', circle_clashes: 'Quarrels in his circle', circle_lost_n: 'Figures who lost his trust',
+    circle_fall_ready: 'A figure\'s fall from favour is to be shown (1/0)', circle_fall_who: 'Text: who fell from favour', circle_fall_id: 'Who fell from favour',
+    circle_fall_text: 'Text: what that fall means', circle_leaks: 'Leaks against his circle', circle_courted: 'Figures we courted', circle_exposed: 'We exposed the circle\'s bargain (1/0)',
+    cl_win: 'Text: who won the quarrel', cl_lose: 'Text: who lost the quarrel', cl_over: 'Text: what they quarrelled over', cl_lose_id: 'Who lost the quarrel', cl_win_id: 'Who won the quarrel',
+    cl_lose_word: 'Text: the loser\'s standing', cl_target: 'Text: whom we targeted', cl_target_word: 'Text: the target\'s standing', circle_html: 'Text: his circle',
+    circle_timer: 'Cooldown: Divide His Circle (turns)', circle_live: 'His circle is active (1/0)', circle_leak_ok: 'We can leak against his circle (1/0)', circle_court_ok: 'We can court a figure (1/0)',
+    circle_court_name: 'Text: whom we could court', circle_leak_name: 'Text: whom a leak would hit',
     mod_name_now: 'Text: the Core Moderates\' current name', ind_name_now: 'Text: the Independents\' current name', rfc_name_now: 'Text: the Rim Freedom Caucus\'s current name',
     capital: 'Political capital',
     faith: 'Faith in the Republic',
@@ -234,6 +243,7 @@
     if ((m = /^tm_(due_|more_|base_)?([a-z]+)_([a-z_]+)$/.exec(id)) && BLOCS[m[2]]) return ({'': 'Coalition term open (1/0)', due_: 'Coalition term deadline (month)', more_: 'Coalition term already given more time (1/0)', base_: 'Coalition term: the value when it was set'})[m[1] || ''] + ': ' + BLOCS[m[2]] + ', ' + m[3].replace(/_/g, ' ');
     if ((m = /^pri_n_([a-z]+)$/.exec(id))) return 'Budgets passed with this priority: ' + m[1];
     if ((m = /^csc_([a-z]+)$/.exec(id)) && BLOCS[m[1]]) return 'Seats on the Coruscant Planetary Council: ' + BLOCS[m[1]];
+    if ((m = /^cir_(lost_|out_|courted_)?(amedda|tarkin|hill|admiralty)$/.exec(id))) return ({'': 'His trust in ', lost_: 'Has lost his trust (1/0): ', out_: 'Out of his circle (1/0): ', courted_: 'We courted (1/0): '})[m[1] || ''] + ({amedda: 'Mas Amedda', tarkin: 'Wilhuff Tarkin', hill: 'San Hill', admiralty: 'the Admiralty'})[m[2]];
     if ((m = /^csc_opt(\d)(_label)?$/.exec(id))) return (m[2] ? 'Text: ' : '') + 'A Coruscant government the Caucus could form (' + m[1] + ')';
     if ((m = /^([a-z]+)_strength$/.exec(id)) && FACTIONS[m[1]]) return FACTIONS[m[1]] + ' faction strength';
     if ((m = /^([a-z]+)_sep$/.exec(id)) && REGIONS[m[1]]) return 'Separatism in ' + REGIONS[m[1]];

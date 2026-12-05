@@ -28,6 +28,7 @@ is-special: true
 - @lib_purse: The Republic's purse
 - @lib_elections: Elections and campaigns
 - @lib_coruscant: Coruscant's government
+- @lib_circle: His circle
 - @lib_chancellery: The Chancellery and its powers
 - @lib_reforms: Safeguards and how to win them
 - @lib_tracks: Reforms in steps
@@ -522,6 +523,48 @@ The capital world governs itself through the **Coruscant Planetary Council**, a 
 **The Coruscant Security Force.** Its loyalty runs from *completely disloyal* to *completely loyal*, starting *mostly loyal*. Each quarter it drifts a quarter of the way toward what its government makes of it: from *divided*, up for a government we sit in (more if we lead it), a little for the Core Moderates under the Ruusan Republicans or for the Independents; down for Palpatine's bloc, and for the Security Bloc (more under the Human-Firsters). Under the Chancellor's administrator it falls to *very disloyal* if Palpatine or his man holds the office.
 
 **What it does.** Its leaning counts among the forces each side can call on, worth up to 2 to the Senate when completely loyal or to him when completely disloyal: when he makes his final move, at the Senate's Sword and at our Chancellor's arrest. A loyal Force also makes rallies in the Core safer and stronger.
+
+
+@lib_circle
+is-special: true
+new-page: true
+go-to: menu
+
+= His circle
+
+When Palpatine holds the Chancellery with three or more emergency powers, four figures gather around him, each with his trust (0 to 6: *lost* below 1, *waning*, *uncertain*, *steady* from 3, *unwavering* from 4, *unquestioning* from 5). They start *steady*.
+
+• *Mas Amedda*, the gavel and the Senate's agenda. Gone if arrested or removed.
+
+• *Wilhuff Tarkin*, the Security Bloc and the sector governors.
+
+• *San Hill*, the Banking Clan's purse.
+
+• *The Admiralty*, the Navy.
+
+**Consolidation.** At first each seeks a power, and his trust in each grows a little each season, up to *unwavering*.
+
+**Rivalry.** From six emergency powers, or a year into the war, two of them quarrel about every nine months: Tarkin and the Admiralty over the fleet, Amedda and Tarkin over the governors, Hill and Tarkin over the war's profits, Amedda and Hill over the war loans, the Admiralty and Hill over the price of warships. He sides with the one he trusts more (a coin toss if equal): the winner's trust rises by half a point, the loser's falls by three quarters.
+
+**Out of favour.** Below 1, a figure has lost his trust for good:
+
+• Amedda no longer rules Caucus bills out of order.
+
+• Tarkin's Security Bloc counts for half at the final reckoning.
+
+• The banks power lapses, and the guilds' patience recovers.
+
+• The Navy warms to the Senate and its weight in the final reckoning is halved on his side, but the admirals are likelier to strike for themselves if he falls.
+
+**At his final move.** Each figure he still holds *unwavering* or better adds half a point to his side; each he has lost adds half a point to ours; the others stand aside.
+
+**Divide His Circle** (Caucus Affairs, while the circle stands):
+
+• *Leak a rival's deals* (1 capital; needs proof of 3, or the bureaucrats warm): his most trusted ally loses 1.5 trust, and that figure's rival gains half a point.
+
+• *Court a disaffected figure* (1 capital; one below 2 trust, never Tarkin): they turn against him at once and bring something with them: the Admiralty, Navy loyalty; Amedda, his files (proof +2); San Hill, debt relief.
+
+• *Expose the circle's bargain* (2 capital; proof of 6): all four lose a point of trust, and the public learns a little more.
 
 @lib_elections
 is-special: true

@@ -257,6 +257,15 @@
         ['hunt_routes', 'The ways off Coruscant watched'], ['hunt_jedi', 'The Jedi know'], ['hunt_witnesses', 'The witnesses hidden']];
       for (var oi = 0; oi < ops.length; oi++) if (Q[ops[oi][0]]) h += '<div class="sb-check on">✔ ' + ops[oi][1] + '</div>';
     }
+    if (Q.circle_formed && SW.CIRCLE && !Q.sidious_defeated) {
+      h += '<div class="sb-note">His circle:</div>';
+      for (var ci = 0; ci < SW.CIRCLE_IDS.length; ci++) {
+        var cid = SW.CIRCLE_IDS[ci];
+        if (SW.CIRCLE[cid].gone(Q)) continue;
+        var tv = Q['cir_' + cid] || 0;
+        h += row(SW.CIRCLE[cid].name, '<span class="' + (tv < 1 ? 'good' : (tv >= 3 ? 'bad' : 'warn')) + '">' + SW.trustWord(tv) + '</span>');
+      }
+    }
     h += row('Jedi suspicion', SW.label('resolve', Q.jedi_suspicion)) + bar(Q.jedi_suspicion, 10, 'good-fill');
     h += row('Senate resolve', SW.label('resolve', Q.senate_resolve)) + bar(Q.senate_resolve, 10, 'good-fill');
     h += row('Emergency powers', SW.label('powers', Q.emergency_powers)) + bar(Q.emergency_powers, 10, 'bad-fill');

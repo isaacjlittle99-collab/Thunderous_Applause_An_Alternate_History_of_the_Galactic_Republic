@@ -114,7 +114,7 @@
   // Every card / event timer named here is decremented by one each turn.
   SW.TIMERS = [
     'advisor_action', 'shuffle', 'contributions', 'campaign', 'media', 'relations', 'platform',
-    'enemy', 'confront', 'pact', 'investigate', 'hunt', 'jedi', 'rim_outreach', 'peace', 'disunity', 'wroad',
+    'enemy', 'confront', 'pact', 'investigate', 'hunt', 'jedi', 'rim_outreach', 'peace', 'disunity', 'wroad', 'circle',
     'civil', 'routine', 'leader_moment', 'bacta_crisis', 'tibanna_crisis', 'spice_crisis', 'banking_clan', 'debt_crisis', 'core_revolt', 'credits',
     'finance', 'judiciary', 'security', 'rimaffairs', 'constitution', 'jedi_affairs', 'diplomacy', 'clone_oversight',
     'coalition', 'shuffle_committees', 'emergency_measures',
@@ -375,6 +375,12 @@
     D.csc_opt_n = 0; D.csc_opt1 = ''; D.csc_opt2 = ''; D.csc_opt3 = ''; D.csc_opt1_label = ' '; D.csc_opt2_label = ' '; D.csc_opt3_label = ' '; D.csc_alt = '';
     D.csc_result_html = ' '; D.csc_parties = []; D.csf_loyalty = 0.55; D.csf_word = 'mostly loyal'; D.csc_lead_name = ' ';
     for (var cscb in SW.CSC_WEIGHTS) D['csc_' + cscb] = 0;
+    // his circle
+    D.circle_formed = 0; D.circle_phase = 0; D.circle_formed_date = 0; D.circle_news_ready = 0; D.circle_news = ''; D.circle_clash_timer = 0; D.circle_clash_ready = 0;
+    D.circle_clashes = 0; D.circle_lost_n = 0; D.circle_fall_ready = 0; D.circle_fall_who = ' '; D.circle_fall_id = ''; D.circle_leaks = 0; D.circle_courted = 0; D.circle_exposed = 0;
+    D.cl_win = ' '; D.cl_lose = ' '; D.cl_over = ' '; D.cl_lose_id = ''; D.cl_win_id = ''; D.cl_lose_word = ' '; D.cl_target = ' '; D.cl_target_word = ' '; D.circle_html = ' ';
+    D.circle_timer = 0; D.circle_live = 0; D.circle_leak_ok = 0; D.circle_court_ok = 0; D.circle_court_name = ' '; D.circle_leak_name = ' '; D.circle_fall_text = ' ';
+    for (var cid in SW.CIRCLE) { D['cir_' + cid] = 0; D['cir_lost_' + cid] = 0; D['cir_out_' + cid] = 0; D['cir_courted_' + cid] = 0; }
     D.reunion_parent = 'rim'; D.reunion_parent_name = 'Rimward Coalition'; D.reunion_wing_name = ' ';
     D.union_ready = 0; D.union_done = 0; D.union_passed = 0; D.reunion_ready = 0; D.reunion_done = 0; D.reunion_to = ''; D.mergers = 0;
     D.card_stuck = 0; D.cards_set_aside = 0;
@@ -3351,6 +3357,130 @@
     }).join(' ');
   };
 
+  // ------------------------------------------------------------------ his circle: the rivals around Palpatine
+  // Once Palpatine holds the Chancellery with three emergency powers, four figures gather around him, each wanting a piece of
+  // the coming order. He keeps them loyal by playing them against each other; we can play them against him.
+  SW.CIRCLE = {
+    amedda: {name: 'Mas Amedda', role: 'the gavel and the Senate\'s agenda', gone: function (Q) { return Q.amedda_arrested || Q.amedda_removed; }},
+    tarkin: {name: 'Wilhuff Tarkin', role: 'the Security Bloc and the sector governors', gone: function () { return false; }},
+    hill: {name: 'San Hill', role: 'the Banking Clan\'s purse', gone: function (Q) { return Q.parties.indexOf('guild') < 0 && Q.parties.indexOf('cis') >= 0 && SW.wingGone(Q, 'confederates'); }},
+    admiralty: {name: 'the Admiralty', role: 'the Navy', gone: function () { return false; }}
+  };
+  SW.CIRCLE_IDS = ['amedda', 'tarkin', 'hill', 'admiralty'];
+  // who quarrels with whom, and over what
+  SW.CIRCLE_CLASHES = [
+    {a: 'tarkin', b: 'admiralty', over: 'command of the fleet'},
+    {a: 'amedda', b: 'tarkin', over: 'who names the sector governors'},
+    {a: 'hill', b: 'tarkin', over: 'the profits of the war'},
+    {a: 'amedda', b: 'hill', over: 'whose friends the war loans go to'},
+    {a: 'admiralty', b: 'hill', over: 'the price of warships'}
+  ];
+  SW.CIRCLE_RIVAL = {amedda: 'tarkin', tarkin: 'admiralty', hill: 'amedda', admiralty: 'tarkin'};
+  SW.TRUST_WORDS = [[1, 'lost'], [2, 'waning'], [3, 'uncertain'], [4, 'steady'], [5, 'unwavering'], [99, 'unquestioning']];
+  SW.trustWord = function (v) { for (var i = 0; i < SW.TRUST_WORDS.length; i++) if (v < SW.TRUST_WORDS[i][0]) return SW.TRUST_WORDS[i][1]; return 'unquestioning'; };
+  SW.circleIn = function (Q, id) { return !!Q.circle_formed && !SW.CIRCLE[id].gone(Q) && !Q['cir_out_' + id]; };
+  SW.circleLost = function (Q, id) { return !!Q.circle_formed && (Q['cir_' + id] || 0) < 1 && !SW.CIRCLE[id].gone(Q); };
+  SW.circleLive = function (Q) { return !!Q.circle_formed && Q.pal_chancellor && !Q.sidious_defeated && !Q.pal_disgraced && !Q.game_ending; };
+  SW.circleTick = function (Q, rf) {
+    if (!Q.circle_formed) {
+      if (Q.pal_chancellor && (Q.emergency_powers || 0) >= 3 && !Q.sidious_defeated && !Q.finale && !Q.game_ending) {
+        Q.circle_formed = 1; Q.circle_phase = 1; Q.circle_formed_date = Q.date; Q.circle_news_ready = 1; Q.circle_news = 'formed';
+        for (var i = 0; i < SW.CIRCLE_IDS.length; i++) Q['cir_' + SW.CIRCLE_IDS[i]] = 3.5;
+        Q.circle_clash_timer = 2;
+      }
+      return;
+    }
+    if (!SW.circleLive(Q) || Q.finale) return;
+    if (Q.circle_phase === 1 && ((Q.emergency_powers || 0) >= 6 || (Q.war && Q.date - (Q.circle_formed_date || 0) >= 12))) Q.circle_phase = 2;
+    // in consolidation each seeks a power, and his trust grows; in rivalry they quarrel about every nine months
+    for (var j = 0; j < SW.CIRCLE_IDS.length; j++) {
+      var id = SW.CIRCLE_IDS[j];
+      if (!SW.circleIn(Q, id)) continue;
+      if (Q.circle_phase === 1 && Q['cir_' + id] >= 1 && Q['cir_' + id] < 4.5) Q['cir_' + id] = Math.min(4.5, Q['cir_' + id] + 0.15 * (rf || 1));
+      SW.circleCheckLost(Q, id);
+    }
+    if (Q.circle_phase >= 2) {
+      Q.circle_clash_timer = (Q.circle_clash_timer || 0) - 1;
+      if (Q.circle_clash_timer <= 0 && !Q.circle_clash_ready) {
+        var opts = SW.CIRCLE_CLASHES.filter(function (c) { return SW.circleIn(Q, c.a) && SW.circleIn(Q, c.b) && !SW.circleLost(Q, c.a) && !SW.circleLost(Q, c.b); });
+        if (opts.length) {
+          var c = opts[Math.floor(SW.rnd() * opts.length) % opts.length];
+          var win = (Q['cir_' + c.a] || 0) > (Q['cir_' + c.b] || 0) ? c.a : ((Q['cir_' + c.b] || 0) > (Q['cir_' + c.a] || 0) ? c.b : (SW.rnd() < 0.5 ? c.a : c.b));
+          var lose = win === c.a ? c.b : c.a;
+          Q['cir_' + win] = Math.min(6, (Q['cir_' + win] || 0) + 0.5); Q['cir_' + lose] = (Q['cir_' + lose] || 0) - 0.75;
+          Q.circle_clash_ready = 1; Q.circle_clashes = (Q.circle_clashes || 0) + 1;
+          Q.cl_win = SW.CIRCLE[win].name; Q.cl_lose = SW.CIRCLE[lose].name; Q.cl_over = c.over; Q.cl_lose_id = lose; Q.cl_win_id = win;
+          Q.cl_lose_word = SW.trustWord(Q['cir_' + lose]);
+          SW.circleCheckLost(Q, lose);
+        }
+        Q.circle_clash_timer = 3;
+      }
+    }
+  };
+  // a figure who has lost his trust stops serving him, with consequences for each
+  SW.circleCheckLost = function (Q, id) {
+    if (Q['cir_lost_' + id] || (Q['cir_' + id] || 0) >= 1 || SW.CIRCLE[id].gone(Q)) return;
+    Q['cir_lost_' + id] = 1; Q.circle_lost_n = (Q.circle_lost_n || 0) + 1;
+    if (id === 'hill') { if (Q.banks_seized) Q.banks_seized = 0; SW.guildPatience(Q, 10, 'San Hill out of favour'); }
+    if (id === 'admiralty') Q.navy_loyalty = Math.min(100, (Q.navy_loyalty || 50) + 6);
+    Q.circle_fall_ready = 1; Q.circle_fall_who = SW.CIRCLE[id].name; Q.circle_fall_id = id;
+  };
+  // what each lost figure means
+  SW.CIRCLE_LOST_TEXT = {
+    amedda: 'The Vice Chair no longer rules our bills out of order for him.',
+    tarkin: 'Tarkin will not bring the Security Bloc out for him when the time comes, or not with any heart.',
+    hill: 'The Banking Clan\'s purse is closed to the Chancellery, and the guilds breathe easier.',
+    admiralty: 'The admirals look to the Senate now, though some of them may yet look to themselves.'
+  };
+  // our card: leak a rival's deals, court a disaffected figure, or expose the whole bargain
+  SW.circleTarget = function (Q, kind) {
+    var ids = SW.CIRCLE_IDS.filter(function (x) { return SW.circleIn(Q, x) && !SW.circleLost(Q, x); });
+    if (kind === 'leak') { ids.sort(function (a, b) { return (Q['cir_' + b] || 0) - (Q['cir_' + a] || 0); }); return ids[0] || ''; }
+    if (kind === 'court') { ids = ids.filter(function (x) { return x !== 'tarkin' && (Q['cir_' + x] || 0) < 2; }); ids.sort(function (a, b) { return (Q['cir_' + a] || 0) - (Q['cir_' + b] || 0); }); return ids[0] || ''; }
+    return '';
+  };
+  SW.circleLeak = function (Q) {
+    var id = SW.circleTarget(Q, 'leak'), rv = SW.CIRCLE_RIVAL[id];
+    if (!id) return '';
+    Q.capital -= 1; Q['cir_' + id] -= 1.5; if (rv && SW.circleIn(Q, rv)) Q['cir_' + rv] = Math.min(6, (Q['cir_' + rv] || 0) + 0.5);
+    Q.cl_target = SW.CIRCLE[id].name; Q.cl_target_word = SW.trustWord(Q['cir_' + id]); Q.circle_leaks = (Q.circle_leaks || 0) + 1;
+    SW.circleCheckLost(Q, id);
+    return id;
+  };
+  SW.circleCourt = function (Q) {
+    var id = SW.circleTarget(Q, 'court');
+    if (!id) return '';
+    Q.capital -= 1; Q['cir_' + id] = 0; Q['cir_out_' + id] = 0;
+    if (id === 'admiralty') Q.navy_loyalty = Math.min(100, (Q.navy_loyalty || 50) + 10);
+    if (id === 'amedda') { Q.evidence += 2; Q.evidence_sources = (Q.evidence_sources || 0) + 1; }
+    if (id === 'hill') Q.debt = Math.max(0, (Q.debt || 0) - 3);
+    Q.cl_target = SW.CIRCLE[id].name; Q.circle_courted = (Q.circle_courted || 0) + 1; Q['cir_courted_' + id] = 1;
+    SW.circleCheckLost(Q, id);
+    return id;
+  };
+  SW.circleExpose = function (Q) {
+    Q.capital -= 2; Q.evidence_public = (Q.evidence_public || 0) + 1; Q.circle_exposed = 1;
+    for (var i = 0; i < SW.CIRCLE_IDS.length; i++) { var id = SW.CIRCLE_IDS[i]; if (SW.circleIn(Q, id)) { Q['cir_' + id] -= 1; SW.circleCheckLost(Q, id); } }
+  };
+  // at his final move: those he trusts stand with him, those he has lost stand against him
+  SW.circleForces = function (Q) {
+    var his = 0, ours = 0;
+    if (!Q.circle_formed || Q.sidious_defeated) return {his: 0, ours: 0};
+    for (var i = 0; i < SW.CIRCLE_IDS.length; i++) {
+      var id = SW.CIRCLE_IDS[i];
+      if (!SW.circleIn(Q, id)) continue;
+      var t = Q['cir_' + id] || 0;
+      if (t >= 4) his += 0.5; else if (t < 1) ours += 0.5;
+    }
+    return {his: his, ours: ours};
+  };
+  SW.circleHTML = function (Q) {
+    if (!Q.circle_formed) return '';
+    return SW.CIRCLE_IDS.filter(function (x) { return !SW.CIRCLE[x].gone(Q); }).map(function (x) {
+      return '<b>' + SW.CIRCLE[x].name + '</b> (' + SW.CIRCLE[x].role + '): ' + SW.trustWord(Q['cir_' + x] || 0);
+    }).join('; ') + '.';
+  };
+
   // ------------------------------------------------------------------ Coruscant's own government and its Security Force
   // The Coruscant Planetary Council is elected on its own cycle from the Core's support, weighted for the capital world.
   // Whoever governs it commands the Coruscant Security Force, whose loyalty counts when the Republic's fate is decided.
@@ -5245,7 +5375,7 @@
     var live = !Q.finale && !Q.sidious_defeated;
     var reformVote = rcYes === 1 && topics.some(function (t) { return SW.REFORM_TOPICS.indexOf(t) >= 0; });
     // the Vice Chair controls the agenda: once a year he rules a Caucus reform out of order
-    if (!SW.off('gavel') && live && reformVote && !Q.rc_chancellor && !Q.amedda_arrested && !Q.amedda_removed && !Q.independent_speaker && (Q.pal_chancellor || Q.puppet_chancellor || (Q.govt_blocs || []).indexOf('pal') >= 0) &&
+    if (!SW.off('gavel') && live && reformVote && !Q.rc_chancellor && !Q.amedda_arrested && !Q.amedda_removed && !Q.cir_lost_amedda && !Q.independent_speaker && (Q.pal_chancellor || Q.puppet_chancellor || (Q.govt_blocs || []).indexOf('pal') >= 0) &&
         Q.senate_resolve < 3 && !Q.senate_guard_reformed && Q.date - (Q.gavel_date === undefined ? -99 : Q.gavel_date) >= 24) {
       Q.gavel_date = Q.date; Q.vote_tabled = 1; SW._tabled = 1; Q.gavels = (Q.gavels || 0) + 1;
       Q.last_vote = 0;
@@ -6668,6 +6798,7 @@
       members: Q.member_forces * (Q.pact_formed ? 1 : 0.5),
       guard: (Q.senate_guard_reformed || ours) ? 2 : (his ? (Q.hunt_mapped ? 1 : 0) : 1),
       csf: Math.max(0, ((Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5) - 0.5) * 4),
+      circle: SW.circleForces ? SW.circleForces(Q).ours : 0,
       clones: Q.clones * ((Q.senate_command || Q.officer_oath) ? (chips ? 0.9 : 0.4) : (chips ? (oversight ? 0.8 : 0.6) : (oversight ? 0.15 : 0.05) + (Q.clone_trust || 0) * 0.02)),
       navy: Q.clones > 0 ? Q.navy_loyalty / 100 * 4 : 0,
       anakin: anakinGood ? 3 : 0,
@@ -6678,10 +6809,11 @@
       clones: Q.clones * ((Q.senate_command || Q.officer_oath) ? (chips ? 0.1 : 0.6) : (chips ? (oversight ? 0.2 : 0.4) : (oversight ? 0.85 : 0.95))),
       guard: (Q.senate_guard_reformed || ours) ? 0 : (his ? (Q.hunt_mapped ? 1 : 2) : 0.5),
       csf: Math.max(0, (0.5 - (Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5)) * 4),
-      navy: Q.clones > 0 ? (1 - Q.navy_loyalty / 100) * 4 : 0,
+      circle: SW.circleForces ? SW.circleForces(Q).his : 0,
+      navy: Q.clones > 0 ? (1 - Q.navy_loyalty / 100) * 4 * (SW.circleLost && SW.circleLost(Q, 'admiralty') ? 0.5 : 1) : 0,
       governors: (Q.governors && his) ? 2 : 0,
       sith: 3 + (anakinBad ? 3 : 0),
-      security_bloc: ((Q.sec_r || 0) / 10 + (Q.sec_folded ? 1.5 : 0)) * (Q.sec_folded ? 1 : (Q.sec_wing === 'human_first' ? 1.5 : (Q.sec_wing === 'const_hawks' ? 0.3 : 1))),
+      security_bloc: ((Q.sec_r || 0) / 10 + (Q.sec_folded ? 1.5 : 0)) * (Q.sec_folded ? 1 : (Q.sec_wing === 'human_first' ? 1.5 : (Q.sec_wing === 'const_hawks' ? 0.3 : 1))) * (SW.circleLost && SW.circleLost(Q, 'tarkin') ? 0.5 : 1),
       militias: Q.militias ? 2 : 0,
       black_sun: SW.blackSun(Q),
       secret_army: (Q.kamino_army && Q.clones === 0 && !Q.army_oversight && Q.date >= 132) ? 4 : 0
@@ -6748,6 +6880,15 @@
     // our partners' open terms, for the Senate tab and the coalition card
     SW.termsLapse(Q);
     Q.csf_word = SW.csfWord(Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5);
+    // a queued world election whose conditions have lapsed (a wartime vote after peace) waits for another day
+    if (Q.wv_ready && SW.WORLD_ELECTIONS[Q.wv_id] && !SW.WORLD_ELECTIONS[Q.wv_id].ok(Q)) { Q.wv_ready = 0; Q['we_done_' + Q.wv_id] = 0; }
+    Q.circle_html = SW.circleHTML(Q) || ' ';
+    Q.circle_live = SW.circleLive(Q) && !Q.finale ? 1 : 0;
+    var clt = SW.circleTarget(Q, 'leak'), cct = SW.circleTarget(Q, 'court');
+    Q.circle_leak_name = clt ? SW.CIRCLE[clt].name : ' '; Q.circle_court_name = cct ? SW.CIRCLE[cct].name : ' ';
+    Q.circle_leak_ok = clt && ((Q.evidence || 0) >= 3 || (Q.bureau_relation || 0) >= 55) ? 1 : 0;
+    Q.circle_court_ok = cct ? 1 : 0;
+    Q.circle_fall_text = (Q.circle_fall_id && SW.CIRCLE_LOST_TEXT[Q.circle_fall_id]) || ' ';
     Q.csc_lead_name = SW.cscLead(Q) ? SW.name(Q, SW.cscLead(Q)) : ' ';
     Q.terms_open = SW.termsOpen(Q).length;
     Q.terms_html = SW.termsHTML(Q) || ' ';
@@ -6879,6 +7020,7 @@
     SW.termsTick(Q);
     SW.mergerCheck(Q);
     SW.cscTick(Q, rf);
+    SW.circleTick(Q, rf);
     SW.drift(Q);
     SW.secession(Q);
     SW.threatsTurn(Q);
@@ -7637,7 +7779,7 @@
         (Q.sidious_free || (Q.sidious_known && Q.evidence_public >= 3) || (Q.premature_accusations >= 1 && Q.evidence_public >= 3))) Q.sidious_flee_ready = 1;
     // even with Palpatine gone, admirals with a navy that answers to them may take the Republic
     if (Q.finale && Q.sidious_defeated && !Q.game_ending && !Q.admirals_coup && Q.navy_loyalty < 50 && !Q.hhc_discredited && !SW.wingRules(Q, 'sec', 'const_hawks') &&
-        Q.emergency_powers > 0 && !Q.admirals_strike_ready && SW.rnd() < 0.3) Q.admirals_strike_ready = 1;
+        Q.emergency_powers > 0 && !Q.admirals_strike_ready && SW.rnd() < (Q.cir_lost_admiralty ? 0.45 : 0.3)) Q.admirals_strike_ready = 1;
   };
 
   // ------------------------------------------------------------------ endings

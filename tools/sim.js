@@ -151,7 +151,7 @@ function smartWeight(id, Q) {
     [/^rec_caucus_congress\.adv\d$/, 4], [/^rec_caucus_congress\.back\d$/, Q.capital >= 3 ? 1.5 : 0.2], [/^rec_caucus_congress\.stay_out$/, 3],
     [/^chancellery\.ceasefire$/, Q.war && (Q.war_ratio || 2) < 0.9 ? 6 : 2],
     [/^ca_road_\w+\.\w+$/, 6], [/^ca_disunity\.\w+$/, 3], [/^chancellery\.w_\w+$/, 2],
-    [/^sa_coalition\.more_time$/, Q.terms_open ? 4 : 0.2], [/^rec_coruscant_council\.ours1$/, /pal/.test(Q.csc_opt1 || '') ? 1 : 6], [/^rec_coruscant_council\.ours2$/, /pal/.test(Q.csc_opt2 || '') ? 1 : 5], [/^rec_coruscant_council\.ours3$/, /pal/.test(Q.csc_opt3 || '') ? 1 : 4], [/^rec_coruscant_council\.opposition$/, 0.5], [/^rec_republic_union\.encourage$/, 3], [/^rec_republic_union\.oppose$/, 0.5], [/^rec_splinter_returns\.home$/, 4], [/^rec_splinter_returns\.welcome$/, 2],
+    [/^sa_coalition\.more_time$/, Q.terms_open ? 4 : 0.2], [/^rec_coruscant_council\.ours1$/, /pal/.test(Q.csc_opt1 || '') ? 1 : 6], [/^rec_coruscant_council\.ours2$/, /pal/.test(Q.csc_opt2 || '') ? 1 : 5], [/^rec_coruscant_council\.ours3$/, /pal/.test(Q.csc_opt3 || '') ? 1 : 4], [/^rec_coruscant_council\.opposition$/, 0.5], [/^ca_circle$/, 4], [/^ca_circle\.leak$/, 6], [/^ca_circle\.court$/, 8], [/^ca_circle\.expose$/, 6], [/^rec_republic_union\.encourage$/, 3], [/^rec_republic_union\.oppose$/, 0.5], [/^rec_splinter_returns\.home$/, 4], [/^rec_splinter_returns\.welcome$/, 2],
     [/^sa_(finance|judiciary|security|rimaffairs)\.patronage_\d$/, Q.capital <= 1 ? 4 : 0.5], [/^sa_security\.demobilise$/, Q.treasury <= 0 ? 3 : 0.2], [/^shuffle_leadership$/, (Q.n_advisors || 0) < 3 ? 6 : 0.3],
     // the lore events
     [/labyrinth\.judicials$/, Q.judicial_forces >= 4 ? 6 : 1], [/labyrinth\.council$/, 4], [/hostage_crisis\.measured$/, Q.capital >= 2 ? 5 : 1],
@@ -272,6 +272,8 @@ const PAL_OFFICE = Q => Q.pal_chancellor || Q.puppet_chancellor;
 const ROAD_STEPS = {convene: 1, charter: 2, ratify: 3, congress: 1, homecoming: 3, movement: 1, mediation: 2, accord: 3, raise: 1, oath: 2, seize: 3};
 const ROAD_STEP_OF = (f, st) => (f === 'rimward' && st === 'charter') ? 2 : ROAD_STEPS[st];
 const PREMISES = [
+  [/^(ca_circle|rec_circle_\w+)(\.\w+)?$/, Q => Q.circle_formed, 'his circle before it formed'],
+  [/^ca_circle\.court$/, Q => SW.circleTarget(Q, 'court') !== 'tarkin', 'courting Tarkin'],
   [/^rec_coalition_terms$/, Q => Q.rc_in_govt || Q.terms_missed || Q.terms_met, 'coalition terms reported out of government'],
   [/^rec_republic_union(\.\w+)?$/, Q => Q.parties.indexOf('mod') >= 0 && (Q.parties.indexOf('ind') >= 0 || Q.union_done), 'a union of a bloc that is gone'],
   [/^rec_splinter_returns(\.\w+)?$/, Q => Q.parties.indexOf(SW.reunionParent(Q) || 'rim') >= 0 && (Q.parties.indexOf('rfc') >= 0 || Q.reunion_done), 'a splinter returning to a bloc that is gone'],
@@ -553,6 +555,7 @@ function playOne(gameIndex) {
         if (Q.time !== trace._lt) { trace._lt = Q.time; if (Q.rc_has_access) trace.access = (trace.access || 0) + 1; }
         if (Q.time !== trace._lt2) { trace._lt2 = Q.time; trace.chairs = trace.chairs || {}; for (const c of SW.COMMITTEES) if (Q['chair_' + c] === 'rc') trace.chairs[c] = (trace.chairs[c] || 0) + 1; if (Q.rc_in_govt) trace.govt = (trace.govt || 0) + 1; }
         if (Q.finale && trace.csfFinale === undefined) trace.csfFinale = Q.csf_loyalty;
+        if (Q.finale && trace.circleFinale === undefined) trace.circleFinale = Q.circle_formed ? SW.circleForces(Q) : null;
         if (Q.finale && trace.afFinale === undefined) { trace.afFinale = Q.anakin_fall; trace.forces = SW.forces(Q); trace.navy = Q.navy_loyalty; trace.palV = Q.pal_r; trace.corr = Q.corruption; }
         if (Q.war && Q.time !== trace._lt3) { trace._lt3 = Q.time; const ws = SW.warStrength(Q); trace.warTurns = (trace.warTurns || 0) + 1; if (ws.ratio < 1) trace.warWeak = (trace.warWeak || 0) + 1; trace.ratioSum = (trace.ratioSum || 0) + Math.min(3, ws.ratio); trace.balSum = (trace.balSum || 0) + Q.war_balance; trace.minBal = Math.min(trace.minBal === undefined ? 9 : trace.minBal, Q.war_balance); }
         trace.maxDissent = Math.max(trace.maxDissent, Q.rad_inst || 0, Q.rad_rimward || 0, Q.rad_pacifist || 0, Q.rad_hawk || 0);
@@ -680,6 +683,9 @@ function playOne(gameIndex) {
       audit.contests.push(Q.leadership_contests || 0);
       audit.congresses = audit.congresses || []; audit.congresses.push(Q.congresses || 0);
       audit.pork = (audit.pork || 0) + (Q.pork_count || 0);
+      audit.cir = audit.cir || {games: 0, formed: 0, clashes: 0, lost: 0, leaks: 0, courted: 0, exposed: 0, his: 0, ours: 0, atFinale: 0};
+      { const c = audit.cir; c.games++; if (Q.circle_formed) c.formed++; c.clashes += Q.circle_clashes || 0; c.lost += Q.circle_lost_n || 0; c.leaks += Q.circle_leaks || 0; c.courted += Q.circle_courted || 0; c.exposed += Q.circle_exposed ? 1 : 0;
+        if (t.circleFinale) { c.atFinale++; c.his += t.circleFinale.his; c.ours += t.circleFinale.ours; } }
       audit.csc = audit.csc || {games: 0, ours: 0, elections: 0, falls: 0, federal: 0, csf: [], loyal: 0, disloyal: 0};
       { const c = audit.csc; c.games++; if (Q.csc_ours) c.ours++; c.elections += Q.csc_elections || 0; c.falls += Q.csc_falls || 0; c.federal += Q.csc_federal_times || 0;
         if (t.csfFinale !== undefined) { c.csf.push(t.csfFinale); if (t.csfFinale >= 0.54) c.loyal++; if (t.csfFinale < 0.41) c.disloyal++; } }
@@ -791,6 +797,7 @@ function playOne(gameIndex) {
   if (audit.enfWhere) origLog('audit: enfranchised games, where/sep: ' + Object.keys(audit.enfWhere).slice(0, 12).join(' | '));
   origLog('audit: enfranchised before 22 BBY in ' + audit.enf + ' games; avg seceded ' + avg(audit.enfSeceded) + '%; war in ' + audit.enfWar);
   origLog('audit: congresses by reason ' + JSON.stringify(CG_WHY));
+  if (audit.cir) origLog('audit: his circle: formed in ' + audit.cir.formed + ' of ' + audit.cir.games + ' games; quarrels ' + audit.cir.clashes + ', figures lost ' + audit.cir.lost + '; our leaks ' + audit.cir.leaks + ', courted ' + audit.cir.courted + ', exposed ' + audit.cir.exposed + '; at the finale (' + audit.cir.atFinale + ' games) his side avg ' + (audit.cir.atFinale ? Math.round(100 * audit.cir.his / audit.cir.atFinale) / 100 : '-') + ', ours avg ' + (audit.cir.atFinale ? Math.round(100 * audit.cir.ours / audit.cir.atFinale) / 100 : '-'));
   if (audit.csc) origLog('audit: Coruscant: governed by us in ' + audit.csc.ours + ' of ' + audit.csc.games + ' games; elections ' + audit.csc.elections + ', falls ' + audit.csc.falls + ', Chancellery takeovers ' + audit.csc.federal + '; Security Force at the finale avg ' + (audit.csc.csf.length ? Math.round(100 * audit.csc.csf.reduce((a, b) => a + b, 0) / audit.csc.csf.length) / 100 : '-') + ' (loyal ' + audit.csc.loyal + ', disloyal ' + audit.csc.disloyal + ')');
   if (audit.bp) origLog('audit: politics between blocs: ripples ' + audit.bp.ripples + ' in ' + audit.bp.games + ' games; coalition terms set ' + audit.bp.set + ', met ' + audit.bp.met + ', missed ' + audit.bp.missed + ', extended ' + audit.bp.extended +
     '; Republic Union offered ' + audit.bp.union + ', formed ' + audit.bp.unionPassed + '; splinters returned to ' + JSON.stringify(audit.bp.reunion));

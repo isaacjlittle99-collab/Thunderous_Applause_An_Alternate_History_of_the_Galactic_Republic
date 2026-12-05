@@ -15,6 +15,8 @@ on-arrival: {! SW.chancelleryStrings(Q); SW.decreeScan(Q, this); !}
 
 [+ chan_powers_html +]
 
+[? if circle_formed and pal_chancellor : **His circle.** [+ circle_html +] ?]
+
 **The government.**
 
 [+ chan_govt_html +]

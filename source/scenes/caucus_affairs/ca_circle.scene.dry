@@ -1,0 +1,44 @@
+title: Divide His Circle
+subtitle: Play the Chancellor's allies against him.
+is-card: true
+tags: caucus_affairs
+card-image: img/card_shadow.svg
+view-if: circle_timer <= 0 and circle_live
+on-arrival: turn_actions += 1; circle_timer = 3; last_card_timer = "circle"
+new-page: true
+on-display: {! SW.cardStuck(Q, this); !}
+
+= Divide His Circle
+
+Four figures stand closest to the Chancellor, each wanting a piece of the order he is building: [+ circle_html +] He keeps them loyal by playing them against each other. We can play them against him.
+
+- @leak: Leak a rival's deals.
+- @court: Court a disaffected figure.
+- @expose: Expose the circle's bargain.
+- @easy_discard
+- @set_aside
+
+@leak
+subtitle: −1 political capital. The one he trusts most, [+ circle_leak_name +], loses his trust; their rival gains. Needs some proof (3), or warm bureaucrats.
+choose-if: circle_leak_ok and capital >= 1
+unavailable-subtitle: We need proof (3) or the bureaucrats' goodwill, and political capital.
+on-arrival: {! SW.circleLeak(Q); !}
+
+Documents reach the HoloNet: [+ cl_target +], the Chancellor's most trusted ally, has been making arrangements of their own. His trust in them is now [+ cl_target_word +].
+
+@court
+view-if: circle_court_ok
+subtitle: −1 political capital. [+ circle_court_name +], already out of favour, turns against him, and brings us something for it.
+choose-if: capital >= 1
+unavailable-subtitle: Not enough political capital.
+on-arrival: {! SW.circleCourt(Q); !}
+
+A quiet meeting, far from the Chancellery. [+ cl_target +] will not stand with him when the time comes.
+
+@expose
+subtitle: −2 political capital. Every figure in the circle loses his trust; the public learns a little more. Needs strong proof (6).
+choose-if: evidence >= 6 and capital >= 2
+unavailable-subtitle: We need strong proof (6) and 2 political capital.
+on-arrival: {! SW.circleExpose(Q); !}
+
+We lay the circle's bargain before the Senate: who was promised what, in exchange for what. The Chancellor's allies spend the next weeks suspecting each other.
