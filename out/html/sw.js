@@ -369,6 +369,12 @@
     for (var tmk in SW.COALITION_TERMS) { D['tm_' + tmk] = 0; D['tm_due_' + tmk] = 0; D['tm_more_' + tmk] = 0; D['tm_base_' + tmk] = 0; }
     D.mod_name_now = 'Core Moderates'; D.ind_name_now = 'Independents'; D.rfc_name_now = ' ';
     D.rfc_since = 0; D.reunion_home_ok = 0;
+    // Coruscant's government: the Moderates hold it at the start
+    D.csc_govt = ['mod']; D.csc_govt_name = 'the Core Moderates alone'; D.csc_next = 18; D.csc_election_ready = 0; D.csc_elections = 0; D.csc_ours = 0;
+    D.csc_fails = 0; D.csc_falls = 0; D.csc_fell = 0; D.csc_fell_note = ' '; D.csc_federal_until = -99; D.csc_federal_times = 0; D.csc_outcome = '';
+    D.csc_opt_n = 0; D.csc_opt1 = ''; D.csc_opt2 = ''; D.csc_opt3 = ''; D.csc_opt1_label = ' '; D.csc_opt2_label = ' '; D.csc_opt3_label = ' '; D.csc_alt = '';
+    D.csc_result_html = ' '; D.csc_parties = []; D.csf_loyalty = 0.55; D.csf_word = 'mostly loyal'; D.csc_lead_name = ' ';
+    for (var cscb in SW.CSC_WEIGHTS) D['csc_' + cscb] = 0;
     D.reunion_parent = 'rim'; D.reunion_parent_name = 'Rimward Coalition'; D.reunion_wing_name = ' ';
     D.union_ready = 0; D.union_done = 0; D.union_passed = 0; D.reunion_ready = 0; D.reunion_done = 0; D.reunion_to = ''; D.mergers = 0;
     D.card_stuck = 0; D.cards_set_aside = 0;
@@ -3345,6 +3351,121 @@
     }).join(' ');
   };
 
+  // ------------------------------------------------------------------ Coruscant's own government and its Security Force
+  // The Coruscant Planetary Council is elected on its own cycle from the Core's support, weighted for the capital world.
+  // Whoever governs it commands the Coruscant Security Force, whose loyalty counts when the Republic's fate is decided.
+  SW.CSC_WEIGHTS = {mod: 1.2, pal: 1.3, guild: 1.1, sec: 1.0, rc: 0.9, ind: 0.8, rim: 0.3, rfc: 0.2};
+  SW.CSC_FIRST = 18; SW.CSC_GAP = 48;
+  SW.cscSeats = function (Q) {
+    var raw = {}, tot = 0, b, out = {}, list = [];
+    for (var i = 0; i < Q.parties.length; i++) {
+      b = Q.parties[i];
+      if (!SW.CSC_WEIGHTS[b]) continue;
+      raw[b] = Math.max(0, SW.regionRaw(Q, 'core', b)) * SW.CSC_WEIGHTS[b]; tot += raw[b];
+    }
+    // largest remainder to 100 seats
+    var rem = [], used = 0;
+    for (b in raw) { var x = tot > 0 ? 100 * raw[b] / tot : 0; out[b] = Math.floor(x); used += out[b]; rem.push([b, x - out[b]]); }
+    rem.sort(function (a, c) { return c[1] - a[1]; });
+    for (var j = 0; used < 100 && j < rem.length; j++, used++) out[rem[j][0]]++;
+    for (b in SW.CSC_WEIGHTS) Q['csc_' + b] = out[b] || 0;
+    for (b in out) if (out[b] > 0) list.push(b);
+    list.sort(function (a, c) { return out[c] - out[a]; });
+    Q.csc_parties = list;
+    return out;
+  };
+  SW.cscSum = function (Q, blocs) { var n = 0; for (var i = 0; i < blocs.length; i++) n += Q['csc_' + blocs[i]] || 0; return n; };
+  SW.cscWilling = function (Q, blocs) {
+    if (SW.coldPair(Q, blocs)) return false;
+    for (var i = 0; i < blocs.length; i++) for (var j = 0; j < blocs.length; j++) if (i !== j && SW.leaderRefuses(Q, blocs[i], blocs[j])) return false;
+    return true;
+  };
+  // the coalitions that could govern Coruscant: a majority of the Council, every member willing, none surplus
+  SW.cscOptions = function (Q) {
+    var ps = (Q.csc_parties || []).slice(), out = [];
+    var sub = function (start, cur) {
+      if (cur.length && SW.cscSum(Q, cur) > 50) {
+        var minimal = cur.every(function (b) { return SW.cscSum(Q, cur.filter(function (x) { return x !== b; })) <= 50; });
+        if (minimal && SW.cscWilling(Q, cur)) out.push(cur.slice());
+        return;
+      }
+      if (cur.length >= 3) return;
+      for (var i = start; i < ps.length; i++) { cur.push(ps[i]); sub(i + 1, cur); cur.pop(); }
+    };
+    sub(0, []);
+    out.sort(function (a, b) { return SW.cscSum(Q, a) - SW.cscSum(Q, b); });
+    return out;
+  };
+  SW.cscName = function (Q, blocs) {
+    if (!blocs || !blocs.length) return Q.csc_federal_until > Q.date ? 'the Chancellery\'s administrator' : 'no government';
+    var lead = blocs.slice().sort(function (a, b) { return (Q['csc_' + b] || 0) - (Q['csc_' + a] || 0); })[0];
+    return blocs.length === 1 ? 'the ' + SW.name(Q, lead) + ' alone' :
+      'the ' + SW.name(Q, lead) + ' with the ' + blocs.filter(function (b) { return b !== lead; }).map(function (b) { return SW.name(Q, b); }).join(' and the ');
+  };
+  // an election: seats, and what we can do with them
+  SW.cscElection = function (Q) {
+    SW.cscSeats(Q);
+    var opts = SW.cscOptions(Q), ours = opts.filter(function (o) { return o.indexOf('rc') >= 0; }).slice(0, 3);
+    Q.csc_opt_n = ours.length;
+    for (var i = 1; i <= 3; i++) {
+      var o = ours[i - 1] || [];
+      Q['csc_opt' + i] = o.join(',');
+      Q['csc_opt' + i + '_label'] = o.length ? (o.length === 1 ? 'Govern Coruscant alone (' + SW.cscSum(Q, o) + ' seats).' :
+        'Govern Coruscant with the ' + o.filter(function (b) { return b !== 'rc'; }).map(function (b) { return SW.name(Q, b); }).join(' and the ') + ' (' + SW.cscSum(Q, o) + ' seats).') : ' ';
+    }
+    var others = opts.filter(function (o) { return o.indexOf('rc') < 0; });
+    Q.csc_alt = others.length ? others[0].join(',') : '';
+    Q.csc_result_html = (Q.csc_parties || []).map(function (b) { return SW.span(Q, b, SW.name(Q, b)) + ' ' + Q['csc_' + b]; }).join(', ');
+    Q.csc_fell_note = Q.csc_fell ? 'The last government of Coruscant fell apart, and the Council returns to the voters early. ' : ' ';
+    Q.csc_fell = 0;
+  };
+  SW.cscSet = function (Q, blocs) {
+    Q.csc_govt = blocs.slice();
+    Q.csc_govt_name = SW.cscName(Q, blocs);
+    Q.csc_election_ready = 0; Q.csc_next = Q.date + SW.CSC_GAP; Q.csc_elections = (Q.csc_elections || 0) + 1;
+    if (blocs.length) { Q.csc_fails = 0; for (var i = 0; i < blocs.length; i++) if (blocs[i] !== 'rc') Q[blocs[i] + '_relation'] = (Q[blocs[i] + '_relation'] || 0) + (blocs.indexOf('rc') >= 0 ? 2 : 0); }
+    if (blocs.indexOf('rc') >= 0) Q.csc_ours = (Q.csc_ours || 0) + 1;
+  };
+  // our choice: govern with option n, or stay in opposition
+  SW.cscChoose = function (Q, n) {
+    var o = n ? (Q['csc_opt' + n] || '').split(',').filter(Boolean) : [];
+    if (o.length) { SW.cscSet(Q, o); Q.csc_outcome = 'ours'; return; }
+    var alt = (Q.csc_alt || '').split(',').filter(Boolean);
+    if (alt.length) { SW.cscSet(Q, alt); Q.csc_outcome = 'theirs'; return; }
+    // no one can govern: new elections in six months, and after two failures the Chancellery may take over
+    Q.csc_fails = (Q.csc_fails || 0) + 1; Q.csc_election_ready = 0; Q.csc_govt = [];
+    if (Q.csc_fails >= 2 && Q.chp_governors_state === 'held') {
+      Q.csc_federal_until = Q.date + 12; Q.csc_next = Q.date + 12; Q.csc_outcome = 'federal'; Q.csc_fails = 0; Q.csc_federal_times = (Q.csc_federal_times || 0) + 1;
+    } else { Q.csc_next = Q.date + 6; Q.csc_outcome = 'none'; }
+    Q.csc_govt_name = SW.cscName(Q, []);
+  };
+  // each turn: elections come due, coalitions fall apart, and the force drifts toward its masters
+  SW.cscTick = function (Q, rf) {
+    if (Q.finale || Q.game_ending) return;
+    var gov = (Q.csc_govt || []).filter(function (b) { return Q.parties.indexOf(b) >= 0; });
+    Q.csc_govt = gov;
+    if (gov.length >= 2 && !SW.cscWilling(Q, gov)) { Q.csc_govt = []; Q.csc_fell = 1; Q.csc_falls = (Q.csc_falls || 0) + 1; Q.csc_next = Math.min(Q.csc_next || 0, Q.date + 3); Q.csc_govt_name = 'no government'; }
+    if (!Q.csc_election_ready && Q.date >= (Q.csc_next || SW.CSC_FIRST)) Q.csc_election_ready = 1;
+    var t = 0.5, g = Q.csc_govt || [];
+    if (Q.csc_federal_until > Q.date) t = (Q.pal_chancellor || Q.puppet_chancellor) ? 0.1 : 0.45;
+    else if (g.length) {
+      if (g.indexOf('rc') >= 0) t += 0.15 + (SW.cscLead(Q) === 'rc' ? 0.1 : 0);
+      if (g.indexOf('mod') >= 0 && Q.mod_wing === 'ruusan') t += 0.05;
+      if (g.indexOf('ind') >= 0) t += 0.05;
+      if (g.indexOf('pal') >= 0) t -= 0.25;
+      if (g.indexOf('sec') >= 0) t -= (Q.sec_wing === 'human_first' ? 0.15 : 0.05);
+    }
+    t = SW.clamp(t, 0.05, 0.95);
+    Q.csf_loyalty = SW.clamp((Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5) + (t - (Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5)) * Math.min(1, 0.25 * (rf || 1)), 0, 1);
+    Q.csc_govt_name = SW.cscName(Q, Q.csc_govt || []);
+  };
+  SW.cscLead = function (Q) {
+    var g = Q.csc_govt || [];
+    return g.slice().sort(function (a, b) { return (Q['csc_' + b] || 0) - (Q['csc_' + a] || 0); })[0] || '';
+  };
+  SW.CSF_WORDS = [[0.06, 'completely disloyal'], [0.19, 'very disloyal'], [0.31, 'generally disloyal'], [0.41, 'mostly disloyal'], [0.54, 'divided'], [0.71, 'mostly loyal'], [0.95, 'generally loyal'], [1.01, 'completely loyal']];
+  SW.csfWord = function (v) { for (var i = 0; i < SW.CSF_WORDS.length; i++) if (v < SW.CSF_WORDS[i][0]) return SW.CSF_WORDS[i][1]; return 'completely loyal'; };
+
   // ------------------------------------------------------------------ mergers our politics can bring about
   // The Republic Union: two weakened centre blocs on good terms join. The Rim Reunited: a small Rim splinter rejoins the Rim.
   SW.UNION_MAX = 10;
@@ -6004,12 +6125,13 @@
   SW.rallyRisk = function (Q, region, extra) {
     Q.cm_disrupted = 0; Q.cm_protect_won = 0; Q.cm_force_note = 0;
     var risk = 0.06 + Q.fear * 0.002 + (Q.dooku_movement ? 0.08 : 0) + (Q.guild_patience < 35 ? 0.1 : 0) + (Q.war ? 0.06 : 0) + (Q.date < 30 ? 0.05 : 0) + (extra || 0);
+    if (region === 'core') risk -= 0.1 * ((Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5) - 0.5);
     if (SW.rnd() >= SW.clamp(risk, 0, 0.5)) return 0;
     Q.cm_disrupted = 1; Q.disruptions = (Q.disruptions || 0) + 1;
     Q.cm_region = region; Q.cm_region_name = SW.REGION_NAMES[region];
     Q.cm_disruptor = SW.disruptorName(Q, region);
     Q.cm_threat = SW.round1(1.5 + Q.fear / 30 + (Q.dooku_movement ? 0.5 : 0) + (Q.war ? 1 : 0) + SW.rnd() * 1.5);
-    Q.cm_local = SW.round1((Q[region + '_rc_share'] || 10) / 6 + ((region === 'core' || region === 'colonies') ? 1 : 0));
+    Q.cm_local = SW.round1((Q[region + '_rc_share'] || 10) / 6 + ((region === 'core' || region === 'colonies') ? 1 : 0) + (region === 'core' ? 3 * ((Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5) - 0.5) : 0));
     Q.jf_txt = SW.round1(Q.judicial_forces || 0);
     return 1;
   };
@@ -6545,6 +6667,7 @@
       judicials: Q.judicial_forces,
       members: Q.member_forces * (Q.pact_formed ? 1 : 0.5),
       guard: (Q.senate_guard_reformed || ours) ? 2 : (his ? (Q.hunt_mapped ? 1 : 0) : 1),
+      csf: Math.max(0, ((Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5) - 0.5) * 4),
       clones: Q.clones * ((Q.senate_command || Q.officer_oath) ? (chips ? 0.9 : 0.4) : (chips ? (oversight ? 0.8 : 0.6) : (oversight ? 0.15 : 0.05) + (Q.clone_trust || 0) * 0.02)),
       navy: Q.clones > 0 ? Q.navy_loyalty / 100 * 4 : 0,
       anakin: anakinGood ? 3 : 0,
@@ -6554,6 +6677,7 @@
     var sith = {
       clones: Q.clones * ((Q.senate_command || Q.officer_oath) ? (chips ? 0.1 : 0.6) : (chips ? (oversight ? 0.2 : 0.4) : (oversight ? 0.85 : 0.95))),
       guard: (Q.senate_guard_reformed || ours) ? 0 : (his ? (Q.hunt_mapped ? 1 : 2) : 0.5),
+      csf: Math.max(0, (0.5 - (Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5)) * 4),
       navy: Q.clones > 0 ? (1 - Q.navy_loyalty / 100) * 4 : 0,
       governors: (Q.governors && his) ? 2 : 0,
       sith: 3 + (anakinBad ? 3 : 0),
@@ -6623,6 +6747,8 @@
     SW.normCaucus(Q);
     // our partners' open terms, for the Senate tab and the coalition card
     SW.termsLapse(Q);
+    Q.csf_word = SW.csfWord(Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5);
+    Q.csc_lead_name = SW.cscLead(Q) ? SW.name(Q, SW.cscLead(Q)) : ' ';
     Q.terms_open = SW.termsOpen(Q).length;
     Q.terms_html = SW.termsHTML(Q) || ' ';
     Q.terms_can_extend = SW.termsCanExtend(Q).length ? 1 : 0;
@@ -6752,6 +6878,7 @@
     }
     SW.termsTick(Q);
     SW.mergerCheck(Q);
+    SW.cscTick(Q, rf);
     SW.drift(Q);
     SW.secession(Q);
     SW.threatsTurn(Q);
@@ -6989,6 +7116,11 @@
       Q[r + '_' + from] = 0.3;
     }
     Q.parties = Q.parties.filter(function (b) { return b !== from; });
+    if ((Q.csc_govt || []).indexOf(from) >= 0) {
+      Q.csc_govt = Q.csc_govt.map(function (b) { return b === from ? into : b; }).filter(function (b, i, a) { return b !== 'cis' && a.indexOf(b) === i; });
+      if ((Q.csc_govt || []).length && SW.CSC_WEIGHTS[into] && SW.CSC_WEIGHTS[from]) Q['csc_' + into] = (Q['csc_' + into] || 0) + (Q['csc_' + from] || 0);
+      Q['csc_' + from] = 0;
+    }
     Q['merged_' + from] = into;
     Q['parties_has_' + from] = 0;
     var vacated = false;
