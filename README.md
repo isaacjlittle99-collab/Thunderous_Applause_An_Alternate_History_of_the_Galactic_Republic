@@ -271,15 +271,17 @@ Build first, then run the tools from the repository root.
 
 2. Headless simulation: 200 seeded games with the `random` policy (`passive` and `reform` also exist).
    It reports the ending distribution, soft-locks, `NaN` qualities and swallowed script errors.
+   Set `EPISODE=2` or `EPISODE=3` to start every game in a later episode.
 
    ```bash
    node tools/sim.js "$PWD" 200 random 1
    ```
 
-3. Browser smoke test with Playwright: plays 2 full games through the real UI and saves screenshots.
+3. Browser smoke test with Playwright: plays 3 full games through the real UI, one in each episode, and saves
+   screenshots.
 
    ```bash
-   node tools/smoke.js "$PWD" /tmp/shots 2
+   node tools/smoke.js "$PWD" /tmp/shots 3
    ```
 
 4. Editor checks: every scene file reads and writes back exactly, edits compile to the same game, and a mod spliced
@@ -307,6 +309,14 @@ Build first, then run the tools from the repository root.
 
    ```bash
    node tools/state_sweep.js "$PWD"
+   ```
+
+7. Scenario checks: crafted states and short playthroughs for the ideas, the episodes and the history before them,
+   the epilogues and old saves, with regression checks for the politics between blocs, Coruscant and his circle.
+   It exits with status 1 if any check fails.
+
+   ```bash
+   node tools/scenarios.js "$PWD"
    ```
 
 ## Adding music
