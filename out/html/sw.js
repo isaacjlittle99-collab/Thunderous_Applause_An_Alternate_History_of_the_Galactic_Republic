@@ -363,6 +363,14 @@
     D.lm_ready = 0; D.lm_group = ''; D.lm_ultimatum = 0; D.lm_leader = ''; D.lm_group_name = ''; D.lm_reason = ''; D.lm_motive = ''; D.lm_title = ''; D.lm_ask = ''; D.lm_label = ''; D.lm_cost = 0; D.lm_accept_sub = ''; D.lm_refuse_sub = ''; D.lm_offer = '';
     D.leader_moment_timer = 8; D.ultimatums_met = 0; D.ultimatums_refused = 0; D.guild_regulations = 0; D.sanctions_lifted = 0; D.tariff_ban_until = -99;
     D.tf_lead_used = 0;
+    // ripples, coalition terms and mergers
+    D.ripples = 0; D.terms_set = 0; D.terms_met = 0; D.terms_missed = 0; D.terms_extended = 0; D.terms_news = ' '; D.terms_report_ready = 0; D.terms_extend_note = ' ';
+    D.terms_html = ' '; D.terms_open = 0; D.terms_can_extend = 0;
+    for (var tmk in SW.COALITION_TERMS) { D['tm_' + tmk] = 0; D['tm_due_' + tmk] = 0; D['tm_more_' + tmk] = 0; D['tm_base_' + tmk] = 0; }
+    D.mod_name_now = 'Core Moderates'; D.ind_name_now = 'Independents'; D.rfc_name_now = ' ';
+    D.rfc_since = 0; D.reunion_home_ok = 0;
+    D.reunion_parent = 'rim'; D.reunion_parent_name = 'Rimward Coalition'; D.reunion_wing_name = ' ';
+    D.union_ready = 0; D.union_done = 0; D.union_passed = 0; D.reunion_ready = 0; D.reunion_done = 0; D.reunion_to = ''; D.mergers = 0;
     D.card_stuck = 0; D.cards_set_aside = 0;
     D.pal_standin_title = 'Vice Chair <b>Mas Amedda</b>'; D.pal_cand_title = 'Senator Palpatine';
     D.pal_title = 'Senator Palpatine'; D.pal_office = 'Palpatine\'s office'; D.pal_people = 'Palpatine\'s people'; D.chair_cap = 6; D.chair_partners = 0; D.walkout_bloc = ''; D.walkout_until = -99; D.cc_dropped = 0; D.cc_kept = 0; D.el_walkout_blocks = 0; D.walkout_name = ''; D.govt_fell_now = 0; D.fall_reason = ''; D.war_name = 'Clone Wars';
@@ -1045,6 +1053,8 @@
     for (var i = 0; i < SW.CONTEST_BLOCS.length; i++) {
       var g = SW.CONTEST_BLOCS[i];
       if (Q.parties.indexOf(g) < 0 || !Q[g + '_leader_id'] || Q.date - (Q[g + '_asked'] || -99) < 36) continue;
+      // a partner whose coalition terms are still open does not also issue an ultimatum
+      if (SW.termsOpenFor && SW.termsOpenFor(Q, g).length) continue;
       var m = SW.leaderMood(Q, g).score, rel = Q[g + '_relation'] || 0;
       if (m <= -3 && rel < 35 && m < pickScore) { pick = g; pickScore = m; kind = 'ultimatum'; }
       else if (!kind && m >= 2 && rel >= 50 && m > pickScore) { pick = g; pickScore = m; kind = 'offer'; }
@@ -2035,12 +2045,66 @@
     }
     if (Q.cg_rigged && SW.WINGS[Q.cg_rigged] && SW.WINGS[Q.cg_rigged].bloc === b) t += ' It is whispered that Palpatine\'s people paid for the votes of the ' + SW.wingSpan(Q.cg_rigged) + ' delegates.';
     Q.cg_guild_wing = ''; Q.cg_rigged = '';
+    // a new ruling wing is felt beyond its own bloc
+    if (winner !== was) { var rp = SW.applyRipples(Q, winner); if (rp) t += ' ' + rp; }
     Q.cg_result = t;
     Q.cg_effect = (palFree ? '' : SW.leaderEffect(Q, b, wc)) || ' ';
     Q.contest_group = '';
     if (b !== 'pal' && SW.walkoutCheck) SW.walkoutCheck(Q, b, winner, backed);
     Q.walkout_go = Q.walkout_ready ? 1 : 0;
   };
+  // ------------------------------------------------------------------ ripples: a new ruling wing is felt across the Senate
+  // Like-minded wings in other blocs take heart; their rivals take alarm and close ranks. Each entry: [wing, push, 'heart'|'alarm'].
+  // Our own wings' entries also move a bloc's relations with us: [bloc, change].
+  SW.RIPPLES = {
+    ruusan: {wings: [['neutralists', 4, 'heart'], ['populists', 3, 'heart']]},
+    establishment: {wings: [['free_traders', 3, 'heart'], ['law_order', 3, 'heart']]},
+    old_families: {wings: [['human_first', 4, 'heart'], ['corporatists', 3, 'heart'], ['radicals', 3, 'alarm']]},
+    corporatists: {wings: [['hutt_machine', 3, 'heart'], ['establishment', 2, 'heart']]},
+    confederates: {wings: [['radicals', 4, 'heart'], ['isolationists', 3, 'heart']]},
+    free_traders: {wings: [['ruusan', 3, 'heart'], ['brokers', 2, 'heart']]},
+    mic: {wings: [['human_first', 3, 'heart'], ['const_hawks', 2, 'heart']]},
+    populists: {wings: [['ruusan', 3, 'heart'], ['rfc_pragmatists', 3, 'heart'], ['neutralists', 2, 'heart']]},
+    hutt_machine: {wings: [['old_families', 3, 'alarm'], ['corporatists', 3, 'heart']]},
+    radicals: {wings: [['confederates', 3, 'heart'], ['isolationists', 3, 'heart'], ['human_first', 3, 'alarm']]},
+    law_order: {wings: [['establishment', 3, 'heart']]},
+    human_first: {wings: [['new_order', 3, 'heart'], ['old_families', 3, 'heart'], ['radicals', 3, 'alarm']]},
+    const_hawks: {wings: [['ruusan', 2, 'heart'], ['brokers', 2, 'heart']]},
+    brokers: {wings: [['ruusan', 2, 'heart']]},
+    neutralists: {wings: [['populists', 2, 'heart'], ['ruusan', 2, 'heart']]},
+    isolationists: {wings: [['radicals', 3, 'heart'], ['confederates', 2, 'heart']]},
+    centralists: {wings: [['establishment', 3, 'heart']]},
+    new_order: {wings: [['human_first', 4, 'heart'], ['old_families', 3, 'heart'], ['populists', 3, 'alarm']]},
+    cult: {wings: [['old_families', 3, 'heart'], ['const_hawks', 2, 'alarm']]},
+    rfc_radicals: {wings: [['radicals', 3, 'heart']]},
+    // our own wings, when one takes the lead of the Caucus
+    rimward: {wings: [['populists', 4, 'heart']], rel: [['rim', 3], ['mod', -2]]},
+    hawk: {wings: [['const_hawks', 4, 'heart']], rel: [['sec', 3], ['ind', -2]]},
+    pacifist: {wings: [['neutralists', 4, 'heart']], rel: [['ind', 3], ['sec', -2]]},
+    inst: {wings: [['ruusan', 3, 'heart']], rel: [['mod', 3]]}
+  };
+  SW.applyRipples = function (Q, lead) {
+    var R = SW.RIPPLES[lead];
+    if (!R) return '';
+    var home = SW.WINGS[lead] ? SW.WINGS[lead].bloc : 'rc', heart = [], alarm = [], i;
+    for (i = 0; i < (R.wings || []).length; i++) {
+      var w = R.wings[i][0], W = SW.WINGS[w];
+      if (!W || W.bloc === home || !SW.hasWings(Q, W.bloc) || !SW.wingActive(Q, w)) continue;
+      SW.wingShift(Q, w, R.wings[i][1]);
+      (R.wings[i][2] === 'alarm' ? alarm : heart).push(SW.wingSpan(w, 'the ' + W.name));
+    }
+    for (i = 0; i < (R.rel || []).length; i++) {
+      var b = R.rel[i][0];
+      if (Q.parties.indexOf(b) >= 0) Q[b + '_relation'] = (Q[b + '_relation'] || 0) + R.rel[i][1];
+    }
+    Q.ripples = (Q.ripples || 0) + (heart.length + alarm.length ? 1 : 0);
+    var join = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]; };
+    var t = '';
+    if (heart.length) t = 'Elsewhere in the Senate, ' + join(heart) + ' take heart';
+    if (alarm.length) t += (t ? ', and ' : 'Elsewhere in the Senate, ') + join(alarm) + ' take alarm';
+    return t ? t + '.' : '';
+  };
+
   // the wing behind a bloc's line, for display
   SW.wingLine = function (Q, b) {
     var w = Q[b + '_wing'];
@@ -2484,6 +2548,7 @@
     Q.rcg_result = (Q.rcg_changed ? 'The ' + SW.factionSpan(winner) + ' now lead the Caucus, and ' + Q.rc_chair + ' becomes its chair.' :
       'The ' + SW.factionSpan(winner) + ' keep the lead of the Caucus, with ' + Q.rc_chair + ' in the chair.') +
       ' Our programme: ' + SW.PROGRAMME_TEXT[winner] + '.' + (backed && backed !== winner ? ' The faction we backed lost, and will remember it.' : '');
+    if (Q.rcg_changed) { var rp = SW.applyRipples(Q, winner); if (rp) Q.rcg_result += ' ' + rp; }
     Q.rcg_effect = far ? 'The ' + SW.FACTION_LABEL[far] + ' resent' + (far === 'rimward' ? 's' : '') + ' the result.' : ' ';
     if (backed && backed !== winner) SW.addCaucusRad(Q, backed, 3, '');
     SW.caucusWalkoutCheck(Q, winner, backed);
@@ -2898,7 +2963,7 @@
     var R = SW.WALKOUT[w], b = SW.WINGS[w].bloc, share;
     if (dest.found) {
       // a new party in the breakaway slot, with the wing's leader at its head
-      Q.rfc_formed = 1; Q.rfc_kind = w; Q.rfc_name = dest.found;
+      Q.rfc_formed = 1; Q.rfc_kind = w; Q.rfc_name = dest.found; Q.merged_rfc = ''; Q.rfc_since = Q.date;
       if (Q.parties.indexOf('rfc') < 0) Q.parties.push('rfc');
       for (var r0 = 0; r0 < SW.REGIONS.length; r0++) Q[SW.REGIONS[r0] + '_rfc'] = Q[SW.REGIONS[r0] + '_rfc'] || 0;
       Q.rfc_leader_id = Q.wk_leader_id; Q.rfc_leader = Q.wk_leader;
@@ -3151,7 +3216,224 @@
     Q.coalition_name = name || SW.coalitionName(Q, blocs);
     Q.coalition_dissent = 0;
     SW.recomputeGovt(Q);
+    SW.setTerms(Q, Q.govt_blocs, prev);
   };
+
+  // ------------------------------------------------------------------ coalition terms: what a partner from the edges asks for joining
+  // A bloc from the edges that joins our government while still wary of us, or under a firm leader, names its price:
+  // one or two demands, each with a deadline. Met, it remembers; missed, the coalition strains.
+  var slaveryLevel = function (Q) { return on(Q.slavery_report) + on(Q.slavery_abolished) + on(Q.slavery_enforced); };
+  SW.COALITION_TERMS = {
+    rim_relief: {bloc: 'rim', months: 12, text: 'the Rim Relief Act, or a budget that puts relief first',
+      done: function (Q) { return Q.rim_relief_act; }, base: function (Q) { return Q.pri_n_relief || 0; },
+      met: function (Q, b) { return Q.rim_relief_act || (Q.pri_n_relief || 0) > b; }},
+    rim_rights: {bloc: 'rim', months: 18, text: 'a step for the Rim\'s rights: a slavery report, abolition, the Rim\'s seats or the Rights of Sentience',
+      base: function (Q) { return slaveryLevel(Q) + on(Q.rim_enfranchised) + on(Q.sentience_rights); },
+      met: function (Q, b) { return slaveryLevel(Q) + on(Q.rim_enfranchised) + on(Q.sentience_rights) > b; }},
+    sec_defence: {bloc: 'sec', months: 12, text: 'a budget that puts defence first, or more Judicial Forces',
+      base: function (Q) { return 1000 * (Q.pri_n_defence || 0) + (Q.judicial_forces || 0); },
+      met: function (Q, b) { return (Q.pri_n_defence || 0) > Math.floor(b / 1000) || (Q.judicial_forces || 0) > b % 1000; }},
+    sec_lanes: {bloc: 'sec', months: 18, text: 'the hyperlanes cleared of pirates',
+      met: function (Q) { return Q.pirates_crushed || Q.syndicates_broken; }},
+    guild_no_reg: {bloc: 'guild', months: 18, keep: 1, text: 'no new regulation of the guilds and no trade taxes',
+      base: function (Q) { return (Q.guild_regulations || 0) + (tariffsOn(Q) ? 100 : 0); },
+      broken: function (Q, b) { return (Q.guild_regulations || 0) + (tariffsOn(Q) ? 100 : 0) > b; }},
+    guild_dereg: {bloc: 'guild', months: 18, text: 'a regulation cut',
+      base: function (Q) { return Q.dereg_count || 0; },
+      met: function (Q, b) { return (Q.dereg_count || 0) > b; }},
+    pal_powers: {bloc: 'pal', months: 18, text: 'the Caucus\'s votes for the Chancellor\'s next request for emergency powers',
+      base: function (Q) { return Q.rc_powers_votes || 0; },
+      met: function (Q, b) { return (Q.rc_powers_votes || 0) > b; }},
+    rfc_abolition: {bloc: 'rfc', months: 18, text: 'a step toward ending slavery',
+      base: function (Q) { return slaveryLevel(Q); },
+      met: function (Q, b) { return slaveryLevel(Q) > b; }}
+  };
+  // a term counts as open only while its partner sits in a government of ours
+  var termLive = function (Q, id) {
+    var g = Q.govt_blocs || [];
+    return Q['tm_' + id] && g.indexOf('rc') >= 0 && g.indexOf(SW.COALITION_TERMS[id].bloc) >= 0;
+  };
+  SW.termsOpenFor = function (Q, b) {
+    var out = [];
+    for (var id in SW.COALITION_TERMS) if (SW.COALITION_TERMS[id].bloc === b && termLive(Q, id)) out.push(id);
+    return out;
+  };
+  SW.termsOpen = function (Q) {
+    var out = [];
+    for (var id in SW.COALITION_TERMS) if (termLive(Q, id)) out.push(id);
+    return out;
+  };
+  // terms lapse for partners who have left our government, or if we are out of it
+  SW.termsLapse = function (Q) {
+    var blocs = Q.govt_blocs || [];
+    for (var id in SW.COALITION_TERMS) if (Q['tm_' + id] && (blocs.indexOf('rc') < 0 || blocs.indexOf(SW.COALITION_TERMS[id].bloc) < 0)) Q['tm_' + id] = 0;
+    // out of government, a pending report of our partners' terms has nothing left to say
+    if (blocs.indexOf('rc') < 0) Q.terms_report_ready = 0;
+  };
+  // called as a government forms: newly seated partners from the edges set their terms
+  SW.setTerms = function (Q, blocs, prev) {
+    var hadRc = (prev || []).indexOf('rc') >= 0;
+    SW.termsLapse(Q);
+    if (blocs.indexOf('rc') < 0 || Q.finale || Q.game_ending) return;
+    for (var i = 0; i < blocs.length; i++) {
+      var b = blocs[i];
+      if (b === 'rc' || (hadRc && prev.indexOf(b) >= 0) || SW.termsOpenFor(Q, b).length) continue;
+      var ids = [];
+      for (var k in SW.COALITION_TERMS) if (SW.COALITION_TERMS[k].bloc === b && !SW.termDone(Q, k)) ids.push(k);
+      if (!ids.length) continue;
+      var rel = Q[b + '_relation'] || 0, firm = SW.firm(Q, b);
+      if (rel >= 65 && firm < 0.7) continue;
+      var n = Math.min(ids.length, (rel < 40 || firm >= 0.8) ? 2 : 1);
+      for (var j = 0; j < n; j++) {
+        var T = SW.COALITION_TERMS[ids[j]];
+        Q['tm_' + ids[j]] = 1; Q['tm_due_' + ids[j]] = Q.date + T.months; Q['tm_more_' + ids[j]] = 0;
+        Q['tm_base_' + ids[j]] = T.base ? T.base(Q) : 0;
+        Q.terms_set = (Q.terms_set || 0) + 1;
+      }
+      var asked = ids.slice(0, n).map(function (x) { var T2 = SW.COALITION_TERMS[x]; return T2.text + (T2.keep ? ', for ' : ', within ') + (T2.months === 12 ? 'a year' : 'eighteen months'); });
+      Q.terms_news = ((Q.terms_report_ready && Q.terms_news) ? Q.terms_news + ' ' : '') + 'The ' + SW.name(Q, b) + ' join the government on terms: ' + asked.join('; and ') + '.';
+      Q.terms_report_ready = 1;
+    }
+  };
+  // a demand already satisfied before it could be made is not made
+  SW.termDone = function (Q, id) {
+    var T = SW.COALITION_TERMS[id];
+    return T.done ? !!T.done(Q) : (!T.keep && !T.base && !!T.met(Q, 0));
+  };
+  // each turn: met demands are remembered, missed ones strain the coalition
+  SW.termsTick = function (Q) {
+    SW.termsLapse(Q);
+    var news = [];
+    for (var id in SW.COALITION_TERMS) {
+      if (!Q['tm_' + id]) continue;
+      var T = SW.COALITION_TERMS[id], b = T.bloc, base = Q['tm_base_' + id] || 0, nm = SW.name(Q, b);
+      var met = T.keep ? (!T.broken(Q, base) && Q.date >= Q['tm_due_' + id]) : !!T.met(Q, base);
+      var missed = T.keep ? T.broken(Q, base) : (!met && Q.date >= Q['tm_due_' + id]);
+      if (met) {
+        Q['tm_' + id] = 0; Q.terms_met = (Q.terms_met || 0) + 1;
+        SW.deliver(Q, b, 8, T.text);
+        news.push('The ' + nm + ' have what they asked for: ' + T.text + '.');
+      } else if (missed) {
+        Q['tm_' + id] = 0; Q.terms_missed = (Q.terms_missed || 0) + 1;
+        Q.coalition_dissent += 2; Q[b + '_relation'] = (Q[b + '_relation'] || 0) - 6; Q[b + '_grudge'] = (Q[b + '_grudge'] || 0) + 1;
+        news.push('The ' + nm + ' asked for ' + T.text + ', and ' + (T.keep ? 'we broke our word' : 'did not get it') + '. The coalition strains.');
+      }
+    }
+    if (news.length) { Q.terms_news = ((Q.terms_report_ready && Q.terms_news) ? Q.terms_news + ' ' : '') + news.join(' '); Q.terms_report_ready = 1; }
+  };
+  // a little more time, once per demand, at a price
+  SW.termsCanExtend = function (Q) {
+    return SW.termsOpen(Q).filter(function (id) { return !SW.COALITION_TERMS[id].keep && !Q['tm_more_' + id]; });
+  };
+  SW.termsExtend = function (Q) {
+    var ids = SW.termsCanExtend(Q);
+    ids.sort(function (a, b) { return Q['tm_due_' + a] - Q['tm_due_' + b]; });
+    if (!ids.length) return '';
+    var id = ids[0], b = SW.COALITION_TERMS[id].bloc;
+    Q['tm_more_' + id] = 1; Q['tm_due_' + id] += 6; Q.capital -= 1; Q[b + '_relation'] = (Q[b + '_relation'] || 0) - 3;
+    Q.terms_extended = (Q.terms_extended || 0) + 1;
+    Q.terms_extend_note = 'The ' + SW.name(Q, b) + ' give us six more months to deliver ' + SW.COALITION_TERMS[id].text + ', and make sure we know they noticed.';
+    return id;
+  };
+  // for the Senate tab and the coalition card
+  SW.termsHTML = function (Q) {
+    var ids = SW.termsOpen(Q);
+    if (!ids.length) return '';
+    return ids.map(function (id) {
+      var T = SW.COALITION_TERMS[id], left = Math.max(0, Math.ceil((Q['tm_due_' + id] - Q.date) / 3));
+      return SW.span(Q, T.bloc, 'The ' + SW.name(Q, T.bloc)) + ' want ' + T.text + ' (' + (T.keep ? 'for ' : 'within ') + left + ' quarter' + (left === 1 ? '' : 's') + ').';
+    }).join(' ');
+  };
+
+  // ------------------------------------------------------------------ mergers our politics can bring about
+  // The Republic Union: two weakened centre blocs on good terms join. The Rim Reunited: a small Rim splinter rejoins the Rim.
+  SW.UNION_MAX = 10;
+  SW.unionPossible = function (Q) {
+    var gov = Q.govt_blocs || [];
+    return !Q.union_done && !Q.finale && !Q.game_ending && Q.date >= 24 && Q.parties.indexOf('mod') >= 0 && Q.parties.indexOf('ind') >= 0 &&
+      (Q.mod_r || 0) < SW.UNION_MAX && (Q.ind_r || 0) < SW.UNION_MAX && Q.chancellor_bloc !== 'mod' && Q.chancellor_bloc !== 'ind' && !(gov.indexOf('mod') >= 0 && gov.indexOf('ind') >= 0) &&
+      ['ruusan', 'establishment'].indexOf(Q.mod_wing) >= 0 && ['brokers', 'neutralists'].indexOf(Q.ind_wing) >= 0 && SW.rel(Q, 'mod', 'ind') >= 55;
+  };
+  // the bloc a splinter left, and whether that bloc is now led by a wing close enough to take it back
+  SW.reunionParent = function (Q) {
+    var k = Q.rfc_kind;
+    if (k === 'rimward') return 'rim';
+    return SW.WINGS[k] && SW.WINGS[k].bloc !== 'rfc' ? SW.WINGS[k].bloc : '';
+  };
+  SW.reunionKin = function (Q) {
+    var k = Q.rfc_kind, par = SW.reunionParent(Q), pw = par ? Q[par + '_wing'] : '';
+    if (!pw || !SW.WINGS[pw]) return false;
+    if (k === 'rimward') return pw === 'populists' || pw === 'radicals';
+    return pw === k || SW.ideoDistance(SW.wingIdeo(Q, k), SW.wingIdeo(Q, pw)) <= 0.4;
+  };
+  SW.reunionPossible = function (Q) {
+    var par = SW.reunionParent(Q);
+    return !Q.reunion_done && !Q.finale && !Q.game_ending && Q.parties.indexOf('rfc') >= 0 && !!par && Q.parties.indexOf(par) >= 0 &&
+      (Q.rfc_r || 0) < 6 && Q.date - (Q.rfc_since || 0) >= 24 && SW.reunionKin(Q) && !SW.farrCanReturn(Q);
+  };
+  SW.mergerNames = function (Q) {
+    Q.mod_name_now = SW.name(Q, 'mod'); Q.ind_name_now = SW.name(Q, 'ind'); Q.rfc_name_now = SW.name(Q, 'rfc');
+    var par = SW.reunionParent(Q) || 'rim';
+    Q.reunion_parent = par; Q.reunion_parent_name = SW.name(Q, par);
+    Q.reunion_wing_name = (Q[par + '_wing'] && SW.WINGS[Q[par + '_wing']]) ? SW.WINGS[Q[par + '_wing']].name : 'its new leaders';
+  };
+  SW.mergerCheck = function (Q) {
+    SW.mergerNames(Q);
+    Q.union_ready = SW.unionPossible(Q) ? 1 : 0;
+    Q.reunion_ready = SW.reunionPossible(Q) ? 1 : 0;
+  };
+  // one bloc joins another as a whole: its chairs and its place in government pass to the bloc it joins
+  SW.blocJoin = function (Q, from, into, name) {
+    if (Q.congress_ready === from) { Q.congress_ready = ''; Q.congress_go = 0; }
+    Q[from + '_congress_due'] = 9999; Q[from + '_congress_why'] = '';
+    for (var c = 0; c < SW.COMMITTEES.length; c++) if (Q['chair_' + SW.COMMITTEES[c]] === from) Q['chair_' + SW.COMMITTEES[c]] = into;
+    var gov = Q.govt_blocs || [], inGov = gov.indexOf(from) >= 0;
+    if (Q.chancellor_bloc === from) Q.chancellor_bloc = into;
+    SW.mergeBloc(Q, from, into);
+    if (inGov && (Q.govt_blocs || []).indexOf(into) < 0) { Q.govt_blocs = (Q.govt_blocs || []).concat([into]); Q[into + '_in_govt'] = 1; }
+    if (name) Q[into + '_name'] = name;
+    SW.recomputeGovt(Q);
+    SW.computeSupport(Q);
+  };
+  // the vote inside both blocs; we can encourage it (1 capital), stay out, or oppose it
+  SW.unionVote = function (Q, how) {
+    Q.union_done = 1; Q.union_ready = 0;
+    var p = 0.45 + SW.clamp((SW.rel(Q, 'mod', 'ind') - 50) / 100, 0, 0.25) + (how === 'encourage' ? 0.25 : (how === 'oppose' ? -0.3 : 0));
+    if (how === 'encourage') Q.capital -= 1;
+    Q.union_passed = SW.rnd() < p ? 1 : 0;
+    if (how === 'oppose') { Q.mod_relation -= 3; Q.ind_relation -= 3; }
+    if (Q.union_passed) {
+      SW.blocJoin(Q, 'ind', 'mod', 'Republic Union');
+      if (SW.wingActive(Q, 'ruusan')) SW.wingShift(Q, 'ruusan', 6);
+      if (how === 'encourage') Q.mod_relation += 6;
+      Q.mergers = (Q.mergers || 0) + 1;
+    }
+    SW.mergerNames(Q);
+    return Q.union_passed;
+  };
+  SW.reunionResolve = function (Q, how) {
+    Q.reunion_done = 1; Q.reunion_ready = 0;
+    if (how === 'home') {
+      // as when Farr brings the Rim Freedom Caucus home: our Rimward wing returns, calmer
+      Q.capital -= 2;
+      SW.blocJoin(Q, 'rfc', 'rc');
+      Q.farr_returned = 1; Q.rimward_split = 0; Q.rfc_formed = 0;
+      Q.rimward_strength = Math.max(Q.rimward_strength || 0, 25); Q.rad_rimward = Math.min(Q.rad_rimward || 0, 15);
+      SW.normCaucus(Q);
+      Q.reunion_to = 'rc';
+    } else {
+      var par = SW.reunionParent(Q), k = Q.rfc_kind;
+      SW.blocJoin(Q, 'rfc', par);
+      // a wing of the bloc that walked out comes back to it; our own Rimward wing's party adds to the Rim's ruling wing
+      if (SW.WINGS[k] && SW.WINGS[k].bloc === par) { Q['wing_gone_' + k] = 0; Q['wing_' + k] = 0; SW.normWings(Q, par); SW.wingShift(Q, k, 12); }
+      else if (Q[par + '_wing'] && SW.wingActive(Q, Q[par + '_wing'])) SW.wingShift(Q, Q[par + '_wing'], 4);
+      Q.rfc_formed = 0;
+      if (how === 'welcome') Q[par + '_relation'] = (Q[par + '_relation'] || 0) + 4;
+      Q.reunion_to = par;
+    }
+    Q.mergers = (Q.mergers || 0) + 1;
+  };
+  SW.reunionHomeOk = function (Q) { return Q.rfc_kind === 'rimward' && Q.adv_farr && !Q.farr_dead && (Q.rfc_relation || 0) >= 50 && Q.capital >= 2; };
 
   // A partner that brings down a Caucus government will not serve with the Caucus again for a while.
   SW.walkout = function (Q, months, bloc) {
@@ -4510,7 +4792,7 @@
     if (!own && Q.parties.indexOf(dest) < 0) dest = 'ind';
     var target = own ? 'rfc' : dest;
     if (own) {
-      Q.rfc_formed = 1; Q.rfc_kind = f; Q.rfc_name = SW.SPLIT_PARTY[f];
+      Q.rfc_formed = 1; Q.rfc_kind = f; Q.rfc_name = SW.SPLIT_PARTY[f]; Q.merged_rfc = ''; Q.rfc_since = Q.date;
       if (Q.parties.indexOf('rfc') < 0) Q.parties.push('rfc');
       Q.rfc_leader_id = leaderId; Q.rfc_leader = L.name;
       Q.rfc_relation = f === 'rimward' ? 50 : 38; Q.rfc_relation_prev = Q.rfc_relation;
@@ -6157,6 +6439,7 @@
   SW.budgetApply = function (Q, rev, pri) {
     rev = rev || 'none'; pri = pri || 'none';
     var R = SW.REVENUE[rev] || SW.REVENUE.none, P = SW.PRIORITY[pri] || SW.PRIORITY.none;
+    Q['pri_n_' + pri] = (Q['pri_n_' + pri] || 0) + 1;
     // tax fatigue: count consecutive years for the source used, reset the rest
     for (var src in SW.REVENUE) Q['rev_streak_' + src] = (src === rev && rev !== 'none') ? (Q['rev_streak_' + src] || 0) + 1 : 0;
     var n = Q['rev_streak_' + rev] || 0, fat = SW.fatigue(Q, rev);
@@ -6338,6 +6621,15 @@
   SW.everyVisit = function (Q) {
     SW.scaleChanges(Q);
     SW.normCaucus(Q);
+    // our partners' open terms, for the Senate tab and the coalition card
+    SW.termsLapse(Q);
+    Q.terms_open = SW.termsOpen(Q).length;
+    Q.terms_html = SW.termsHTML(Q) || ' ';
+    Q.terms_can_extend = SW.termsCanExtend(Q).length ? 1 : 0;
+    Q.reunion_home_ok = SW.reunionHomeOk(Q) ? 1 : 0;
+    if (Q.union_ready && !SW.unionPossible(Q)) Q.union_ready = 0;
+    if (Q.reunion_ready && !SW.reunionPossible(Q)) Q.reunion_ready = 0;
+    SW.mergerNames(Q);
     if (Q.bureau_relation >= 35) Q.bureau_warn_cold = 0;
     if (Q.bureau_relation >= 20 && (Q.bureau_dossier || 0) < 2) Q.bureau_warn_hostile = 0;
     SW.computeSupport(Q);
@@ -6458,6 +6750,8 @@
       if (SW.isCaucusMinority(Q) && !(Q.minority_support || []).length) strain += 0.2;
       Q.coalition_dissent += Math.max(0.04, strain);
     }
+    SW.termsTick(Q);
+    SW.mergerCheck(Q);
     SW.drift(Q);
     SW.secession(Q);
     SW.threatsTurn(Q);

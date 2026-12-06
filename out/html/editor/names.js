@@ -14,6 +14,14 @@
   var REGIONS = {core: 'the Core Worlds', colonies: 'the Colonies', midrim: 'the Mid Rim', outer: 'the Outer Rim', corporate: 'the corporate worlds'};
 
   var NAMES = {
+    ripples: 'Congresses whose new ruling wing rippled into other blocs', terms_set: 'Coalition terms set by partners', terms_met: 'Coalition terms met',
+    terms_missed: 'Coalition terms missed or broken', terms_extended: 'Coalition terms given more time', terms_news: 'Text: the latest news of coalition terms',
+    terms_report_ready: 'A coalition terms report is due (1/0)', terms_extend_note: 'Text: what a partner said on giving more time', terms_html: 'Text: open coalition terms',
+    terms_open: 'How many coalition terms are open', terms_can_extend: 'A coalition term can be given more time (1/0)',
+    union_ready: 'The Republic Union can be put to the vote (1/0)', union_done: 'The Republic Union has been put to the vote (1/0)', union_passed: 'The Republic Union was formed (1/0)',
+    reunion_ready: 'The Rim Freedom Caucus can rejoin the Rim (1/0)', reunion_done: 'The Rim reunion has been decided (1/0)', reunion_to: 'Where the Rim Freedom Caucus went (rim or rc)',
+    reunion_home_ok: 'The Rim Freedom Caucus could come home to the Caucus (1/0)', mergers: 'Mergers between blocs this game',
+    mod_name_now: 'Text: the Core Moderates\' current name', ind_name_now: 'Text: the Independents\' current name', rfc_name_now: 'Text: the Rim Freedom Caucus\'s current name',
     capital: 'Political capital',
     faith: 'Faith in the Republic',
     corruption: 'Corruption',
@@ -217,6 +225,8 @@
     if ((m = /^rad_why2?_([a-z]+)$/.exec(id)) && FACTIONS[m[1]]) return 'What our ' + FACTIONS[m[1]] + ' wing resents';
     if ((m = /^cpush_([a-z]+)$/.exec(id)) && FACTIONS[m[1]]) return 'A lingering push to our ' + FACTIONS[m[1]] + ' wing\'s delegates';
     if ((m = /^road_([a-z]+)$/.exec(id)) && FACTIONS[m[1]]) return 'Steps taken on our ' + FACTIONS[m[1]] + ' wing\'s road (0-3)';
+    if ((m = /^tm_(due_|more_|base_)?([a-z]+)_([a-z_]+)$/.exec(id)) && BLOCS[m[2]]) return ({'': 'Coalition term open (1/0)', due_: 'Coalition term deadline (month)', more_: 'Coalition term already given more time (1/0)', base_: 'Coalition term: the value when it was set'})[m[1] || ''] + ': ' + BLOCS[m[2]] + ', ' + m[3].replace(/_/g, ' ');
+    if ((m = /^pri_n_([a-z]+)$/.exec(id))) return 'Budgets passed with this priority: ' + m[1];
     if ((m = /^([a-z]+)_strength$/.exec(id)) && FACTIONS[m[1]]) return FACTIONS[m[1]] + ' faction strength';
     if ((m = /^([a-z]+)_sep$/.exec(id)) && REGIONS[m[1]]) return 'Separatism in ' + REGIONS[m[1]];
     if ((m = /^cm_presence_([a-z]+)$/.exec(id)) && REGIONS[m[1]]) return 'Caucus campaign presence in ' + REGIONS[m[1]];

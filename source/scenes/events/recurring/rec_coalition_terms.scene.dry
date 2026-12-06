@@ -1,0 +1,14 @@
+title: Our Partners' Terms
+subtitle: What our coalition partners asked of us, and what came of it.
+tags: event
+view-if: terms_report_ready = 1 and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: terms_report_ready = 0
+
+= Our Partners' Terms
+
+[+ terms_news +]
+
+[? if terms_open > 0 : Still to deliver: [+ terms_html +] A partner kept waiting can be asked for more time on the Coalition Affairs card. ?]

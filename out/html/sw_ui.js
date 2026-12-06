@@ -91,6 +91,7 @@
     if (Q.rc_in_govt) h += row('Coalition', Q.coalition_name + (Q.minority_govt && !/minority/i.test(Q.coalition_name || '') ? ' (minority)' : ''));
     if (Q.rc_in_govt) h += row(SW.isCaucusMinority(Q) ? 'Supporters\u2019 patience' : 'Coalition mood', SW.label('cdissent', Q.coalition_mood_v !== undefined ? Q.coalition_mood_v : Q.coalition_dissent));
     if (SW.isCaucusMinority(Q)) h += '<div class="sb-note">' + (Q.minority_support_n ? 'Relying on ' + Q.minority_support_names + '.' : 'No bloc has promised its support.') + '</div>';
+    if (Q.rc_in_govt && SW.termsOpen && SW.termsOpen(Q).length) h += '<div class="sb-note">Partners’ terms: ' + SW.termsHTML(Q) + '</div>';
     if (Q.rc_in_govt) h += row('Republic treasury', SW.round1(Q.treasury) + ' · debt ' + SW.round1(Q.debt || 0));
     var chairs = [];
     for (var i = 0; i < SW.COMMITTEES.length; i++) if (Q['chair_' + SW.COMMITTEES[i]] === 'rc') chairs.push(SW.COMMITTEE_NAMES[SW.COMMITTEES[i]]);

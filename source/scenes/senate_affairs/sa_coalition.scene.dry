@@ -3,7 +3,7 @@ subtitle: Keep the governing coalition together.
 is-card: true
 tags: senate_affairs
 card-image: img/card_relations.svg
-view-if: coalition_timer <= 0 and rc_in_govt and (coalition_dissent >= 1 or (mandate_ok and (budget_defeats >= 1 or minority_govt)))
+view-if: coalition_timer <= 0 and rc_in_govt and (coalition_dissent >= 1 or terms_can_extend or (mandate_ok and (budget_defeats >= 1 or minority_govt)))
 on-arrival: {! Q.turn_actions += 1; Q.coalition_timer = 2; Q.last_card_timer = 'coalition'; SW.confidenceOutlook(Q); !}
 new-page: true
 on-display: {! SW.cardStuck(Q, this); !}
@@ -12,7 +12,10 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 The [+ coalition_name +] is [+ coalition_mood_v : coalition_dissent +]. [? if minority_govt and rc_chancellor and minority_support_n > 0 : It relies on [+ minority_support_names +] to pass its bills, and every bill the Senate votes down tries their patience. ?][? if minority_govt and rc_chancellor and minority_support_n = 0 : No bloc has promised it anything: every bill is a fight, and every defeat tries the Senate's patience. ?][? if not constructive_vonc and not minority_govt : If its mood reaches collapsing, our partners will walk out and bring the government down. ?][? if not constructive_vonc and minority_govt : If its mood reaches collapsing, its support will melt away and bring the government down. ?][? if constructive_vonc : If its mood reaches collapsing, a partner or supporter will walk out. ?]
 
+[? if terms_open > 0 : Our partners' terms: [+ terms_html +] ?]
+
 - @concede: Make concessions to our partners.
+- @more_time: Ask our partners for more time.
 - @chair: Give up a committee chair to a partner.
 - @mandate: Seek a fresh mandate from the Senate.
 - @collapse: Bring the government down ourselves.
@@ -26,6 +29,15 @@ unavailable-subtitle: Not enough political capital.
 on-arrival: capital -= 1; coalition_dissent -= 2; rad_rimward += 3; rad_pacifist += 2
 
 A carefully worded joint statement papers over the cracks.
+
+@more_time
+view-if: terms_can_extend
+subtitle: −1 political capital. Six more months on the demand that falls due first; that partner's relations −3. Once per demand.
+choose-if: capital >= 1
+unavailable-subtitle: Not enough political capital.
+on-arrival: {! SW.termsExtend(Q); !}
+
+[+ terms_extend_note +]
 
 @chair
 view-if: rc_chairs >= 1
