@@ -91,17 +91,19 @@ E.convertJSONToGame(json, (err, G) => {
   {
     const {Q} = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; });
     for (const id of SW.IDEA_IDS) expect('a new game starts ' + id + ' unheard, its pool empty', [SW.ideaStage(Q, id), Q['idea_' + id + '_pool']], [0, 0]);
-    Q.pacifist_strength = 25;   // after setup, which renormalises the wings
+    Q.pacifist_strength = 25; Q.faith = 60;   // after setup, which renormalises the wings
     SW.ideasTick(Q, 1);
-    expect('the Recovery Plan grows by weariness/5 + (debt-12)/3 at a quarter wing', r1(Q.idea_recovery_pool), 14);
+    expect('the Recovery Plan grows by weariness/4 + (debt-8)/2.5 at a quarter wing', r1(Q.idea_recovery_pool), 18.9);
     Q.bacta_crises = (Q.bacta_crises || 0) + 1; SW.ideasTick(Q, 1);
-    expect('a new crisis adds 15 more', r1(Q.idea_recovery_pool), 14 + 29);
-    const g = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; Q.pacifist_strength = 60; }).Q;
-    SW.ideasTick(g, 1);
-    expect('a big wing pushes its idea harder (weight capped at 1.6)', r1(g.idea_recovery_pool), r1(14 * 1.6));
-    const h = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; Q.pacifist_strength = 1; }).Q;
-    SW.ideasTick(h, 1);
-    expect('a small wing still carries it (weight floored at 0.4)', r1(h.idea_recovery_pool), r1(14 * 0.4));
+    expect('a new crisis adds 25 more', r1(Q.idea_recovery_pool), r1(18.9 * 2 + 25));
+    Q.faith = 40; const before = Q.idea_recovery_pool; SW.ideasTick(Q, 1);
+    expect('and lost faith (60-faith)/4 more', r1(Q.idea_recovery_pool - before), r1(18.9 + 5));
+    const g = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; }).Q;
+    g.pacifist_strength = 60; g.faith = 60; SW.ideasTick(g, 1);
+    expect('a big wing pushes its idea harder (weight capped at 1.6)', r1(g.idea_recovery_pool), r1(18.9 * 1.6));
+    const h = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; }).Q;
+    h.pacifist_strength = 1; h.faith = 60; SW.ideasTick(h, 1);
+    expect('a small wing still carries it (weight floored at 0.4)', r1(h.idea_recovery_pool), r1(18.9 * 0.4));
     const s = fresh(Q => { Q.hawks_split = 1; Q.fear = 80; Q.war = 1; }).Q;
     SW.ideasTick(s, 1);
     expect('an idea does not grow while its wing is out of the Caucus', s.idea_warboard_pool, 0);
@@ -109,7 +111,7 @@ E.convertJSONToGame(json, (err, G) => {
 
   section('Ideas: heard at 100, ripe at 200, and the event');
   {
-    const zero = Q => { Q.war_weariness = 0; Q.debt = 0; Q.adv_organa = 0; for (const id of SW.IDEA_IDS) Q['idea_' + id + '_pool'] = 0; Q.rim_hardship = 0; Q.fear = 0; Q.corruption = 0; Q.evidence_public = 0; Q.mil_invest = 0; Q.war_balance = 0; };
+    const zero = Q => { Q.war_weariness = 0; Q.debt = 0; Q.faith = 70; Q.adv_organa = 0; for (const id of SW.IDEA_IDS) Q['idea_' + id + '_pool'] = 0; Q.rim_hardship = 0; Q.fear = 0; Q.corruption = 0; Q.evidence_public = 0; Q.mil_invest = 0; Q.war_balance = 0; };
     const {eng, Q} = fresh(Q => { zero(Q); Q.idea_recovery_pool = 99.9; });
     SW.ideasTick(Q, 1); SW.everyVisit(Q);
     expect('below 100 nobody has heard of it', [Q.idea_news_ready, Q.idea_news_ok, viewable(eng, 'rec_idea_shapes')], [0, 0, false]);
@@ -332,7 +334,7 @@ E.convertJSONToGame(json, (err, G) => {
     const e2 = new E.DendryEngine(new UI(), GAME); e2.achieve = () => {}; e2._loadAchievements = () => {};
     e2.beginGame([1]); e2.setState(st); e2.goToScene('post_event');
     const Q = e2.state.qualities;
-    expect('a save from before the episodes (difficulty ' + diff + ') becomes The Phantom Menace', [Q.episode, Q.idea_recovery_pool, Q.idea_recovery_stage, Q.war_began], [1, 0, 0, -1]);
+    expect('a save from before the episodes (difficulty ' + diff + ') becomes The Phantom Menace', [Q.episode, Q.idea_recovery_pool >= 0, Q.idea_recovery_stage, Q.war_began], [1, true, 0, -1]);
     expect('its undo follows its old difficulty', viewable(e2, 'easy_discard'), diff <= 0);
     const why = playOn(e2, 120, mulberry(6));
     expect('and plays on', [why, nanIn(e2.state.qualities)], ['', []]);

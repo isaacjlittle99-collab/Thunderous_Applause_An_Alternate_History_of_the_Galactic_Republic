@@ -7895,7 +7895,7 @@
   SW.IDEAS = {
     recovery: {wing: 'pacifist', card: 'finance', name: 'the Recovery Plan', act: 'The Recovery Act', topic: 'rim', reform: true,
       stance: {mod: 0.55, guild: 0.35, rim: 0.75, sec: 0.3, ind: 0.55, pal: 0.3, rfc: 0.7, cis: 0.1},
-      feed: function (Q, d) { return (Q.war_weariness || 0) / 5 + Math.max(0, (Q.debt || 0) - 12) / 3 + (Q.adv_organa ? 2 : 0) + 15 * d.crises; },
+      feed: function (Q, d) { return (Q.war_weariness || 0) / 4 + Math.max(0, (Q.debt || 0) - 8) / 2.5 + Math.max(0, 60 - (Q.faith || 0)) / 4 + (Q.adv_organa ? 2 : 0) + 25 * d.crises; },
       news: 'The Pacifists have a plan for the peace: rebuild what the crises and the war have broken, pay the Rim\'s worlds to rebuild their own, and let the Republic borrow to do it. They call it the Recovery Plan, and the war-weary are listening.',
       does: 'Rim hardship and war weariness fall, and faith in the Republic rises; the Republic borrows to pay for it.',
       apply: function (Q) { Q.rim_hardship -= 8; Q.war_weariness -= 12; Q.debt += 6; Q.faith += 4; }},
