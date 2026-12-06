@@ -13,7 +13,9 @@
  *    tags:     {tag: {sceneId: 1 | 0}}            additions to and removals from the deck and event lists
  *    defaults: {quality: value}, timers: [name]}  new qualities and card cooldowns
  *
- * Add ?nomod to the address to start the game without the mod.
+ * Add ?nomod to the address to start the game without the mod. When the game has changed a file the mod
+ * replaces since the mod copied it (each file keeps the hash it started from as baseHash), the yellow bar
+ * says so: see staleFiles here and showModBanner in game.js.
  */
 (function (root, factory) {
   var api = factory();
@@ -99,6 +101,18 @@
     };
   }
 
+  // The files a mod replaces that the game has changed since the mod copied them: the same rule as the
+  // editor's "game updated" badge. hashes is {path: hash} of the game's own files (editor/hashes.js).
+  function staleFiles(mod, hashes) {
+    var files = (mod && mod.files) || {}, out = [];
+    for (var p in files) {
+      if (!Object.prototype.hasOwnProperty.call(files, p)) continue;
+      var f = files[p];
+      if (f && f.baseHash && hashes && hashes[p] !== undefined && f.baseHash !== hashes[p]) out.push(p);
+    }
+    return out.sort();
+  }
+
   function install(win) {
     var status = {active: false, name: '', error: '', playtest: null};
     win.TA_MOD_STATUS = status;
@@ -118,6 +132,7 @@
       registerQualities(win.SW, mod);
       status.active = true;
       status.name = mod.name || 'Untitled mod';
+      status.files = mod.files || {};
     } catch (e) {
       status.error = String(e && e.message || e);
       if (win.console) win.console.error('The mod could not be loaded:', e);
@@ -133,6 +148,7 @@
     applyToGame: applyToGame,
     diffGames: diffGames,
     registerQualities: registerQualities,
+    staleFiles: staleFiles,
     install: install
   };
 }));

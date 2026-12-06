@@ -74,10 +74,51 @@
         ' <a href="editor.html#' + esc(status.playtest.scene) + '">Back to the editor</a>';
     } else if (status.active) {
       html = 'Modded: ' + esc(status.name) + ' <a href="editor.html">Edit</a><a href="?nomod">Play without it</a>';
+      var stale = staleParts(status);
+      if (stale === null) loadSourceHashes(showModBanner);
+      else if (stale.length) {
+        cls = 'stale';
+        var names = stale.slice(0, 3).map(function (t) { return '“' + esc(t) + '”'; }).join(', ') +
+          (stale.length > 3 ? ' and ' + (stale.length - 3) + ' more' : '');
+        html += '<span class="stale-note">Made for an older version: the game has since changed ' +
+          (stale.length === 1 ? '1 part' : stale.length + ' parts') + ' this mod replaces (' + names + '). ' +
+          'The mod still plays its own copy; edit to review ' + (stale.length === 1 ? 'it' : 'them') + ', or play without it.</span>';
+      }
     }
     el.className = cls;
     el.innerHTML = html;
     el.style.display = html ? '' : 'none';
+  };
+
+  // The parts of the game a mod replaces that the game has changed since (the editor marks them "game updated").
+  // null until editor/hashes.js, the fingerprints of the game's own files, has loaded.
+  var staleParts = function (status) {
+    if (!window.TA_SOURCE_HASHES || !window.TAMod || !TAMod.staleFiles) return window.TA_SOURCE_HASHES === false ? [] : null;
+    return TAMod.staleFiles({files: status.files}, window.TA_SOURCE_HASHES).map(function (p) {
+      var m = /^title:\s*(.*)$/m.exec(status.files[p].text || '');
+      return m && m[1].trim() ? m[1].trim() : p.replace(/^.*\//, '').replace(/\.scene\.dry$|\.dry$/, '');
+    });
+  };
+  var loadSourceHashes = function (done) {
+    if (loadSourceHashes.started) return;
+    loadSourceHashes.started = true;
+    var tag = document.createElement('script');
+    tag.src = 'editor/hashes.js';
+    tag.onload = function () { if (!window.TA_SOURCE_HASHES) window.TA_SOURCE_HASHES = false; done(); };
+    tag.onerror = function () { window.TA_SOURCE_HASHES = false; };
+    document.head.appendChild(tag);
+  };
+
+  // A new version of the game has reached the offline copy (see offline-worker.js and index.html).
+  window.showUpdateBanner = function () {
+    var el = document.getElementById('update-banner');
+    if (!el) return;
+    var status = window.TA_MOD_STATUS || {};
+    el.innerHTML = 'A new version of the game is ready. <a href="#" id="update-reload">Reload</a>' +
+      (gameBegun() && !(status.playtest && status.playtest.scene) ?
+        '<span class="update-note">Your game is autosaved: after reloading, load it from Save/Load.</span>' : '');
+    el.style.display = '';
+    document.getElementById('update-reload').onclick = function () { window.location.reload(); return false; };
   };
 
   var TITLE = "Thunderous Applause: An Alternate History of the Galactic Republic" + '_' + "isaacjlittle99-collab, after Autumn Chen";
@@ -242,10 +283,17 @@ window.disableGrayMode = function() {
     }
   };
   
-  // This function runs on a new page. Right now, this auto-saves.
+  // A game has begun once it has a date; the title menu, How to play and the rest have none.
+  var gameBegun = function () {
+    var e = window.dendryUI && window.dendryUI.dendryEngine;
+    return !!(e && e.state && e.state.qualities && e.state.qualities.bby !== undefined);
+  };
+
+  // This function runs on a new page. Right now, this auto-saves (only in a game, so reading the
+  // menus after a reload never pushes the game's autosave out of its slots).
   window.onNewPage = function() {
     var scene = window.dendryUI.dendryEngine.state.sceneId;
-    if (scene != 'root' && !window.justLoaded) {
+    if (scene != 'root' && !window.justLoaded && gameBegun()) {
         window.dendryUI.autosave();
     }
     if (window.justLoaded) {
@@ -547,6 +595,7 @@ window.disableGrayMode = function() {
     } catch (e) {}
     setupArt();
     showModBanner();
+    if (window.TA_UPDATE_READY) window.showUpdateBanner();
     if (window.dendryUI.dark_mode) {
         document.body.classList.add('dark-mode');
     } else {
