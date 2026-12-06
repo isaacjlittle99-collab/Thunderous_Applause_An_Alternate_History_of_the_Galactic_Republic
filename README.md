@@ -85,6 +85,8 @@ artwork, music or footage is included; all images are original abstract art.*
   unite as a Republic Union, and a small breakaway party can go home to the bloc it left.
 - **Coruscant's government.** The capital world elects its own Planetary Council; whoever governs it commands the
   Coruscant Security Force, whose loyalty counts when the Republic's fate is decided.
+- **His circle.** Once Palpatine holds real power, Amedda, Tarkin, San Hill and the Admiralty compete for his trust; we can
+  play them against him, and those he has lost will not stand with him at the end.
 - **The Chancellery** is an office of its own, with its own screen. It gathers twelve named powers over the game, from
   the gavel and the Senate Guard to emergency decrees, the Bureau of Intelligence and the HoloNet; reforms check them
   for good. Our own Chancellor can rule by decree, at a price: the precedent wears away faith, serves the next

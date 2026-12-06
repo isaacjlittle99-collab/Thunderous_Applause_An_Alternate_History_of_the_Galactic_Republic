@@ -1,0 +1,15 @@
+title: His Circle
+subtitle: The Chancellor's allies gather.
+tags: event
+view-if: circle_news_ready = 1 and circle_news = "formed" and not finale and not game_ending
+max-visits: 1
+priority: 2
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: circle_news_ready = 0
+
+= His Circle
+
+With three emergency powers in his hands, the Chancellor's office has become the place where the Republic's future is bargained over, and four figures have gathered around it: [+ circle_html +]
+
+Each believes the new order will need them, and each wants more of it than the others. He keeps them in balance by letting them quarrel. The Divide His Circle card lets us make the quarrels worse.

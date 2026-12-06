@@ -1,0 +1,12 @@
+title: A Quarrel in the Chancellery
+subtitle: The Chancellor's allies fall out.
+tags: event
+view-if: circle_clash_ready = 1 and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: circle_clash_ready = 0
+
+= A Quarrel in the Chancellery
+
+[+ cl_win +] and [+ cl_lose +] have fallen out over [+ cl_over +]. The Chancellor heard them both, and sided with [+ cl_win +]. His trust in [+ cl_lose +] is now [+ cl_lose_word +].

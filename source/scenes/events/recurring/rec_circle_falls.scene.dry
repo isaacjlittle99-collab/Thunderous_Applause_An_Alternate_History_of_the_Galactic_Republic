@@ -1,0 +1,12 @@
+title: Out of Favour
+subtitle: One of the Chancellor's allies has lost his trust.
+tags: event
+view-if: circle_fall_ready = 1 and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: circle_fall_ready = 0
+
+= Out of Favour
+
+[+ circle_fall_who +] no longer has the Chancellor's trust, and knows it. [+ circle_fall_text +] When he makes his final move, [+ circle_fall_who +] will not be at his side.
