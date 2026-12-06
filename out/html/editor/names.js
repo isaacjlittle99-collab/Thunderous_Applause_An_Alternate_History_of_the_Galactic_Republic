@@ -32,7 +32,7 @@
     chancellor_since: 'When the Chancellor took office (month)', ideas_html: 'Text: our wings\' ideas and how far they have come', idea_news_ready: 'An idea is ready to be announced (1/0)',
     idea_news: 'The idea being announced', idea_news_ok: 'The idea can be announced now (1/0)', idea_news_html: 'Text: the idea being announced', idea_news_name: 'Text: the idea\'s name',
     idea_news_wing: 'Text: the wing behind the idea', idea_news_card: 'Text: the committee that carries the idea', idea_result: 'Text: the result of an idea\'s vote', idea_vote_name: 'Text: the act voted on',
-    idea_passed: 'The last idea put to the Senate passed (1/0)', ideas_enacted: 'Ideas enacted', ideas_floor: 'An idea can be brought to the floor without its chair (1/0)', idea_floor_bills: 'Private member\'s bills brought',
+    idea_passed: 'The last idea put to the Senate passed (1/0)', ideas_enacted: 'Ideas enacted', ideas_floor: 'An idea can be brought to the floor without its chair (1/0)', ideas_floor_html: 'Text: the ideas ready for the floor', idea_floor_bills: 'Private member\'s bills brought',
     idea_timer: 'Cooldown: A Private Member\'s Bill (turns)', devbank: 'The Outer Rim Development Bank exists (1/0)', devbank_left: 'Quarters of Development Bank loans left',
     open_senate: 'The Open Senate Act is law: no bought votes (1/0)', scandals_n: 'Scandals in the Senate', epilogue_shape: 'The Senate\'s shape at the end (dominant, blocs, weak, unstable)', epilogue_html: 'Text: the epilogue on the Senate\'s shape',
     idea_crises_seen: 'Market crises already counted for the Recovery Plan', idea_rim_acts_seen: 'Rim actions already counted for the Development Bank', idea_scandals_seen: 'Scandals already counted for the Open Senate Act',

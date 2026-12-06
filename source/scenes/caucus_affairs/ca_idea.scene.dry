@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = A Private Member's Bill
 
-An idea is ready, but the committee that would carry it is in other hands. Any senator may still bring a bill to the floor. It costs more favours, and the Senate is slower to back a bill its committee never sent: [+ ideas_html +]
+An idea is ready, but the committee that would carry it is in other hands. Any senator may still bring a bill to the floor. It costs more favours, and the Senate is slower to back a bill its committee never sent. Ready for the floor: [+ ideas_floor_html +].
 
 - @floor_recovery: Bring the Recovery Plan to the floor.
 - @floor_devbank: Bring the Outer Rim Development Bank to the floor.

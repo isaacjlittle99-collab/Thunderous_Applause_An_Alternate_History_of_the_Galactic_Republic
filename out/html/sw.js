@@ -386,7 +386,7 @@
     D.idea_news_ready = 0; D.idea_news = ''; D.idea_news_html = ' '; D.idea_news_name = ' '; D.idea_news_wing = ' '; D.idea_news_card = ' '; D.idea_result = ' '; D.idea_vote_name = ' '; D.idea_passed = 0;
     D.ideas_enacted = 0; D.devbank = 0; D.devbank_left = 0; D.open_senate = 0; D.scandals_n = 0; D.ideas_html = ' ';
     for (var idk in SW.IDEAS) { D['idea_' + idk + '_pool'] = 0; D['idea_' + idk + '_stage'] = 0; D['idea_' + idk + '_ok'] = 0; D['idea_' + idk + '_votes'] = 0; D['idea_' + idk + '_floor'] = 0; }
-    D.ideas_floor = 0; D.idea_floor_bills = 0; D.idea_timer = 0;
+    D.ideas_floor = 0; D.ideas_floor_html = ' '; D.idea_floor_bills = 0; D.idea_timer = 0;
     D.idea_news_ok = 0;
     // episodes
     D.episode = 1; D.history_pending = 0; D.crawl_html = ' '; D.war_began = -1; D.chancellor_since = -12;
@@ -6873,7 +6873,9 @@
     Q.idea_news_ok = (Q.idea_news_ready && SW.IDEAS[Q.idea_news] && SW.ideaLive(Q, Q.idea_news)) ? 1 : 0;
     // a ready idea whose committee we do not chair can still be brought to the floor
     Q.ideas_floor = 0;
-    for (var fi = 0; fi < SW.IDEA_IDS.length; fi++) { var fid = SW.IDEA_IDS[fi]; Q['idea_' + fid + '_floor'] = (SW.ideaReady(Q, fid) && Q['chair_' + SW.IDEAS[fid].card] !== 'rc') ? 1 : 0; if (Q['idea_' + fid + '_floor']) Q.ideas_floor = 1; }
+    var floorNames = [];
+    for (var fi = 0; fi < SW.IDEA_IDS.length; fi++) { var fid = SW.IDEA_IDS[fi]; Q['idea_' + fid + '_floor'] = (SW.ideaReady(Q, fid) && Q['chair_' + SW.IDEAS[fid].card] !== 'rc') ? 1 : 0; if (Q['idea_' + fid + '_floor']) { Q.ideas_floor = 1; floorNames.push(SW.IDEAS[fid].name); } }
+    Q.ideas_floor_html = floorNames.length > 1 ? floorNames.slice(0, -1).join(', ') + ' and ' + floorNames[floorNames.length - 1] : (floorNames[0] || ' ');
     Q.ideas_html = SW.ideasHTML(Q) || ' ';
   };
 
@@ -8101,7 +8103,7 @@
     var lead = Q.rc_lead && SW.WINGS[Q.rc_lead] ? SW.WINGS[Q.rc_lead].name : '';
     var blocs = (Q.parties || []).filter(function (b) { return b !== 'rc' && (Q[b + '_r'] || 0) >= 1; })
       .sort(function (a, b) { return (Q[b + '_r'] || 0) - (Q[a + '_r'] || 0); }).slice(0, 3)
-      .map(function (b) { return SW.name(Q, b) + ' (' + Math.round(Q[b + '_r']) + '%)'; });
+      .map(function (b) { return 'the ' + SW.name(Q, b) + ' (' + Math.round(Q[b + '_r']) + '%)'; });
     p.push('Your Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
       (lead ? ', led by its ' + lead + ' wing' : '') + '.' + (blocs.length ? ' The largest blocs are ' + (blocs.length > 1 ? blocs.slice(0, -1).join(', ') + ' and ' + blocs[blocs.length - 1] : blocs[0]) + '.' : ''));
     p.push(Q.episode === 2 ? 'And in the shadows, the Sith Lord who arranged all of this waits for the war he has been preparing.' :

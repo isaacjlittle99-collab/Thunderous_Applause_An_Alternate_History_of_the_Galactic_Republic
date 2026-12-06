@@ -154,6 +154,7 @@ E.convertJSONToGame(json, (err, G) => {
     const caId = 'ca_idea';
     expect('without the chair it goes to the floor card', [Q.idea_opensenate_floor, Q.ideas_floor, viewable(eng, caId)], [1, 1, true]);
     expect('the floor card offers only the ready idea', [viewable(eng, caId + '.floor_opensenate'), viewable(eng, caId + '.floor_recovery')], [true, false]);
+    expect('and names it', Q.ideas_floor_html, 'the Open Senate Act');
     Q.capital = 1;
     expect('a floor bill needs 2 capital', chooseable(eng, caId + '.floor_opensenate'), false);
     Q.idea_timer = 2; SW.everyVisit(Q);
