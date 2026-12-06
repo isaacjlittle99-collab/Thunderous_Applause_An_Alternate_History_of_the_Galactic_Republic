@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+// Checks that a rewrite of the game's text changed only text.
+//
+// Usage: node tools/text_only_check.js [repo] [--base origin/main] [--list]
+//
+// Compares every .dry file in source/ with the same file at the base revision (origin/main by default), using the
+// editor's own parser (out/html/editor/dry_model.js). Allowed to change:
+//   - titles, subtitles and locked reasons (title, subtitle, unavailable-subtitle);
+//   - the text of each passage, and the labels of its choices;
+//   - the text of each band of a qdisplay.
+// Everything else must be identical: passage ids and their order, every other property (conditions, effects,
+// code, tags, images, go-to), the choices' targets and order, the code ({! ... !}) inside text, and the bands'
+// ranges. Inside text that changed:
+//   - every [+ quality +] and every [? if condition : ... ?] may use only qualities the game already has;
+//   - the brackets must balance, and no line may start with @, # or a new list of choices.
+// It also reports, for each area, how many files differ from the base, so a rewrite done over several sessions
+// can see what is left (--list names the files not yet changed).
+// Exit status is 1 when anything other than text changed.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const cp = require('child_process');
+
+const args = process.argv.slice(2);
+const flag = (n) => { const k = args.indexOf(n); if (k < 0) return null; const v = args[k + 1]; args.splice(k, 2); return v; };
+const LIST = args.indexOf('--list') >= 0; if (LIST) args.splice(args.indexOf('--list'), 1);
+const BASE = flag('--base') || 'origin/main';
+const repo = path.resolve(args[0] || path.join(__dirname, '..'));
+const M = require(path.join(repo, 'out/html/editor/dry_model.js'));
+
+const TEXT_PROPS = {title: 1, subtitle: 1, unavailablesubtitle: 1};
+const git = (a) => cp.execFileSync('git', a, {cwd: repo, encoding: 'utf8', maxBuffer: 1 << 28});
+function atBase(rel) { try { return git(['show', BASE + ':' + rel]); } catch (e) { return null; } }
+
+// ---------------------------------------------------------------- the qualities the game has
+const KNOWN = new Set(['true', 'false', 'and', 'or', 'not', 'if']);
+function noteQualities(text) {
+  let m;
+  const js = /\bQ\.([a-zA-Z_]\w*)|\bQ\[\s*['"]([a-zA-Z_]\w*)['"]\s*\]/g;
+  while ((m = js.exec(text))) KNOWN.add(m[1] || m[2]);
+}
+function noteDendry(text) { M.qualitiesIn(String(text).replace(/\{![\s\S]*?!\}/g, '')).forEach((q) => KNOWN.add(q)); }
+const baseFiles = git(['ls-tree', '-r', '--name-only', BASE, 'source', 'out/html']).split('\n').filter(Boolean);
+for (const f of baseFiles) {
+  if (/\.js$/.test(f) && !/(jquery|d3)/.test(f)) noteQualities(atBase(f) || '');
+  if (!/\.dry$/.test(f)) continue;
+  const text = atBase(f) || '';
+  noteQualities(text);
+  if (/qdisplay/.test(f)) continue;
+  for (const sec of M.parseFile(text).sections) {
+    for (const p of sec.props) if (!TEXT_PROPS[M.normName(p.name)]) noteDendry(p.value);
+    for (const r of refs(M.bodyText(sec) + '\n' + sec.props.map((p) => p.value).join('\n')).names) KNOWN.add(r);
+  }
+}
+// a quality set in a scene file (on-arrival: x = 1), and qdisplay names
+for (const f of baseFiles) if (/qdisplays\/(\w+)\.qdisplay\.dry$/.test(f)) KNOWN.add(RegExp.$1);
+
+// ---------------------------------------------------------------- template references in a piece of text
+function refs(text) {
+  const names = [], problems = [];
+  const s = String(text);
+  let open = 0;
+  for (let k = 0; k < s.length; k++) {
+    const two = s.substr(k, 2);
+    if (two === '[+') {
+      const end = s.indexOf('+]', k + 2);
+      if (end < 0) { problems.push('a [+ with no +]'); break; }
+      const inner = s.slice(k + 2, end).split(':');
+      M.qualitiesIn(inner[0]).forEach((q) => names.push(q));
+      if (inner[1]) names.push(inner[1].trim());
+      k = end + 1;
+    } else if (two === '[?') {
+      const m = /^\[\?\s*if\s+([^:]*):/.exec(s.slice(k));
+      if (!m) { problems.push('a [? without "if condition :"'); continue; }
+      M.qualitiesIn(m[1]).forEach((q) => names.push(q));
+      open++; k += m[0].length - 1;
+    } else if (two === '?]') {
+      open--; if (open < 0) { problems.push('a ?] with no [? if'); open = 0; }
+      k++;
+    }
+  }
+  if (open > 0) problems.push(open + ' [? if with no ?]');
+  return {names: names, problems: problems};
+}
+function checkText(where, text, out) {
+  const r = refs(text);
+  r.problems.forEach((p) => out.push(where + ': ' + p));
+  r.names.forEach((q) => { if (!KNOWN.has(q) && !/^\d/.test(q)) out.push(where + ': unknown quality "' + q + '"'); });
+}
+const codeIn = (t) => (String(t).match(/\{![\s\S]*?!\}/g) || []).join('\n');
+const norm = (v) => String(v === undefined ? '' : v).replace(/\s+/g, ' ').trim();
+
+// ---------------------------------------------------------------- one file
+function compareScene(rel, base, now, out) {
+  const a = M.parseFile(base), b = M.parseFile(now);
+  b.errors.forEach((e) => out.push(rel + ':' + e.line + ': ' + e.message));
+  const ids = (m) => m.sections.map((s) => s.id === null ? '(top)' : s.id);
+  if (ids(a).join(',') !== ids(b).join(',')) { out.push(rel + ': passages differ: ' + ids(a).join(',') + ' -> ' + ids(b).join(',')); return; }
+  let changed = false;
+  a.sections.forEach((sa, k) => {
+    const sb = b.sections[k], where = rel + ' @' + (sa.id || '(top)');
+    const pn = (s) => s.props.map((p) => M.normName(p.name)).join(',');
+    if (pn(sa) !== pn(sb)) out.push(where + ': properties differ: ' + pn(sa) + ' -> ' + pn(sb));
+    else sa.props.forEach((pa, j) => {
+      const pb = sb.props[j], n = M.normName(pa.name);
+      if (TEXT_PROPS[n]) {
+        if (norm(pa.value) !== norm(pb.value)) { changed = true; checkText(where + ' ' + pa.name, pb.value, out); }
+        if (codeIn(pa.value) !== codeIn(pb.value)) out.push(where + ' ' + pa.name + ': code inside the text changed');
+      } else if (norm(pa.value) !== norm(pb.value)) out.push(where + ': ' + pa.name + ' changed: "' + norm(pa.value).slice(0, 80) + '" -> "' + norm(pb.value).slice(0, 80) + '"');
+    });
+    const ta = M.bodyText(sa), tb = M.bodyText(sb);
+    if (norm(ta) !== norm(tb)) {
+      changed = true;
+      checkText(where + ' text', tb, out);
+      M.bodyProblems(tb).forEach((p) => out.push(where + ' text: ' + p));
+      if (codeIn(ta) !== codeIn(tb)) out.push(where + ' text: code inside the text changed');
+    }
+    const on = (s) => s.options.map((o) => o.target + (o.props || []).map((p) => '|' + p.name + '=' + norm(p.value)).join('')).join(',');
+    if (on(sa) !== on(sb)) out.push(where + ': choices differ: ' + on(sa) + ' -> ' + on(sb));
+    else sa.options.forEach((oa, j) => {
+      const ob = sb.options[j];
+      if (norm(oa.label) !== norm(ob.label)) { changed = true; checkText(where + ' choice ' + oa.target, ob.label, out); }
+    });
+  });
+  return changed;
+}
+function compareQdisplay(rel, base, now, out) {
+  const bands = (t) => t.split('\n').filter((l) => l.trim()).map((l) => { const m = /^(\([^)]*\))\s*(.*)$/.exec(l.trim()); return m ? {range: m[1], text: m[2]} : {range: null, text: l}; });
+  const a = bands(base), b = bands(now);
+  if (a.map((x) => x.range).join('|') !== b.map((x) => x.range).join('|')) { out.push(rel + ': ranges differ'); return; }
+  let changed = false;
+  a.forEach((x, k) => { if (norm(x.text) !== norm(b[k].text)) { changed = true; checkText(rel + ' ' + x.range, b[k].text, out); } });
+  return changed;
+}
+
+// ---------------------------------------------------------------- all files
+const nowFiles = [];
+(function walk(dir) {
+  for (const f of fs.readdirSync(dir).sort()) {
+    const p = path.join(dir, f);
+    if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.dry')) nowFiles.push(path.relative(repo, p));
+  }
+}(path.join(repo, 'source')));
+const problems = [], areas = {}, untouched = [];
+const baseDry = new Set(baseFiles.filter((f) => /^source\/.*\.dry$/.test(f)));
+for (const rel of nowFiles) {
+  const base = atBase(rel);
+  if (base === null) { problems.push(rel + ': a new file (not in ' + BASE + ')'); continue; }
+  baseDry.delete(rel);
+  const now = fs.readFileSync(path.join(repo, rel), 'utf8');
+  const changed = /qdisplay/.test(rel) ? compareQdisplay(rel, base, now, problems) : compareScene(rel, base, now, problems);
+  const area = path.dirname(rel).replace(/^source\/?/, '') || '(top)';
+  const a = areas[area] = areas[area] || {changed: 0, total: 0};
+  a.total++; if (changed) a.changed++; else untouched.push(rel);
+}
+baseDry.forEach((rel) => problems.push(rel + ': removed (still in ' + BASE + ')'));
+
+console.log('Text rewritten, by area (files changed / files):');
+Object.keys(areas).sort().forEach((k) => console.log('  ' + (areas[k].changed + '/' + areas[k].total).padStart(7) + '  ' + k));
+if (LIST && untouched.length) { console.log('Not yet changed:'); untouched.forEach((f) => console.log('  ' + f)); }
+if (problems.length) { console.log('\nChanges other than text (' + problems.length + '):'); problems.forEach((p) => console.log('  ' + p)); }
+console.log('text-only check: ' + (problems.length ? problems.length + ' problem(s)' : 'only text changed'));
+process.exitCode = problems.length ? 1 : 0;

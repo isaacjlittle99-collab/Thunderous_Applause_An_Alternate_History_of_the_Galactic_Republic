@@ -24,7 +24,7 @@ The model is the original *Social Democracy* (in this repository's history at co
 
 **Spelling.** British: favour, defence, organise, honour, centre, programme, cheque, travelling. Numbers:
 - one to nine in words in prose; numerals for dates (33 BBY), seats, votes, credits and political capital;
-- costs use the minus sign: "−1 political capital".
+- changes in political capital use the minus sign (−) or a plus: "−1 political capital", "+2 political capital".
 
 **Names.**
 - On first mention on a page, a person gets **bold**, their title and their world: "Senator **Onaconda Farr** of Rodia". After that, the surname alone: "Farr".
@@ -70,7 +70,7 @@ The thread of the Sith, his circle, the evidence and the arrests reads as a lite
 ## 3. What the player is told (the original's rules)
 
 1. **Option subtitles.**
-   - First the cost: "−1 political capital", "Takes the turn".
+   - First any change in political capital, as a number, whether a cost or a gain: "−1 political capital", "+2 political capital". Then "Takes the turn." where it does. The original does the same with its resources and budget.
    - Then any requirement the player must meet: "Needs the Rim Charter."
    - Then at most one plain hint at the main consequence, in words: "The guilds will not forget it." or "The Hawks will call it weakness."
    - No other numbers, no effect sizes, no lists of effects.
