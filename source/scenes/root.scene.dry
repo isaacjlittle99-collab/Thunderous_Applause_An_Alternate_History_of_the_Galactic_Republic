@@ -13,7 +13,7 @@ go-to: start_menu_2
 
 *An Alternate History of the Galactic Republic*
 
-{!<div class="crawl">!}It is a period of decline for the Galactic Republic. A thousand years after the Ruusan Reformation ended the last war with the Sith, the Senate has grown vast, slow and corrupt. The great trade guilds buy votes by the hundred. The Outer Rim is ignored, taxed and plundered by pirates. And somewhere in the shadows, an ancient enemy has begun to stir...{!</div>!}
+{!<div class="crawl">!}The Galactic Republic is a thousand years old, and tired. Since the Ruusan Reformation ended the last war with the Sith, its Senate has grown vast and slow, and the great trade guilds buy its votes by the hundred. The Outer Rim, taxed by Coruscant and raided by pirates, has stopped expecting help. In the Senate, a small caucus of reformers means to save the Republic from itself. It does not yet know that the Sith have returned....{!</div>!}
 
 - @new_game: Begin a new game
 - @how_to_play: How to play
@@ -208,17 +208,29 @@ new-page: true
 
 = The search for the Sith
 
-The Caucus does not know who the Sith Lord is. It has to find out. The Shadow tab shows how far the search has come.
+At the start, the Caucus does not know who the Sith Lord is. The Shadow tab shows how far your search has come.
 
-**Stages.** The search moves through five stages, each needing the one before: *rumours*; *a Sith presence* (the Jedi confirm one has returned); *a hidden hand* (one pattern behind the crises); *close to power* (the Sith Lord is on Coruscant, near the top); and *a name*. Evidence (shown as *Our proof*) moves the search on, but each stage also needs a clue: the Damask trail, Gunray's testimony, the Kamino payments, a Bureau intelligence review, the Labyrinth raid, the Jedi's growing suspicion.
+**Stages.** The search passes through five stages, each after the one before:
 
-**The shortlist.** Close to power, the Caucus has four suspects: Mas Amedda, Sate Pestage, Orn Free Taa and Lott Dod. *Look into* each one (Shadow Investigation), use a Bureau intelligence review, arrest the Vice Chair or raid the Labyrinth to clear them. Each is guilty of something, but not of this. When the last is cleared, the Caucus has its name. A turned Count Dooku would name him at once.
+• *Rumours.*
 
-**Mas Amedda's files** can be leaked once he is cleared: he loses the gavel and the Senate's staff are pleased, but the Sith Lord learns how close we are.
+• *A Sith presence:* the Jedi confirm that a Sith Lord has returned.
 
-**Knowing is not proving.** With the name, the Caucus can lay charges, prepare a warrant and open *The Hunt for Darth Sidious*: turn an informant, freeze his money, name compromised officers, find the clone order, watch the ways off Coruscant, bring the Jedi in, hide the witnesses, tell Anakin, or build the public case. Each needs its groundwork, and the riskier ones raise **his alarm**. At *He knows we are close*, he brings his plans forward by a year. At *He is moving*, he strikes at once.
+• *A hidden hand:* one pattern lies behind the crises.
 
-**If the Caucus holds the Chancellery**, it can order his arrest. He may flee to the Confederacy (unless the ways off Coruscant are watched), be taken, or fight the arrest with everyone who still answers to him, forcing the final battle for Coruscant. The groundwork counts: a warrant, the Judicial Forces, the Jedi, conclusive proof, an informant, and Anakin above all.
+• *Close to power:* the trail leads to the top of the government on Coruscant.
+
+• *A name.*
+
+Evidence (*Our proof* on the Shadow tab) moves the search on, but each stage also needs a lead of its own: the Damask money, Gunray's testimony, the payments to Kamino, a Bureau intelligence review, the raid on the Labyrinth, or the Jedi's growing suspicion.
+
+**The shortlist.** Close to power, you have four suspects: Mas Amedda, Sate Pestage, Orn Free Taa and Lott Dod. Clear each of them by looking into them (*Shadow Investigation*), with a Bureau intelligence review, by arresting the Vice Chair, or by raiding the Labyrinth. Each has secrets of his own. When the last is cleared, you have the name. A Count Dooku turned against his master would give it to you at once.
+
+**Mas Amedda's files** can be leaked once he is cleared. He loses the gavel, which pleases the Senate's staff, and the Sith Lord learns how close you are.
+
+**After the name.** You can lay charges, prepare a warrant and open *The Hunt for Darth Sidious*: turn an informant, freeze his money, name the officers he has compromised, find the clone order, watch the ways off Coruscant, bring in the Jedi, hide the witnesses, tell Anakin, or build the public case. Each needs groundwork, and the riskier moves raise **his alarm**. At *He knows we are close*, he brings his plans forward by a year. At *He is moving*, he strikes at once.
+
+**If the Caucus holds the Chancellery**, you can order his arrest. He may flee to the Confederacy, unless the ways off Coruscant are watched. He may be taken. Or he may fight the arrest with everyone who still answers to him, and that brings on the final battle for Coruscant. The groundwork counts: a warrant, the Judicial Forces, the Jedi, conclusive proof, an informant, and Anakin above all.
 
 - @how_to_play: Back to How to play
 

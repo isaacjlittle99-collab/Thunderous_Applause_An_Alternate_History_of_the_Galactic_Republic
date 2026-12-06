@@ -732,13 +732,23 @@ go-to: lib_sys_menu
 
 = Emergency powers and the Sith's plan
 
-**Emergency powers** (0 to 10) measure how much authority the Senate has handed the Chancellor. Most steps are Senate votes you can contest: the term extension (24 BBY), Geonosis (22 BBY), powers "for the duration", the security act, the Banking Clan takeover, the sector governors, and Anakin's seat on the Council. Safeguards block steps outright. Entrenched term limits stop the extensions, banking independence protects the banks, Jedi independence protects the Council, and sunset clauses can stop the governors.
+**Emergency powers** are the authority the Senate has handed the Chancellor to meet a crisis. The status panel shows them in words, from *constitutional* to *absolute*, with a bar out of 10 beside them.
 
-Each power adds corruption and lowers faith. Powers held by anyone but your own Chancellor also speed the Sith's plan, and at 4 or more they anger the Pacifists. A failed yearly sunset review takes two away, and after Sidious falls the Restoration Act can repeal them all. If 8 or more remain at the end, the Empire is born. If 5 or more survive Sidious's fall unrepealed, the admirals keep them. If your own Chancellor keeps them, the result is the Hollow Crown, and so it is if a Chancellor of ours has issued 5 or more decrees and the office still holds 6 or more of its powers at the end (see *The Chancellery and its powers*).
+Most new powers come by a vote of the Senate, which the Caucus can contest. In the history the films tell, they came in this order: the extension of the Chancellor's term in 24 BBY, the vote after Geonosis in 22 BBY, powers "for the duration" of the war, the security act, the takeover of the Banking Clan, the sector governors, and Anakin Skywalker's seat on the Jedi Council. Safeguards close some of these roads altogether. Entrenched term limits stop the extensions. Banking independence protects the banks, Jedi independence protects the Council, and sunset clauses can stop the governors.
 
-**The Sith's plan** is hidden. Only *In the corridors*, on the Shadow tab, hints at it, and the hint changes every 20 points. It grows with corruption, fear, the war and other people's emergency powers, and much faster while Palpatine is Chancellor. It grows more slowly when he is out of office, and slowest of all under a Caucus Chancellor. Evidence, Senate resolve and a suspicious Jedi Council slow it. Decommissioning the clones or putting them under oversight sets it back.
+Every power the Chancellor holds feeds corruption and costs faith in the Republic. Powers in any hands but those of a Chancellor of ours also bring the Sith's plan closer, and from 4 on the bar the Pacifists take it badly. Each year a sunset review can take some back, if the Chancellor fails it, and once Sidious has fallen the Restoration Act can repeal them all.
 
-As the plan advances, Palpatine's bloc grows, elections lean his way, your evidence goes stale faster, and leaks and assassinations become likelier. Past 70, he may have a second Order 66 ready even if he is arrested, unless the clones' chips have been removed.
+What remains at the end decides the ending:
+
+• 8 or more: the Empire is born.
+
+• 5 or more left in place after Sidious's fall: the admirals keep them.
+
+• Kept by our own Chancellor: the Hollow Crown. The same ending follows if a Chancellor of ours has governed by 5 or more decrees and the office still holds 6 or more of its powers (see *The Chancellery and its powers*).
+
+**The Sith's plan** is hidden. Only *In the corridors*, on the Shadow tab, hints at how far it has come, and the hint changes as the plan moves on. It grows with corruption, fear, the war and emergency powers in other hands, and much faster while Palpatine is Chancellor. Out of office it grows more slowly, and under a Chancellor of ours slowest of all. Evidence, Senate resolve and a suspicious Jedi Council slow it. Decommissioning the clones, or putting them under the Senate's oversight, sets it back.
+
+As the plan advances, Palpatine's bloc grows, elections lean his way, the Caucus's evidence goes stale sooner, and leaks and assassinations become more likely. Late in the plan he may have a second Order 66 ready even if he is arrested, unless the clones' chips have been removed.
 
 @lib_sys_proof
 is-special: true

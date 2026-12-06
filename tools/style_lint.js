@@ -51,8 +51,8 @@ const AMERICAN = new RegExp('\\b(' + [
   'percent', 'airplane', 'math'
 ].join('|') + ')\\b', 'i');
 // -ize words, except those that are -ize in British English too
-const IZE = /\b([a-z]+)iz(e|es|ed|ing|ation|ations|er|ers)\b/i;
-const IZE_OK = /^(s|si|sei|pri|capsi|resi|downsi|oversi|outsi|undersi|ma|ba|assi|cap|gloss|fi)$/i;
+const IZE = /\b([a-z]+?)iz(e|es|ed|ing|ation|ations|er|ers)\b/i;
+const IZE_OK = /^(s|se|pr|caps|res|downs|overs|outs|unders|ma|ba|ass)$/i; // size, seize, prize, capsize, maize, baize, assize
 // numbers a subtitle may show: political capital, time, seats and votes, dates, polls, thresholds
 const SUB_NUMBER_OK = /[−+-]?\d+(\.\d+)? political capital|\d+ (months?|quarters?|years?|turns?|seats?|votes?|weeks?|days?|BBY|ABY|percent|emergency powers?|pieces of evidence|senators?|members?|of the \d+)\b|\d+(\.\d+)?%|\d+ (of|out of) \d+|\b(19|2[0-9]|3[0-9]) BBY|Article \d+|\bno\. ?\d+/gi;
 

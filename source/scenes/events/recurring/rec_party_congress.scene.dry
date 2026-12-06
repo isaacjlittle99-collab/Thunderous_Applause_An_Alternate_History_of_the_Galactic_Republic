@@ -66,7 +66,7 @@ go-to: cg_ballot
 
 @promise
 view-if: cg_soft_wing
-subtitle: No capital, but the promise will cost us inside the Caucus.
+subtitle: No political capital. Our own wings will hold the promise against us.
 on-arrival: {! SW.resolveCongress(Q, 'promise'); !}
 go-to: cg_ballot
 

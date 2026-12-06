@@ -1463,84 +1463,84 @@
   SW.WINGS = {
     // the Core Moderates
     ruusan: {bloc: 'mod', name: 'Ruusan Republicans', leaders: ['valorum', 'fang_zar'], color: '#6fa8d6', ink: '#2f6fae', lit: '#8cbbe3', base: 44,
-      home: {colonies: 1, midrim: 0.3}, creed: 'clean government and slow reform within the old rules',
+      home: {colonies: 1, midrim: 0.3}, creed: 'clean government, and reform at the Senate\'s own pace',
       grow: function (Q) { return 0.35 + 0.04 * SW.TRACKS.hhc.level(Q) + 0.1 * on(Q.rim_enfranchised) + 0.06 * on(Q.rim_assembly); }},
     establishment: {bloc: 'mod', name: 'Core Establishment', leaders: ['quill'], color: '#d8cb8c', ink: '#7a6a2e', lit: '#d8cb8c', base: 34,
-      home: {core: 1}, creed: 'order and trade, and change only if necessary',
+      home: {core: 1}, creed: 'order and trade, and change only when it cannot be avoided',
       grow: function (Q) { return 0.3 + 0.1 * on(Q.fear > 45) + 0.1 * on(SW.reformCount(Q) >= 3); }},
     old_families: {bloc: 'mod', name: 'Old Families', leaders: ['doran'], color: '#8c7b4e', ink: '#6b5a2e', lit: '#b8a46e', base: 12,
-      home: {core: 1.5}, creed: 'humancentric and traditionalist, and receptive to Palpatine'},
+      home: {core: 1.5}, creed: 'the old human houses of the Core kept at the head of the Republic, and listen gladly to Palpatine'},
     // the Commerce Guilds
     corporatists: {bloc: 'guild', name: 'Corporatists', leaders: ['dod'], color: '#d08f2a', ink: '#9a6312', lit: '#e0a548', base: 46,
-      home: {corporate: 1, midrim: 0.6}, creed: 'the Trade Federation\'s way: monopolies, low taxes, and friends in the Senate',
+      home: {corporate: 1, midrim: 0.6}, creed: 'the Trade Federation\'s monopolies left alone and its taxes kept low',
       grow: function (Q) {
         return 0.45 - 0.08 * on(Q.naboo_crisis || Q.naboo_free) - 0.04 * Math.min(4, Q.gunray_stage || 0) - 0.05 * on(Q.tf_probe) -
           0.35 * on(Q.gunray_convicted) - 0.15 * on(Q.suspect_dod) - 0.2 * on(Q.tf_broken_up) + 0.05 * on(Q.guild_relation < 30);
       }},
     confederates: {bloc: 'guild', name: 'Confederates', leaders: ['san_hill'], color: '#7d4e9e', ink: '#6a3f8a', lit: '#b48ad6', base: 30,
-      home: {corporate: 1.2, outer: 0.4}, creed: 'the Techno Union and the Banking Clan, who see the Republic as a broken, humancentric state that means to seize their wealth',
+      home: {corporate: 1.2, outer: 0.4}, creed: 'the Techno Union and the Banking Clan out of a Republic they believe means to seize their wealth',
       grow: function (Q) {
         return SW.LEADERS.san_hill.rise(Q) + 0.12 * on(tariffsOn(Q)) + 0.05 * Math.min(3, Q.guild_regulations || 0) + 0.03 * Math.min(5, Q.hhc_heat || 0) - 0.1 * on(Q.hhc_discredited);
       }},
     free_traders: {bloc: 'guild', name: 'Free Traders', leaders: ['clovis'], color: '#e6c46a', ink: '#8f7410', lit: '#e6c46a', base: 10,
-      home: {colonies: 0.8, midrim: 0.8}, creed: 'commerce inside a lawful Republic, with honest courts and a navy to guard the lanes',
+      home: {colonies: 0.8, midrim: 0.8}, creed: 'commerce inside a lawful Republic, with honest courts and a navy to guard the hyperlanes',
       grow: function (Q) {
         return 0.05 + 0.1 * Math.min(3, Q.dereg_count || 0) + 0.15 * on(Q.anti_cartel) + 0.15 * on(Q.tf_broken_up) + 0.15 * on(Q.pirates_crushed) + 0.15 * on(Q.syndicates_broken);
       }},
     mic: {bloc: 'guild', name: 'Military-Industrial Complex', leaders: ['brask'], color: '#5e6670', ink: '#4a525b', lit: '#9aa3ad', base: 14,
-      home: {core: 0.8, colonies: 1}, creed: 'the yards and foundries that profit from the war: for the clone army and a strong Chancellor',
+      home: {core: 0.8, colonies: 1}, creed: 'the war contracts to keep coming, and with them a clone army and a strong Chancellor',
       hidden: function (Q) { return !(Q.war || (Q.corporate_seceded || 0) >= 0.3); },
       grow: function (Q) { return SW.LEADERS.brask.rise(Q) + 0.5 * on(SW.wingGone(Q, 'confederates') && SW.wingGone(Q, 'corporatists')); }},
     // the Rimward Coalition
     // the Rim starts in the Hutt-space Machine's hands; the Populists win it as the Rim's grievances are answered
     populists: {bloc: 'rim', name: 'Rim Populists', leaders: ['teem'], color: '#e8843f', ink: '#c4520f', lit: '#f0985a', base: 30,
-      home: {midrim: 1, outer: 0.7}, creed: 'a place for the Rim inside the Republic: an end to humancentrism and slavery, and seats for the Rim',
+      home: {midrim: 1, outer: 0.7}, creed: 'the Rim inside the Republic as an equal, with seats of its own and an end to slavery',
       grow: function (Q) {
         return 0.1 + 0.1 * on(Q.rim_relief_act) + 0.1 * on(Q.rim_enfranchised) + 0.08 * on(Q.slavery_report) + 0.08 * on(Q.slavery_abolished) +
           0.06 * on(Q.sentience_rights) + 0.08 * on(Q.corruption < 50) + 0.05 * on(Q.rim_hardship < 45);
       }},
     hutt_machine: {bloc: 'rim', name: 'Hutt-space Machine', leaders: ['orn_free_taa'], color: '#a06a38', ink: '#86552a', lit: '#c99260', base: 44,
-      home: {outer: 1.2}, creed: 'deals, patronage and the cartels',
+      home: {outer: 1.2}, creed: 'their share of the deals and the patronage, and the cartels\' goodwill',
       grow: function (Q) {
         return 0.35 + 0.15 * on(Q.corruption > 55) + 0.1 * on(Q.hutt_deal) - 0.15 * on(Q.slavery_abolished) - 0.1 * on(Q.anti_corruption) - 0.5 * on(Q.syndicates_broken);
       }},
     radicals: {bloc: 'rim', name: 'Rim Radicals', leaders: ['ardana'], color: '#b63d1c', ink: '#9c3214', lit: '#e0603c', base: 16,
-      home: {outer: 1.2}, creed: 'reform now: they no longer believe the Republic can change, and many listen to Dooku'},
+      home: {outer: 1.2}, creed: 'reform at once, though many no longer believe the Republic will grant it and listen to Dooku instead'},
     // the Security Bloc
     law_order: {bloc: 'sec', name: 'Law and Order Moderates', leaders: ['hask'], color: '#8aa0b4', ink: '#4f6578', lit: '#a8bccd', base: 48,
-      home: {colonies: 1, core: 0.4}, creed: 'broadly moderate: order, a Republic that pays for its defence, and lanes cleared of pirates'},
+      home: {colonies: 1, core: 0.4}, creed: 'order, and a Republic that pays for its own defence and clears its hyperlanes of pirates'},
     human_first: {bloc: 'sec', name: 'Human-Firsters', leaders: ['tarkin'], color: '#56606b', ink: '#3c4650', lit: '#b0a99b', base: 22,
-      home: {outer: 0.8, core: 0.6}, creed: 'order through force, and the High Human Culture',
+      home: {outer: 0.8, core: 0.6}, creed: 'order by force, and the High Human Culture above every other',
       grow: function (Q) { return SW.LEADERS.tarkin.rise(Q) + 0.03 * Math.min(5, Q.hhc_heat || 0) - 0.2 * on(Q.hhc_discredited); }},
     const_hawks: {bloc: 'sec', name: 'Constitutional Hawks', leaders: ['danu'], color: '#5b8fc0', ink: '#2f5f8f', lit: '#8ab6de', base: 20,
-      home: {core: 0.9, colonies: 0.6}, creed: 'a strong defence under the Senate\'s control'},
+      home: {core: 0.9, colonies: 0.6}, creed: 'a strong defence, kept under the Senate\'s control'},
     // the Independents
     brokers: {bloc: 'ind', name: 'Brokers', leaders: ['vell'], color: '#6ea07a', ink: '#4c8459', lit: '#8cbc97', base: 46,
-      home: {midrim: 1}, creed: 'a negotiated end to the war, loyalty to the Republic once it fights, and a reformed Republic'},
+      home: {midrim: 1}, creed: 'a negotiated peace and a reformed Republic, and stay loyal to it while the war goes on'},
     neutralists: {bloc: 'ind', name: 'Neutralists', leaders: ['satine'], color: '#acd2a2', ink: '#4f8a43', lit: '#acd2a2', base: 22,
-      home: {outer: 0.9, midrim: 0.4}, creed: 'Mandalore\'s peace: neutrality, and an end to war'},
+      home: {outer: 0.9, midrim: 0.4}, creed: 'Mandalore\'s kind of peace, and no part in the war'},
     isolationists: {bloc: 'ind', name: 'Isolationists', leaders: ['shale'], color: '#3e6c4b', ink: '#3e6c4b', lit: '#7fae8b', base: 22,
-      home: {midrim: 0.8, outer: 0.5}, creed: 'leave the member worlds alone: seats and rights for the Rim, but no new powers for Coruscant',
+      home: {midrim: 0.8, outer: 0.5}, creed: 'the member worlds left alone, with seats and rights for the Rim but no new powers for Coruscant',
       grow: function (Q) {
         return SW.LEADERS.shale.rise(Q) + 0.05 * Math.min(6, Q.emergency_powers || 0) + 0.1 * on(Q.fleet_levy) + 0.1 * on(Q.budget_rev === 'levy' || tariffsOn(Q)) +
           0.03 * Math.min(6, Q.chan_powers || 0) + 0.1 * on(Q.kamino_army && !Q.army_oversight);
       }},
     // the Rim Freedom Caucus, when it exists
     rfc_pragmatists: {bloc: 'rfc', name: 'Pragmatists', leaders: ['farr'], color: '#e8b84a', ink: '#a07410', lit: '#e8b84a', base: 55,
-      home: {outer: 0.8, midrim: 0.6}, creed: 'a Rim party that still talks to the Caucus'},
+      home: {outer: 0.8, midrim: 0.6}, creed: 'a Rim party that can still do business with the Caucus'},
     rfc_radicals: {bloc: 'rfc', name: 'Radicals', leaders: ['tandeth'], color: '#c27e26', ink: '#8f5a14', lit: '#d99a4c', base: 35,
       home: {outer: 1, midrim: 0.4}, creed: 'the Rim first, and no more bargains'},
     // Palpatine's bloc
     centralists: {bloc: 'pal', name: 'Centralists', leaders: ['amedda', 'pestage'], color: '#b3141b', ink: '#b3141b', lit: '#e0474f', base: 55,
-      home: {core: 0.8, midrim: 0.5}, creed: 'a strong executive, the only way to restore order, clean up the Senate and renew the Republic',
+      home: {core: 0.8, midrim: 0.5}, creed: 'a strong executive, which they see as the only way to restore order and clean up the Senate',
       // the respectable face of his bloc wears thin as the years pass: its extremes grow around it
       grow: function (Q) { return 0.45 - 0.0028 * Math.min(140, Q.date || 0); }},
     new_order: {bloc: 'pal', name: 'New Order', leaders: ['greejatus'], color: '#7a1218', ink: '#5e0a0f', lit: '#c0505a', base: 15,
-      home: {core: 1, colonies: 0.6}, creed: 'a totalitarian, human Republic: the Rim\'s rights undone, and human militias in the streets',
+      home: {core: 1, colonies: 0.6}, creed: 'a human Republic ruled from above, with the Rim\'s rights undone and human militias in the streets',
       // it grows over the years, and fastest while Palpatine is kept from the Chancellery
       grow: function (Q) { return SW.LEADERS.greejatus.rise(Q) + 0.005 * Math.min(140, Q.date || 0) + (Q.pal_chancellor || Q.puppet_chancellor ? 0 : 0.2 * on((Q.date || 0) >= 24)); }},
     cult: {bloc: 'pal', name: 'Personality Cult', leaders: ['dangor'], color: '#e0646e', ink: '#b8404a', lit: '#ee8a92', base: 15,
-      home: {core: 1.2}, creed: 'devotion to Palpatine himself, and to whatever serves him',
+      home: {core: 1.2}, creed: 'whatever Palpatine wants',
       // it grows over the years, and surges while he holds the Chancellery (Dangor's rise)
       grow: function (Q) { return SW.LEADERS.dangor.rise(Q) + 0.002 * Math.min(140, Q.date || 0); }}
   };
@@ -1875,15 +1875,15 @@
     }
     var lead = Q.cg_old_leader, bn = sp(Q, b, 'the ' + Q.cg_bloc_name), Bn = sp(Q, b, 'The ' + Q.cg_bloc_name), pl = SW.blocPlural(Q, b);
     var why = {
-      fallen: b === 'pal' ? 'With Palpatine gone, ' + bn + ' convenes to choose who will lead it now, with its wings vying for control.' :
-        lead + ' can no longer lead ' + bn + '. The bloc\'s congress convenes to choose a successor, with the wings vying for control.',
-      crisis: 'After a bad season for ' + bn + ', its leaders call an emergency congress. The wings are vying for control.',
-      scandal: 'A bribery scandal has shaken ' + bn + ', and its congress convenes amid recriminations. The wings are vying for control.',
-      revolt: Q.cg_revolt_wing ? 'The ' + SW.wingSpan(Q.cg_revolt_wing) + ' have forced an emergency congress. Furious that ' + bn + (pl ? ' have ' : ' has ') + (SW.radClauses(Q, Q.cg_revolt_wing) || 'lost its way') +
-        ', they demand a change of course, or they will go.' : ' ',
-      overtaken: 'The ' + SW.wingSpan(rw) + ' no longer speak for most of ' + bn + '. ' + (pl ? 'Their' : 'Its') + ' congress convenes early, with the ' + SW.wingSpan(ov || rw) + ' demanding a change of course.',
-      regular: Q.cg_pal_free ? Bn + (pl ? ' gather for their congress. Palpatine will lead them' : ' gathers for its congress. Palpatine will lead it') + ' whatever happens, but his wings are vying to set the bloc\'s line.' :
-        Bn + (pl ? ' gather for their congress, as they do' : ' gathers for its congress, as it does') + ' every four years. The wings are vying for control.'
+      fallen: b === 'pal' ? 'With Palpatine gone, ' + bn + ' must choose a new leader. Its delegates meet in congress, and each wing is counting votes.' :
+        lead + ' can no longer lead ' + bn + '. Its delegates meet in congress to choose a successor, and each wing is counting votes.',
+      crisis: 'After a bad season, the leaders of ' + bn + ' call an emergency congress. Each wing blames the others for the losses.',
+      scandal: 'A bribery scandal has shaken ' + bn + '. Its congress meets in a bad temper, with HoloNet crews at the doors of the hall, and each wing blames the others.',
+      revolt: Q.cg_revolt_wing ? 'The ' + SW.wingSpan(Q.cg_revolt_wing) + ' have forced an emergency congress. They say that ' + bn + (pl ? ' have ' : ' has ') + (SW.radClauses(Q, Q.cg_revolt_wing) || 'lost its way') +
+        ', and they want a change of course, or they will leave.' : ' ',
+      overtaken: 'The ' + SW.wingSpan(rw) + ' no longer speak for most of ' + bn + '. ' + (pl ? 'Their' : 'Its') + ' congress meets early, and the ' + SW.wingSpan(ov || rw) + ' are demanding a change of course.',
+      regular: Q.cg_pal_free ? Bn + (pl ? ' meet in congress. Palpatine will lead them' : ' meets in congress. Palpatine will lead it') + ' whatever happens, and his wings are competing to set the bloc\'s line.' :
+        Bn + (pl ? ' meet in congress, as they do' : ' meets in congress, as it does') + ' every four years, to choose a leader and a programme.'
     };
     Q.cg_intro = why[Q.cg_why] || why.regular || ' ';
     var ws = SW.blocWings(Q, b), cands = [];
@@ -1895,9 +1895,15 @@
       Q['cg_c' + (i + 1) + '_cand'] = c ? SW.LEADERS[c].name : '';
       if (c) cands.push(w);
     }
+    // who is standing, and what their wing wants
+    var standing = cands.map(function (w) {
+      var L = SW.LEADERS[SW.wingCandidate(Q, w)];
+      return '<b>' + L.name + '</b> stands for the ' + SW.wingSpan(w) + ', who want ' + SW.WINGS[w].creed + '.';
+    });
+    if (standing.length && Q.cg_intro.trim()) Q.cg_intro = '<p>' + Q.cg_intro + '</p><p>' + standing.join(' ') + '</p>';
     Q.cg_cost = SW.congressCost(Q, b);
     Q.cg_can_pay = (Q.cg_cost <= 0 || Q.capital >= Q.cg_cost) ? 1 : 0;
-    Q.cg_cost_txt = (Q.cg_cost > 0 ? 'Costs ' + Q.cg_cost + ' political capital.' : 'Our warm relations make it cost nothing.') + ' They will remember who helped, and who didn\'t.';
+    Q.cg_cost_txt = (Q.cg_cost > 0 ? '−' + Q.cg_cost + ' political capital.' : 'Our good relations with the bloc make it free.') + ' The winners will remember who helped them, and so will the losers.';
     // an advisor with friends in the bloc works them for the wing nearest the Caucus
     Q.cg_adv = 0; Q.cg_adv_name = ''; Q.cg_adv_wing = ''; Q.cg_adv_wing_name = '';
     var near = '', nd = 99, rcv = {oversight: 0.15, rim: 0.15, regulate: 0.1, powers: -0.15, peace: 0.05};
@@ -1960,11 +1966,11 @@
     Q.cg_analysis = SW.congressAnalysis(Q, b, sh, ideo, cands);
     if (sh[A] > 50 || !B) {
       Q.cg_deadlock = 0;
-      Q.cg_box = '<div class="cg-box ok">' + SW.LEADERS[SW.wingCandidate(Q, A)].name + ' carries the first ballot!</div>';
+      Q.cg_box = '<div class="cg-box ok">' + SW.LEADERS[SW.wingCandidate(Q, A)].name + ' wins on the first ballot.</div>';
     } else {
       // the second round: the two strongest candidates bargain; every other wing, and the non-affiliated, side with the nearer
       Q.cg_deadlock = 1;
-      Q.cg_box = '<div class="cg-box">The congress is deadlocked!</div>';
+      Q.cg_box = '<div class="cg-box">No one wins on the first ballot.</div>';
       var tot = {}, side = {};
       tot[A] = sh[A]; tot[B] = sh[B];
       for (i = 0; i < ws.length; i++) {
@@ -1984,11 +1990,11 @@
       if (allies.length && sh[allies[0]] > sh[winner] && !SW.wingCandidate(Q, allies[0])) terms = allies[0];
       var loser = winner === A ? B : A, wc = SW.wingCandidate(Q, winner), lc = SW.wingCandidate(Q, loser);
       var cmp = allies.length ? SW.ideoCompare(ideo[allies[0]], ideo[winner]) : null;
-      var t2 = '<p>The first round of voting at the congress of ' + sp(Q, b, 'the ' + Q.cg_bloc_name) + ' ended without a clear winner. The wings remain divided, and no candidate has enough support to claim the leadership.</p><hr class="cg-rule">';
-      if (terms) t2 += '<p>Without a candidate of their own, the ' + SW.wingSpan(terms) + ' decided the congress. They carried it for ' + SW.LEADERS[wc].name + ' of the ' + SW.wingSpan(winner) + ', on their own terms.';
-      else if (allies.length) t2 += '<p>The ' + SW.wingSpan(winner) + ' managed to unite the divided congress around ' + SW.LEADERS[wc].name + '. After much debate, enough delegates from the ' + allies.map(function (x) { return SW.wingSpan(x); }).join(' and the ') +
-        ' decided to back ' + SW.shortName(wc) + ', holding that ' + (cmp && cmp.agreeK ? SW.shortName(wc) + '\'s line on ' + SW.VIEW_TOPIC[cmp.agreeK] + ' was closer to their own than ' + SW.shortName(lc) + '\'s.' : 'another ballot would only deepen the split.');
-      else t2 += '<p>The ' + SW.wingSpan(winner) + ' held their nerve. With the non-affiliated delegates behind ' + SW.shortName(wc) + ', ' + SW.LEADERS[wc].name + ' edged out ' + SW.LEADERS[lc].name + ' on the second ballot.';
+      var t2 = '<p>The first ballot at the congress of ' + sp(Q, b, 'the ' + Q.cg_bloc_name) + ' gives no one a majority. The two strongest candidates go into a second ballot, and the other wings spend the night choosing between them.</p><hr class="cg-rule">';
+      if (terms) t2 += '<p>The ' + SW.wingSpan(terms) + ' have no candidate of their own, and they decide the congress. They carry it for ' + SW.LEADERS[wc].name + ' of the ' + SW.wingSpan(winner) + ', and they name their price.';
+      else if (allies.length) t2 += '<p>By morning, enough delegates of the ' + allies.map(function (x) { return SW.wingSpan(x); }).join(' and the ') + ' have come over to ' + SW.LEADERS[wc].name + ' of the ' + SW.wingSpan(winner) +
+        '. ' + (cmp && cmp.agreeK ? 'On ' + SW.VIEW_TOPIC[cmp.agreeK] + ', they say, ' + SW.shortName(wc) + ' is closer to them than ' + SW.shortName(lc) + '.' : 'A third ballot, they say, would only deepen the split.');
+      else t2 += '<p>The ' + SW.wingSpan(winner) + ' hold together. With the non-affiliated delegates behind ' + SW.shortName(wc) + ', ' + SW.LEADERS[wc].name + ' beats ' + SW.LEADERS[lc].name + ' on the second ballot.';
       t2 += (naSide === winner && allies.length ? ' The non-affiliated delegates followed.' : '') + '</p>';
       Q.cg_round2 = t2;
     }
@@ -2055,16 +2061,16 @@
     Q[b + '_congress_hold'] = Q.date + SW.CONGRESS_HOLD;
     Q.congresses = (Q.congresses || 0) + 1;
     var bn = sp(Q, b, 'the ' + Q.cg_bloc_name), wn = SW.wingSpan(winner), t;
-    if (palFree) t = 'Palpatine\'s bloc will follow the line of the ' + wn + ', with ' + Q.cg_winner + ' at his side!';
-    else if (Q.cg_changed) t = '<b>' + Q.cg_winner + '</b> now leads ' + bn + '. ' + sp(Q, b, 'The ' + Q.cg_bloc_name) + ' will follow the programme of the ' + wn + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '!';
-    else t = '<b>' + Q.cg_winner + '</b> holds on to the leadership of ' + bn + ', and the ' + wn + ' keep control' + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '.';
-    if (won) t += ' Our help did not go unnoticed.';
-    if (lost) t += ' Our meddling did not go unnoticed either, and the winners will remember it.';
+    if (palFree) t = 'Palpatine\'s bloc will follow the line of the ' + wn + ', and ' + Q.cg_winner + ' takes the seat at his side.';
+    else if (Q.cg_changed) t = '<b>' + Q.cg_winner + '</b> now leads ' + bn + ', which will follow the programme of the ' + wn + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '.';
+    else t = '<b>' + Q.cg_winner + '</b> keeps the leadership of ' + bn + ', and the ' + wn + ' stay in control' + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '.';
+    if (won) t += ' The winners know that we helped them.';
+    if (lost) t += ' The winners also know whose side we took.';
     if (Q.cg_guild_wing && SW.WINGS[Q.cg_guild_wing] && SW.WINGS[Q.cg_guild_wing].bloc === b) {
-      t += ' Trade Federation and Banking Clan credits flowed to the ' + SW.wingSpan(Q.cg_guild_wing) + ' delegates' + (Q.cg_guild_wing === winner ? ', and they paid off.' : ', for nothing.');
+      t += ' Trade Federation and Banking Clan credits paid the travel of the ' + SW.wingSpan(Q.cg_guild_wing) + ' delegates' + (Q.cg_guild_wing === winner ? ', and their side won.' : ', and their side lost.');
       if (Q.cg_guild_wing !== winner) SW.addRad(Q, Q.cg_guild_wing, 10, Q['rad_why_' + Q.cg_guild_wing] || '');
     }
-    if (Q.cg_rigged && SW.WINGS[Q.cg_rigged] && SW.WINGS[Q.cg_rigged].bloc === b) t += ' It is whispered that Palpatine\'s people paid for the votes of the ' + SW.wingSpan(Q.cg_rigged) + ' delegates.';
+    if (Q.cg_rigged && SW.WINGS[Q.cg_rigged] && SW.WINGS[Q.cg_rigged].bloc === b) t += ' Two delegates later tell the HoloNet that Palpatine\'s people paid for the votes of the ' + SW.wingSpan(Q.cg_rigged) + '.';
     Q.cg_guild_wing = ''; Q.cg_rigged = '';
     // a new ruling wing is felt beyond its own bloc
     if (winner !== was) { var rp = SW.applyRipples(Q, winner); if (rp) t += ' ' + rp; }
@@ -4107,13 +4113,13 @@
     finance: [
       {id: 'bank_audit', text: 'audited the Banking Clan', reform: 1, vec: {regulate: 0.8, oversight: 0.5}, ok: function (Q) { return !Q.banking_audit; },
         fx: function (Q) { Q.banking_audit = 1; Q.banking_reformed += 0.5; Q.evidence += 0.4; SW.guildPatience(Q, -4, 'an audit of the Banking Clan'); }},
-      {id: 'deregulate', text: 'cut the guilds\' regulations', vec: {regulate: -1},
+      {id: 'deregulate', text: 'relaxed the rules on the guilds', vec: {regulate: -1},
         fx: function (Q) { Q.guild_relation += 2; SW.guildPatience(Q, 5); Q.trade = (Q.trade || 60) + 3; Q.corruption += 1; Q.rim_hardship += 0.5; }},
       {id: 'audit', text: 'audited the guilds', vec: {regulate: 1}, ok: function (Q) { return !Q.tf_broken_up; },
         fx: function (Q) { Q.corruption -= 1; SW.guildPatience(Q, -5, 'a committee audit'); Q.trade = (Q.trade || 60) - 1; }},
-      {id: 'relief', text: 'paid for relief on the Rim', vec: {rim: 1}, ok: function (Q) { return Q.treasury >= 1; },
+      {id: 'relief', text: 'paid for famine relief on the Rim', vec: {rim: 1}, ok: function (Q) { return Q.treasury >= 1; },
         fx: function (Q) { Q.treasury -= 1; Q.rim_hardship -= 1.5; }},
-      {id: 'war', text: 'paid for the war', vec: {army: 1, peace: -0.5}, ok: function (Q) { return Q.war && Q.treasury >= 1; },
+      {id: 'war', text: 'voted more money for the war', vec: {army: 1, peace: -0.5}, ok: function (Q) { return Q.war && Q.treasury >= 1; },
         fx: function (Q) { Q.treasury -= 1; Q.war_balance += 0.4; }},
       {id: 'repeal_anticartel', repeal: 1, text: 'repealed the Anti-Cartel Act', bill: 'the repeal of the Anti-Cartel Act', vec: {regulate: -1}, ok: function (Q) { return SW.repealable(Q, 'anti_cartel'); },
         vote: function (Q) { return SW.repealVoteFor(Q, {mod: 0.45, guild: 0.85, rim: 0.4, sec: 0.45, ind: 0.4, pal: 0.6, cis: 0.6}, '-regulate'); },
@@ -4125,8 +4131,8 @@
         vote: function (Q) { return SW.ministryVote(Q, {mod: 0.55, guild: 0.15, rim: 0.7, sec: 0.45, ind: 0.55, pal: 0.45, cis: 0.3}, ['oversight', 'regulate'], SW.ethicsPush(Q)); },
         fx: function (Q) { Q.anti_corruption = 1; Q.corruption -= 4; Q.faith += 2; }},
       {id: 'prosecute', text: 'prosecuted corruption', vec: {regulate: 0.5, oversight: 0.5}, fx: function (Q) { Q.corruption -= 2; }},
-      {id: 'look_away', text: 'looked the other way', vec: {regulate: -0.6, oversight: -0.4}, fx: function (Q) { Q.corruption += 1.5; }},
-      {id: 'critics', text: 'investigated the government\'s critics', vec: {powers: 1, oversight: -0.5},
+      {id: 'look_away', text: 'dropped its corruption inquiries', vec: {regulate: -0.6, oversight: -0.4}, fx: function (Q) { Q.corruption += 1.5; }},
+      {id: 'critics', text: 'opened files on the government\'s critics', vec: {powers: 1, oversight: -0.5},
         fx: function (Q) { Q.grand_plan += 1; if (!Q.evidence_secured && !Q.compor) Q.evidence = Math.max(0, Q.evidence - 0.3); }},
       {id: 'repeal_ethics', repeal: 1, text: 'repealed the Ethics Commission', bill: 'the repeal of the Ethics Commission', vec: {corruption: -1, regulate: -0.5}, ok: function (Q) { return SW.repealable(Q, 'anti_corruption'); },
         vote: function (Q) { return SW.repealVoteFor(Q, {mod: 0.3, guild: 0.65, rim: 0.45, sec: 0.4, ind: 0.3, pal: 0.45, cis: 0.5}, ['-corruption', '-oversight']); },
@@ -8048,15 +8054,15 @@
     if (stable && Q.faith >= 55 && (pal < 15 || (Q.govt_blocs || []).indexOf('pal') < 0)) return 'blocs';
     return 'weak';
   };
-  SW.EPILOGUE_TITLES = {dominant: 'A Caucus Republic', blocs: 'A Senate of Blocs', weak: 'A Fragile Republic', unstable: 'The Most Unstable Republic'};
+  SW.EPILOGUE_TITLES = {dominant: 'A Caucus Republic', blocs: 'A Senate of Blocs', weak: 'A Fragile Republic', unstable: 'An Ungovernable Senate'};
   SW.epilogueHtml = function (Q) {
     var sh = SW.epilogueShape(Q);
     if (!sh) return ' ';
     var pal = (Q.parties || []).indexOf('pal') >= 0 ? Math.round(Q.pal_r || 0) : 0, t;
-    if (sh === 'dominant') t = 'The ' + SW.name(Q, 'rc') + ' holds a majority of the Senate on its own, the first party to do so since the Reformation. It governs without partners and without excuses: whatever the Republic becomes now, the Caucus will answer for it. Its opponents warn of a one-party Senate. Its friends answer that a party can be voted out, and a Sith Lord could not.';
-    else if (sh === 'blocs') t = 'No party rules the Senate alone, and none needs to. The ' + (Q.coalition_name || 'governing coalition') + ' governs as a working coalition, faith in the Republic holds, and the Chancellor\'s old bloc ' + (pal < 15 ? 'has shrunk to a rump' : 'sits in opposition, its ' + pal + '% of the seats counting for less every year') + '. Government by bargain is slow and unlovely, but it is government by consent, and the galaxy learns to live with it.';
-    else if (sh === 'unstable') t = 'The Sith Lord is gone, but the Senate he leaves behind is all but ungovernable. The Caucus is one small party among many, the blocs at the edges hold the balance, and hardly anyone believes in the Republic any more. Every vote is a crisis, and every crisis brings talk of secession or a coup. It is a republic still. Nobody knows for how long.';
-    else t = 'The Republic stands, but its Senate is splintered and its governments short-lived: coalitions form and fall within months' + (pal >= 15 ? ', the Chancellor\'s old bloc still holds ' + pal + '% of the seats,' : '') + ' and faith in the Republic is thin. Whether it lasts another thousand years or ten will depend on the next crisis, and the one after that.';
+    if (sh === 'dominant') t = 'The ' + SW.name(Q, 'rc') + ' held a majority of the Senate on its own, the first party to do so since the Ruusan Reformation. It governed without partners, and whatever the Republic became, the Caucus answered for it. Its opponents warned of a one-party Senate. Its friends replied that a party could be voted out, and a Sith Lord could not.';
+    else if (sh === 'blocs') t = 'No party ruled the Senate alone, and none needed to. The ' + (Q.coalition_name || 'governing coalition') + ' governed as a working coalition, faith in the Republic held, and the Chancellor\'s old bloc ' + (pal < 15 ? 'shrank to a rump' : 'sat in opposition, its ' + pal + '% of the seats counting for less every year') + '. Laws took years to pass, and most were compromises that pleased no one entirely. They were passed by consent.';
+    else if (sh === 'unstable') t = 'The Sith Lord was gone, but the Senate he left behind was close to ungovernable. The Caucus was one small party among many, the blocs at the edges held the balance, and few senators still believed in the Republic. Every vote was a crisis, and every crisis brought talk of secession or a coup. The Republic went on, governed from one emergency session to the next.';
+    else t = 'The Republic stood, but its Senate was splintered and its governments short-lived. Coalitions formed and fell within months' + (pal >= 15 ? ', the Chancellor\'s old bloc still held ' + pal + '% of the seats,' : '') + ' and faith in the Republic was thin. Few historians of the period expected it to last another century.';
     return '<p><b>' + SW.EPILOGUE_TITLES[sh] + '.</b> ' + t + '</p>';
   };
 
@@ -8085,11 +8091,11 @@
       p.push('<b>The Separatist Crisis.</b> ' + (pal ? 'Supreme Chancellor Palpatine has governed the Republic for ' + years(Q.date - since) +
         (powers > 0 ? ', and holds ' + SW.numWord(powers) + ' emergency power' + (powers === 1 ? '' : 's') : '') + '.' :
         'Supreme Chancellor ' + Q.chancellor + ' governs a Republic that is coming apart.') +
-        ' Count Dooku, once a Jedi Master, has called on the galaxy\'s neglected worlds to leave it, and' +
+        ' Count Dooku, once a Jedi Master, is calling on the worlds the Republic has neglected to leave it, and' +
         ((Q.seceded_total || 0) >= 1 ? ' ' + Math.round(Q.seceded_total) + '% of the Senate\'s delegations have already walked out.' : ' system after system is listening.'));
-      p.push('The Jedi are too few to keep the peace. In the rotunda the old question returns, more bitter every month: should the Republic raise an army of its own? ' +
-        (Q.kamino_known ? 'Your Caucus knows what the rotunda does not: on Kamino, beyond the edge of the charts, an army is already being grown for the Republic, and no one will say who ordered it.' :
-          'Rumours say that somewhere beyond the edge of the charts, someone has already begun to build one.'));
+      p.push('The Jedi are too few to keep the peace, and the Military Creation Act divides the Senate more bitterly every month. ' +
+        (Q.kamino_known ? 'The Ruusan Caucus knows what the rotunda does not. On Kamino, a world missing from the Jedi Archives, an army is already being grown for the Republic, and no one will say who ordered it.' :
+          'There are rumours that beyond the edge of the charts, someone has already begun to build one.'));
     } else {
       var wm = Q.war_began >= 0 ? Q.date - Q.war_began : 18;
       var wb = Q.war_balance || 0;
@@ -8097,17 +8103,17 @@
       p.push('<b>War!</b> The ' + (Q.war_name || 'Clone Wars') + ' have raged for ' + years(wm) + ', and the Republic is ' + ww + '. ' +
         (Q.kamino_army ? 'The clone army grown on Kamino fights on a thousand worlds, led by Jedi generals and answerable to the Chancellor.' : 'The Republic fights with the forces it has.'));
       p.push(pal ? 'Supreme Chancellor Palpatine has held office for ' + years(Q.date - since) + (Q.election_suspended ? ', long past the end of his term,' : '') + ' and holds ' + SW.numWord(powers) + ' emergency powers. ' +
-        'Every crisis leaves the Chancellery a little stronger and the Senate a little weaker.' :
+        'No Chancellor before him has held so many.' :
         'Supreme Chancellor ' + Q.chancellor + ' governs a Republic at war, with ' + SW.numWord(powers) + ' emergency powers.');
     }
     var lead = Q.rc_lead && SW.WINGS[Q.rc_lead] ? SW.WINGS[Q.rc_lead].name : '';
     var blocs = (Q.parties || []).filter(function (b) { return b !== 'rc' && (Q[b + '_r'] || 0) >= 1; })
       .sort(function (a, b) { return (Q[b + '_r'] || 0) - (Q[a + '_r'] || 0); }).slice(0, 3)
       .map(function (b) { return 'the ' + SW.name(Q, b) + ' (' + Math.round(Q[b + '_r']) + '%)'; });
-    p.push('Your Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
+    p.push('The Ruusan Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
       (lead ? ', led by its ' + lead + ' wing' : '') + '.' + (blocs.length ? ' The largest blocs are ' + (blocs.length > 1 ? blocs.slice(0, -1).join(', ') + ' and ' + blocs[blocs.length - 1] : blocs[0]) + '.' : ''));
-    p.push(Q.episode === 2 ? 'And in the shadows, the Sith Lord who arranged all of this waits for the war he has been preparing.' :
-      'Somewhere in the city, the Sith Lord who arranged all of this is preparing his final move. No one in the Senate knows his name.');
+    p.push(Q.episode === 2 ? 'And on Coruscant, the Sith Lord who arranged all of this is waiting for the war he has prepared.' :
+      'In the city below the Senate, the Sith Lord who arranged all of this is preparing his last move. No one in the Senate knows his name.');
     h += p.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>';
     return h;
   };
