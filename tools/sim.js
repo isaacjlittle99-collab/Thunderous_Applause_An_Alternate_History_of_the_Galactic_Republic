@@ -36,7 +36,6 @@ console.log = function () {
   if (s.startsWith('Error')) errors.push(s.slice(0, 300) + ' @' + (curEngine && curEngine.state.sceneId));
 };
 let curEngine = null;
-const IDEA_SEEN = {};
 const HISTORY = {n: 0, tries: 0, forced: 0, what: {}, why: {}};
 
 function StubUI() { this.choices = null; this.decks = []; this.hand = []; this.pinned = []; this.over = false; }
@@ -283,7 +282,7 @@ const PREMISES = [
   [/^(ca_circle|rec_circle_\w+)(\.\w+)?$/, Q => Q.circle_formed, 'his circle before it formed'],
   [/^ca_circle\.court$/, Q => SW.circleTarget(Q, 'court') !== 'tarkin', 'courting Tarkin'],
   [/^rec_idea_shapes$/, Q => SW.IDEAS[Q.idea_news] && SW.factionActive(Q, SW.IDEAS[Q.idea_news].wing), 'an idea announced for a wing that is gone'],
-  [/^episode_crawl$/, Q => Q.episode >= 2 && !SW.historyMissing(Q, Q.episode, false).filter(m => !/Palpatine in office|four emergency|clone army|Dooku/.test(m) || !Q.history_forced).length, 'an episode begun off its canon'],
+  [/^episode_crawl$/, Q => Q.episode >= 2 && !SW.historyMissing(Q, Q.episode, false).length, 'an episode begun off its canon'],
   [/^rec_coalition_terms$/, Q => Q.rc_in_govt || Q.terms_missed || Q.terms_met, 'coalition terms reported out of government'],
   [/^rec_republic_union(\.\w+)?$/, Q => Q.parties.indexOf('mod') >= 0 && (Q.parties.indexOf('ind') >= 0 || Q.union_done), 'a union of a bloc that is gone'],
   [/^rec_splinter_returns(\.\w+)?$/, Q => Q.parties.indexOf(SW.reunionParent(Q) || 'rim') >= 0 && (Q.parties.indexOf('rfc') >= 0 || Q.reunion_done), 'a splinter returning to a bloc that is gone'],
@@ -572,7 +571,6 @@ function playOne(gameIndex) {
         if (Q.chancellor !== lastChancellor) { trace.chancellors.push(Q.bby + ':' + Q.chancellor_bloc + (process.env.TRACE ? '[fell' + (Q.govt_fell||0) + ' rc' + Q.rc_r + ' pal' + Q.pal_r + ' mod' + Q.mod_r + ' faith' + Math.round(Q.faith) + ' corr' + Math.round(Q.corruption) + ']' : '')); lastChancellor = Q.chancellor; }
         if (Q.rim_enfranchised && trace.enfranchisedAt === null) trace.enfranchisedAt = Q.date;
         if (Q.time !== trace._lt) { trace._lt = Q.time; if (Q.rc_has_access) trace.access = (trace.access || 0) + 1; }
-        if (Q.time !== trace._lt2) { for (const iid of SW.IDEA_IDS) { if (SW.ideaStage(Q, iid) === 2) { IDEA_SEEN[iid + '_ripeTurns'] = (IDEA_SEEN[iid + '_ripeTurns'] || 0) + 1; if (Q['chair_' + SW.IDEAS[iid].card] === 'rc') IDEA_SEEN[iid + '_chairTurns'] = (IDEA_SEEN[iid + '_chairTurns'] || 0) + 1; if (SW.ideaReady(Q, iid)) IDEA_SEEN[iid + '_readyTurns'] = (IDEA_SEEN[iid + '_readyTurns'] || 0) + 1; } } }
         if (Q.time !== trace._lt2) { trace._lt2 = Q.time; trace.chairs = trace.chairs || {}; for (const c of SW.COMMITTEES) if (Q['chair_' + c] === 'rc') trace.chairs[c] = (trace.chairs[c] || 0) + 1; if (Q.rc_in_govt) trace.govt = (trace.govt || 0) + 1; }
         if (Q.finale && trace.csfFinale === undefined) trace.csfFinale = Q.csf_loyalty;
         if (Q.finale && trace.circleFinale === undefined) trace.circleFinale = Q.circle_formed ? SW.circleForces(Q) : null;
@@ -619,7 +617,7 @@ function playOne(gameIndex) {
           if (np !== (Q.senators_expelled ? 0 : 1)) PREMISE_HITS['a committee card showing ' + np + ' kinds of patronage'] = (PREMISE_HITS['a committee card showing ' + np + ' kinds of patronage'] || 0) + 1;
         }
         for (const c of (eng.getCurrentChoices() || [])) { const mf = /^ca_idea\.floor_(\w+)$/.exec(c.id); if (mf && !(SW.ideaReady(Q, mf[1]) && Q['chair_' + SW.IDEAS[mf[1]].card] !== 'rc')) PREMISE_HITS['a floor bill for an idea that is not ready, or whose chair we hold'] = (PREMISE_HITS['a floor bill for an idea that is not ready, or whose chair we hold'] || 0) + 1; }
-        for (const c of (eng.getCurrentChoices() || [])) { const m = /\.idea_(\w+)$/.exec(c.id); if (m && !SW.ideaReady(Q, m[1])) PREMISE_HITS['an idea offered before it is ready'] = (PREMISE_HITS['an idea offered before it is ready'] || 0) + 1; if (m) { IDEA_SEEN[m[1]] = (IDEA_SEEN[m[1]] || 0) + 1; if (c.canChoose) IDEA_SEEN[m[1] + '_can'] = (IDEA_SEEN[m[1] + '_can'] || 0) + 1; } }
+        for (const c of (eng.getCurrentChoices() || [])) { const m = /\.idea_(\w+)$/.exec(c.id); if (m && !SW.ideaReady(Q, m[1])) PREMISE_HITS['an idea offered before it is ready'] = (PREMISE_HITS['an idea offered before it is ready'] || 0) + 1; }
         const choices = (eng.getCurrentChoices() || []).map((c, i) => ({c, i})).filter(x => x.c.canChoose);
         if (!choices.length) { resolve({stuck: 'no choices at ' + eng.state.sceneId, Q, steps, visits}); return; }
         // avoid undo and back in automated play
@@ -823,7 +821,6 @@ function playOne(gameIndex) {
   if (audit.enfWhere) origLog('audit: enfranchised games, where/sep: ' + Object.keys(audit.enfWhere).slice(0, 12).join(' | '));
   origLog('audit: enfranchised before 22 BBY in ' + audit.enf + ' games; avg seceded ' + avg(audit.enfSeceded) + '%; war in ' + audit.enfWar);
   origLog('audit: congresses by reason ' + JSON.stringify(CG_WHY));
-  if (audit.ideas) origLog('audit: idea options shown ' + JSON.stringify(IDEA_SEEN));
   if (audit.ideas) origLog('audit: ideas (heard/ripe/law) ' + SW.IDEA_IDS.map(i => i + ' ' + audit.ideas[i].heard + '/' + audit.ideas[i].ripe + '/' + audit.ideas[i].law + ' (votes ' + audit.ideas[i].votes + ')').join(', ') + '; epilogue shapes ' + JSON.stringify(audit.shapes || {}));
   if (audit.cir) origLog('audit: his circle: formed in ' + audit.cir.formed + ' of ' + audit.cir.games + ' games; quarrels ' + audit.cir.clashes + ', figures lost ' + audit.cir.lost + '; our leaks ' + audit.cir.leaks + ', courted ' + audit.cir.courted + ', exposed ' + audit.cir.exposed + '; at the finale (' + audit.cir.atFinale + ' games) his side avg ' + (audit.cir.atFinale ? Math.round(100 * audit.cir.his / audit.cir.atFinale) / 100 : '-') + ', ours avg ' + (audit.cir.atFinale ? Math.round(100 * audit.cir.ours / audit.cir.atFinale) / 100 : '-'));
   if (audit.csc) origLog('audit: Coruscant: governed by us in ' + audit.csc.ours + ' of ' + audit.csc.games + ' games; elections ' + audit.csc.elections + ', falls ' + audit.csc.falls + ', Chancellery takeovers ' + audit.csc.federal + '; Security Force at the finale avg ' + (audit.csc.csf.length ? Math.round(100 * audit.csc.csf.reduce((a, b) => a + b, 0) / audit.csc.csf.length) / 100 : '-') + ' (loyal ' + audit.csc.loyal + ', disloyal ' + audit.csc.disloyal + ')');

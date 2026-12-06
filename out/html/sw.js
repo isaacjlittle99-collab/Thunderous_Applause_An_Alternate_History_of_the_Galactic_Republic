@@ -8085,7 +8085,9 @@
         'Supreme Chancellor ' + Q.chancellor + ' governs a Republic that is coming apart.') +
         ' Count Dooku, once a Jedi Master, has called on the galaxy\'s neglected worlds to leave it, and' +
         ((Q.seceded_total || 0) >= 1 ? ' ' + Math.round(Q.seceded_total) + '% of the Senate\'s delegations have already walked out.' : ' system after system is listening.'));
-      p.push('The Jedi are too few to keep the peace. In the rotunda the old question returns, more bitter every month: should the Republic raise an army of its own? Rumours say that somewhere beyond the edge of the charts, someone has already begun to build one.');
+      p.push('The Jedi are too few to keep the peace. In the rotunda the old question returns, more bitter every month: should the Republic raise an army of its own? ' +
+        (Q.kamino_known ? 'Your Caucus knows what the rotunda does not: on Kamino, beyond the edge of the charts, an army is already being grown for the Republic, and no one will say who ordered it.' :
+          'Rumours say that somewhere beyond the edge of the charts, someone has already begun to build one.'));
     } else {
       var wm = Q.war_began >= 0 ? Q.date - Q.war_began : 18;
       var wb = Q.war_balance || 0;

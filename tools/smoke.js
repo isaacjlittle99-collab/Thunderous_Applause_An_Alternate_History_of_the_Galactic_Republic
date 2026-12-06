@@ -1,12 +1,15 @@
 // Browser smoke test: play full games through the real UI and screenshot key screens.
-// Usage: node smoke.js <repo> <outdir> [games=2] [scale=1]
+// Usage: node smoke.js <repo> <outdir> [games=3] [scale=1] [episodes=1,2,3]
+// Game g plays the g-th of the listed episodes, cycling; the later episodes wait for their history to play.
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 const repo = process.argv[2];
 const outdir = process.argv[3];
-const GAMES = +(process.argv[4] || 2);
+const GAMES = +(process.argv[4] || 3);
 const SCALE = +(process.argv[5] || 1);
+const EPISODES = (process.argv[6] || '1,2,3').split(',').map(Number);
+const EP_TITLES = {1: 'The Phantom Menace', 2: 'Attack of the Clones', 3: 'Revenge of the Sith'};
 fs.mkdirSync(outdir, { recursive: true });
 
 (async () => {
@@ -28,9 +31,19 @@ fs.mkdirSync(outdir, { recursive: true });
     if (g === 0) await shot('01_start_menu');
     await clickText('Begin a new game');
     await page.waitForTimeout(150);
-    await clickText('Senator');
+    const ep = EPISODES[g % EPISODES.length];
+    if (!await clickText(EP_TITLES[ep])) errors.push('no menu option for episode ' + ep);
     await page.waitForTimeout(150);
-    if (g === 0) await shot('02_intro');
+    if (ep >= 2) {
+      // history plays in a second engine, then the crawl offers the seat
+      let waited = 0;
+      while (waited < 60000 && !await page.locator('ul.choices li a', { hasText: 'Take your seat' }).count()) { await page.waitForTimeout(250); waited += 250; }
+      if (waited >= 60000) errors.push('episode ' + ep + ': the history never handed over');
+      const h = await page.evaluate(() => { const Q = dendryUI.dendryEngine.state.qualities; return { scene: dendryUI.dendryEngine.state.sceneId, date: Q.date, episode: Q.episode, tries: Q.history_tries, forced: Q.history_forced }; });
+      console.log('game', g, 'episode', ep, 'history', JSON.stringify(h), 'in', waited, 'ms');
+      if (h.episode !== ep || h.scene !== 'episode_crawl') errors.push('episode ' + ep + ' began at ' + h.scene + ' as episode ' + h.episode);
+      await shot('02_crawl_episode' + ep, true);
+    } else if (g === 0) await shot('02_intro');
     await clickText('Take your seat');
     let steps = 0, shotsTaken = { main: false, session: false, shadow: false, election: false, finale: false };
     let ended = false;
