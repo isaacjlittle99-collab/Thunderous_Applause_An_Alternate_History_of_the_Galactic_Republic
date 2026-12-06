@@ -30,14 +30,17 @@ The motion passes by a wide margin, with thunderous applause. Senators who would
 
 @return
 view-if: emergency_powers > 0
+count-visits-max: 9
 subtitle: The Hawks will call it weakness, but faith in the Republic will rise.
 on-arrival: emergency_powers -= 2; faith += 2; fear += 2; rad_hawk += 4; rc_emergency_taken -= 2; senate_resolve += 0.5
 
-Our Chancellor goes before the Senate and hands back powers the office could have kept. No Chancellor in living memory has done it unasked. The Hawks call it weakness, and the Security Bloc's senators stay seated while the rest of the chamber stands.
+Our Chancellor goes before the Senate and hands back powers the office could have kept. [? if @sa_emergency.return <= 1 : No Chancellor in living memory has given one up unasked, and for a moment the chamber is quiet while the senators work out what they have heard.?][? if @sa_emergency.return > 1 : The Caucus has done this before, and the chamber is readier for it now. The applause comes sooner, and from more of the benches.?]
+
+The Hawks call it weakness in their own meeting that night. [? if parties_has_sec : On the floor, the Security Bloc's senators stay seated while the rest of the chamber stands.?][? if not parties_has_sec : On the floor, the senators who once sat with the Security Bloc stay seated while the rest of the chamber stands.?]
 
 @martial
 view-if: dooku_movement or war
 subtitle: A new emergency power. Secession will slow, and the Rim will resent it.
 on-arrival: emergency_powers += 1; outer_sep -= 5; midrim_sep -= 4; faith -= 3; rim_relation -= 8; rc_emergency_taken += 1
 
-Republic marshals land in a dozen wavering sectors with orders to dissolve any assembly that votes on secession. Most of the assemblies go quietly. On Ord Mantell, Judicial troopers remove a planetary governor from his office, and the holo of it plays across the Rim for a week.
+The order goes out to every sector where an assembly has a vote on secession on its calendar: the vote is suspended, and the assembly with it. Republic marshals carry the order in person. Most assemblies go quietly. Where one does not, Judicial troopers clear the chamber, and the holo of senators being led out of their own parliament plays across the Rim for a week.

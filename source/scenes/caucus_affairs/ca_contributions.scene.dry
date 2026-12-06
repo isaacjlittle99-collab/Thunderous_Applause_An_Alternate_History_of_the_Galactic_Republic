@@ -20,10 +20,11 @@ Senate politics runs on credits as much as on votes. The Caucus pays its staff a
 - @set_aside
 
 @core
+count-visits-max: 9
 subtitle: +2 political capital. The Rimward wing will not like it.
 on-arrival: capital += 2; rad_rimward += 7; rad_pacifist += 2
 
-The money comes from the great houses of Alderaan and the banks of Chandrila, in cheques large enough to pay for a season's work. At the next meeting of the Rimward wing, one senator calls us "the Caucus of the comfortable". By the end of the week the phrase is in the HoloNet's political columns.
+The money comes from the great houses of Alderaan and the banks of Chandrila, in cheques large enough to pay for a season's work. [? if @ca_contributions.core <= 1 : At the next meeting of the Rimward wing, one senator calls us "the Caucus of the comfortable". By the end of the week the phrase is in the HoloNet's political columns.?][? if @ca_contributions.core > 1 : The Rimward wing no longer bothers to object in the meeting. Its senators brief the HoloNet instead, and "the Caucus of the comfortable" is back in the political columns by the end of the week.?]
 
 @grassroots
 subtitle: +1 political capital. Small sums, from every region of the galaxy.
@@ -36,7 +37,7 @@ view-if: difficulty < 1 and not integrity_office
 subtitle: +3 political capital. The guilds will expect favours, and our own wings will object.
 on-arrival: capital += 3; guild_relation += 4; corruption += 1.5; rad_rimward += 12; rad_pacifist += 4; rad_inst += 3; guild_money += 1; guild_hold += 1
 
-The money arrives through three intermediaries and a charitable foundation registered on Muunilinst, which lists the gift as support for "civic education". Our treasurer files the receipt. A month later a Trade Federation lobbyist asks for an hour with our committee staff, and gets it.
+[? if guild_money <= 1 : The money arrives through three intermediaries and a charitable foundation registered on Muunilinst, which lists the gift as support for "civic education". Our treasurer files the receipt.?][? if guild_money > 1 : The foundation on Muunilinst sends the money by the usual route, and lists it, as before, as support for "civic education". Our treasurer no longer needs to ask whom to thank.?] A month later a Trade Federation lobbyist asks for an hour with our committee staff, and gets it.
 
 @break
 view-if: guild_hold > 0
@@ -51,5 +52,5 @@ Q.guild_leak = Math.random() < 0.35 ? 1 : 0;
 if (Q.guild_leak) { Q.faith -= 0.5; Q.scandal_ours_until = Q.date + 12; SW.momentum(Q, -0.8, 'the guilds leaking our donations'); }
 !}
 
-We return every credit the guild foundations ever gave us, with a public letter signed by the Caucus's leaders. [? if guild_leak : The guilds answer within the hour. By evening the HoloNet has the whole record: every donation, every intermediary on Muunilinst, and a note of thanks from one of our own senators. Our opponents read the note aloud in the rotunda the next morning. ?][? if not guild_leak : The guilds say nothing in public. Their lobbyists stop returning our staff's calls, and the Trade Federation's delegation walks out of a committee hearing when our senator rises to speak. ?]
+[? if guild_breaks <= 1 : We return every credit the guild foundations ever gave us, with a public letter signed by the Caucus's leaders.?][? if guild_breaks > 1 : We return the guilds' money again, every credit since the last letter, and the Caucus's leaders sign another. The guilds' lobbyists have kept the first one.?] [? if guild_leak : The guilds answer within the hour. By evening the HoloNet has the whole record: every donation, every intermediary on Muunilinst, and a note of thanks from one of our own senators. Our opponents read the note aloud in the rotunda the next morning. ?][? if not guild_leak : The guilds say nothing in public. Their lobbyists stop returning our staff's calls, and the Trade Federation's delegation walks out of a committee hearing when our senator rises to speak. ?]
 

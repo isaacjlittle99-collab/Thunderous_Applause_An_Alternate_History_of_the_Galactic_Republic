@@ -1,6 +1,6 @@
 # Style guide
 
-Every word the player reads follows this guide: cards, events, choices, subtitles, the Holocron, How to play, the crawl, the news, the endings, panels and labels. Lore comes from `docs/LORE.md`. The checks are in `tools/style_lint.js`, `tools/text_only_check.js` and `tools/text_depth.js`.
+Every word the player reads follows this guide: cards, events, choices, subtitles, the Holocron, How to play, the crawl, the news, the endings, panels and labels. Lore comes from `docs/LORE.md`. The checks are in `tools/style_lint.js`, `tools/text_only_check.js`, `tools/text_clash.js` and `tools/text_depth.js`.
 
 The model is the original *Social Democracy* (in this repository's history at commit `a35a23c`): a plain, explanatory political history, written from inside a party. We match its depth and its rules for what the player is told. We don't copy its clichés.
 
@@ -117,7 +117,7 @@ Each entry opens with one sentence saying what it is.
 
 **The crawl.** Three short paragraphs in the films' manner: the situation, the danger, what our side intends. Present tense.
 
-**Endings and epilogues.** Past tense, as a historian looking back: what became of the Republic, the Senate, the Caucus and the people. Specific, unsentimental, two to four paragraphs.
+**Endings and epilogues.** Present tense, as a narrator at the close: what becomes of the Republic, the Senate, the Caucus and the people. Specific, unsentimental, two to four paragraphs. A line that looks further ahead may use the future ("Schools on a million worlds will teach the charter's preamble").
 
 **Interface labels.** Short and literal: "Save/Load", "Holocron", "Reload". Sentences in bars and dialogs follow the main voice in the second person.
 
@@ -165,7 +165,7 @@ These make text sound generated. `tools/style_lint.js` catches what it can; the 
 
 ## 7. Writing in the scene files
 
-- **Change text only.** Never change a scene id, an option, a condition, an effect, code, or a tag. `tools/text_only_check.js` enforces this.
+- **Change text only.** Never change a scene id, an option, a condition, an effect, code, or a tag. `tools/text_only_check.js` enforces this. The one property that may be added is `count-visits-max` (section 8).
 - **Text that varies:**
   - `[+ quality +]` inserts a value;
   - `[? if condition : text ?]` shows text only in some states;
@@ -173,3 +173,41 @@ These make text sound generated. `tools/style_lint.js` catches what it can; the 
   - keep one paragraph inside each `[? if … ?]`; for two paragraphs, use two blocks with the same condition.
 - **Markup:** `**bold**` and `*italic*` only, plus the existing colour spans.
 - **No quotation from the films or novels** beyond a short line, attributed. Write our own.
+
+## 8. Text that is read more than once
+
+About half the game's text can be read more than once in a game: every card, and every event that can fire again. A player who plays *Emergency Measures* twice reads its outcome twice. Each time it must still be true.
+
+**What can't be said in repeatable text** (`tools/text_clash.js` finds it):
+- one-off claims: "for the first time", "never before", "in living memory", "in a generation", "at last", "unprecedented", "historic";
+- fixed details that read oddly on a second visit: the same named world, the same quotation, the same count ("a dozen sectors"). Choose details that stay true ("every sector where an assembly has a vote on secession on its calendar"), or ones that come from the state.
+
+**Where a repeat should show, the text changes with the state:**
+1. First, use a counter the game already keeps: `guild_money`, `guild_breaks`, `rc_emergency_taken`, `rc_terms`, `elections_held`, `congresses` and the like.
+2. Where there is none, give the passage `count-visits-max: 9` and test its visits with `@scene.passage`. This property only makes Dendry count visits. It changes no rule, and a save from before it reads as a first visit. The count includes the current visit, so the first reading is `@scene.passage <= 1`:
+
+   ```
+   @return
+   view-if: emergency_powers > 0
+   count-visits-max: 9
+
+   Our Chancellor goes before the Senate and hands back powers the office could have kept. [? if @sa_emergency.return <= 1 : No Chancellor in living memory has given one up unasked, ...?][? if @sa_emergency.return > 1 : The Caucus has done this before, and the chamber is readier for it now. ...?]
+   ```
+3. Use visit counts sparingly: for the cards played most often, and the outcomes a player will meet again.
+
+| Before (read twice, says the same) | After |
+|---|---|
+| Our Chancellor goes before the Senate and hands back powers the office could have kept. No Chancellor in living memory has done it unasked. | First time: "No Chancellor in living memory has given one up unasked, and for a moment the chamber is quiet while the senators work out what they have heard." Later: "The Caucus has done this before, and the chamber is readier for it now." |
+| Republic marshals land in a dozen wavering sectors … On Ord Mantell, Judicial troopers remove a planetary governor. | The order goes out to every sector where an assembly has a vote on secession on its calendar … Where one does not, Judicial troopers clear the chamber. |
+
+**Text that refers to other events** depends on their flags. Farr's murder mentions the line to Raxus only `if farr_compromised`.
+
+**People and blocs who may be gone.** Never name someone as present without a condition if they can leave the story:
+- Onaconda Farr (`farr_dead`), Qui-Gon Jinn (`quigon_killed`), Bail Antilles (`antilles_gone`), Mina Bonteri (`bonteri_dead`), Fives (`fives_dead`);
+- Valorum as Chancellor (`valorum_fallen`);
+- the advisors (`adv_*`);
+- a bloc that can fold or defect: the Security Bloc (`parties_has_sec`, `sec_folded`), the Rimward Coalition (`rim_defected`), the Rim Freedom Caucus (`rfc_defected`).
+
+For an office whose holder changes, use the quality: `[+ chancellor +]`, `[+ rc_leader +]`, `[+ <bloc>_leader +]`, `[+ minister_<committee>_name +]`. `tools/text_clash.js --gone` lists the passages that could fire late in the war and still name someone who is gone, to read through.
+
+**No sentence is shared word for word between two scenes**, except fixed interface lines ("Our advisors can act again in …"). Two events that tell the same kind of story (a rally stormed during a campaign, a referendum and an election) each get their own wording.

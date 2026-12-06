@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders every passage of every scene, as the player would read it, in three states of the game, and writes the
+// Renders every passage of every scene, as the player would read it, in four states of the game, and writes the
 // text to one Markdown file per area, to read a rewrite through. Also reports text that renders wrongly.
 //
 // Usage: node tools/render_text.js [repo] [outdir] [--only <scene id prefix>]
@@ -8,8 +8,11 @@
 // choice's passage after its scene's first page, so the scene's own set-up has run:
 //   A. 32 BBY, before the war, the Caucus in opposition to Valorum;
 //   B. 22 BBY, at war, the Caucus holding the Chancellery;
-//   C. 20 BBY, at war, Palpatine as Chancellor, the Sith named and the case against him under way.
-// The text in state A is written out in full; B and C only where they differ from A. Choices are listed with
+//   C. 20 BBY, at war, Palpatine as Chancellor, the Sith named and the case against him under way;
+//   D. 19 BBY, late in the war, after the people who can leave the story have left it: Farr murdered, Qui-Gon
+//      killed, Valorum out of office, Antilles gone, Bonteri and Fives dead, the Security Bloc folded into the
+//      Chommell Circle, and Mon Mothma leading the Caucus in opposition (tools/text_clash.js reads this state).
+// The text in state A is written out in full; B, C and D only where they differ from A. Choices are listed with
 // their subtitles, or their locked reasons. Chance is fixed, so two runs give the same text.
 // Reported (exit status 1): "undefined", "NaN", "null" or "[object Object]" in the text, template code the
 // engine did not read ([+, [?, ?]), a space before punctuation, empty brackets, a doubled word, and passages
@@ -19,6 +22,17 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+
+// state D, shared with text_clash.js
+function STATE_D(SW, Q) {
+  Q.date = 170; Q.bby = 19; Q.elections_held = 3; Q.war = 1; Q.war_begins_seen = 1; Q.dooku_movement = 1; Q.cis_formed = 1;
+  Q.kamino_army = 1; Q.clones = 6; Q.emergency_powers = 5; Q.anakin_found = 1; Q.evidence = 3; Q.capital = 5;
+  Q.farr_dead = 1; Q.farr_murder_seen = 1; Q.adv_farr = 0; Q.quigon_killed = 1; Q.valorum_fallen = 1; Q.antilles_gone = 1;
+  Q.bonteri_dead = 1; Q.fives_dead = 1; Q.fives_seen = 1; Q.rc_leader = 'Mon Mothma';
+  SW.mergeBloc(Q, 'sec', 'pal'); Q.sec_folded = 1;
+  Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; SW.setGovt(Q, ['pal', 'guild', 'mod']);
+}
+if (require.main !== module) { module.exports = {STATE_D: STATE_D}; return; }
 
 const args = process.argv.slice(2);
 const k0 = args.indexOf('--only'); const ONLY = k0 >= 0 ? args.splice(k0, 2)[1] : null;
@@ -49,7 +63,8 @@ const STATES = {
     Q.date = 160; Q.bby = 20; Q.elections_held = 3; Q.war = 1; Q.war_begins_seen = 1; Q.dooku_movement = 1; Q.cis_formed = 1;
     Q.kamino_army = 1; Q.clones = 6; Q.emergency_powers = 5; Q.anakin_found = 1; Q.evidence = 6; Q.capital = 5; Q.sith_named = 1;
     Q.grand_plan = 60; Q.pal_r = 12; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; SW.setGovt(Q, ['pal', 'sec', 'guild']);
-  }
+  },
+  D: (Q) => { STATE_D(SW, Q); }
 };
 
 // a scene id's file, for grouping by area
@@ -119,7 +134,7 @@ E.convertJSONToGame(fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8'), (
     const sc = G.scenes[id];
     let md = '### ' + id + (sc.title ? ': ' + oneLine(sc.title) : '') + '\n\n';
     if (rendered.A !== undefined) md += rendered.A.trim() + '\n\n';
-    for (const sk of ['B', 'C']) if (rendered[sk] !== undefined && rendered[sk] !== rendered.A) md += '*In state ' + sk + ':*\n\n' + rendered[sk].trim() + '\n\n';
+    for (const sk of ['B', 'C', 'D']) if (rendered[sk] !== undefined && rendered[sk] !== rendered.A) md += '*In state ' + sk + ':*\n\n' + rendered[sk].trim() + '\n\n';
     (pages[area] = pages[area] || []).push(md);
   }
   if (outDir) {
@@ -132,6 +147,6 @@ E.convertJSONToGame(fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8'), (
     say('wrote ' + Object.keys(pages).length + ' areas and problems.txt to ' + outDir);
   }
   uniq.forEach((f) => say('  ' + f.slice(0, 260)));
-  say('render: ' + uniq.length + ' problem(s) in ' + ids.length + ' passages, 3 states each');
+  say('render: ' + uniq.length + ' problem(s) in ' + ids.length + ' passages, 4 states each');
   process.exitCode = uniq.length ? 1 : 0;
 });

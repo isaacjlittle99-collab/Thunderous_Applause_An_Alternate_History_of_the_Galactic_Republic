@@ -10,8 +10,11 @@
 //   - the text of each band of a qdisplay.
 // Everything else must be identical: passage ids and their order, every other property (conditions, effects,
 // code, tags, images, go-to), the choices' targets and order, the code ({! ... !}) inside text, and the bands'
-// ranges. Inside text that changed:
-//   - every [+ quality +] and every [? if condition : ... ?] may use only qualities the game already has;
+// ranges. One property may be added: count-visits-max (a positive whole number), which makes Dendry count visits
+// to a passage and changes no rule, so that text can read differently on a second visit. Inside text that changed:
+//   - every [+ quality +] and every [? if condition : ... ?] may use only qualities the game already has, and
+//     visit counts (@scene or @scene.passage) only of passages that count their visits (max-visits or
+//     count-visits-max);
 //   - the brackets must balance, and no line may start with @, # or a new list of choices.
 // It also reports, for each area, how many files differ from the base, so a rewrite done over several sessions
 // can see what is left (--list names the files not yet changed).
@@ -29,9 +32,26 @@ const repo = path.resolve(args[0] || path.join(__dirname, '..'));
 const M = require(path.join(repo, 'out/html/editor/dry_model.js'));
 
 const TEXT_PROPS = {title: 1, subtitle: 1, unavailablesubtitle: 1};
+const ADDABLE = {countvisitsmax: 1};
 const git = (a) => cp.execFileSync('git', a, {cwd: repo, encoding: 'utf8', maxBuffer: 1 << 28});
 function atBase(rel) { try { return git(['show', BASE + ':' + rel]); } catch (e) { return null; } }
 
+// ---------------------------------------------------------------- passages that count their visits, in the files now
+const COUNTED = new Set();
+function noteCounted(rel, text) {
+  const top = path.basename(rel).replace(/\.scene\.dry$/, '');
+  for (const sec of M.parseFile(text).sections) {
+    if (sec.props.some((p) => /^(maxvisits|countvisitsmax)$/.test(M.normName(p.name)))) COUNTED.add(sec.id ? top + '.' + sec.id : top);
+  }
+}
+
+// ---------------------------------------------------------------- template references in a piece of text
+const VISITS = /@([\w-]+(?:\.[\w-]+)*)/g;
+function visitRefs(cond, problems) {
+  let m;
+  while ((m = VISITS.exec(cond))) if (!COUNTED.has(m[1])) problems.push('reads the visits of "' + m[1] + '", which does not count its visits');
+  return cond.replace(VISITS, ' ');
+}
 // ---------------------------------------------------------------- the qualities the game has
 const KNOWN = new Set(['true', 'false', 'and', 'or', 'not', 'if']);
 function noteQualities(text) {
@@ -55,7 +75,6 @@ for (const f of baseFiles) {
 // a quality set in a scene file (on-arrival: x = 1), and qdisplay names
 for (const f of baseFiles) if (/qdisplays\/(\w+)\.qdisplay\.dry$/.test(f)) KNOWN.add(RegExp.$1);
 
-// ---------------------------------------------------------------- template references in a piece of text
 function refs(text) {
   const names = [], problems = [];
   const s = String(text);
@@ -72,7 +91,7 @@ function refs(text) {
     } else if (two === '[?') {
       const m = /^\[\?\s*if\s+([^:]*):/.exec(s.slice(k));
       if (!m) { problems.push('a [? without "if condition :"'); continue; }
-      M.qualitiesIn(m[1]).forEach((q) => names.push(q));
+      M.qualitiesIn(visitRefs(m[1], problems)).forEach((q) => names.push(q));
       open++; k += m[0].length - 1;
     } else if (two === '?]') {
       open--; if (open < 0) { problems.push('a ?] with no [? if'); open = 0; }
@@ -99,10 +118,14 @@ function compareScene(rel, base, now, out) {
   let changed = false;
   a.sections.forEach((sa, k) => {
     const sb = b.sections[k], where = rel + ' @' + (sa.id || '(top)');
-    const pn = (s) => s.props.map((p) => M.normName(p.name)).join(',');
-    if (pn(sa) !== pn(sb)) out.push(where + ': properties differ: ' + pn(sa) + ' -> ' + pn(sb));
+    const had = new Set(sa.props.map((p) => M.normName(p.name)));
+    const added = sb.props.filter((p) => ADDABLE[M.normName(p.name)] && !had.has(M.normName(p.name)));
+    added.forEach((p) => { if (!/^[1-9]\d*$/.test(norm(p.value))) out.push(where + ': ' + p.name + ' must be a positive whole number'); });
+    const bProps = sb.props.filter((p) => added.indexOf(p) < 0);
+    const pn = (props) => props.map((p) => M.normName(p.name)).join(',');
+    if (pn(sa.props) !== pn(bProps)) out.push(where + ': properties differ: ' + pn(sa.props) + ' -> ' + pn(bProps));
     else sa.props.forEach((pa, j) => {
-      const pb = sb.props[j], n = M.normName(pa.name);
+      const pb = bProps[j], n = M.normName(pa.name);
       if (TEXT_PROPS[n]) {
         if (norm(pa.value) !== norm(pb.value)) { changed = true; checkText(where + ' ' + pa.name, pb.value, out); }
         if (codeIn(pa.value) !== codeIn(pb.value)) out.push(where + ' ' + pa.name + ': code inside the text changed');
@@ -141,6 +164,7 @@ const nowFiles = [];
     if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.dry')) nowFiles.push(path.relative(repo, p));
   }
 }(path.join(repo, 'source')));
+nowFiles.forEach((rel) => { if (/\.scene\.dry$/.test(rel)) noteCounted(rel, fs.readFileSync(path.join(repo, rel), 'utf8')); });
 const problems = [], areas = {}, untouched = [];
 const baseDry = new Set(baseFiles.filter((f) => /^source\/.*\.dry$/.test(f)));
 for (const rel of nowFiles) {
