@@ -1,5 +1,5 @@
 title: The Blockade of Naboo
-subtitle: The Trade Federation has surrounded a peaceful world with battleships.
+subtitle: Battleships surround a peaceful world.
 tags: event
 view-if: date >= 15
 max-visits: 1
@@ -10,29 +10,33 @@ on-arrival: crisis_months = 5; naboo_jedi = 1; naboo_crisis = 1
 
 = The Blockade of Naboo
 
-[? if tax_passed : In protest at the new taxes, ?][? if not tax_passed : Citing an obscure dispute over plasma tariffs, ?] the Trade Federation has blockaded the small Mid Rim world of **Naboo** with an armada of battleships. Naboo's young Queen, Amidala, has appealed to the Senate. The Senate has referred the matter to a committee.
+[? if tax_passed : In protest at the new tax on the free-trade zones, ?][? if not tax_passed : Citing an obscure dispute over plasma tariffs, ?] the Trade Federation has surrounded the small Mid Rim world of **Naboo** with its battleships. Nothing lands and nothing leaves. Naboo's young Queen, **Amidala**, has appealed to the Senate, and the Senate has referred her appeal to the Commerce Committee.
 
-Chancellor Valorum has secretly sent two Jedi to negotiate a settlement. Naboo's senator, **Palpatine**, says he is "deeply worried" for his people.
+Chancellor Valorum has quietly sent two Jedi to Naboo as his envoys, to settle the dispute before it reaches the floor. Naboo's senator, **Palpatine**, tells anyone who asks that he is deeply worried for his people. He asks the Chancellery very few questions himself.
 
-*Events will now move month by month.*
+*From now on, events move month by month.*
 
 - @jedi: Urge the Jedi Council to send a larger mission.
 - @session: Call for an emergency session of the Senate.
-- @talks: Open back-channel talks with the Trade Federation.
+- @talks: Open a back channel to the Trade Federation.
 
 @jedi
 subtitle: [? if jedi_relation >= 45 : The Council may listen to us. ?][? if jedi_relation < 45 : The Council does not owe us favours. ?]
 choose-if: jedi_relation >= 45
-unavailable-subtitle: Our relations with the Jedi are too weak.
+unavailable-subtitle: Our relations with the Jedi are not good enough.
 on-arrival: naboo_jedi = 2; jedi_relation += 2
 
-After a long audience with Master Windu, the Council agrees to place more Jedi on standby. "Two should be enough," Windu says. "But we will be ready if they are not."
+Master **Mace Windu** hears us out in a long audience at the Temple. The Council will not send more Jedi into a negotiation the Chancellor asked for, but it agrees to keep a second team ready to leave.
+
+"Two should be enough," Windu says. "If they are not, we will know quickly."
 
 @session
-subtitle: Shows the Caucus cares; changes little.
+subtitle: Shows that the Caucus cares, and changes little.
 on-arrival: faith -= 1; rc_momentum += 1; midrim_rc += 1
 
-The emergency session is swallowed by points of order. Even so, the Caucus is seen to have tried.
+The emergency session opens at dawn and is lost by noon to points of order from the Trade Federation's pod. No motion reaches a vote.
+
+The HoloNet reports that the Ruusan Caucus tried. In the Mid Rim, where Naboo has many friends, that is remembered.
 
 @talks
 subtitle: −1 political capital. Someone may let something slip.
@@ -40,4 +44,6 @@ choose-if: capital >= 1
 unavailable-subtitle: Not enough political capital.
 on-arrival: capital -= 1; guild_relation += 4; evidence += 0.5; tf_talks = 1
 
-The Federation's envoys are nervous to the point of panic. One, after too much Corellian brandy, mutters that "it is not our decision" and that "he would not allow it". He refuses to say who "he" is.
+Two of the Federation's envoys meet our people in a private dining room above the Galactic Market. They are nervous, and they drink too much Corellian brandy.
+
+Near midnight, one of them says that the blockade "is not our decision". A little later he adds, "He would not allow us to lift it." Asked who "he" is, the envoy leaves the table without paying.

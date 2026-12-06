@@ -8,26 +8,32 @@ face-image: img/ev_holonet.svg
 
 = The Valorum Shipping Affair
 
-A HoloNet exposé alleges that Valorum Shipping, the Chancellor's family firm, has profited from Senate transport contracts. There is no evidence that Valorum himself knew. Nobody in the Senate cares about that distinction. The leak came from a Finance Committee office, and the guilds are delighted.
+The HoloNet has a story. **Valorum Shipping**, the Chancellor's family firm, has carried Senate freight for eleven years under contracts that were never put out to tender. The figures are real. There is no evidence that the Chancellor knew of the contracts, which were signed by a cousin, and no one in the Senate is interested in the distinction.
+
+The documents came from an office of the Finance Committee. The guilds, who have spent a season fighting Valorum's tax, are delighted, and their senators are already demanding hearings.
 
 - @defend: Defend the Chancellor's integrity.
 - @inquiry: Demand an independent inquiry.
-- @silent: Say nothing and let the storm pass.
+- @silent: Say nothing, and let the storm pass.
 
 @defend
-subtitle: The Core Moderates will be grateful; some will call us hypocrites.
+subtitle: The Core Moderates will be grateful, and some will call us hypocrites.
 on-arrival: mod_relation += 8; faith -= 1; corruption += 1; rc_momentum -= 0.5; valorum_scandal = 0
 
-The Caucus stands by Valorum. The scandal fades, but the press calls the Caucus "the Chancellor's lapdogs" for a while.
+We stand by Valorum, in the rotunda and on the HoloNet. The scandal fades within a month, and the Core Moderates do not forget who stood with them.
+
+The commentators do not forget either. For a season they call the Caucus "the Chancellor's lapdogs", and our Rimward senators complain that the name has stuck.
 
 @inquiry
-subtitle: Good for the Senate's integrity, bad for the Chancellor.
+subtitle: Good for the Senate's integrity, and bad for the Chancellor.
 on-arrival: {! Q.mod_relation -= 10; Q.corruption -= 2; Q.faith += 1; Q.rc_momentum += 1; Q.valorum_scandal = 1; SW.wingShift(Q, 'ruusan', -6); !}
 
-The inquiry clears Valorum personally but finds a web of kickbacks involving three Core Moderate senators. The Chancellor is wounded, and the Caucus is suddenly seen as the only bloc with clean hands.
+The inquiry clears Valorum himself. It also finds a web of kickbacks around the contracts, with three Core Moderate senators at its centre.
+
+The Chancellor is wounded, and his bloc calls us traitors in private. In public, the Caucus is the only bloc in the Senate with clean hands, and the polls say so.
 
 @silent
 subtitle: The scandal will run its course without us.
 on-arrival: {! Q.mod_relation -= 2; Q.valorum_scandal = 1; SW.wingShift(Q, 'ruusan', -2); !}
 
-The Caucus keeps its head down. The scandal does not.
+We keep our heads down. The scandal does not pass. It runs for six weeks, through two hearings and a resignation in the Chancellor's office, and the Core Moderates notice who stayed silent.

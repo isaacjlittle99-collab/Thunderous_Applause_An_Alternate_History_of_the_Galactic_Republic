@@ -8,7 +8,11 @@ face-image: img/ev_trade.svg
 
 = Defence Droids for the Trade Federation
 
-The Trade Federation has asked the Commerce Committee for permission to expand its "defensive" droid forces, citing the plague of piracy on the Rim. The committee, chaired by a guild ally, seems certain to agree. Several Caucus senators point out that a private army big enough to fight pirates is big enough to fight planets.
+The Trade Federation has asked the Commerce Committee for leave to enlarge its "defensive" droid forces. Piracy on the Rim's trade lanes cost its members more than a billion credits last year, the petition says, and the Judicial Forces are too few to stop it. The committee's chair is a friend of the guilds, and the request is expected to pass.
+
+Several of our senators have read the petition's annex. The droids it lists are not patrol craft. They are infantry, by the hundred thousand, with the landing ships to carry them.
+
+A private army big enough to fight pirates, Senator **Garm Bel Iblis** of Corellia tells the Caucus, is big enough to fight a planet.
 
 - @fight: Fight it in committee.
 - @inspect: Allow it, but demand Judicial inspections of the droid foundries.
@@ -20,16 +24,22 @@ choose-if: capital >= 1
 unavailable-subtitle: Not enough political capital.
 on-arrival: capital -= 1; guild_relation -= 8; tf_droids_limited = 1; rad_hawk -= 3; rc_momentum += 0.5
 
-The Caucus forces the request into a long, embarrassing public hearing. The final authorisation is a fraction of what the Federation wanted. Someone at the Federation's headquarters on Neimoidia is said to have broken a desk.
+We force the request into a public hearing that runs for three weeks. Federation officers are asked, on the record, why an anti-piracy force needs siege artillery, and no two of them give the same answer.
+
+The final authorisation is a fraction of what the Federation asked for. At its headquarters on Neimoidia, someone is said to have broken a desk.
 
 @inspect
 subtitle: The droids will be built, but we will know where.
 on-arrival: guild_relation -= 3; tf_inspections = 1; judicial_forces += 0.2
 
-The Federation agrees to inspections through gritted teeth. The Judicial Department's first report runs to nine hundred pages. Somewhere on page six hundred is a supplier on Geonosis.
+The Federation accepts the inspections with poor grace. The Judicial Department's first report runs to nine hundred pages of foundry addresses, production quotas and shipping manifests, and most of it is dull.
+
+On page six hundred and twelve, a contract for droid control systems goes to a foundry on Geonosis.
 
 @accept
-subtitle: The guilds will be grateful; the Rim may be safer.
+subtitle: The guilds will be grateful, and the Rim may be safer.
 on-arrival: guild_relation += 6; rim_hardship -= 1; tf_droids = 1; rad_rimward += 3; rad_hawk += 4
 
-The authorisation passes without debate. Federation battleships soon patrol the Rim's trade lanes, and the pirates retreat. The Hawks mutter that the Caucus has just paid for someone else's army.
+The authorisation passes without debate. Within months, Federation battleships patrol the Rim's busiest lanes, and the pirates move elsewhere.
+
+Our Hawks are not pleased. The Republic, they say, has just paid for somebody else's army, and the Caucus voted for it.

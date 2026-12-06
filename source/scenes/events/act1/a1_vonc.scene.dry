@@ -24,6 +24,10 @@ if (Q.vonc_passed) {
 
 [+ vote_html +]
 
-[? if vonc_passed : Valorum's government falls. The former Chancellor sits motionless in his pod as the chamber erupts. The Senate will choose a new Supreme Chancellor at once, and the leading candidates are already being named. Senator Palpatine of Naboo, the senator of the invaded world, is spoken of as the obvious choice. ?]
+[? if vonc_passed : Valorum's government falls. The Chancellor sits still in his pod while the chamber shouts around him, then steers it back to its dock without a word. ?]
 
-[? if not vonc_passed : The motion fails. Valorum survives, chastened. Seizing the moment, he orders the Judicial Forces to escort a relief mission to Naboo[? if relief_fleet : , exactly as the Caucus proposed?]. Senator Palpatine congratulates the Chancellor warmly on surviving. Those standing closest to him say his smile did not reach his eyes. ?]
+[? if vonc_passed : The Senate will elect a new Supreme Chancellor at once, and the names are already passing along the corridors. The first of them is Senator **Palpatine** of Naboo, the senator of the occupied world, whose Queen moved the vote. The Core Moderates leave the chamber together and take no questions. Their congress will choose a new leader before the election. ?]
+
+[? if not vonc_passed : The motion fails. Valorum survives it, chastened, and moves at once. Before the session ends he orders the Judicial Forces to escort a relief convoy to Naboo[? if relief_fleet : , as the Caucus proposed?]. ?]
+
+[? if not vonc_passed : Senator Palpatine congratulates the Chancellor in the aisle, for the cameras. Then he goes back to the Naboo pod, where his Queen sits without speaking, and spends the rest of the session writing. ?]

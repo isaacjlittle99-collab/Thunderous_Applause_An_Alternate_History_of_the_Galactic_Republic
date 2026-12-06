@@ -1,5 +1,5 @@
 title: The Eriadu Trade Summit
-subtitle: An attempt on the Chancellor's life.
+subtitle: Someone has shot at the Chancellor.
 tags: event
 view-if: date >= 12
 max-visits: 1
@@ -8,26 +8,36 @@ face-image: img/ev_shadow.svg
 
 = The Eriadu Trade Summit
 
-At the trade summit on Eriadu, a terrorist cell calling itself the **Nebula Front** tries to assassinate Chancellor Valorum. Only the quick work of two Jedi saves him. The Front claims to fight the Trade Federation's grip on the Rim, yet somehow it knew the Chancellor's every movement, and its weapons were bought with Federation credits.
+The trade summit on **Eriadu** was meant to settle Chancellor Valorum's plan to tax the free-trade zones. On its second day, gunmen of the **Nebula Front**, Rim radicals sworn against the great conglomerates, open fire on the conference hall from a tower across the square. Two Jedi put themselves between the Chancellor and the shots, and Valorum walks out unhurt. The Trade Federation's directorate, seated across the hall, does not: most of its members are dead by evening.
 
-- @piracy: Use the moment to push anti-piracy cooperation in the Rim.
-- @funding: Ask who funded the Nebula Front.
+Eriadu's security service recovers the Front's weapons the next morning. They were bought with Federation credits.
+
+The gunmen also knew the Chancellor's route through the city to the minute. Only the Chancellery and the summit's host, Lieutenant Governor **Wilhuff Tarkin**, had that schedule.
+
+- @piracy: Use the moment to push joint patrols against piracy on the Rim.
+- @funding: Ask who paid for the Nebula Front.
 - @rally: Rally the Senate behind the Chancellor.
 
 @piracy
-subtitle: Helps the Rim; the Security Bloc approves.
+subtitle: The Rim gains, and the Security Bloc approves.
 on-arrival: rim_hardship -= 2; sec_relation += 4; rim_relation += 3
 
-The summit's one success is a pact on joint patrols, and the Caucus makes sure it covers the worst pirate lanes.
+The summit's one agreement is a pact on joint patrols between the Judicial Forces and the sector fleets. Our negotiators make sure it covers the worst pirate lanes on the Rimma and the Hydian Way.
+
+Tarkin signs for Eriadu and calls the Caucus "unusually practical". The Security Bloc's senators repeat the phrase in the rotunda, and the Rim's shipping guilds send their thanks.
 
 @funding
 subtitle: [? if tf_probe : Our earlier inquiries may pay off. ?][? if not tf_probe : A thread worth pulling. ?]
 on-arrival: evidence += 0.5; evidence += 0.7 if tf_probe; jedi_suspicion += 0.4; guild_relation -= 4
 
-The money trail runs through four shell companies and a bank on Muunilinst, then disappears. [? if tf_probe : It is the same trail we followed during the taxation fight. Someone is playing both sides: funding the guilds' opposition and the terrorists who attack them. ?][? if not tf_probe : Whoever arranged it was careful. Too careful for a band of Rim radicals. ?]
+Our investigators follow the Front's money from an arms dealer on Eriadu, through four shell companies on the Hydian Way, to an account at a bank on Muunilinst. There it stops. The bank will confirm that the account existed, and nothing else.
+
+[? if tf_probe : Two of the shell companies are familiar. They paid for the guilds' lobbying against the trade tax. The same hand funded the guilds' campaign and the people who shot at them. ?][? if not tf_probe : Rim radicals do not usually bank on Muunilinst. They do not usually close their accounts the day after an attack, either. ?]
 
 @rally
 subtitle: Valorum will be grateful.
 on-arrival: mod_relation += 5; faith += 1
 
-The Caucus leads a motion of solidarity with the Chancellor. It passes unanimously, and means very little.
+We move a motion of solidarity with the Chancellor, and it passes without a vote against. Valorum thanks the Caucus from the podium, and the Core Moderates' senators shake our hands on the way out.
+
+The motion changes nothing about the summit, the tax or the Front. By the next session, the Senate is quarrelling over the tax again.

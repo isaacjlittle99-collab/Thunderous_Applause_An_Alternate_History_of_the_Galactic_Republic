@@ -8,30 +8,36 @@ face-image: img/ev_chancellery.svg
 
 = Enter the Bureaucrats
 
-After a long session, Senator Palpatine of Naboo stops by the Caucus's offices. He is sympathetic about the Chancellor's troubles, as he is about everyone's.
+Late in the evening, after a session that ran four hours over, Senator **Palpatine** of Naboo looks in at the Caucus's offices on his way home. He has a kind word for everyone's troubles, the Chancellor's included.
 
-"Valorum is a good man, but he is not the one who governs," he says, lowering his voice. "*Enter the bureaucrats: the true rulers of the Republic. And on the payroll of the Trade Federation, I might add.* Whoever governs must make peace with them, or be undone by them."
+"Valorum is a good man," he says, "but it is not Valorum who governs. Enter the bureaucrats." He lowers his voice. Half the committee secretaries in this building, he tells us, dine at the Trade Federation's expense. A Chancellor must make peace with them or be undone by them.
 
-He is not wrong. The Senate's permanent staff of clerks, committee secretaries and procedural officers decide which bills reach the floor and which vanish in committee. They are comfortable with governments of the establishment: the Core Moderates, the Commerce Guilds, the Security Bloc. They distrust reformers like us and the Rim's champions, and they turn on anyone who succeeds too well or squeezes the guilds who pay them.
+About the bureaucrats, at least, he is right. The Senate's permanent staff of clerks and committee secretaries decide which bills reach the floor and which die in committee. They are at ease with governments of the establishment: the Core Moderates, the Commerce Guilds and the Security Bloc. They distrust reformers like us and the Rim's champions, and they turn on anyone who succeeds too well or squeezes the guilds who keep them comfortable.
 
 - @thank: Thank him for the advice.
-- @defend: Defend the civil service in public.
-- @ask: Ask him who exactly is paying them.
+- @defend: Defend the Senate's civil service in public.
+- @ask: Ask him who, exactly, is paying them.
 
 @thank
-subtitle: Palpatine's bloc warms to us.
+subtitle: Palpatine's friends will think better of us.
 on-arrival: pal_relation += 4
 
-"Any time," says Palpatine. "We must all look out for one another."
+"Any time," says Palpatine. "We must all look out for one another in this building."
+
+He leaves for his apartments at 500 Republica. Over the following weeks, the senators of the Chommell Circle are noticeably warmer towards our bills, and one of them asks to co-sponsor a motion of ours on Rim relief.
 
 @defend
-subtitle: The bureaucracy warms to us; the Rimward wing is unimpressed.
+subtitle: The bureaucracy will remember it, and so will the Rimward wing.
 on-arrival: bureau_relation += 8; rad_rimward += 2
 
-The Caucus praises the Senate's "dedicated public servants". The committee secretaries notice. So do the Rimward senators, who have waited years for those servants to process a single Rim petition.
+At the next press briefing, our spokesman praises the Senate's "dedicated public servants". The committee secretaries notice, and two of our bills move up the calendar within the month.
+
+The senators of our Rimward wing notice too. Some of them have waited years for the same servants to process a single petition from the Rim.
 
 @ask
 subtitle: A first thread to pull.
 on-arrival: evidence += 0.3; pal_relation -= 2
 
-Palpatine smiles, says something about the Trade Federation's lobbyists, and changes the subject. Someone in the Caucus makes a note to find out who signs the bureaucracy's pay vouchers.
+Palpatine smiles, says something vague about the Trade Federation's lobbyists, asks after a mutual friend's health, and leaves.
+
+One of our aides writes down what he said, and what he avoided saying. The next morning she asks the Senate's Finance Office for the pay records of the committee staff. The clerk tells her to come back in a week.
