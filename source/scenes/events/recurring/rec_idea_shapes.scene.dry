@@ -1,0 +1,26 @@
+title: An Idea Takes Shape
+subtitle: One of the Caucus's wings has a plan of its own.
+tags: event
+view-if: idea_news_ok = 1 and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.ideaHeard(Q); !}
+
+= An Idea Takes Shape: [+ idea_news_name +]
+
+[+ idea_news_html +]
+
+- @champion: Champion it in the Caucus.
+- @let_grow: Let it find its own friends.
+
+@champion
+subtitle: −1 political capital. It will be ready sooner, and the [+ idea_news_wing +] will remember who backed them.
+choose-if: capital >= 1
+on-arrival: {! SW.ideaChampion(Q); !}
+
+The [+ idea_news_wing +] take the floor of the Caucus room with our blessing, and the idea starts to gather sponsors.
+
+@let_grow
+
+The idea will have to win its own friends. Ideas that answer a real need usually do.

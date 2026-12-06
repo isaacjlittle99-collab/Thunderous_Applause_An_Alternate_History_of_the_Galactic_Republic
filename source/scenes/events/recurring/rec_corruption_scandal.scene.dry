@@ -6,6 +6,7 @@ new-page: true
 face-image: img/ev_holonet.svg
 on-arrival: {!
 Q.corruption_scandal_timer = 5 + Math.floor(Math.random() * 4);
+Q.scandals_n = (Q.scandals_n || 0) + 1;
 var pool = ['mod', 'guild', 'ind', 'sec'];
 if (Q.guild_money >= 2) pool.push('rc');
 Q.scandal_bloc = pool[Math.floor(Math.random() * pool.length)];

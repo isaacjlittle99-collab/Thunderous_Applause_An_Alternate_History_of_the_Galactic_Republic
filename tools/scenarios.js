@@ -1,0 +1,371 @@
+// Scenario checks: crafted states and short real playthroughs that check the rules do what the
+// How to play and the Holocron say they do. Covers the wings' ideas, the three episodes (with the
+// history that plays before the later two), the epilogues and old saves, with a short regression set
+// for the politics between blocs, Coruscant's government and Palpatine's circle.
+// Usage: node tools/scenarios.js [repo]   (build first: npm run build). Exits 1 if any check fails.
+const fs = require('fs');
+const path = require('path');
+const repo = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+globalThis.window = undefined;
+const SW = require(path.join(repo, 'out/html/sw.js')); globalThis.SW = SW;
+require(path.join(repo, 'out/html/sw_ui.js'));
+require(path.join(repo, 'out/html/history.js'));
+const E = require(path.join(repo, 'node_modules/dendrynexus/lib/engine.js'));
+const json = fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8');
+
+const engineErrors = [];
+console.log = function () { const s = Array.from(arguments).map(String).join(' '); if (/^Error|TypeError|ReferenceError/.test(s)) engineErrors.push(s.slice(0, 200)); };
+let fails = 0, n = 0;
+const out = (...a) => process.stdout.write(a.join(' ') + '\n');
+const expect = (label, got, want) => {
+  n++; const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fails++;
+  out((ok ? 'PASS ' : 'FAIL ') + label + ' -> ' + JSON.stringify(got) + (ok ? '' : ' (wanted ' + JSON.stringify(want) + ')'));
+};
+const section = t => out('\n# ' + t);
+function UI() {} E.UserInterface.makeParentOf(UI);
+const flatEl = el => Array.isArray(el) ? el.map(flatEl).join('') : (typeof el === 'string' ? el : (el && el.content !== undefined ? flatEl(el.content) : ''));
+const text = eng => (eng.state.currentContent || []).map(p => flatEl(p).replace(/<[^>]+>/g, '').trim()).join(' ').replace(/\s+/g, ' ');
+const bad = t => /undefined|NaN|\[object|\[\+|\+\]/.test(t);
+const r1 = x => Math.round(10 * x) / 10;
+const nanIn = Q => Object.keys(Q).filter(k => typeof Q[k] === 'number' && !isFinite(Q[k]));
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const seeded = s => { Math.random = mulberry(s); SW.rnd = () => Math.random(); };
+const fixed = () => { SW.rnd = () => 0.1; Math.random = () => 0.5; };
+let GAME;
+
+// a game already under way in 24 BBY, for checks on crafted states
+function fresh(setup) {
+  const eng = new E.DendryEngine(new UI(), GAME); eng.beginGame([5]);
+  const Q = eng.state.qualities; SW.newGame(Q, 0); Q.started = 1; Q.time = 20; Q.months_per_turn = 3; Q.elections_held = 1;
+  Q.bby = 24; Q.month = 1; SW.updateDate(Q); Q.capital = 5; Q.next_election_date = Q.date + 30;
+  for (const x of SW.CONGRESS_BLOCS) Q[x + '_congress_due'] = Q.date + 100;
+  Q.rc_congress_elections = Q.elections_held;
+  if (setup) setup(Q);
+  SW.everyVisit(Q);
+  return {eng, Q};
+}
+const viewable = (eng, id) => { const sc = GAME.scenes[id]; return sc.viewIf ? !!sc.viewIf.call(eng, eng.state, eng.state.qualities) : true; };
+const chooseable = (eng, id) => { const sc = GAME.scenes[id]; return sc.chooseIf ? !!sc.chooseIf.call(eng, eng.state, eng.state.qualities) : true; };
+const choiceIds = eng => (eng.getCurrentChoices() || []).map(c => c.id);
+function chooseId(eng, re) {
+  const cs = eng.getCurrentChoices() || [];
+  for (let i = 0; i < cs.length; i++) if (re.test(cs[i].id) && cs[i].canChoose !== false) { eng.choose(i); return true; }
+  return false;
+}
+// a new game from the title menu, as a player would start it
+function fromMenu(epId, seed) {
+  const eng = new E.DendryEngine(new UI(), GAME); eng.achieve = () => {}; eng._loadAchievements = () => {};
+  eng.beginGame([seed || 11]);
+  chooseId(eng, /(^|\.)new_game$/);
+  const menu = choiceIds(eng);
+  chooseId(eng, new RegExp('(^|\\.)' + epId + '$'));
+  return {eng, menu};
+}
+// plays on passively for a number of steps (the history's own way through the choices)
+function playOn(eng, steps, rnd) {
+  let Q = eng.state.qualities;
+  for (let s = 0; s < steps && !eng.isGameOver(); s++) {
+    const sc = eng.getCurrentScene();
+    if (sc.isHand) {
+      const hand = eng.state.currentHands[eng.state.sceneId] || [];
+      const decks = (eng.getCurrentChoices() || []).filter(c => GAME.scenes[c.id].isDeck && c.canChoose);
+      if (hand.length < sc.maxCards && decks.length) { const r = eng.drawCard(decks[0].id); if (r && r.id) continue; }
+      if (hand.length) { eng.playCard(hand[0].id); continue; }
+      return 'empty hand at ' + eng.state.sceneId;
+    }
+    const cs = (eng.getCurrentChoices() || []).map((c, i) => ({c, i})).filter(x => x.c.canChoose && x.c.id !== 'easy_discard' && x.c.id !== 'go_back');
+    if (!cs.length) return 'no choices at ' + eng.state.sceneId;
+    eng.choose(SW.historyPick(cs, rnd).i);
+    Q = eng.state.qualities;
+  }
+  return '';
+}
+
+E.convertJSONToGame(json, (err, G) => {
+  if (err) { out('could not load the game: ' + err); process.exit(1); }
+  GAME = G;
+  fixed();
+
+  // ------------------------------------------------------------------ ideas
+  section('Ideas: pools and feeds');
+  {
+    const {Q} = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; });
+    for (const id of SW.IDEA_IDS) expect('a new game starts ' + id + ' unheard, its pool empty', [SW.ideaStage(Q, id), Q['idea_' + id + '_pool']], [0, 0]);
+    Q.pacifist_strength = 25; Q.faith = 60;   // after setup, which renormalises the wings
+    SW.ideasTick(Q, 1);
+    expect('the Recovery Plan grows by weariness/4 + (debt-8)/2.5 at a quarter wing', r1(Q.idea_recovery_pool), 18.9);
+    Q.bacta_crises = (Q.bacta_crises || 0) + 1; SW.ideasTick(Q, 1);
+    expect('a new crisis adds 25 more', r1(Q.idea_recovery_pool), r1(18.9 * 2 + 25));
+    Q.faith = 40; const before = Q.idea_recovery_pool; SW.ideasTick(Q, 1);
+    expect('and lost faith (60-faith)/4 more', r1(Q.idea_recovery_pool - before), r1(18.9 + 5));
+    const g = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; }).Q;
+    g.pacifist_strength = 60; g.faith = 60; SW.ideasTick(g, 1);
+    expect('a big wing pushes its idea harder (weight capped at 1.6)', r1(g.idea_recovery_pool), r1(18.9 * 1.6));
+    const h = fresh(Q => { Q.war_weariness = 50; Q.debt = 24; Q.adv_organa = 0; }).Q;
+    h.pacifist_strength = 1; h.faith = 60; SW.ideasTick(h, 1);
+    expect('a small wing still carries it (weight floored at 0.4)', r1(h.idea_recovery_pool), r1(18.9 * 0.4));
+    const s = fresh(Q => { Q.hawks_split = 1; Q.fear = 80; Q.war = 1; }).Q;
+    SW.ideasTick(s, 1);
+    expect('an idea does not grow while its wing is out of the Caucus', s.idea_warboard_pool, 0);
+  }
+
+  section('Ideas: heard at 100, ripe at 200, and the event');
+  {
+    const zero = Q => { Q.war_weariness = 0; Q.debt = 0; Q.faith = 70; Q.adv_organa = 0; for (const id of SW.IDEA_IDS) Q['idea_' + id + '_pool'] = 0; Q.rim_hardship = 0; Q.fear = 0; Q.corruption = 0; Q.evidence_public = 0; Q.mil_invest = 0; Q.war_balance = 0; };
+    const {eng, Q} = fresh(Q => { zero(Q); Q.idea_recovery_pool = 99.9; });
+    SW.ideasTick(Q, 1); SW.everyVisit(Q);
+    expect('below 100 nobody has heard of it', [Q.idea_news_ready, Q.idea_news_ok, viewable(eng, 'rec_idea_shapes')], [0, 0, false]);
+    Q.idea_recovery_pool = 100; SW.ideasTick(Q, 1); SW.everyVisit(Q);
+    expect('at 100 the news is ready and the event can fire', [Q.idea_news_ready, Q.idea_news, Q.idea_news_ok, viewable(eng, 'rec_idea_shapes')], [1, 'recovery', 1, true]);
+    Q.capital = 3; Q.rad_pacifist = 20;
+    eng.goToScene('rec_idea_shapes');
+    const t = text(eng);
+    expect('the event names the idea and its committee', [/Recovery Plan/.test(t), /Finance/.test(t), bad(t)], [true, true, false]);
+    expect('hearing it makes it stage 1 and clears the news', [SW.ideaStage(Q, 'recovery'), Q.idea_news_ready], [1, 0]);
+    expect('the event offers champion and let it grow', choiceIds(eng).filter(x => /champion|let_grow/.test(x)).length, 2);
+    chooseId(eng, /\.champion$/);
+    expect('championing costs 1 capital, adds 40 and calms its wing by 4', [Q.capital, r1(Q.idea_recovery_pool), Q.rad_pacifist], [2, 140, 16]);
+    Q.capital = 0; eng.goToScene('rec_idea_shapes.champion');
+    expect('championing needs capital', chooseable(eng, 'rec_idea_shapes.champion'), false);
+    Q.idea_recovery_pool = 199.9; SW.ideasTick(Q, 1);
+    expect('below 200 it is still taking shape', SW.ideaStage(Q, 'recovery'), 1);
+    Q.idea_recovery_pool = 200; SW.ideasTick(Q, 1);
+    expect('at 200 it is ripe', SW.ideaStage(Q, 'recovery'), 2);
+    const r = fresh(Q => { zero(Q); Q.idea_devbank_pool = 230; Q.idea_news_ready = 1; Q.idea_news = 'devbank'; });
+    SW.ideaHeard(r.Q);
+    expect('an idea heard late, already past 200, is ripe at once', SW.ideaStage(r.Q, 'devbank'), 2);
+  }
+
+  section('Ideas: the news waits for a wing that is gone');
+  {
+    const {eng, Q} = fresh(Q => { Q.idea_news_ready = 1; Q.idea_news = 'warboard'; Q.idea_warboard_pool = 120; Q.hawks_split = 1; });
+    expect('no event for a wing that has split away', [Q.idea_news_ok, viewable(eng, 'rec_idea_shapes')], [0, false]);
+    SW.ideasTick(Q, 1);
+    expect('the tick clears its news', Q.idea_news_ready, 0);
+  }
+
+  section('Ideas: the committee cards and the floor');
+  {
+    const {eng, Q} = fresh(Q => { Q.idea_opensenate_stage = 2; Q.idea_opensenate_pool = 210; Q.chair_judiciary = 'rc'; Q.capital = 3; });
+    expect('a ripe idea is offered on its card while we hold the chair', [Q.idea_opensenate_ok, Q.idea_opensenate_floor, viewable(eng, 'sa_judiciary.idea_opensenate')], [1, 0, true]);
+    Q.capital = 0;
+    expect('the card vote needs capital', chooseable(eng, 'sa_judiciary.idea_opensenate'), false);
+    Q.idea_opensenate_stage = 1; SW.everyVisit(Q);
+    expect('an idea still taking shape is not offered', [Q.idea_opensenate_ok, viewable(eng, 'sa_judiciary.idea_opensenate')], [0, false]);
+    Q.idea_opensenate_stage = 2; Q.chair_judiciary = 'mod'; Q.idea_timer = 0; Q.capital = 3; SW.everyVisit(Q);
+    const caId = 'ca_idea';
+    expect('without the chair it goes to the floor card', [Q.idea_opensenate_floor, Q.ideas_floor, viewable(eng, caId)], [1, 1, true]);
+    expect('the floor card offers only the ready idea', [viewable(eng, caId + '.floor_opensenate'), viewable(eng, caId + '.floor_recovery')], [true, false]);
+    expect('and names it', Q.ideas_floor_html, 'the Open Senate Act');
+    Q.capital = 1;
+    expect('a floor bill needs 2 capital', chooseable(eng, caId + '.floor_opensenate'), false);
+    Q.idea_timer = 2; SW.everyVisit(Q);
+    expect('the floor card rests after use', viewable(eng, caId), false);
+    const w = fresh(Q => { Q.idea_warboard_stage = 2; Q.idea_warboard_pool = 210; Q.war = 0; Q.chair_security = 'rc'; });
+    expect('the War Production Board waits for a war', [w.Q.idea_warboard_ok, /ready, in wartime/.test(w.Q.ideas_html)], [0, true]);
+    w.Q.war = 1; SW.everyVisit(w.Q);
+    expect('in wartime it is offered', [w.Q.idea_warboard_ok, viewable(w.eng, 'sa_security.idea_warboard')], [1, true]);
+  }
+
+  section('Ideas: the vote');
+  {
+    const vote = SW.vote;
+    SW.vote = function () { return 60; };
+    const a = fresh(Q => { Q.idea_opensenate_stage = 2; Q.capital = 5; Q.corruption = 50; Q.faith = 50; Q.rad_inst = 20; Q.ideas_enacted = 0; }).Q;
+    SW.ideaVote(a, 'opensenate');
+    expect('a card vote costs 1 capital', a.capital, 4);
+    expect('passing makes it law, with its effects and a calmer wing', [SW.ideaStage(a, 'opensenate'), a.ideas_enacted, a.open_senate, r1(a.corruption), r1(a.faith), a.rad_inst], [3, 1, 1, 42, 54, 15]);
+    expect('a law grows no more', [SW.ideaLive(a, 'opensenate'), SW.ideaReady(a, 'opensenate')], [false, false]);
+    const b = fresh(Q => { Q.idea_recovery_stage = 2; Q.capital = 5; }).Q;
+    SW.ideaVote(b, 'recovery', 1);
+    expect('a floor bill costs 2 capital and is counted', [b.capital, b.idea_floor_bills], [3, 1]);
+    SW.vote = function () { return 40; };
+    const c = fresh(Q => { Q.idea_devbank_stage = 2; Q.idea_devbank_pool = 260; Q.capital = 5; Q.rad_rimward = 20; }).Q;
+    SW.ideaVote(c, 'devbank');
+    expect('failing sends it back to stage 1 at 140, and its wing grows restless', [SW.ideaStage(c, 'devbank'), c.idea_devbank_pool, c.rad_rimward, c.idea_devbank_votes], [1, 140, 23, 1]);
+    SW.vote = vote;
+    // the stance the vote is cast with: a following of +0.07 off the floor, +0.03 on it, never for the Chancellor's bloc or the Separatists
+    const d = fresh().Q; let seen = null;
+    SW.vote = function (Q, st) { seen = st; return 60; };
+    SW.ideaVote(d, 'warboard');
+    const base = SW.stance(d, SW.IDEAS.warboard.stance, SW.IDEAS.warboard.reform);
+    expect('the idea carries a following, but not the Chancellor\'s bloc', [r1(100 * (seen.mod - base.mod)) / 100, seen.pal === base.pal], [0.07, true]);
+    SW.vote = vote;
+  }
+
+  section('Ideas: the Open Senate Act and the Development Bank');
+  {
+    const q = fresh(Q => { Q.corruption = 90; Q.grand_plan = 60; Q.integrity_office = 0; Q.hunt_frozen = 0; Q.open_senate = 0; }).Q;
+    SW.vote(q, {pal: 1}, 0, ['powers']);
+    expect('a corrupt Senate sells votes on the Chancellor\'s powers', SW._notes.indexOf('bought votes') >= 0, true);
+    q.open_senate = 1; SW.vote(q, {pal: 1}, 0, ['powers']);
+    expect('after the Open Senate Act it cannot', SW._notes.indexOf('bought votes') >= 0, false);
+    const b = fresh(Q => { Q.rim_hardship = 50; Q.outer_sep = 40; Q.midrim_sep = 30; }).Q;
+    SW.IDEAS.devbank.apply(b);
+    expect('the Bank lends for twelve quarters', [b.devbank, b.devbank_left], [1, 12]);
+    const h0 = b.rim_hardship, o0 = b.outer_sep, m0 = b.midrim_sep;
+    SW.ideasTick(b, 1);
+    expect('each quarter: hardship -1, Outer Rim separatism -0.6, Mid Rim -0.3', [b.devbank_left, r1(h0 - b.rim_hardship), r1(o0 - b.outer_sep), r1(m0 - b.midrim_sep)], [11, 1, 0.6, 0.3]);
+    b.devbank_left = 0; const h1 = b.rim_hardship; SW.ideasTick(b, 1);
+    expect('and then stops', r1(h1 - b.rim_hardship), 0);
+  }
+
+  // ------------------------------------------------------------------ episodes
+  section('Episodes: the menu and The Phantom Menace');
+  {
+    expect('the episodes start in 33, 24 and 20 BBY', [1, 2, 3].map(e => [SW.EPISODES[e].date, SW.EPISODES[e].bby]), [[0, 33], [108, 24], [156, 20]]);
+    const {eng, menu} = fromMenu('ep_tpm');
+    expect('the new-game menu offers the three episodes', menu.filter(x => /ep_(tpm|aotc|rots)$/.test(x)).length, 3);
+    expect('no difficulties are left on the menu', menu.filter(x => /diff_/.test(x)).length, 0);
+    const Q = eng.state.qualities;
+    expect('The Phantom Menace begins in 33 BBY as episode 1', [Q.episode, Q.date, Q.history_pending], [1, 0, 0]);
+    expect('undo is allowed', viewable(eng, 'easy_discard'), true);
+  }
+
+  const later = {};
+  for (const [ep, id] of [[2, 'ep_aotc'], [3, 'ep_rots']]) {
+    section('Episodes: ' + SW.EPISODES[ep].name);
+    seeded(100 + ep);
+    const {eng} = fromMenu(id, 40 + ep);
+    let Q = eng.state.qualities;
+    expect('choosing it waits for history', [eng.state.sceneId, Q.history_pending, Q.episode], ['root.history_wait', ep, ep]);
+    const t0 = Date.now();
+    const res = SW.historyHandoff(eng, {seeds: [70 + ep]});
+    Q = eng.state.qualities;
+    out('  (history: ' + res.tries + ' tries, ' + (Date.now() - t0) + ' ms' + (res.forced.length ? ', forced ' + res.forced.join(', ') : '') + ')');
+    expect('the game continues at the crawl', eng.state.sceneId, 'episode_crawl');
+    expect('as episode ' + ep + ', from ' + SW.EPISODES[ep].bby + ' BBY', [Q.episode, Q.date >= SW.EPISODES[ep].date && Q.date < SW.EPISODES[ep].date + 12, Q.history_pending], [ep, true, 0]);
+    expect('the galaxy is as the films have it', SW.historyMissing(Q, ep, false), []);
+    expect('capital is capped at ' + (ep === 2 ? 4 : 3), Q.capital <= (ep === 2 ? 4 : 3), true);
+    expect('the run is on the record', [Q.history_tries === res.tries, typeof Q.history_forced], [true, 'string']);
+    const t = text(eng);
+    expect('the crawl names the episode and reads cleanly', [t.indexOf(SW.EPISODES[ep].name.toUpperCase()) >= 0, /Your Caucus holds \d+%/.test(t), bad(t)], [true, true, false]);
+    expect(ep === 3 ? 'no undo in Revenge of the Sith' : 'undo is allowed', viewable(eng, 'easy_discard'), ep !== 3);
+    chooseId(eng, /take_seat$/);
+    const d0 = Q.date, why = playOn(eng, 250, mulberry(ep));
+    Q = eng.state.qualities;
+    expect('play goes on from there without trouble', [why, Q.date > d0, nanIn(Q)], ['', true, []]);
+    later[ep] = Q;
+    fixed();
+  }
+
+  section('Episodes: reruns, forcing and the fallback');
+  {
+    seeded(7);
+    const {eng} = fromMenu('ep_aotc', 9);
+    const miss = SW.historyMissing;
+    // every history misses a fact that can be forced: all tries are used, and the closest run is kept
+    SW.historyMissing = (Q, ep, over) => miss(Q, ep, over).concat(['a test fact']);
+    const res = SW.playHistory(eng.constructor, eng.game, 2, {tries: 2, seeds: [3]});
+    SW.historyMissing = miss;
+    expect('a history that misses is played again, up to the limit', [res.tries, res.log.filter(l => /a test fact/.test(l)).length, !!res.state], [2, 2, true]);
+    const f = fresh(Q => { Q.chancellor_bloc = 'mod'; Q.chancellor = 'Valorum'; Q.dooku_movement = 0; Q.war = 0; Q.geonosis_seen = 0; }).Q;
+    const forced2 = SW.historyForce(f, 2);
+    expect('forcing Attack of the Clones installs Palpatine and Dooku\'s movement', [forced2, SW.historyMissing(f, 2, false), f.parties.indexOf('cis') >= 0], [['Palpatine in office', "Dooku's movement"], [], true]);
+    const g = fresh(Q => { Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.war = 1; Q.geonosis_seen = 1; Q.kamino_army = 0; Q.clones = 0; Q.emergency_powers = 1; }).Q;
+    const forced3 = SW.historyForce(g, 3);
+    expect('forcing Revenge of the Sith adds the clone army and his powers', [forced3, SW.historyMissing(g, 3, false), g.clones > 0], [['the clone army', 'four emergency powers'], [], true]);
+    const run = SW.historyRun;
+    SW.historyRun = () => ({ok: false, missing: ['the story ended'], Q: {started: 1}, reason: 'the story ended'});
+    const fb = fromMenu('ep_rots', 13);
+    const r = SW.historyHandoff(fb.eng, {tries: 2});
+    SW.historyRun = run;
+    const Q = fb.eng.state.qualities;
+    expect('if no history reaches the episode, the game begins at the beginning', [r.state, fb.eng.state.sceneId, Q.episode, Q.history_failed, Q.history_pending, Q.date], [null, 'root.setup', 1, 3, 0, 0]);
+    fixed();
+  }
+
+  section('Episodes: the crawl\'s words');
+  {
+    const a = fresh(Q => { Q.episode = 2; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.chancellor_since = Q.date - 36; Q.kamino_known = 1; Q.seceded_total = 12; }).Q;
+    const h = SW.crawlHtml(a).replace(/<[^>]+>/g, ' ');
+    expect('Attack of the Clones: his years in office, the walkouts, and what we know of Kamino', [/for three years/.test(h), /12% of the Senate/.test(h), /Your Caucus knows/.test(h), bad(h)], [true, true, true, false]);
+    a.kamino_known = 0;
+    expect('without the Caucus\'s own finding, only rumours', /Rumours say/.test(SW.crawlHtml(a)), true);
+    const b = fresh(Q => { Q.episode = 3; Q.war = 1; Q.war_began = Q.date - 24; Q.war_balance = -5; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.emergency_powers = 5; }).Q;
+    const k = SW.crawlHtml(b).replace(/<[^>]+>/g, ' ');
+    expect('Revenge of the Sith: the war\'s years, how it goes, his powers', [/raged for two years/.test(k), /losing ground/.test(k), /five emergency powers/.test(k), bad(k)], [true, true, true, false]);
+  }
+
+  // ------------------------------------------------------------------ epilogues and achievements
+  section('Epilogues');
+  {
+    const shape = setup => SW.epilogueShape(fresh(Q => { Q.ending = 'endures'; Q.govt_fell_now = 0; Q.coalition_dissent = 0; setup(Q); }).Q);
+    expect('a Caucus majority', shape(Q => { Q.rc_r = 55; }), 'dominant');
+    expect('a small Caucus, little faith, strong edges', shape(Q => { Q.rc_r = 15; Q.faith = 30; if (Q.parties.indexOf('rfc') < 0) Q.parties.push('rfc'); Q.rfc_r = 35; }), 'unstable');
+    expect('a working coalition, faith, and his bloc a rump', shape(Q => { Q.rc_r = 30; Q.faith = 60; Q.govt_blocs = ['rc', 'mod']; if (Q.parties.indexOf('pal') < 0) Q.parties.push('pal'); Q.pal_r = 10; }), 'blocs');
+    expect('or his bloc large but in opposition', shape(Q => { Q.rc_r = 30; Q.faith = 60; Q.govt_blocs = ['rc', 'mod']; if (Q.parties.indexOf('pal') < 0) Q.parties.push('pal'); Q.pal_r = 25; }), 'blocs');
+    expect('a government of one is not a Senate of blocs', shape(Q => { Q.rc_r = 30; Q.faith = 60; Q.govt_blocs = ['rc']; }), 'weak');
+    expect('a coalition in turmoil is weak', shape(Q => { Q.rc_r = 30; Q.faith = 60; Q.govt_blocs = ['rc', 'mod']; Q.coalition_dissent = 6; }), 'weak');
+    expect('no epilogue for an ending where the Republic falls', SW.epilogueShape(fresh(Q => { Q.ending = 'empire'; Q.rc_r = 55; }).Q), '');
+  }
+
+  section('The ending slides: epilogues and the episode achievements');
+  {
+    const end = (ep, ending, setup) => {
+      const {eng, Q} = fresh(Q => { Q.episode = ep; Q.ending = ending; Q.ending_title = SW.ENDING_TITLES[ending]; Q.game_ending = 1; if (setup) setup(Q); });
+      const got = []; eng.achieve = a => got.push(a);
+      eng.goToScene('ending_slides');
+      return {got, t: text(eng), Q};
+    };
+    const a = end(2, 'endures', Q => { Q.rc_r = 55; });
+    expect('a good ending in Attack of the Clones earns its achievement', [a.got.indexOf('episode_aotc') >= 0, a.got.indexOf('episode_rots') >= 0], [true, false]);
+    expect('and its slide carries the epilogue', [a.Q.epilogue_shape, a.t.indexOf(SW.EPILOGUE_TITLES.dominant) >= 0, bad(a.t)], ['dominant', true, false]);
+    const b = end(3, 'reborn');
+    expect('a good ending in Revenge of the Sith earns its own', b.got.indexOf('episode_rots') >= 0, true);
+    const c = end(3, 'empire');
+    expect('a bad ending earns neither, and has no epilogue', [c.got.filter(x => /^episode_/.test(x)), c.Q.epilogue_shape, Object.values(SW.EPILOGUE_TITLES).some(x => c.t.indexOf(x) >= 0)], [[], '', false]);
+    const d = end(1, 'reborn');
+    expect('The Phantom Menace has no episode achievement', d.got.filter(x => /^episode_/.test(x)), []);
+    expect('the achievements are listed', ['episode_aotc', 'episode_rots'].map(x => SW.ACHIEVEMENTS.some(y => y[0] === x)), [true, true]);
+  }
+
+  // ------------------------------------------------------------------ old saves
+  section('Old saves');
+  for (const diff of [-1, 1]) {
+    seeded(30 + diff);
+    const {eng} = fromMenu('ep_tpm', 21);
+    chooseId(eng, /take_your_seat|take_seat|begin$/);
+    playOn(eng, 40, mulberry(5));
+    const st = JSON.parse(JSON.stringify(eng.getExportableState()));
+    const Q0 = st.qualities;
+    for (const k of Object.keys(Q0)) if (/^idea|^ideas_|^devbank|^epilogue_|^crawl_html$|^history_|^episode$|^war_began$|^chancellor_since$|^open_senate$|^scandals_n$/.test(k)) delete Q0[k];
+    Q0.difficulty = diff;
+    const e2 = new E.DendryEngine(new UI(), GAME); e2.achieve = () => {}; e2._loadAchievements = () => {};
+    e2.beginGame([1]); e2.setState(st); e2.goToScene('post_event');
+    const Q = e2.state.qualities;
+    expect('a save from before the episodes (difficulty ' + diff + ') becomes The Phantom Menace', [Q.episode, Q.idea_recovery_pool >= 0, Q.idea_recovery_stage, Q.war_began], [1, true, 0, -1]);
+    expect('its undo follows its old difficulty', viewable(e2, 'easy_discard'), diff <= 0);
+    const why = playOn(e2, 120, mulberry(6));
+    expect('and plays on', [why, nanIn(e2.state.qualities)], ['', []]);
+    fixed();
+  }
+
+  // ------------------------------------------------------------------ regressions: the earlier PRs
+  section('Regressions: politics between blocs, Coruscant, his circle');
+  {
+    expect('24 ripples between wings', Object.keys(SW.RIPPLES).length, 24);
+    const Q = fresh().Q;
+    expect('no coalition terms and no union at the start', [SW.termsOpen(Q), SW.unionPossible(Q)], [[], false]);
+    const c = fresh(Q => { Q.bby = 33; Q.month = 1; SW.updateDate(Q); Q.csc_next = 18; Q.csc_election_ready = 0; }).Q;
+    expect('the Core Moderates govern Coruscant at the start, its Force mostly loyal', [c.csc_govt, SW.csfWord(0.55)], [['mod'], 'mostly loyal']);
+    SW.cscTick(c, 1);
+    expect('Coruscant does not vote before 32 BBY', c.csc_election_ready, 0);
+    c.date = 18; SW.cscTick(c, 1);
+    expect('and votes from then', c.csc_election_ready, 1);
+    const p = fresh(Q => { if (Q.parties.indexOf('pal') < 0) Q.parties.push('pal'); Q.csc_govt = ['pal']; Q.csf_loyalty = 0.55; Q.csc_federal_until = -99; }).Q;
+    SW.cscTick(p, 1);
+    const r = fresh(Q => { Q.csc_govt = ['rc']; Q.csf_loyalty = 0.55; Q.csc_federal_until = -99; }).Q;
+    SW.cscTick(r, 1);
+    expect('the Force drifts down under his bloc and up under ours', [p.csf_loyalty < 0.55, r.csf_loyalty > 0.55], [true, true]);
+    const k = fresh(Q => { Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.emergency_powers = 3; Q.circle_formed = 0; }).Q;
+    SW.circleTick(k, 1);
+    expect('his circle forms at three powers, each figure steady', [k.circle_formed, SW.CIRCLE_IDS.map(x => k['cir_' + x])], [1, [3.5, 3.5, 3.5, 3.5]]);
+    k.cir_tarkin = 4.5; k.cir_hill = 0.5;
+    expect('an unwavering ally counts for him, a lost one for us', SW.circleForces(k), {his: 0.5, ours: 0.5});
+  }
+
+  out('\n' + (n - fails) + '/' + n + ' checks pass' + (engineErrors.length ? '; engine errors: ' + engineErrors.length : ''));
+  [...new Set(engineErrors)].slice(0, 10).forEach(e => out('  ' + e));
+  process.exit(fails || engineErrors.length ? 1 : 0);
+});

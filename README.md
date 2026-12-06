@@ -87,6 +87,14 @@ artwork, music or footage is included; all images are original abstract art.*
   Coruscant Security Force, whose loyalty counts when the Republic's fate is decided.
 - **His circle.** Once Palpatine holds real power, Amedda, Tarkin, San Hill and the Admiralty compete for his trust; we can
   play them against him, and those he has lost will not stand with him at the end.
+- **Ideas to imagine.** Each of our wings carries an idea of its own (the Pacifists' Recovery Plan, the Rimward wing's
+  Outer Rim Development Bank, the Hawks' War Production Board, the Institutionalists' Open Senate Act). Each grows
+  quietly with what it answers to, is announced when it takes shape, and can then be put to the Senate.
+- **Three episodes.** Begin in *The Phantom Menace* (33 BBY), *Attack of the Clones* (24 BBY, hard) or *Revenge of the
+  Sith* (20 BBY, very hard, no undo). The later episodes start with history already played: the years before them play
+  themselves out much as in the films, and you take over the Senate they leave.
+- **Epilogues.** When the Republic survives, its ending says what kind of Senate it is left with: a Caucus majority,
+  a Senate of blocs, a fragile Republic or the most unstable Republic of all.
 - **The Chancellery** is an office of its own, with its own screen. It gathers twelve named powers over the game, from
   the gavel and the Senate Guard to emergency decrees, the Bureau of Intelligence and the HoloNet; reforms check them
   for good. Our own Chancellor can rule by decree, at a price: the precedent wears away faith, serves the next
@@ -230,7 +238,9 @@ Cards display at 4:5 (for example 240×300), event pictures at 5:6 (300×360), a
 
 | Path | What it is |
 |---|---|
-| `source/scenes/root.scene.dry` | Start menu, difficulty, intro |
+| `source/scenes/root.scene.dry` | Start menu, episodes, intro |
+| `source/scenes/episode_crawl.scene.dry` | The opening crawl of a later episode |
+| `out/html/history.js` | Plays history to a later episode's start (`SW.playHistory`) |
 | `source/scenes/post_event.scene.dry` | Turn processor: advances time, then routes to events or the hand |
 | `source/scenes/main.scene.dry` | The hand, decks and pinned advisor cards |
 | `source/scenes/caucus_affairs/`, `senate_affairs/`, `last_days/`, `advisors/` | Cards |
@@ -261,15 +271,17 @@ Build first, then run the tools from the repository root.
 
 2. Headless simulation: 200 seeded games with the `random` policy (`passive` and `reform` also exist).
    It reports the ending distribution, soft-locks, `NaN` qualities and swallowed script errors.
+   Set `EPISODE=2` or `EPISODE=3` to start every game in a later episode.
 
    ```bash
    node tools/sim.js "$PWD" 200 random 1
    ```
 
-3. Browser smoke test with Playwright: plays 2 full games through the real UI and saves screenshots.
+3. Browser smoke test with Playwright: plays 3 full games through the real UI, one in each episode, and saves
+   screenshots.
 
    ```bash
-   node tools/smoke.js "$PWD" /tmp/shots 2
+   node tools/smoke.js "$PWD" /tmp/shots 3
    ```
 
 4. Editor checks: every scene file reads and writes back exactly, edits compile to the same game, and a mod spliced
@@ -297,6 +309,14 @@ Build first, then run the tools from the repository root.
 
    ```bash
    node tools/state_sweep.js "$PWD"
+   ```
+
+7. Scenario checks: crafted states and short playthroughs for the ideas, the episodes and the history before them,
+   the epilogues and old saves, with regression checks for the politics between blocs, Coruscant and his circle.
+   It exits with status 1 if any check fails.
+
+   ```bash
+   node tools/scenarios.js "$PWD"
    ```
 
 ## Adding music

@@ -14,9 +14,12 @@ Q.seeds = (Q.delegation_formed || Q.petition >= 1 || Q.pact_formed) ? 1 : 0;
 Q.blood_liberty = (Q.faith >= 50 && Q.emergency_powers <= 4) ? 1 : 0;
 this.achieve('ending_' + Q.ending);
 if (Q.anakin_found && !Q.anakin_fallen && Q.anakin_fall < 8) this.achieve('anakin_saved');
+if (Q.episode >= 2 && SW.goodEnding(Q)) this.achieve(Q.episode === 2 ? 'episode_aotc' : 'episode_rots');
 Q.legacy_html = ((typeof SW.legacyHTML === 'function') ? SW.legacyHTML(Q) : '') || ' ';
 Q.summary_html = ((typeof SW.summaryHTML === 'function') ? SW.summaryHTML(Q) : '') || ' ';
 Q.game_ach_html = ((typeof SW.achievementsHTML === 'function') ? SW.achievementsHTML(Q, true) : '') || ' ';
+Q.epilogue_shape = SW.epilogueShape(Q);
+Q.epilogue_html = SW.epilogueHtml(Q);
 Q.game_over_reached = 1;
 !}
 go-to: ep_reborn if ending = "reborn"; ep_endures if ending = "endures"; ep_second_reformation if ending = "second_reformation"; ep_republic_whole if ending = "republic_whole"; ep_long_peace if ending = "long_peace"; ep_senate_sword if ending = "senate_sword"; ep_blood if ending = "blood"; ep_divided if ending = "divided"; ep_protectorate if ending = "protectorate"; ep_admirals if ending = "admirals"; ep_hollow if ending = "hollow_crown"; ep_confederacy if ending = "confederacy"; ep_sith_confederacy if ending = "sith_confederacy"; ep_republic_falls if ending = "republic_falls"; ep_dissolved if ending = "dissolved"; ep_endless if ending = "endless_war"; ep_empire if ending = "empire"
@@ -32,6 +35,8 @@ The trial of Darth Sidious lasts a year. The galaxy watches every day of it. Whe
 
 It is not a perfect Republic. It is still slow, quarrelsome and sometimes corrupt. But it is free, and it knows now how close it came to losing that.
 
+[+ epilogue_html +]
+
 @ep_endures
 go-to: legacy
 
@@ -40,6 +45,8 @@ go-to: legacy
 [? if shadow_remains : Chancellor Palpatine leaves office at the end of his term, his powers stripped and his name tarnished by everything the Caucus put on the record. He is never charged. He retires to Naboo, and the Jedi never learn what he was. Somewhere, a shadow remains, and it is patient. ?][? if not shadow_remains : The Sith Lord is gone, but much of what he built remains. ?] [? if emergency_powers >= 3 : The Chancellery keeps many of the powers he took, though it uses them more gently now. ?][? if corruption >= 60 : The Senate is as corrupt as ever, and the guilds as greedy. ?][? if faith < 50 : Faith in the Republic is shaken, perhaps for good. ?]
 
 Still, the Republic endures. Its Senate still meets. Its senators still argue. And somewhere in the Caucus offices on Coruscant, a new generation of reformers is already planning the next fight, knowing now how close the last one came.
+
+[+ epilogue_html +]
 
 @ep_blood
 go-to: legacy
@@ -142,6 +149,8 @@ Darth Sidious fell against a Republic that had already taken his tools away. The
 
 The Institutionalists' Convention did not catch the Sith Lord. It made him unnecessary to catch. The Chancellery that remains is small, slow and accountable, and the next ambitious Chancellor will find nothing in it worth seizing.
 
+[+ epilogue_html +]
+
 @ep_republic_whole
 go-to: legacy
 
@@ -150,6 +159,8 @@ go-to: legacy
 The Sith Lord fell in a Republic that had brought its lost worlds home. The Rim Charter wrote the Rim's rights into the Republic's law, and one by one the worlds that had followed Dooku came back[? if rim_home_peace : , and the war Dooku promised never came?][? if not rim_home_peace : , bringing their harbours and their fleets home with them?].
 
 The Rimward wing never trusted the Core to save the Republic. They saved it by making it worth belonging to. The Senate that meets now has more Rim senators than ever, and Coruscant has had to learn to listen.
+
+[+ epilogue_html +]
 
 @ep_long_peace
 go-to: legacy
@@ -160,6 +171,8 @@ The Sith Lord fell in a Republic that had sent its armies home. The Disarmament 
 
 The Pacifists are mocked in the Senate's bars for having trusted the Confederacy. They answer that they trusted no one: they simply took the weapons away. The galaxy is quieter than it has been in a generation, and the Republic's next crisis will have to be settled by argument.
 
+[+ epilogue_html +]
+
 @ep_senate_sword
 go-to: legacy
 
@@ -168,6 +181,8 @@ go-to: legacy
 The Sith Lord fell to the Senate's own forces, sworn to the Senate and sent by its senators. [? if sidious_method = "trial" : His trial is the longest in the Republic's history, and the evidence is overwhelming. ?][? if sidious_method = "held" : He was held for months before a case could be brought, and the Senate's critics have not let it forget that it arrested a Chancellor without one. ?]
 
 The Republic endures, and it has learned that it can defend itself. It has also learned that it has an army that will obey the Senate against a Chancellor. The Hawks say that is the point. Some of their colleagues lie awake wondering who will command that army next.
+
+[+ epilogue_html +]
 
 @ep_empire
 go-to: legacy

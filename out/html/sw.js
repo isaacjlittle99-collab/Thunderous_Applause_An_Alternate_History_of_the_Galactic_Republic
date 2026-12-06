@@ -114,7 +114,7 @@
   // Every card / event timer named here is decremented by one each turn.
   SW.TIMERS = [
     'advisor_action', 'shuffle', 'contributions', 'campaign', 'media', 'relations', 'platform',
-    'enemy', 'confront', 'pact', 'investigate', 'hunt', 'jedi', 'rim_outreach', 'peace', 'disunity', 'wroad', 'circle',
+    'enemy', 'confront', 'pact', 'investigate', 'hunt', 'jedi', 'rim_outreach', 'peace', 'disunity', 'wroad', 'circle', 'idea',
     'civil', 'routine', 'leader_moment', 'bacta_crisis', 'tibanna_crisis', 'spice_crisis', 'banking_clan', 'debt_crisis', 'core_revolt', 'credits',
     'finance', 'judiciary', 'security', 'rimaffairs', 'constitution', 'jedi_affairs', 'diplomacy', 'clone_oversight',
     'coalition', 'shuffle_committees', 'emergency_measures',
@@ -382,6 +382,15 @@
     D.circle_timer = 0; D.circle_live = 0; D.circle_leak_ok = 0; D.circle_court_ok = 0; D.circle_court_name = ' '; D.circle_leak_name = ' '; D.circle_fall_text = ' ';
     for (var cid in SW.CIRCLE) { D['cir_' + cid] = 0; D['cir_lost_' + cid] = 0; D['cir_out_' + cid] = 0; D['cir_courted_' + cid] = 0; }
     D.reunion_parent = 'rim'; D.reunion_parent_name = 'Rimward Coalition'; D.reunion_wing_name = ' ';
+    // ideas to imagine
+    D.idea_news_ready = 0; D.idea_news = ''; D.idea_news_html = ' '; D.idea_news_name = ' '; D.idea_news_wing = ' '; D.idea_news_card = ' '; D.idea_result = ' '; D.idea_vote_name = ' '; D.idea_passed = 0;
+    D.ideas_enacted = 0; D.devbank = 0; D.devbank_left = 0; D.open_senate = 0; D.scandals_n = 0; D.ideas_html = ' ';
+    for (var idk in SW.IDEAS) { D['idea_' + idk + '_pool'] = 0; D['idea_' + idk + '_stage'] = 0; D['idea_' + idk + '_ok'] = 0; D['idea_' + idk + '_votes'] = 0; D['idea_' + idk + '_floor'] = 0; }
+    D.ideas_floor = 0; D.ideas_floor_html = ' '; D.idea_floor_bills = 0; D.idea_timer = 0;
+    D.idea_news_ok = 0;
+    // episodes
+    D.episode = 1; D.history_pending = 0; D.crawl_html = ' '; D.war_began = -1; D.chancellor_since = -12;
+    D.epilogue_shape = ''; D.epilogue_html = ' ';
     D.union_ready = 0; D.union_done = 0; D.union_passed = 0; D.reunion_ready = 0; D.reunion_done = 0; D.reunion_to = ''; D.mergers = 0;
     D.card_stuck = 0; D.cards_set_aside = 0;
     D.pal_standin_title = 'Vice Chair <b>Mas Amedda</b>'; D.pal_cand_title = 'Senator Palpatine';
@@ -4581,6 +4590,7 @@
     var prev = Q.chancellor;
     Q.chancellor = SW.candidateName(Q, bloc);
     Q.chancellor_bloc = bloc;
+    if (Q.chancellor !== prev) Q.chancellor_since = Q.date;
     Q.next_election_date = Q.date + 48;
     Q.election_due = 0;
     Q.govt_fell_now = 0;
@@ -5383,7 +5393,7 @@
     }
     // delegations on the Chancellery's payroll follow its line on powers and oversight
     var bought = 0;
-    if (!SW.off('bought') && live && !Q.integrity_office && !Q.hunt_frozen && topics.some(function (t) { return /powers|oversight/.test(t); })) {
+    if (!SW.off('bought') && live && !Q.integrity_office && !Q.open_senate && !Q.hunt_frozen && topics.some(function (t) { return /powers|oversight/.test(t); })) {
       bought = SW.clamp((Q.corruption - 60) / 150 + Q.grand_plan / 600, 0, 0.2);
       if (bought >= 0.08) SW._notes.push('bought votes');
     }
@@ -6848,16 +6858,25 @@
     c.judiciary = (Q.bureau_relation < 70 && Q.bureau_reform_timer <= 0) || Q.corruption > 20 || !Q.anti_corruption || Q.intel_runs < 3 || (Q.gunray_stage >= 1 && Q.gunray_stage <= 4 && !Q.gunray_convicted) ||
       (Q.evidence >= 7 && !Q.warrant) || (Q.bureau_reviewed && !Q.bureau_reformed) || (Q.bureau_reformed && !Q.amedda_arrested && !Q.sidious_defeated) ||
       (Q.anti_corruption && !Q.integrity_office) || !Q.hhc_investigated || (Q.pirates_crushed && !Q.syndicates_broken && !Q.hutt_deal) ||
-      (Q.integrity_office && !Q.senators_expelled) || ((Q.intel_runs || 0) >= 1 && !Q.intel_oversight) || (Q.intel_oversight && !Q.compor) || pork;
+      (Q.integrity_office && !Q.senators_expelled) || ((Q.intel_runs || 0) >= 1 && !Q.intel_oversight) || (Q.intel_oversight && !Q.compor) || pork || SW.ideaReady(Q, 'opensenate');
     c.security = Q.judicial_forces < 8 || (!Q.army_oversight && (Q.clones > 0 || Q.kamino_known)) || !Q.senate_guard_reformed ||
       (Q.clones > 0 && Q.navy_loyalty < 90) || Q.security_audits < 3 || (Q.army_oversight && !Q.senate_command) ||
-      (!Q.pirates_crushed && !Q.hutt_deal) || !Q.officer_corps || (Q.senate_guard_reformed && !Q.judicial_charter) || pork || Q.judicial_forces >= 1;
+      (!Q.pirates_crushed && !Q.hutt_deal) || !Q.officer_corps || (Q.senate_guard_reformed && !Q.judicial_charter) || pork || Q.judicial_forces >= 1 || SW.ideaReady(Q, 'warboard');
     c.rimaffairs = Q.rim_hardship > 15 || !Q.slavery_report || (Q.slavery_report && !Q.slavery_abolished) || !Q.rim_enfranchised || !Q.rim_relief_act ||
-      (Q.rim_enfranchised && !Q.rim_assembly) || (Q.slavery_abolished && !Q.slavery_enforced) || !Q.sentience_rights || pork;
+      (Q.rim_enfranchised && !Q.rim_assembly) || (Q.slavery_abolished && !Q.slavery_enforced) || !Q.sentience_rights || pork || SW.ideaReady(Q, 'devbank');
     c.constitution = !Q.emergency_sunset || !Q.term_limits_protected || !Q.constructive_vonc || !Q.rim_enfranchised ||
       (Q.emergency_sunset && !Q.powers_review) || (Q.constructive_vonc && !Q.independent_speaker);
     c.clones = !Q.chips_found || (Q.chips_found && !Q.chips_removed) || (Q.clones > 0 && !Q.clone_citizenship) || Q.clones > 6;
     for (var k in c) Q['cardok_' + k] = c[k] ? 1 : 0;
+    for (var ii = 0; ii < SW.IDEA_IDS.length; ii++) Q['idea_' + SW.IDEA_IDS[ii] + '_ok'] = SW.ideaReady(Q, SW.IDEA_IDS[ii]) ? 1 : 0;
+    // the news of an idea waits while its wing is out of the Caucus
+    Q.idea_news_ok = (Q.idea_news_ready && SW.IDEAS[Q.idea_news] && SW.ideaLive(Q, Q.idea_news)) ? 1 : 0;
+    // a ready idea whose committee we do not chair can still be brought to the floor
+    Q.ideas_floor = 0;
+    var floorNames = [];
+    for (var fi = 0; fi < SW.IDEA_IDS.length; fi++) { var fid = SW.IDEA_IDS[fi]; Q['idea_' + fid + '_floor'] = (SW.ideaReady(Q, fid) && Q['chair_' + SW.IDEAS[fid].card] !== 'rc') ? 1 : 0; if (Q['idea_' + fid + '_floor']) { Q.ideas_floor = 1; floorNames.push(SW.IDEAS[fid].name); } }
+    Q.ideas_floor_html = floorNames.length > 1 ? floorNames.slice(0, -1).join(', ') + ' and ' + floorNames[floorNames.length - 1] : (floorNames[0] || ' ');
+    Q.ideas_html = SW.ideasHTML(Q) || ' ';
   };
 
   // ------------------------------------------------------------------ every visit
@@ -7021,6 +7040,7 @@
     SW.mergerCheck(Q);
     SW.cscTick(Q, rf);
     SW.circleTick(Q, rf);
+    SW.ideasTick(Q, rf);
     SW.drift(Q);
     SW.secession(Q);
     SW.threatsTurn(Q);
@@ -7864,6 +7884,232 @@
     hollow_crown: 'The Hollow Crown', confederacy: 'Confederacy Triumphant', dissolved: 'A Republic Dissolved', endless_war: 'The Endless War',
     empire: 'The Galactic Empire', sith_confederacy: 'The Sith Confederacy', republic_falls: 'The Fall of the Republic',
     second_reformation: 'The Second Reformation', republic_whole: 'The Republic Whole', long_peace: 'The Long Peace', senate_sword: 'The Senate\'s Sword'
+  };
+
+  // ------------------------------------------------------------------ ideas to imagine
+  // Each of our wings carries an idea of its own. A hidden pool grows each quarter with what the idea
+  // answers to, faster the more delegates the wing has. At 100 the galaxy hears of it; at 200 it can be
+  // put to the Senate from the wing's committee card. A failed vote sets it back.
+  SW.IDEA_HEARD = 100;
+  SW.IDEA_RIPE = 200;
+  SW.IDEAS = {
+    recovery: {wing: 'pacifist', card: 'finance', name: 'the Recovery Plan', act: 'The Recovery Act', topic: 'rim', reform: true,
+      stance: {mod: 0.55, guild: 0.35, rim: 0.75, sec: 0.3, ind: 0.55, pal: 0.3, rfc: 0.7, cis: 0.1},
+      feed: function (Q, d) { return (Q.war_weariness || 0) / 4 + Math.max(0, (Q.debt || 0) - 8) / 2.5 + Math.max(0, 60 - (Q.faith || 0)) / 4 + (Q.adv_organa ? 2 : 0) + 25 * d.crises; },
+      news: 'The Pacifists have a plan for the peace: rebuild what the crises and the war have broken, pay the Rim\'s worlds to rebuild their own, and let the Republic borrow to do it. They call it the Recovery Plan, and the war-weary are listening.',
+      does: 'Rim hardship and war weariness fall, and faith in the Republic rises; the Republic borrows to pay for it.',
+      apply: function (Q) { Q.rim_hardship -= 8; Q.war_weariness -= 12; Q.debt += 6; Q.faith += 4; }},
+    devbank: {wing: 'rimward', card: 'rimaffairs', name: 'the Outer Rim Development Bank', act: 'The Development Bank Act', topic: 'rim', reform: true,
+      stance: {mod: 0.45, guild: 0.15, rim: 0.85, sec: 0.35, ind: 0.5, pal: 0.3, rfc: 0.8, cis: 0.2},
+      feed: function (Q, d) { return Math.max(0, (Q.rim_hardship || 0) - 20) / 6 + 4 * d.rimActs + (Q.rim_relief_act ? 1.5 : 0) + ((Q.adv_farr || Q.adv_chuchi) ? 1.5 : 0); },
+      news: 'The Rimward wing wants a bank of the Rim\'s own: Republic credit lent to Rim worlds at Core rates, to build what the guilds never would. They call it the Outer Rim Development Bank, and the guilds already hate it.',
+      does: 'For three years, Rim hardship and separatism fall each quarter. The guilds lose patience.',
+      apply: function (Q) { Q.devbank = 1; Q.devbank_left = 12; SW.guildPatience(Q, -5, 'the Development Bank'); }},
+    warboard: {wing: 'hawk', card: 'security', name: 'the War Production Board', act: 'The War Production Act', topic: 'army', reform: false, war: true,
+      stance: {mod: 0.5, guild: 0.6, rim: 0.35, sec: 0.85, ind: 0.5, pal: 0.6, rfc: 0.3, cis: 0},
+      feed: function (Q, d) { return Math.max(0, (Q.fear || 0) - 20) / 4 + 2 * Math.max(0, -(Q.war_balance || 0)) + 0.8 * Math.min(6, Q.mil_invest || 0) + (Q.adv_bel_iblis ? 2 : 0) + (Q.war ? 2 : 0); },
+      news: 'The Hawks have a plan to win the war without handing it to the Chancellor: a War Production Board answerable to the Senate, to run the shipyards and the foundries. They call it the War Production Board, and the admirals are interested.',
+      does: 'The war goes better and the guilds\' patience grows, at the cost of more debt. Only in wartime.',
+      apply: function (Q) { Q.war_balance += 1.5; Q.debt += 5; SW.guildPatience(Q, 8, 'the War Production Board'); Q.mil_invest = (Q.mil_invest || 0) + 1; }},
+    opensenate: {wing: 'inst', card: 'judiciary', name: 'the Open Senate Act', act: 'The Open Senate Act', topic: 'corruption', reform: true,
+      stance: {mod: 0.65, guild: 0.2, rim: 0.65, sec: 0.55, ind: 0.7, pal: 0.2, rfc: 0.7, cis: 0.1},
+      feed: function (Q, d) { return Math.max(0, (Q.corruption || 0) - 60) / 10 + 0.25 * Math.min(10, Q.evidence_public || 0) + (Q.senators_expelled ? 2 : 0) + (Q.adv_mothma ? 1.5 : 0) + 8 * d.scandals; },
+      news: 'The Institutionalists want the Senate\'s business done in the open: every vote recorded, every lobbyist named, every credit a delegation takes on the public record. They call it the Open Senate Act, and half the rotunda is suddenly very busy.',
+      does: 'Corruption falls and faith rises, and no delegation can be paid to vote for the Chancellor\'s powers again.',
+      apply: function (Q) { Q.corruption -= 8; Q.open_senate = 1; Q.faith += 4; }}
+  };
+  SW.IDEA_IDS = ['recovery', 'devbank', 'warboard', 'opensenate'];
+  SW.ideaStage = function (Q, id) { return Q['idea_' + id + '_stage'] || 0; };
+  SW.ideaLive = function (Q, id) {
+    var I = SW.IDEAS[id];
+    return SW.factionActive(Q, I.wing) && SW.ideaStage(Q, id) < 3 && !Q.finale && !Q.sidious_defeated;
+  };
+  // can it be put to the vote now (the card's option)?
+  SW.ideaReady = function (Q, id) {
+    var I = SW.IDEAS[id];
+    return SW.ideaStage(Q, id) === 2 && SW.ideaLive(Q, id) && (!I.war || Q.war) ? true : false;
+  };
+  SW.ideasTick = function (Q, rf) {
+    var crises = (Q.bacta_crises || 0) + (Q.tibanna_crises || 0) + (Q.spice_crises || 0);
+    var d = {
+      crises: Math.max(0, crises - (Q.idea_crises_seen !== undefined ? Q.idea_crises_seen : crises)),
+      rimActs: Math.max(0, (Q.rim_card_acts || 0) - (Q.idea_rim_acts_seen !== undefined ? Q.idea_rim_acts_seen : (Q.rim_card_acts || 0))),
+      scandals: Math.max(0, (Q.scandals_n || 0) - (Q.idea_scandals_seen !== undefined ? Q.idea_scandals_seen : (Q.scandals_n || 0)))
+    };
+    Q.idea_crises_seen = crises; Q.idea_rim_acts_seen = Q.rim_card_acts || 0; Q.idea_scandals_seen = Q.scandals_n || 0;
+    if (Q.idea_news_ready && !(SW.IDEAS[Q.idea_news] && SW.ideaLive(Q, Q.idea_news))) Q.idea_news_ready = 0;
+    for (var i = 0; i < SW.IDEA_IDS.length; i++) {
+      var id = SW.IDEA_IDS[i], I = SW.IDEAS[id], k = 'idea_' + id + '_pool';
+      if (!SW.ideaLive(Q, id)) continue;
+      // a wing with more delegates pushes its idea harder
+      var w = SW.clamp((Q[I.wing + '_strength'] || 0) / 25, 0.4, 1.6);
+      Q[k] = (Q[k] || 0) + Math.max(0, I.feed(Q, d)) * w * (rf || 1);
+      var st = SW.ideaStage(Q, id);
+      if (st === 1 && Q[k] >= SW.IDEA_RIPE) Q['idea_' + id + '_stage'] = 2;
+    }
+    // the galaxy hears of one idea at a time
+    if (!Q.idea_news_ready) {
+      for (var j = 0; j < SW.IDEA_IDS.length; j++) {
+        var jd = SW.IDEA_IDS[j];
+        if (SW.ideaStage(Q, jd) === 0 && (Q['idea_' + jd + '_pool'] || 0) >= SW.IDEA_HEARD && SW.ideaLive(Q, jd)) { Q.idea_news_ready = 1; Q.idea_news = jd; break; }
+      }
+    }
+    // the Development Bank's loans
+    if (Q.devbank_left > 0) {
+      Q.devbank_left -= 1;
+      Q.rim_hardship -= 1 * (rf || 1); Q.outer_sep -= 0.6 * (rf || 1); Q.midrim_sep -= 0.3 * (rf || 1);
+    }
+  };
+  // the event An Idea Takes Shape
+  SW.ideaHeard = function (Q) {
+    var id = Q.idea_news, I = SW.IDEAS[id];
+    Q.idea_news_ready = 0;
+    if (!I) { Q.idea_news_html = ' '; return; }
+    Q['idea_' + id + '_stage'] = 1;
+    Q.idea_news_name = I.name.charAt(0).toUpperCase() + I.name.slice(1);
+    Q.idea_news_wing = SW.FACTION_NAMES[I.wing];
+    Q.idea_news_card = SW.COMMITTEE_NAMES[I.card];
+    Q.idea_news_html = '<p>' + I.news + '</p><p class="sb-note">When it is ready, it can be put to the Senate from the ' + SW.COMMITTEE_NAMES[I.card] +
+      ' committee\'s card, while the Caucus holds that chair. If it passes: ' + I.does + '</p>';
+    if ((Q['idea_' + id + '_pool'] || 0) >= SW.IDEA_RIPE) Q['idea_' + id + '_stage'] = 2;
+  };
+  // championing it in the Caucus ripens it faster and pleases its wing
+  SW.ideaChampion = function (Q) {
+    var id = Q.idea_news, I = SW.IDEAS[id];
+    if (!I) return;
+    Q.capital -= 1;
+    Q['idea_' + id + '_pool'] = (Q['idea_' + id + '_pool'] || 0) + 40;
+    Q['rad_' + I.wing] = SW.clamp((Q['rad_' + I.wing] || 0) - 4, 0, 100);
+    if (SW.ideaStage(Q, id) === 1 && Q['idea_' + id + '_pool'] >= SW.IDEA_RIPE) Q['idea_' + id + '_stage'] = 2;
+  };
+  // the vote on the committee card
+  SW.ideaVote = function (Q, id, floor) {
+    var I = SW.IDEAS[id];
+    // without the committee's chair, a private member's bill costs more and starts behind
+    Q.capital -= floor ? 2 : 1;
+    if (floor) Q.idea_floor_bills = (Q.idea_floor_bills || 0) + 1;
+    Q['idea_' + id + '_votes'] = (Q['idea_' + id + '_votes'] || 0) + 1;
+    // an idea that has grown its own following carries some of the Senate with it
+    var st = SW.stance(Q, I.stance, I.reform);
+    for (var sb in st) if (sb !== 'pal' && sb !== 'cis') st[sb] = SW.clamp(st[sb] + 0.07 - (floor ? 0.04 : 0), 0, 1);
+    var v = SW.vote(Q, st, 1, I.topic);
+    Q.vote_html = SW.voteBanner(I.act, v);
+    Q.idea_vote_name = I.act;
+    if (v >= 50) {
+      Q['idea_' + id + '_stage'] = 3; Q.idea_passed = 1; Q.ideas_enacted = (Q.ideas_enacted || 0) + 1;
+      I.apply(Q);
+      Q['rad_' + I.wing] = SW.clamp((Q['rad_' + I.wing] || 0) - 5, 0, 100);
+      Q.idea_result = I.act + ' passes. ' + I.does;
+    } else {
+      Q.idea_passed = 0;
+      Q['idea_' + id + '_stage'] = 1;
+      Q['idea_' + id + '_pool'] = 140;
+      Q['rad_' + I.wing] = SW.clamp((Q['rad_' + I.wing] || 0) + 3, 0, 100);
+      Q.idea_result = I.act + ' fails. Its friends will have to win more of the Senate round before they try again.';
+    }
+    SW.clampAll && SW.clampAll(Q);
+  };
+  SW.ideasHTML = function (Q) {
+    var out = [];
+    for (var i = 0; i < SW.IDEA_IDS.length; i++) {
+      var id = SW.IDEA_IDS[i], I = SW.IDEAS[id], st = SW.ideaStage(Q, id);
+      if (!st) continue;
+      var nm = I.name.charAt(0).toUpperCase() + I.name.slice(1);
+      var word = st === 3 ? 'law' : (st === 2 ? (SW.ideaReady(Q, id) ? 'ready for a vote on ' + SW.COMMITTEE_NAMES[I.card] : (I.war && !Q.war ? 'ready, in wartime' : 'ready')) : 'taking shape');
+      if (st < 3 && !SW.factionActive(Q, I.wing)) word = 'orphaned';
+      out.push(nm + ' (' + SW.FACTION_NAMES[I.wing] + '): ' + word);
+    }
+    return out.length ? out.join('; ') + '.' : '';
+  };
+
+  // the endings where the Sith are stopped and the Republic stands
+  SW.GOOD_ENDINGS =['reborn', 'endures', 'second_reformation', 'republic_whole', 'long_peace', 'senate_sword'];
+  SW.goodEnding = function (Q) { return SW.GOOD_ENDINGS.indexOf(Q.ending) >= 0; };
+
+  // The shape of the Senate the Republic is left with, told in the epilogue of the endings where it stands.
+  // The share of the seats held by the blocs at the edges: the Rim's insurgents, the Rim Freedom Caucus,
+  // the Human-Firsters, the guilds' Confederates and the Chancellor's New Order or cult.
+  SW.radicalShare = function (Q) {
+    var s = 0, has = function (b) { return (Q.parties || []).indexOf(b) >= 0; };
+    if (has('rfc')) s += Q.rfc_r || 0;
+    if (has('rim') && Q.rim_wing === 'radicals') s += Q.rim_r || 0;
+    if (has('sec') && Q.sec_wing === 'human_first') s += Q.sec_r || 0;
+    if (has('guild') && Q.guild_wing === 'confederates') s += Q.guild_r || 0;
+    if (has('pal') && (Q.pal_wing === 'new_order' || Q.pal_wing === 'cult')) s += Q.pal_r || 0;
+    return s;
+  };
+  SW.epilogueShape = function (Q) {
+    if (!SW.goodEnding(Q)) return '';
+    var rc = Q.rc_r || 0, pal = (Q.parties || []).indexOf('pal') >= 0 ? (Q.pal_r || 0) : 0;
+    if (rc > 50) return 'dominant';
+    if (Q.faith < 35 && rc < 20 && SW.radicalShare(Q) >= 30) return 'unstable';
+    var stable = (Q.govt_blocs || []).length >= 2 && (Q.coalition_dissent || 0) < 4 && !Q.govt_fell_now;
+    // a working coalition, faith that holds, and the Chancellor's old bloc a rump or out of power
+    if (stable && Q.faith >= 55 && (pal < 15 || (Q.govt_blocs || []).indexOf('pal') < 0)) return 'blocs';
+    return 'weak';
+  };
+  SW.EPILOGUE_TITLES = {dominant: 'A Caucus Republic', blocs: 'A Senate of Blocs', weak: 'A Fragile Republic', unstable: 'The Most Unstable Republic'};
+  SW.epilogueHtml = function (Q) {
+    var sh = SW.epilogueShape(Q);
+    if (!sh) return ' ';
+    var pal = (Q.parties || []).indexOf('pal') >= 0 ? Math.round(Q.pal_r || 0) : 0, t;
+    if (sh === 'dominant') t = 'The ' + SW.name(Q, 'rc') + ' holds a majority of the Senate on its own, the first party to do so since the Reformation. It governs without partners and without excuses: whatever the Republic becomes now, the Caucus will answer for it. Its opponents warn of a one-party Senate. Its friends answer that a party can be voted out, and a Sith Lord could not.';
+    else if (sh === 'blocs') t = 'No party rules the Senate alone, and none needs to. The ' + (Q.coalition_name || 'governing coalition') + ' governs as a working coalition, faith in the Republic holds, and the Chancellor\'s old bloc ' + (pal < 15 ? 'has shrunk to a rump' : 'sits in opposition, its ' + pal + '% of the seats counting for less every year') + '. Government by bargain is slow and unlovely, but it is government by consent, and the galaxy learns to live with it.';
+    else if (sh === 'unstable') t = 'The Sith Lord is gone, but the Senate he leaves behind is all but ungovernable. The Caucus is one small party among many, the blocs at the edges hold the balance, and hardly anyone believes in the Republic any more. Every vote is a crisis, and every crisis brings talk of secession or a coup. It is a republic still. Nobody knows for how long.';
+    else t = 'The Republic stands, but its Senate is splintered and its governments short-lived: coalitions form and fall within months' + (pal >= 15 ? ', the Chancellor\'s old bloc still holds ' + pal + '% of the seats,' : '') + ' and faith in the Republic is thin. Whether it lasts another thousand years or ten will depend on the next crisis, and the one after that.';
+    return '<p><b>' + SW.EPILOGUE_TITLES[sh] + '.</b> ' + t + '</p>';
+  };
+
+  // ------------------------------------------------------------------ episodes
+  // The episodes replace the old difficulties. The later two begin with history already played
+  // (history.js); all three play by the Senator rules, and Revenge of the Sith has no undo.
+  SW.EPISODES = {
+    1: {name: 'The Phantom Menace', numeral: 'I', date: 0, bby: 33},
+    2: {name: 'Attack of the Clones', numeral: 'II', date: 108, bby: 24},
+    3: {name: 'Revenge of the Sith', numeral: 'III', date: 156, bby: 20}
+  };
+  SW.NUM_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  SW.numWord = function (n) { n = Math.round(n); return SW.NUM_WORDS[n] || String(n); };
+
+  // The opening crawl of a later episode: the galaxy as history left it.
+  SW.crawlHtml = function (Q) {
+    var ep = SW.EPISODES[Q.episode] || SW.EPISODES[1];
+    var years = function (m) { var y = Math.max(1, Math.round(m / 12)); return SW.numWord(y) + (y === 1 ? ' year' : ' years'); };
+    var pal = Q.chancellor_bloc === 'pal' && Q.chancellor === 'Palpatine';
+    var since = Q.chancellor_since !== undefined && Q.chancellor_since > -12 ? Q.chancellor_since : 12;
+    var powers = Q.emergency_powers || 0;
+    var h = '<div class="crawl episode-crawl"><p class="crawl-intro"><i>A long time ago in a galaxy far, far away…</i></p>' +
+      '<p class="crawl-title">Episode ' + ep.numeral + '<br><b>' + ep.name.toUpperCase() + '</b></p>';
+    var p = [];
+    if (Q.episode === 2) {
+      p.push('<b>The Separatist Crisis.</b> ' + (pal ? 'Supreme Chancellor Palpatine has governed the Republic for ' + years(Q.date - since) +
+        (powers > 0 ? ', and holds ' + SW.numWord(powers) + ' emergency power' + (powers === 1 ? '' : 's') : '') + '.' :
+        'Supreme Chancellor ' + Q.chancellor + ' governs a Republic that is coming apart.') +
+        ' Count Dooku, once a Jedi Master, has called on the galaxy\'s neglected worlds to leave it, and' +
+        ((Q.seceded_total || 0) >= 1 ? ' ' + Math.round(Q.seceded_total) + '% of the Senate\'s delegations have already walked out.' : ' system after system is listening.'));
+      p.push('The Jedi are too few to keep the peace. In the rotunda the old question returns, more bitter every month: should the Republic raise an army of its own? ' +
+        (Q.kamino_known ? 'Your Caucus knows what the rotunda does not: on Kamino, beyond the edge of the charts, an army is already being grown for the Republic, and no one will say who ordered it.' :
+          'Rumours say that somewhere beyond the edge of the charts, someone has already begun to build one.'));
+    } else {
+      var wm = Q.war_began >= 0 ? Q.date - Q.war_began : 18;
+      var wb = Q.war_balance || 0;
+      var ww = wb < -7 ? 'facing catastrophe' : (wb < -3 ? 'losing ground' : (wb < -1 ? 'faltering' : (wb < 1 ? 'holding the line, no more' : (wb < 4 ? 'gaining ground' : (wb < 7 ? 'winning' : 'close to victory')))));
+      p.push('<b>War!</b> The ' + (Q.war_name || 'Clone Wars') + ' have raged for ' + years(wm) + ', and the Republic is ' + ww + '. ' +
+        (Q.kamino_army ? 'The clone army grown on Kamino fights on a thousand worlds, led by Jedi generals and answerable to the Chancellor.' : 'The Republic fights with the forces it has.'));
+      p.push(pal ? 'Supreme Chancellor Palpatine has held office for ' + years(Q.date - since) + (Q.election_suspended ? ', long past the end of his term,' : '') + ' and holds ' + SW.numWord(powers) + ' emergency powers. ' +
+        'Every crisis leaves the Chancellery a little stronger and the Senate a little weaker.' :
+        'Supreme Chancellor ' + Q.chancellor + ' governs a Republic at war, with ' + SW.numWord(powers) + ' emergency powers.');
+    }
+    var lead = Q.rc_lead && SW.WINGS[Q.rc_lead] ? SW.WINGS[Q.rc_lead].name : '';
+    var blocs = (Q.parties || []).filter(function (b) { return b !== 'rc' && (Q[b + '_r'] || 0) >= 1; })
+      .sort(function (a, b) { return (Q[b + '_r'] || 0) - (Q[a + '_r'] || 0); }).slice(0, 3)
+      .map(function (b) { return 'the ' + SW.name(Q, b) + ' (' + Math.round(Q[b + '_r']) + '%)'; });
+    p.push('Your Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
+      (lead ? ', led by its ' + lead + ' wing' : '') + '.' + (blocs.length ? ' The largest blocs are ' + (blocs.length > 1 ? blocs.slice(0, -1).join(', ') + ' and ' + blocs[blocs.length - 1] : blocs[0]) + '.' : ''));
+    p.push(Q.episode === 2 ? 'And in the shadows, the Sith Lord who arranged all of this waits for the war he has been preparing.' :
+      'Somewhere in the city, the Sith Lord who arranged all of this is preparing his final move. No one in the Senate knows his name.');
+    h += p.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>';
+    return h;
   };
 
   // ------------------------------------------------------------------ charts

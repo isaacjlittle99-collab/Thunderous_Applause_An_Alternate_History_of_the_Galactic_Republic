@@ -27,6 +27,15 @@
     csc_outcome: 'How Coruscant\'s last election ended (ours, theirs, none, federal)', csc_opt_n: 'Coruscant governments the Caucus could form', csc_alt: 'The government that forms on Coruscant without us',
     csc_result_html: 'Text: Coruscant\'s election result', csc_parties: 'The blocs with seats on Coruscant', csf_loyalty: 'Coruscant Security Force loyalty to the Republic (0-1)', csf_word: 'Text: the Security Force\'s loyalty',
     csc_lead_name: 'Text: the bloc leading Coruscant\'s government',
+    episode: 'The episode this game began in (1 The Phantom Menace, 2 Attack of the Clones, 3 Revenge of the Sith)', history_pending: 'A later episode waiting for its history to play (2/3, or 0)',
+    history_tries: 'Histories played to reach this episode', history_forced: 'Text: facts a history had to be given', crawl_html: 'Text: the opening crawl', war_began: 'When the war began (month, -1 before it)',
+    chancellor_since: 'When the Chancellor took office (month)', ideas_html: 'Text: our wings\' ideas and how far they have come', idea_news_ready: 'An idea is ready to be announced (1/0)',
+    idea_news: 'The idea being announced', idea_news_ok: 'The idea can be announced now (1/0)', idea_news_html: 'Text: the idea being announced', idea_news_name: 'Text: the idea\'s name',
+    idea_news_wing: 'Text: the wing behind the idea', idea_news_card: 'Text: the committee that carries the idea', idea_result: 'Text: the result of an idea\'s vote', idea_vote_name: 'Text: the act voted on',
+    idea_passed: 'The last idea put to the Senate passed (1/0)', ideas_enacted: 'Ideas enacted', ideas_floor: 'An idea can be brought to the floor without its chair (1/0)', ideas_floor_html: 'Text: the ideas ready for the floor', idea_floor_bills: 'Private member\'s bills brought',
+    idea_timer: 'Cooldown: A Private Member\'s Bill (turns)', devbank: 'The Outer Rim Development Bank exists (1/0)', devbank_left: 'Quarters of Development Bank loans left',
+    open_senate: 'The Open Senate Act is law: no bought votes (1/0)', scandals_n: 'Scandals in the Senate', epilogue_shape: 'The Senate\'s shape at the end (dominant, blocs, weak, unstable)', epilogue_html: 'Text: the epilogue on the Senate\'s shape',
+    idea_crises_seen: 'Market crises already counted for the Recovery Plan', idea_rim_acts_seen: 'Rim actions already counted for the Development Bank', idea_scandals_seen: 'Scandals already counted for the Open Senate Act',
     circle_formed: 'Palpatine\'s circle has formed (1/0)', circle_phase: 'His circle: 1 consolidation, 2 rivalry', circle_formed_date: 'When his circle formed (month)',
     circle_news_ready: 'The circle forming is to be announced (1/0)', circle_news: 'What the circle news is', circle_clash_timer: 'Turns until the next quarrel in his circle',
     circle_clash_ready: 'A quarrel in his circle is to be shown (1/0)', circle_clashes: 'Quarrels in his circle', circle_lost_n: 'Figures who lost his trust',
@@ -243,6 +252,7 @@
     if ((m = /^tm_(due_|more_|base_)?([a-z]+)_([a-z_]+)$/.exec(id)) && BLOCS[m[2]]) return ({'': 'Coalition term open (1/0)', due_: 'Coalition term deadline (month)', more_: 'Coalition term already given more time (1/0)', base_: 'Coalition term: the value when it was set'})[m[1] || ''] + ': ' + BLOCS[m[2]] + ', ' + m[3].replace(/_/g, ' ');
     if ((m = /^pri_n_([a-z]+)$/.exec(id))) return 'Budgets passed with this priority: ' + m[1];
     if ((m = /^csc_([a-z]+)$/.exec(id)) && BLOCS[m[1]]) return 'Seats on the Coruscant Planetary Council: ' + BLOCS[m[1]];
+    if ((m = /^idea_(recovery|devbank|warboard|opensenate)_(pool|stage|ok|votes|floor)$/.exec(id))) return ({pool: 'Support grown for ', stage: 'How far it has come (0 unheard, 1 taking shape, 2 ready, 3 law): ', ok: 'Can be voted on its committee\'s card (1/0): ', votes: 'Votes held on ', floor: 'Can be brought to the floor without the chair (1/0): '})[m[2]] + ({recovery: 'the Recovery Plan', devbank: 'the Outer Rim Development Bank', warboard: 'the War Production Board', opensenate: 'the Open Senate Act'})[m[1]];
     if ((m = /^cir_(lost_|out_|courted_)?(amedda|tarkin|hill|admiralty)$/.exec(id))) return ({'': 'His trust in ', lost_: 'Has lost his trust (1/0): ', out_: 'Out of his circle (1/0): ', courted_: 'We courted (1/0): '})[m[1] || ''] + ({amedda: 'Mas Amedda', tarkin: 'Wilhuff Tarkin', hill: 'San Hill', admiralty: 'the Admiralty'})[m[2]];
     if ((m = /^csc_opt(\d)(_label)?$/.exec(id))) return (m[2] ? 'Text: ' : '') + 'A Coruscant government the Caucus could form (' + m[1] + ')';
     if ((m = /^([a-z]+)_strength$/.exec(id)) && FACTIONS[m[1]]) return FACTIONS[m[1]] + ' faction strength';

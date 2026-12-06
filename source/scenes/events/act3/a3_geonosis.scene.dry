@@ -80,6 +80,7 @@ Q.vote_html = html || ' ';
 if (Q.tf_inspections && !Q.tf_lead_used) { Q.tf_lead_used = 1; Q.evidence += 0.5; }
 // the war begins either way: the Confederacy will not stand down now
 Q.war = 1;
+Q.war_began = Q.date;
 // the Jedi Service Act keeps them out of command until the Senate suspends it
 Q.jedi_generals = Q.jedi_service_act ? 0 : 1;
 if (Q.geo_outcome === 'oversight' || Q.geo_outcome === 'powers') { Q.clones = 5; Q.war_balance = 1; Q.jedi_strength -= 0.5; }
