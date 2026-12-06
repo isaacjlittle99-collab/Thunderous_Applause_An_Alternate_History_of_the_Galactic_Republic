@@ -1,0 +1,49 @@
+title: Coruscant Votes
+subtitle: The capital world elects its Planetary Council.
+tags: event
+view-if: csc_election_ready = 1 and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.cscElection(Q); !}
+
+= Coruscant Votes
+
+[+ csc_fell_note +]A trillion beings go to the polls to elect the Coruscant Planetary Council, which governs the capital world and commands the Coruscant Security Force. The hundred seats fall: [+ csc_result_html +].
+
+[? if csc_opt_n > 0 : The Caucus can form a government. Whoever governs Coruscant decides whom its Security Force answers to, and the Force is [+ csf_word +] to the Republic as it stands. ?][? if csc_opt_n = 0 : No government the Caucus could join commands a majority. ?]
+
+- @ours1: [+ csc_opt1_label +]
+- @ours2: [+ csc_opt2_label +]
+- @ours3: [+ csc_opt3_label +]
+- @opposition: Leave Coruscant to the others.
+
+@ours1
+view-if: csc_opt_n >= 1
+subtitle: The Security Force will answer to a government we sit in, and grow more loyal to the Republic.
+on-arrival: {! SW.cscChoose(Q, 1); !}
+go-to: csc_result
+
+@ours2
+view-if: csc_opt_n >= 2
+subtitle: The Security Force will answer to a government we sit in, and grow more loyal to the Republic.
+on-arrival: {! SW.cscChoose(Q, 2); !}
+go-to: csc_result
+
+@ours3
+view-if: csc_opt_n >= 3
+subtitle: The Security Force will answer to a government we sit in, and grow more loyal to the Republic.
+on-arrival: {! SW.cscChoose(Q, 3); !}
+go-to: csc_result
+
+@opposition
+subtitle: The largest coalition that can govern without us will, if there is one.
+on-arrival: {! SW.cscChoose(Q, 0); !}
+go-to: csc_result
+
+@csc_result
+new-page: true
+
+= Coruscant Votes
+
+[? if csc_outcome = "ours" : A new government takes office on Coruscant: [+ csc_govt_name +]. The Security Force's commanders come to the Council chamber to learn whom they answer to now. ?][? if csc_outcome = "theirs" : Coruscant is governed by [+ csc_govt_name +]. The Caucus sits in opposition in the Council chamber. ?][? if csc_outcome = "none" : No coalition can be formed. The Council will try again in six months, and in the meantime Coruscant is governed by its civil servants. ?][? if csc_outcome = "federal" : For the second time no coalition can be formed, and the Chancellery uses its power over the sectors to take Coruscant's government into its own hands for a year. The Security Force answers to the Chancellor's administrator now. ?]

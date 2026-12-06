@@ -157,6 +157,13 @@
     if (Q.merged_sec === 'pal') h += '<p class="sb-note warn">The Security Bloc has folded into the ' + SW.name(Q, 'pal') + '.</p>';
     if (Q.merged_rim === 'cis') h += '<p class="sb-note warn">The Rimward Coalition has gone over to the Separatists.</p>';
     if (Q.merged_rfc === 'cis') h += '<p class="sb-note warn">The ' + (Q.rfc_name || 'breakaway party') + ' has gone over to the Separatists.</p>';
+    if (SW.cscName) {
+      h += head('Coruscant');
+      h += row('Planetary Council', (Q.csc_govt || []).indexOf('rc') >= 0 ? '<b class="good">' + SW.cscName(Q, Q.csc_govt || []) + '</b>' : SW.cscName(Q, Q.csc_govt || []));
+      var csf = Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5;
+      h += row('Security Force', '<span class="' + (csf >= 0.54 ? 'good' : (csf < 0.41 ? 'bad' : 'warn')) + '">' + SW.csfWord(csf) + '</span>');
+      if ((Q.csc_parties || []).length) h += '<div class="sb-note">Council seats: ' + Q.csc_parties.map(function (b) { return SW.name(Q, b) + ' ' + (Q['csc_' + b] || 0); }).join(', ') + '. Next election in ' + Math.max(0, Math.ceil(((Q.csc_next || 0) - Q.date) / 12)) + ' year' + (Math.ceil(((Q.csc_next || 0) - Q.date) / 12) === 1 ? '' : 's') + '.</div>';
+    }
     h += head('Our relations');
     for (var k = 0; k < Q.parties.length; k++) {
       var bb = Q.parties[k];

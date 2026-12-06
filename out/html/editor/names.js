@@ -21,6 +21,12 @@
     union_ready: 'The Republic Union can be put to the vote (1/0)', union_done: 'The Republic Union has been put to the vote (1/0)', union_passed: 'The Republic Union was formed (1/0)',
     reunion_ready: 'The Rim Freedom Caucus can rejoin the Rim (1/0)', reunion_done: 'The Rim reunion has been decided (1/0)', reunion_to: 'Where the Rim Freedom Caucus went (rim or rc)',
     reunion_home_ok: 'The Rim Freedom Caucus could come home to the Caucus (1/0)', mergers: 'Mergers between blocs this game',
+    csc_govt: 'The blocs governing Coruscant', csc_govt_name: 'Text: who governs Coruscant', csc_next: 'When Coruscant next votes (month)', csc_election_ready: 'Coruscant votes this turn (1/0)',
+    csc_elections: 'Coruscant governments formed', csc_ours: 'Coruscant governments we joined', csc_fails: 'Failed attempts to form a Coruscant government in a row', csc_falls: 'Coruscant governments that fell apart',
+    csc_fell: 'The last Coruscant government fell (1/0)', csc_fell_note: 'Text: why Coruscant votes early', csc_federal_until: 'The Chancellery governs Coruscant until (month)', csc_federal_times: 'Times the Chancellery took over Coruscant',
+    csc_outcome: 'How Coruscant\'s last election ended (ours, theirs, none, federal)', csc_opt_n: 'Coruscant governments the Caucus could form', csc_alt: 'The government that forms on Coruscant without us',
+    csc_result_html: 'Text: Coruscant\'s election result', csc_parties: 'The blocs with seats on Coruscant', csf_loyalty: 'Coruscant Security Force loyalty to the Republic (0-1)', csf_word: 'Text: the Security Force\'s loyalty',
+    csc_lead_name: 'Text: the bloc leading Coruscant\'s government',
     mod_name_now: 'Text: the Core Moderates\' current name', ind_name_now: 'Text: the Independents\' current name', rfc_name_now: 'Text: the Rim Freedom Caucus\'s current name',
     capital: 'Political capital',
     faith: 'Faith in the Republic',
@@ -227,6 +233,8 @@
     if ((m = /^road_([a-z]+)$/.exec(id)) && FACTIONS[m[1]]) return 'Steps taken on our ' + FACTIONS[m[1]] + ' wing\'s road (0-3)';
     if ((m = /^tm_(due_|more_|base_)?([a-z]+)_([a-z_]+)$/.exec(id)) && BLOCS[m[2]]) return ({'': 'Coalition term open (1/0)', due_: 'Coalition term deadline (month)', more_: 'Coalition term already given more time (1/0)', base_: 'Coalition term: the value when it was set'})[m[1] || ''] + ': ' + BLOCS[m[2]] + ', ' + m[3].replace(/_/g, ' ');
     if ((m = /^pri_n_([a-z]+)$/.exec(id))) return 'Budgets passed with this priority: ' + m[1];
+    if ((m = /^csc_([a-z]+)$/.exec(id)) && BLOCS[m[1]]) return 'Seats on the Coruscant Planetary Council: ' + BLOCS[m[1]];
+    if ((m = /^csc_opt(\d)(_label)?$/.exec(id))) return (m[2] ? 'Text: ' : '') + 'A Coruscant government the Caucus could form (' + m[1] + ')';
     if ((m = /^([a-z]+)_strength$/.exec(id)) && FACTIONS[m[1]]) return FACTIONS[m[1]] + ' faction strength';
     if ((m = /^([a-z]+)_sep$/.exec(id)) && REGIONS[m[1]]) return 'Separatism in ' + REGIONS[m[1]];
     if ((m = /^cm_presence_([a-z]+)$/.exec(id)) && REGIONS[m[1]]) return 'Caucus campaign presence in ' + REGIONS[m[1]];
