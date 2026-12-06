@@ -3,7 +3,8 @@
 //   node tools/editor_smoke.js [repo] [outdir]
 // Build first (npm run build). Opens out/html/editor.html from disk, edits a card, adds and removes choices,
 // changes a condition, creates a card and an event, playtests them in the game, switches a card off,
-// exports the mod and imports it into a fresh browser, and checks that real saves are never touched.
+// exports the mod and imports it into a fresh browser, checks that real saves are never touched, and that
+// the game warns when the game has changed a part the mod replaces.
 // With an outdir it also saves screenshots there.
 'use strict';
 
@@ -213,6 +214,8 @@ async function shot(page, name) {
   });
   check(g.off === false, 'a switched-off card can never be drawn');
   check(g.modded && /Modded/.test(g.banner), 'the game is played with the mod and says so');
+  await page.waitForFunction(function () { return window.TA_SOURCE_HASHES !== undefined; }, null, {timeout: 30000});
+  check(!/older version/.test(await page.evaluate(function () { return document.getElementById('mod-banner').textContent; })), 'an up-to-date mod gets no warning');
 
   // 6. without the mod
   await page.goto(GAME + '?nomod');
@@ -252,6 +255,22 @@ async function shot(page, name) {
     return {slot: localStorage.getItem(pre + '_0'), auto: localStorage.getItem(pre + '_a0')};
   }, PREFIX);
   check(saves.slot === '{"real":"save"}' && !saves.auto, 'real saves are untouched by playtests');
+
+  // 9. a mod made for an older version: its copy of the start menu and of a card predate the game's
+  await page.evaluate(function (src) {
+    var m = JSON.parse(localStorage.getItem('ta_mod'));
+    m.files['source/scenes/root.scene.dry'] = {text: src.replace('Choose your episode', 'Choose your difficulty'), baseHash: '0badc0de:1'};
+    m.files['source/scenes/caucus_affairs/ca_relations.scene.dry'].baseHash = '0badc0de:2';
+    localStorage.setItem('ta_mod', JSON.stringify(m));
+  }, fs.readFileSync(path.join(repo, 'source/scenes/root.scene.dry'), 'utf8'));
+  await page.goto(GAME);
+  await page.waitForFunction(function () { return /older version/.test(document.getElementById('mod-banner').textContent); }, null, {timeout: 30000}).catch(function () {});
+  var bar = await page.evaluate(function () { var b = document.getElementById('mod-banner'); return {text: b.textContent, cls: b.className}; });
+  check(/older version: the game has since changed 2 parts this mod replaces \(“Inter-bloc Relations”, “Root Scene”\)/.test(bar.text) && bar.cls === 'stale',
+    'a mod made for an older version says which parts the game has changed: ' + bar.text);
+  await shot(page, 'stale-mod');
+  await openEditor(page);
+  check(await page.evaluate(function () { return document.querySelectorAll('.badge.stale').length; }) === 2, 'the editor marks the same 2 parts "game updated"');
 
   check(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.slice(0, 5).join(' | ') : ''));
   await browser.close();

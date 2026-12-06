@@ -990,6 +990,22 @@ ul.reactions li {
 #mod-banner.playtest { background: #d9ecf7; color: #123a52; border-color: #5b9ac2; }
 #mod-banner.error { background: #f7dcdc; color: #5a1414; border-color: #c25b5b; }
 #mod-banner a { color: inherit; font-weight: bold; margin-left: 8px; }
+#mod-banner.stale { border-color: #b5791f; border-width: 2px; }
+#mod-banner, #update-banner { line-height: 1.45; }
+#mod-banner .stale-note, #update-banner .update-note { display: block; margin-top: 2px; }
+/* a new version has reached the offline copy */
+#update-banner {
+  margin: 4px auto 0;
+  padding: 3px 10px;
+  max-width: 600px;
+  font-size: 0.85em;
+  text-align: center;
+  border-radius: 4px;
+  background: #dcefdc;
+  color: #173d17;
+  border: 1px solid #5f9e5f;
+}
+#update-banner a { color: inherit; font-weight: bold; margin-left: 8px; }
 a.button-link {
   display: inline-block;
   padding: 2px 8px;
@@ -1002,6 +1018,8 @@ a.button-link {
 body.dark-mode a.button-link { background: #333; color: #eee; border-color: #666; }
 body.dark-mode #mod-banner { background: #3d351f; color: #f3e6c4; }
 body.dark-mode #mod-banner.playtest { background: #1d3442; color: #d9ecf7; }
+body.dark-mode #mod-banner.stale { border-color: #d39a3f; }
+body.dark-mode #update-banner { background: #1f3a1f; color: #dcefdc; border-color: #4f8a4f; }
 
 /* the Chancellery screen */
 .chan-scale {
