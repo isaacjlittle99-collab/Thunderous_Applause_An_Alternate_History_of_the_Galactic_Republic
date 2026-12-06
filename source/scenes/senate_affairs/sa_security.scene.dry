@@ -30,6 +30,7 @@ The Caucus chairs the Security & Defence Committee.
 - @patronage_4: Put friendly sector militias on the Republic's payroll.
 - @patronage_5: Buy the Judicial Forces' fuel from friendly refineries.
 - @patronage_6: Hand Judicial commissions to friendly families.
+- @idea_warboard: Bring the War Production Board to a vote.
 - @easy_discard
 - @set_aside
 
@@ -217,3 +218,13 @@ subtitle: +1 political capital, and support in the Colonies and the Inner Rim. C
 on-arrival: {! SW.porkBarrel(Q, 'security', 'rc', 6); !}
 
 Commissions in the Judicial Forces go to the sons and daughters of great houses in the Colonies that back the Caucus. Some of them will make fine officers. All of them will raise a glass to the Caucus at their parents' tables.
+
+@idea_warboard
+view-if: idea_warboard_ok = 1
+subtitle: −1 political capital. The Hawks' plan: the war goes better and the guilds' patience grows, at the cost of more debt.
+choose-if: capital >= 1
+on-arrival: {! SW.ideaVote(Q, 'warboard'); !}
+
+[+ vote_html +]
+
+[+ idea_result +]

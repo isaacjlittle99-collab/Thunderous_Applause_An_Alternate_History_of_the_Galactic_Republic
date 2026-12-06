@@ -22,6 +22,10 @@ const SW = require(path.join(repo, 'out/html/sw.js'));
 const MIN_PORK_KINDS = {};
 { const pb = SW.porkBarrel; SW.porkBarrel = function (Q, c, b, k) { const n = Q.pork_count || 0; pb.apply(this, arguments); if (b !== 'rc' && (Q.pork_count || 0) > n) MIN_PORK_KINDS[c + ':' + Q['pork_mv_' + c]] = 1; }; }
 globalThis.SW = SW;
+require(path.join(repo, 'out/html/history.js'));
+// EPISODE=1|2|3 chooses the episode on the title menu (default: The Phantom Menace)
+const EPISODE = +(process.env.EPISODE || 1);
+const EP_IDS = {1: 'ep_tpm', 2: 'ep_aotc', 3: 'ep_rots'};
 const engineLib = require(path.join(repo, 'node_modules/dendrynexus/lib/engine.js'));
 const json = fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8');
 
@@ -32,6 +36,8 @@ console.log = function () {
   if (s.startsWith('Error')) errors.push(s.slice(0, 300) + ' @' + (curEngine && curEngine.state.sceneId));
 };
 let curEngine = null;
+const IDEA_SEEN = {};
+const HISTORY = {n: 0, tries: 0, forced: 0, what: {}, why: {}};
 
 function StubUI() { this.choices = null; this.decks = []; this.hand = []; this.pinned = []; this.over = false; }
 engineLib.UserInterface.makeParentOf(StubUI);
@@ -151,7 +157,7 @@ function smartWeight(id, Q) {
     [/^rec_caucus_congress\.adv\d$/, 4], [/^rec_caucus_congress\.back\d$/, Q.capital >= 3 ? 1.5 : 0.2], [/^rec_caucus_congress\.stay_out$/, 3],
     [/^chancellery\.ceasefire$/, Q.war && (Q.war_ratio || 2) < 0.9 ? 6 : 2],
     [/^ca_road_\w+\.\w+$/, 6], [/^ca_disunity\.\w+$/, 3], [/^chancellery\.w_\w+$/, 2],
-    [/^sa_coalition\.more_time$/, Q.terms_open ? 4 : 0.2], [/^rec_coruscant_council\.ours1$/, /pal/.test(Q.csc_opt1 || '') ? 1 : 6], [/^rec_coruscant_council\.ours2$/, /pal/.test(Q.csc_opt2 || '') ? 1 : 5], [/^rec_coruscant_council\.ours3$/, /pal/.test(Q.csc_opt3 || '') ? 1 : 4], [/^rec_coruscant_council\.opposition$/, 0.5], [/^ca_circle$/, 4], [/^ca_circle\.leak$/, 6], [/^ca_circle\.court$/, 8], [/^ca_circle\.expose$/, 6], [/^rec_republic_union\.encourage$/, 3], [/^rec_republic_union\.oppose$/, 0.5], [/^rec_splinter_returns\.home$/, 4], [/^rec_splinter_returns\.welcome$/, 2],
+    [/^sa_coalition\.more_time$/, Q.terms_open ? 4 : 0.2], [/^rec_coruscant_council\.ours1$/, /pal/.test(Q.csc_opt1 || '') ? 1 : 6], [/^rec_coruscant_council\.ours2$/, /pal/.test(Q.csc_opt2 || '') ? 1 : 5], [/^rec_coruscant_council\.ours3$/, /pal/.test(Q.csc_opt3 || '') ? 1 : 4], [/^rec_coruscant_council\.opposition$/, 0.5], [/^ca_circle$/, 4], [/^ca_circle\.leak$/, 6], [/^ca_circle\.court$/, 8], [/^ca_circle\.expose$/, 6], [/^rec_republic_union\.encourage$/, 3], [/^rec_republic_union\.oppose$/, 0.5], [/^rec_splinter_returns\.home$/, 4], [/^rec_splinter_returns\.welcome$/, 2], [/^sa_\w+\.idea_\w+$/, 12], [/^ca_idea$/, Q => Q.capital >= 2 ? 6 : 0.5], [/^ca_idea\.floor_\w+$/, 10], [/^rec_idea_shapes\.champion$/, Q => Q.capital >= 2 ? 5 : 1], [/^rec_idea_shapes\.let_grow$/, 2],
     [/^sa_(finance|judiciary|security|rimaffairs)\.patronage_\d$/, Q.capital <= 1 ? 4 : 0.5], [/^sa_security\.demobilise$/, Q.treasury <= 0 ? 3 : 0.2], [/^shuffle_leadership$/, (Q.n_advisors || 0) < 3 ? 6 : 0.3],
     // the lore events
     [/labyrinth\.judicials$/, Q.judicial_forces >= 4 ? 6 : 1], [/labyrinth\.council$/, 4], [/hostage_crisis\.measured$/, Q.capital >= 2 ? 5 : 1],
@@ -251,6 +257,8 @@ function pick(list, idf) {
   // on the title menu, a player begins the game (browsing the help pages only delays it)
   const begin = list.find(x => /(^|\.)new_game$/.test(idf(x)));
   if (begin && Math.random() < 0.5) return begin;
+  const eps = list.filter(x => /(^|\.)ep_(tpm|aotc|rots)$/.test(idf(x)));
+  if (eps.length) return eps.find(x => idf(x).endsWith(EP_IDS[EPISODE])) || eps[0];
   if (POLICY === 'passive') {
     // passive: never court, campaign or spend; otherwise random
     const cheap = list.filter(x => !/court|attack|_run$|el_run|campaign|\.hard$|\.pl_|el_pledge|eb_pledge|mandate|apologise|amends/.test(idf(x)));
@@ -274,6 +282,8 @@ const ROAD_STEP_OF = (f, st) => (f === 'rimward' && st === 'charter') ? 2 : ROAD
 const PREMISES = [
   [/^(ca_circle|rec_circle_\w+)(\.\w+)?$/, Q => Q.circle_formed, 'his circle before it formed'],
   [/^ca_circle\.court$/, Q => SW.circleTarget(Q, 'court') !== 'tarkin', 'courting Tarkin'],
+  [/^rec_idea_shapes$/, Q => SW.IDEAS[Q.idea_news] && SW.factionActive(Q, SW.IDEAS[Q.idea_news].wing), 'an idea announced for a wing that is gone'],
+  [/^episode_crawl$/, Q => Q.episode >= 2 && !SW.historyMissing(Q, Q.episode, false).filter(m => !/Palpatine in office|four emergency|clone army|Dooku/.test(m) || !Q.history_forced).length, 'an episode begun off its canon'],
   [/^rec_coalition_terms$/, Q => Q.rc_in_govt || Q.terms_missed || Q.terms_met, 'coalition terms reported out of government'],
   [/^rec_republic_union(\.\w+)?$/, Q => Q.parties.indexOf('mod') >= 0 && (Q.parties.indexOf('ind') >= 0 || Q.union_done), 'a union of a bloc that is gone'],
   [/^rec_splinter_returns(\.\w+)?$/, Q => Q.parties.indexOf(SW.reunionParent(Q) || 'rim') >= 0 && (Q.parties.indexOf('rfc') >= 0 || Q.reunion_done), 'a splinter returning to a bloc that is gone'],
@@ -441,6 +451,7 @@ const PORK_AT_EXPEL = new WeakMap();
 const COMMITTEE_HITS = {}, PORK_KINDS = {};
 function checkPremises(id, Q, game, out) {
   Q._sim_scene = id;
+  if (Q.open_senate && SW._notes && SW._notes.indexOf('bought votes') >= 0 && Q._os_t !== Q.time) { Q._os_t = Q.time; out['bought votes after the Open Senate Act'] = (out['bought votes after the Open Senate Act'] || 0) + 1; }
   if (Q.started && !(Q.csf_loyalty >= 0 && Q.csf_loyalty <= 1)) out['Security Force loyalty outside 0-1'] = (out['Security Force loyalty outside 0-1'] || 0) + 1;
   if ((Q.csc_govt || []).some(b => Q.parties.indexOf(b) < 0) && Q.time !== Q._csc_t) { Q._csc_t = Q.time; out['a Coruscant government with a bloc that is gone'] = (out['a Coruscant government with a bloc that is gone'] || 0) + 1; }
   for (const tid of SW.termsOpen(Q)) if (!(Q.govt_blocs || []).includes(SW.COALITION_TERMS[tid].bloc) || !(Q.govt_blocs || []).includes('rc')) { out['coalition terms open for a partner out of government'] = (out['coalition terms open for a partner out of government'] || 0) + 1; break; }
@@ -537,7 +548,7 @@ function playOne(gameIndex) {
       const eng = new engineLib.DendryEngine(ui, game);
       curEngine = eng;
       eng.beginGame([gameIndex * 7919 + SEED]);
-      const Q = eng.state.qualities;
+      let Q = eng.state.qualities;
       let steps = 0, stuck = 0, lastTime = -1, sameTimeSteps = 0;
       const trace = {capital: {}, chancellors: [], enfranchisedAt: null, maxDissent: 0, cardPlays: {}};
       let lastChancellor = Q.chancellor;
@@ -545,6 +556,14 @@ function playOne(gameIndex) {
       let lastScene = null;
       while (!eng.isGameOver() && steps < 6000) {
         steps++;
+        // a later episode: history plays itself, then the game continues from it
+        if (eng.state.sceneId === 'root.history_wait' && Q.history_pending) {
+          const h = SW.historyHandoff(eng, {seeds: [gameIndex * 7919 + SEED + 17]});
+          Q = eng.state.qualities;
+          HISTORY.n++; HISTORY.tries += h.tries; if (h.forced.length) { HISTORY.forced++; for (const f of h.forced) HISTORY.what[f] = (HISTORY.what[f] || 0) + 1; }
+          for (const l of h.log) if (l !== 'ok') HISTORY.why[l] = (HISTORY.why[l] || 0) + 1;
+          continue;
+        }
         const sc = eng.getCurrentScene();
         visits[eng.state.sceneId] = (visits[eng.state.sceneId] || 0) + 1;
         if (eng.state.sceneId !== lastScene) { lastScene = eng.state.sceneId; checkPremises(lastScene, Q, game, PREMISE_HITS); }
@@ -553,6 +572,7 @@ function playOne(gameIndex) {
         if (Q.chancellor !== lastChancellor) { trace.chancellors.push(Q.bby + ':' + Q.chancellor_bloc + (process.env.TRACE ? '[fell' + (Q.govt_fell||0) + ' rc' + Q.rc_r + ' pal' + Q.pal_r + ' mod' + Q.mod_r + ' faith' + Math.round(Q.faith) + ' corr' + Math.round(Q.corruption) + ']' : '')); lastChancellor = Q.chancellor; }
         if (Q.rim_enfranchised && trace.enfranchisedAt === null) trace.enfranchisedAt = Q.date;
         if (Q.time !== trace._lt) { trace._lt = Q.time; if (Q.rc_has_access) trace.access = (trace.access || 0) + 1; }
+        if (Q.time !== trace._lt2) { for (const iid of SW.IDEA_IDS) { if (SW.ideaStage(Q, iid) === 2) { IDEA_SEEN[iid + '_ripeTurns'] = (IDEA_SEEN[iid + '_ripeTurns'] || 0) + 1; if (Q['chair_' + SW.IDEAS[iid].card] === 'rc') IDEA_SEEN[iid + '_chairTurns'] = (IDEA_SEEN[iid + '_chairTurns'] || 0) + 1; if (SW.ideaReady(Q, iid)) IDEA_SEEN[iid + '_readyTurns'] = (IDEA_SEEN[iid + '_readyTurns'] || 0) + 1; } } }
         if (Q.time !== trace._lt2) { trace._lt2 = Q.time; trace.chairs = trace.chairs || {}; for (const c of SW.COMMITTEES) if (Q['chair_' + c] === 'rc') trace.chairs[c] = (trace.chairs[c] || 0) + 1; if (Q.rc_in_govt) trace.govt = (trace.govt || 0) + 1; }
         if (Q.finale && trace.csfFinale === undefined) trace.csfFinale = Q.csf_loyalty;
         if (Q.finale && trace.circleFinale === undefined) trace.circleFinale = Q.circle_formed ? SW.circleForces(Q) : null;
@@ -598,6 +618,8 @@ function playOne(gameIndex) {
           const np = (eng.getCurrentChoices() || []).filter(c => /\.patronage_\d$/.test(c.id)).length;
           if (np !== (Q.senators_expelled ? 0 : 1)) PREMISE_HITS['a committee card showing ' + np + ' kinds of patronage'] = (PREMISE_HITS['a committee card showing ' + np + ' kinds of patronage'] || 0) + 1;
         }
+        for (const c of (eng.getCurrentChoices() || [])) { const mf = /^ca_idea\.floor_(\w+)$/.exec(c.id); if (mf && !(SW.ideaReady(Q, mf[1]) && Q['chair_' + SW.IDEAS[mf[1]].card] !== 'rc')) PREMISE_HITS['a floor bill for an idea that is not ready, or whose chair we hold'] = (PREMISE_HITS['a floor bill for an idea that is not ready, or whose chair we hold'] || 0) + 1; }
+        for (const c of (eng.getCurrentChoices() || [])) { const m = /\.idea_(\w+)$/.exec(c.id); if (m && !SW.ideaReady(Q, m[1])) PREMISE_HITS['an idea offered before it is ready'] = (PREMISE_HITS['an idea offered before it is ready'] || 0) + 1; if (m) { IDEA_SEEN[m[1]] = (IDEA_SEEN[m[1]] || 0) + 1; if (c.canChoose) IDEA_SEEN[m[1] + '_can'] = (IDEA_SEEN[m[1] + '_can'] || 0) + 1; } }
         const choices = (eng.getCurrentChoices() || []).map((c, i) => ({c, i})).filter(x => x.c.canChoose);
         if (!choices.length) { resolve({stuck: 'no choices at ' + eng.state.sceneId, Q, steps, visits}); return; }
         // avoid undo and back in automated play
@@ -683,6 +705,9 @@ function playOne(gameIndex) {
       audit.contests.push(Q.leadership_contests || 0);
       audit.congresses = audit.congresses || []; audit.congresses.push(Q.congresses || 0);
       audit.pork = (audit.pork || 0) + (Q.pork_count || 0);
+      audit.ideas = audit.ideas || {};
+      for (const iid of SW.IDEA_IDS) { const a = audit.ideas[iid] = audit.ideas[iid] || {heard: 0, ripe: 0, law: 0, votes: 0}; const st = Q['idea_' + iid + '_stage'] || 0; a.votes += Q['idea_' + iid + '_votes'] || 0; if (st >= 1) a.heard++; if (st >= 2) a.ripe++; if (st === 3) a.law++; }
+      audit.shapes = audit.shapes || {}; { const sh = SW.epilogueShape(Q); if (sh) { audit.shapes[sh] = (audit.shapes[sh] || 0) + 1; if (process.env.SHAPES) origLog('shape', sh, 'faith', Math.round(Q.faith), 'rc', Math.round(Q.rc_r), 'pal', Math.round(Q.parties.includes('pal') ? Q.pal_r : 0), 'diss', SW.round1(Q.coalition_dissent || 0), 'govt', (Q.govt_blocs || []).join('+'), 'fell', Q.govt_fell_now || 0, 'rad', Math.round(SW.radicalShare(Q))); } }
       audit.cir = audit.cir || {games: 0, formed: 0, clashes: 0, lost: 0, leaks: 0, courted: 0, exposed: 0, his: 0, ours: 0, atFinale: 0};
       { const c = audit.cir; c.games++; if (Q.circle_formed) c.formed++; c.clashes += Q.circle_clashes || 0; c.lost += Q.circle_lost_n || 0; c.leaks += Q.circle_leaks || 0; c.courted += Q.circle_courted || 0; c.exposed += Q.circle_exposed ? 1 : 0;
         if (t.circleFinale) { c.atFinale++; c.his += t.circleFinale.his; c.ours += t.circleFinale.ours; } }
@@ -784,6 +809,7 @@ function playOne(gameIndex) {
   }
   origLog('policy', POLICY_ARG, 'games', GAMES);
   origLog('endings', JSON.stringify(endings));
+  if (HISTORY.n) origLog('audit: episode ' + EPISODE + ' histories ' + HISTORY.n + ', tries ' + HISTORY.tries + ', forced ' + HISTORY.forced + ' ' + JSON.stringify(HISTORY.what) + '; reruns for ' + JSON.stringify(HISTORY.why));
   origLog('stuck', JSON.stringify(stucks));
   origLog('NaN qualities', JSON.stringify(nanKeys));
   origLog('premise violations', JSON.stringify(PREMISE_HITS));
@@ -797,6 +823,8 @@ function playOne(gameIndex) {
   if (audit.enfWhere) origLog('audit: enfranchised games, where/sep: ' + Object.keys(audit.enfWhere).slice(0, 12).join(' | '));
   origLog('audit: enfranchised before 22 BBY in ' + audit.enf + ' games; avg seceded ' + avg(audit.enfSeceded) + '%; war in ' + audit.enfWar);
   origLog('audit: congresses by reason ' + JSON.stringify(CG_WHY));
+  if (audit.ideas) origLog('audit: idea options shown ' + JSON.stringify(IDEA_SEEN));
+  if (audit.ideas) origLog('audit: ideas (heard/ripe/law) ' + SW.IDEA_IDS.map(i => i + ' ' + audit.ideas[i].heard + '/' + audit.ideas[i].ripe + '/' + audit.ideas[i].law + ' (votes ' + audit.ideas[i].votes + ')').join(', ') + '; epilogue shapes ' + JSON.stringify(audit.shapes || {}));
   if (audit.cir) origLog('audit: his circle: formed in ' + audit.cir.formed + ' of ' + audit.cir.games + ' games; quarrels ' + audit.cir.clashes + ', figures lost ' + audit.cir.lost + '; our leaks ' + audit.cir.leaks + ', courted ' + audit.cir.courted + ', exposed ' + audit.cir.exposed + '; at the finale (' + audit.cir.atFinale + ' games) his side avg ' + (audit.cir.atFinale ? Math.round(100 * audit.cir.his / audit.cir.atFinale) / 100 : '-') + ', ours avg ' + (audit.cir.atFinale ? Math.round(100 * audit.cir.ours / audit.cir.atFinale) / 100 : '-'));
   if (audit.csc) origLog('audit: Coruscant: governed by us in ' + audit.csc.ours + ' of ' + audit.csc.games + ' games; elections ' + audit.csc.elections + ', falls ' + audit.csc.falls + ', Chancellery takeovers ' + audit.csc.federal + '; Security Force at the finale avg ' + (audit.csc.csf.length ? Math.round(100 * audit.csc.csf.reduce((a, b) => a + b, 0) / audit.csc.csf.length) / 100 : '-') + ' (loyal ' + audit.csc.loyal + ', disloyal ' + audit.csc.disloyal + ')');
   if (audit.bp) origLog('audit: politics between blocs: ripples ' + audit.bp.ripples + ' in ' + audit.bp.games + ' games; coalition terms set ' + audit.bp.set + ', met ' + audit.bp.met + ', missed ' + audit.bp.missed + ', extended ' + audit.bp.extended +

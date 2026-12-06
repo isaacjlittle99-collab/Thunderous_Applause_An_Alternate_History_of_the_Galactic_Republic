@@ -1,6 +1,6 @@
 title: Put this card back in your hand.
-subtitle: Undo is available on Story and Senator difficulty.
-view-if: difficulty <= 0
+subtitle: Undo is available in every episode but Revenge of the Sith.
+view-if: difficulty <= 0 and episode < 3
 go-to: root
 on-arrival: {!
 if (Q.turn_actions > 0) Q.turn_actions -= 1;

@@ -6,7 +6,7 @@
  * it in the background, so a new version arrives the next time the game is opened.
  * Bump CACHE when the list of files changes.
  */
-var CACHE = 'thunderous-applause-v5';
+var CACHE = 'thunderous-applause-v6';
 var SHELL = [
   "./",
   "index.html",
@@ -16,6 +16,7 @@ var SHELL = [
   "game.css",
   "sw.js",
   "sw_ui.js",
+  "history.js",
   "jquery-1.11.1.min.js",
   "d3.v7.min.js",
   "d3-parliament.js",

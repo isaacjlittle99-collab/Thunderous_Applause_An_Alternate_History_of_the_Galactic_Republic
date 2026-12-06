@@ -27,6 +27,8 @@ new-page: true
 
 You lead the **Ruusan Caucus**: a loose alliance of reform-minded senators from worlds like Alderaan, Chandrila, Corellia and Rodia. History says that over the next fourteen years the Republic will vote itself into an Empire, with thunderous applause. Your task is to stop that from happening, and to leave the Republic stronger than you found it.
 
+**Episodes.** Choose where to begin. *The Phantom Menace* starts in 33 BBY, with the whole story ahead. *Attack of the Clones* (hard) starts in 24 BBY, with Palpatine already Chancellor and Count Dooku's movement spreading. *Revenge of the Sith* (very hard) starts in 20 BBY, in the middle of the Clone Wars, with the clone army in the field and Palpatine holding at least four emergency powers. In the later episodes the years before play themselves out first, much as they did in the films, with a Caucus that kept its head down: whatever happened along the way is on the record, and you start with a small purse. Undo is available in every episode but *Revenge of the Sith*.
+
 **Turns.** Each turn you play **one card** from your hand. Draw cards from the *Caucus Affairs* deck (your own bloc's work) and, once you hold a seat in the governing coalition or a committee chair, from the *Senate Affairs* deck. Your **advisors** are pinned cards. Each can act once every few turns without using up your turn. Beside them, *The Chancellery* shows the Chancellor's office and its powers. If nothing on a card can be done, usually for want of political capital, you can set it aside; the turn still passes. Most turns cover a quarter of a year. During crises they shrink to months, and in the final hours to days.
 
 **Events.** Between turns, the galaxy moves. Events fire on historical dates and in response to the state of the Republic. Many of them let you choose how the Caucus responds.
@@ -44,6 +46,8 @@ You lead the **Ruusan Caucus**: a loose alliance of reform-minded senators from 
 • *Senate resolve* measures how seriously the Senate takes the threat to its own power. Many strong countermeasures need it.
 
 • *Separatism* in the Rim and the corporate worlds decides whether the Republic goes to war.
+
+**Ideas.** Each of the Caucus's wings carries an idea of its own, which grows quietly with what it answers to: the Pacifists' *Recovery Plan* (war weariness, debt, market crises), the Rimward wing's *Outer Rim Development Bank* (Rim hardship, our work for the Rim), the Hawks' *War Production Board* (fear, defeats, military spending; wartime only) and the Institutionalists' *Open Senate Act* (corruption, scandals, public evidence). An event announces an idea when it takes shape, and you can champion it to speed it along. Once it is ready, put it to the Senate from its committee's card (1 capital) or, without the chair, as *A Private Member's Bill* (2 capital, and harder to pass). A failed vote sets it back. The status panel lists each idea and how far it has come.
 
 **Many roads.** You can deny Palpatine the Chancellery, clean up the Senate, heal the Outer Rim, hunt for the Sith, bind the emergency powers with sunset clauses, win the peace, prepare loyal forces, or save a troubled young Jedi. No single road is enough. All of them carry risks.
 
@@ -309,27 +313,40 @@ go-to: credits
 @new_game
 new-page: true
 
-= Choose your difficulty
+= Choose your episode
 
-- @diff_story: Story
-- @diff_senator: Senator
-- @diff_master: Jedi Master
+Each episode begins at a different moment in the Republic's fall, and each is harder than the last. The later ones begin with history already written: the years before them play out much as they did in the films, and you take your seat in the Senate they leave behind.
+
+- @ep_tpm: Episode I: The Phantom Menace
+- @ep_aotc: Episode II: Attack of the Clones
+- @ep_rots: Episode III: Revenge of the Sith
 - @start_menu: Back
 
-@diff_story
-subtitle: A hand of four cards, more political capital, friendlier blocs, and you can return cards to your hand.
-on-arrival: {! SW.newGame(Q, -1); !}
+@ep_tpm
+subtitle: 33 BBY. Valorum's Senate, a blockade of Naboo, and a mild senator from Naboo whom everyone agrees is a decent man. The whole story, from the beginning. You can return cards to your hand.
+on-arrival: {! SW.newGame(Q, 0); Q.episode = 1; !}
 go-to: setup
 
-@diff_senator
-subtitle: The intended experience: a hand of three, scarce capital, and a Sith Lord who plays back. You can return cards to your hand.
-on-arrival: {! SW.newGame(Q, 0); !}
-go-to: setup
+@ep_aotc
+subtitle: Hard. 24 BBY, the Separatist Crisis. Palpatine has been Chancellor for years, Count Dooku's movement is spreading, and war is two years off. You can return cards to your hand.
+on-arrival: {! SW.newGame(Q, 0); Q.episode = 2; Q.history_pending = 2; !}
+go-to: history_wait
 
-@diff_master
-subtitle: No starting capital, no emergency fundraising, a restless Caucus, colder blocs, a head start for the Sith, and no undo.
-on-arrival: {! SW.newGame(Q, 1); !}
-go-to: setup
+@ep_rots
+subtitle: Very hard. 20 BBY, the Clone Wars. The clone army is in the field, Palpatine holds sweeping emergency powers, and his final move is about a year away. No undo.
+on-arrival: {! SW.newGame(Q, 0); Q.episode = 3; Q.history_pending = 3; !}
+go-to: history_wait
+
+@history_wait
+new-page: true
+signal: history
+set-bg: img/bg_galaxy.jpg
+
+= A long time ago…
+
+The years before the episode are playing out. It takes a few moments.
+
+- @history_wait: The years pass…
 
 @setup
 on-arrival: {!

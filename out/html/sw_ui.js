@@ -121,6 +121,7 @@
       else if (led) h += '<div class="sb-note">' + led + '</div>';
       if (f === 'rimward' && Q.rim_radical_word && !Q.rimward_split) h += '<div class="sb-note ' + ((Q.rim_radical || 0) >= 2 ? 'bad' : 'warn') + '">' + Q.rim_radical_word + '.</div>';
     }
+    if (SW.ideasHTML && SW.ideasHTML(Q)) h += '<div class="sb-note">Ideas: ' + SW.ideasHTML(Q) + '</div>';
     if (Q.hawks_split) h += '<p class="sb-note">The Hawks have broken away to the Security Bloc.</p>';
     if (Q.rimward_defected) h += '<p class="sb-note warn">Our Rimward wing has gone over to the Separatists.</p>';
     else if (Q.rimward_split) h += '<p class="sb-note">The Rimward wing has split off' + (Q.rfc_kind === 'rimward' ? ' as the ' + (Q.rfc_name || 'Rim Freedom Caucus') : ' to the Rimward Coalition') + '.</p>';
@@ -485,7 +486,9 @@
     ['delegation', 'The Two Thousand', 'Form the Delegation of 2000.'],
     ['unmasked', 'J\'accuse', 'Unmask Darth Sidious before the Senate.'],
     ['restoration', 'Restoration', 'Repeal every emergency power after the Sith fall.'],
-    ['anakin_saved', 'The Chosen One', 'End the game with Anakin Skywalker still a Jedi.']
+    ['anakin_saved', 'The Chosen One', 'End the game with Anakin Skywalker still a Jedi.'],
+    ['episode_aotc', 'Send in the Senate', 'Stop the Sith and keep the Republic, starting from Attack of the Clones.'],
+    ['episode_rots', 'No Revenge', 'Stop the Sith and keep the Republic, starting from Revenge of the Sith.']
   ];
 
   SW.achievementsHTML = function (Q, onlyThisGame) {

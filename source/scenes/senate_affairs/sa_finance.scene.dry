@@ -29,6 +29,7 @@ The Caucus chairs the Finance & Commerce Committee. The treasury holds [+ treasu
 - @patronage_4: Pay price supports to friendly agriworlds.
 - @patronage_5: Pay friendly Rim worlds to rebuild their spaceports.
 - @patronage_6: Give the Republic's freight contracts to friendly haulers.
+- @idea_recovery: Bring the Recovery Plan to a vote.
 - @easy_discard
 - @set_aside
 
@@ -205,3 +206,13 @@ subtitle: +1 political capital, and support in the Colonies and the Inner Rim. C
 on-arrival: {! SW.porkBarrel(Q, 'finance', 'rc', 6); !}
 
 The Republic's freight and courier contracts, from medical supplies to Senate dispatches, go to shipping lines based on friendly worlds in the Colonies. Their rates are higher than their rivals'. Their senators' votes are more reliable.
+
+@idea_recovery
+view-if: idea_recovery_ok = 1
+subtitle: −1 political capital. The Pacifists' plan: Rim hardship and war weariness down, faith up, more debt.
+choose-if: capital >= 1
+on-arrival: {! SW.ideaVote(Q, 'recovery'); !}
+
+[+ vote_html +]
+
+[+ idea_result +]

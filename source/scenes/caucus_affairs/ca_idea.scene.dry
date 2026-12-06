@@ -1,0 +1,60 @@
+title: A Private Member's Bill
+subtitle: Bring one of our wings' ideas to the Senate floor without the committee's chair.
+is-card: true
+tags: caucus_affairs
+card-image: img/card_platform.svg
+view-if: idea_timer <= 0 and ideas_floor = 1 and not finale
+on-arrival: turn_actions += 1; idea_timer = 3; last_card_timer = "idea"
+new-page: true
+on-display: {! SW.cardStuck(Q, this); !}
+
+= A Private Member's Bill
+
+An idea is ready, but the committee that would carry it is in other hands. Any senator may still bring a bill to the floor. It costs more favours, and the Senate is slower to back a bill its committee never sent: [+ ideas_html +]
+
+- @floor_recovery: Bring the Recovery Plan to the floor.
+- @floor_devbank: Bring the Outer Rim Development Bank to the floor.
+- @floor_warboard: Bring the War Production Board to the floor.
+- @floor_opensenate: Bring the Open Senate Act to the floor.
+- @easy_discard
+- @set_aside
+
+@floor_recovery
+view-if: idea_recovery_floor = 1
+subtitle: −2 political capital. The Pacifists' plan: Rim hardship and war weariness down, faith up, more debt.
+choose-if: capital >= 2
+on-arrival: {! SW.ideaVote(Q, 'recovery', 1); !}
+
+[+ vote_html +]
+
+[+ idea_result +]
+
+@floor_devbank
+view-if: idea_devbank_floor = 1
+subtitle: −2 political capital. The Rimward wing's plan: Rim hardship and separatism fall for three years; the guilds lose patience.
+choose-if: capital >= 2
+on-arrival: {! SW.ideaVote(Q, 'devbank', 1); !}
+
+[+ vote_html +]
+
+[+ idea_result +]
+
+@floor_warboard
+view-if: idea_warboard_floor = 1
+subtitle: −2 political capital. The Hawks' plan: the war goes better and the guilds' patience grows, at the cost of more debt.
+choose-if: capital >= 2
+on-arrival: {! SW.ideaVote(Q, 'warboard', 1); !}
+
+[+ vote_html +]
+
+[+ idea_result +]
+
+@floor_opensenate
+view-if: idea_opensenate_floor = 1
+subtitle: −2 political capital. The Institutionalists' plan: corruption down, faith up, and no more bought votes on the Chancellor's powers.
+choose-if: capital >= 2
+on-arrival: {! SW.ideaVote(Q, 'opensenate', 1); !}
+
+[+ vote_html +]
+
+[+ idea_result +]

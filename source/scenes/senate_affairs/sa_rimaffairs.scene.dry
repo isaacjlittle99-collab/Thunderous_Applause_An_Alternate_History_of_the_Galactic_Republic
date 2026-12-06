@@ -28,6 +28,7 @@ The Caucus chairs the Outer Rim Affairs Committee. Hardship on the Rim is [+ rim
 - @patronage_4: Recognise friendly claimants in disputed Rim systems.
 - @patronage_5: Sell Rim mining charters to friendly Core firms.
 - @patronage_6: Pay friendly Mid Rim worlds to resettle Rim refugees.
+- @idea_devbank: Bring the Outer Rim Development Bank to a vote.
 - @easy_discard
 - @set_aside
 
@@ -218,3 +219,13 @@ subtitle: +1 political capital, and support in the Mid Rim and the Expansion Reg
 on-arrival: {! SW.porkBarrel(Q, 'rimaffairs', 'rc', 6); !}
 
 Grants to resettle refugees from the troubled Rim go to Mid Rim worlds whose senators vote with us, at a generous rate per head. The refugees get a roof, mostly. Their hosts get a windfall, and a reason to stay loyal.
+
+@idea_devbank
+view-if: idea_devbank_ok = 1
+subtitle: −1 political capital. The Rimward wing's plan: Rim hardship and separatism fall for three years; the guilds lose patience.
+choose-if: capital >= 1
+on-arrival: {! SW.ideaVote(Q, 'devbank'); !}
+
+[+ vote_html +]
+
+[+ idea_result +]

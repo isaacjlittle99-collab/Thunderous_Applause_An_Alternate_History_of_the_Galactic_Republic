@@ -29,6 +29,8 @@ is-special: true
 - @lib_elections: Elections and campaigns
 - @lib_coruscant: Coruscant's government
 - @lib_circle: His circle
+- @lib_ideas: Ideas to imagine
+- @lib_episodes: The episodes
 - @lib_chancellery: The Chancellery and its powers
 - @lib_reforms: Safeguards and how to win them
 - @lib_tracks: Reforms in steps
@@ -603,6 +605,40 @@ Senators answer to their home worlds, and the Caucus's fortunes rise and fall wi
 
 **Recalls.** A region builds a grievance when the Caucus backs measures that hurt it: a levy on the Core, a debased credit, cuts to Rim relief, tariffs on the corporate worlds, or budgets that starve a war. Grievances fade with time; the Polls tab marks aggrieved regions. When one boils over, its worlds recall Caucus senators.
 
+@lib_ideas
+is-special: true
+new-page: true
+go-to: menu
+
+= Ideas to imagine
+
+Each wing of the Caucus carries an idea of its own. A hidden measure of support grows each quarter with what the idea answers to, faster the more delegates the wing has, and stops while the wing is out of the Caucus.
+
+• *The Recovery Plan* (the Pacifists; Finance & Commerce) grows with war weariness, the Republic's debt, market crises and Bail Organa at our side. It lowers Rim hardship and war weariness and raises faith, and the Republic borrows to pay for it.
+
+• *The Outer Rim Development Bank* (the Rimward wing; Outer Rim Affairs) grows with Rim hardship, our work on the Rim, the Relief Act and Onaconda Farr or Riyo Chuchi at our side. For three years Rim hardship and separatism fall each quarter; the guilds lose patience.
+
+• *The War Production Board* (the Hawks; Security & Defence) grows with fear, defeats at the front, military spending, the war itself and Garm Bel Iblis at our side. It improves the war and the guilds' patience, at the cost of debt. It can only be voted on in wartime.
+
+• *The Open Senate Act* (the Institutionalists; Judiciary & Intelligence) grows with corruption, scandals, public evidence, the expulsion of the corrupt senators and Mon Mothma at our side. It lowers corruption and raises faith, and no delegation can be paid to vote for the Chancellor's powers again.
+
+**Taking shape.** At the first threshold an event, *An Idea Takes Shape*, announces it (one at a time). Championing it costs 1 capital and speeds it along.
+
+**Ready.** At the second threshold it can be put to the Senate: from its committee's card while we hold the chair (1 capital), or as *A Private Member's Bill*, a Caucus Affairs card (2 capital, and a little harder to pass). An idea with a following carries some of the Senate with it. If the vote fails, it slips back and must grow again; its wing grows more restless. If it passes, its wing calms.
+
+@lib_episodes
+is-special: true
+new-page: true
+go-to: menu
+
+= The episodes
+
+**The Phantom Menace** begins in 33 BBY, as the game always has.
+
+**Attack of the Clones** (hard) begins in 24 BBY, the Separatist Crisis. **Revenge of the Sith** (very hard) begins in 20 BBY, in the Clone Wars. Neither is a fixed scenario. When you choose one, the game plays the years before it in the background, with a Caucus that keeps its head down and avoids every risk. That history must arrive where the films did: Palpatine Chancellor and his identity unknown; in *Attack of the Clones*, Dooku's movement under way and no war yet; in *Revenge of the Sith*, the war under way, a clone army in the field and at least four emergency powers. A history that strays is played again, up to five times, and if every one strays the missing facts are set by hand. Everything the years before decided stays decided: who leads each bloc, which reforms passed, who walked out. The Caucus starts with no more than 4 political capital (3 in *Revenge of the Sith*).
+
+All three episodes play by the same rules (a hand of three), except that *Revenge of the Sith* has no undo. An achievement marks a good ending from each of the later episodes.
+
 @lib_endings
 is-special: true
 new-page: true
@@ -615,6 +651,8 @@ The game ends in 19 BBY, after the Last Days, unless it ends sooner.
 **Endings must be earned.** Surviving to the end is not enough. If Darth Sidious has not been unmasked and stopped, he proclaims the Empire, unless his powers have been stripped to 2 or fewer, the evidence against him is public, and term limits are entrenched, in which case the Republic endures with a shadow over it.
 
 **The roads' endings.** If the Sith Lord is defeated and the Republic Reborn is out of reach, a completed road gives its own ending instead of *The Republic Endures*: *The Senate's Sword* (taken by the Senate's own forces), *The Second Reformation* (the Charter ratified), *The Republic Whole* (the Rim brought home) or *The Long Peace* (the armies stood down).
+
+**Epilogues.** When the Republic survives (*Reborn*, *Endures* or a road's ending), the epilogue adds what kind of Senate it is left with: *A Caucus Republic* if the Caucus holds a majority of the seats; *A Senate of Blocs* if a coalition of two or more blocs governs without strain, faith is 55 or more and the Chancellor's old bloc holds under 15% or sits in opposition; *The Most Unstable Republic* if faith is under 35, the Caucus under 20% and the blocs at the edges (the Rim Radicals, the Rim Freedom Caucus, the Human-Firsters, the Confederates, the New Order or the cult) hold 30% or more; otherwise *A Fragile Republic*.
 
 **The best ending**, *The Republic Reborn*, needs all of these: Sidious defeated and tried (not killed), the Restoration Act passed, faith of 50 or more, corruption under control (below 65, or an Ethics Commission), and at least one lasting safeguard in place.
 
@@ -759,7 +797,7 @@ go-to: lib_sys_menu
 
 = Capital, wings and unity
 
-**Political capital** arrives each January: 2 on Senator, 3 on Story, 1 on Jedi Master. You get 1 more if the Caucus is united (its wings' average radicalism below 8), 1 more while the Caucus sits in government, and 1 less if it is divided (above 25). Patron Contributions, some advisors and Routine Senate Business (only when you are nearly broke) add a little more. Courting blocs at elections, the Defence Pact, Rim enfranchisement, the Federal Compact and laying charges cost the most.
+**Political capital** arrives each January: 2 (3 in an old Story save, 1 in an old Jedi Master save). You get 1 more if the Caucus is united (its wings' average radicalism below 8), 1 more while the Caucus sits in government, and 1 less if it is divided (above 25). Patron Contributions, some advisors and Routine Senate Business (only when you are nearly broke) add a little more. Courting blocs at elections, the Defence Pact, Rim enfranchisement, the Federal Compact and laying charges cost the most.
 
 **Our wings** each have a strength, a radicalism and a leader (see *The wings of the Ruusan Caucus*). A divided Caucus shrinks most of its gains: its natural size, the reach of its campaigns and the yearly capital bonus. Calm a wing by giving its senators committee chairs, by meeting its cause, or with *A Divided Caucus*; a radical wing that loses our congress may walk out with its senators.
 

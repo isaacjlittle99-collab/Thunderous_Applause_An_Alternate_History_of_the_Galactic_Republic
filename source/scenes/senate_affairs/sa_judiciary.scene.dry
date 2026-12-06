@@ -32,6 +32,7 @@ The Caucus chairs the Judiciary & Intelligence Committee: the Republic's courts,
 - @patronage_4: Appoint friendly sector magistrates on the Rim.
 - @patronage_5: Drop the charges against friendly shipping magnates.
 - @patronage_6: Give the intelligence contracts to friendly firms.
+- @idea_opensenate: Bring the Open Senate Act to a vote.
 - @easy_discard
 - @set_aside
 
@@ -282,3 +283,13 @@ subtitle: +1 political capital, and support in the Core Worlds. Corruption rises
 on-arrival: {! SW.porkBarrel(Q, 'judiciary', 'rc', 6); !}
 
 The Bureau of Intelligence's contracts for slicers, analysts and secure couriers go to Coruscant firms owned by families that support the Caucus. The work is middling. The invoices are excellent.
+
+@idea_opensenate
+view-if: idea_opensenate_ok = 1
+subtitle: −1 political capital. The Institutionalists' plan: corruption down, faith up, and no more bought votes on the Chancellor's powers.
+choose-if: capital >= 1
+on-arrival: {! SW.ideaVote(Q, 'opensenate'); !}
+
+[+ vote_html +]
+
+[+ idea_result +]
