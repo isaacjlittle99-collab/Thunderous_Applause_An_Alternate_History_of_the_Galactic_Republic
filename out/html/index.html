@@ -25,13 +25,25 @@
     <script src="game.js"></script>
     <script>
       // offline support for the installed app (not needed, and not allowed, when opened as a local file)
-      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      (function () {
+        if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+        // when the offline copy has taken in a new version, offer a reload (game.js shows the bar)
+        var updateReady = function () {
+          window.TA_UPDATE_READY = true;
+          if (window.showUpdateBanner) window.showUpdateBanner();
+        };
+        // a page the worker already served is out of date when a new worker takes over; a first visit is not
+        var hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadController) updateReady(); });
+        navigator.serviceWorker.addEventListener('message', function (e) {
+          if (e.data && e.data.type === 'ta-update') updateReady();
+        });
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('offline-worker.js').catch(function (e) {
             console.warn('Offline support unavailable:', e);
           });
         });
-      }
+      })();
     </script>
   </head>
   <body>
@@ -373,6 +385,7 @@
             <header>
                 <h1 id="game-title">Thunderous Applause</h1>
                 <h2 id="game-author">a fan adaptation of Autumn Chen's <i>Social Democracy</i></h2>
+                <div id="update-banner" role="status" style="display: none;"></div>
                 <div id="mod-banner" style="display: none;"></div>
 
                 <div id="header-links">

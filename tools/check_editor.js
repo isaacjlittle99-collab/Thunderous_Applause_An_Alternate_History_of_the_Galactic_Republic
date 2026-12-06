@@ -6,6 +6,8 @@
 // 3. Every effects line and condition, rebuilt from its rows, compiles to the same game.
 // 4. Simple effects converted to JavaScript behave like the originals.
 // 5. A mod made of edited, added and removed passages, spliced into game.json, equals a full compile.
+// 6. The game's warning for out-of-date mods: editor/hashes.js matches the editor's hash of every file,
+//    and staleFiles picks out exactly the replaced files the game has changed since.
 'use strict';
 
 var fs = require('fs');
@@ -182,6 +184,25 @@ var n5 = compare('mod splice', modded, spliced, false);
 console.log('5. mod splice: ' + Object.keys(d.scenes).length + ' scenes changed or added, ' + d.removed.length + ' removed, tags ' +
   JSON.stringify(d.tags) + '; ' + n5 + ' scenes differ from a full compile');
 if (!d.removed.length || !d.scenes['custom_test_card'] || !d.tags.event || !d.tags.event.custom_test_event) fail('mod splice did not record the expected changes');
+
+// 6. out-of-date mods
+var hashesJs = path.join(repo, 'out/html/editor/hashes.js');
+var H = {};
+if (!fs.existsSync(hashesJs)) fail('out/html/editor/hashes.js is missing: run node tools/build_editor.js');
+else new Function('window', fs.readFileSync(hashesJs, 'utf8'))({set TA_SOURCE_HASHES(v) { H = v; }});
+var hashMismatch = Object.keys(sources).filter(function (p) { return H[p] !== M.hash(sources[p]); });
+if (hashMismatch.length) fail('hashes.js disagrees with the editor for ' + hashMismatch.length + ' file(s), e.g. ' + hashMismatch[0]);
+if (Object.keys(H).length !== Object.keys(sources).length) fail('hashes.js has ' + Object.keys(H).length + ' files, the game ' + Object.keys(sources).length);
+var rootPath = 'source/scenes/root.scene.dry', relPath = 'source/scenes/caucus_affairs/ca_relations.scene.dry';
+var staleMod = {files: {}};
+staleMod.files[rootPath] = {text: 'title: Old menu', baseHash: M.hash(sources[rootPath] + 'an older line')};   // changed since
+staleMod.files[relPath] = {text: sources[relPath], baseHash: M.hash(sources[relPath])};                      // unchanged
+staleMod.files['source/scenes/custom/new_card.scene.dry'] = {text: 'title: New', baseHash: ''};                // the mod's own
+staleMod.files['source/scenes/gone.scene.dry'] = {text: 'title: Gone', baseHash: 'deadbeef:1'};              // no longer in the game
+var stale = TAMod.staleFiles(staleMod, H);
+if (JSON.stringify(stale) !== JSON.stringify([rootPath])) fail('staleFiles gave ' + JSON.stringify(stale) + ', expected only the changed menu');
+if (TAMod.staleFiles({}, H).length || TAMod.staleFiles(staleMod, null).length) fail('staleFiles should find nothing without files or hashes');
+console.log('6. out-of-date mods: ' + Object.keys(H).length + ' fingerprints, ' + hashMismatch.length + ' wrong; staleFiles found ' + stale.length + ' of 4 test files');
 
 console.log(failures ? failures + ' failure(s)' : 'all passed');
 process.exit(failures ? 1 : 0);
