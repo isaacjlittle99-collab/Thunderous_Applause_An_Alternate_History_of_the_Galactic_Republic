@@ -9,7 +9,7 @@ Q.crawl_html = SW.crawlHtml(Q);
 
 [+ crawl_html +]
 
-[? if episode = 3 : {!<div class="alert">!}**Revenge of the Sith is very hard.** The war is well under way and the Chancellor already holds sweeping powers, and there is no undo: a card played stays played.{!</div>!} ?][? if episode = 2 : {!<div class="tutorial">!}**Attack of the Clones is hard.** Palpatine is already Chancellor and the crisis that will give him an army has begun. Everything the Senate did in the years before is on the record: see the Holocron and the tabs on the right for where things stand.{!</div>!} ?]
+[? if episode = 3 : {!<div class="alert">!}**Revenge of the Sith is very hard.** The war is two years old, the Chancellor already holds sweeping powers, and there is no undo. A card played stays played.{!</div>!} ?][? if episode = 2 : {!<div class="tutorial">!}**Attack of the Clones is hard.** Palpatine is already Chancellor, and the crisis that will give him an army has begun. Everything the Senate did in the years before is on the record. The Holocron and the tabs show where things stand.{!</div>!} ?]
 
 - @take_seat: Take your seat in the rotunda.
 

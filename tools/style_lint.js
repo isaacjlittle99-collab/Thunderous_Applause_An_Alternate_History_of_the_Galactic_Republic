@@ -27,6 +27,8 @@ const ALLOW = [
   {file: /./, rule: 'stock word', text: /\b(navigate|navigates|navigated|navigating) (the|a|an) (hyperspace|route|lane|ship|freighter|field|belt|Maw)/i},
   {file: /./, rule: 'stock word', text: /\b(stark|landscape)\b.*\b(planet|world|terrain|desert|ice)\b/i},
   {file: /./, rule: 'stock phrase', text: /War in the Shadows/}, // the event's name
+  {file: /./, rule: 'stock word', text: /\btrust\b[^.]*\bunwavering\b/i}, // a band of trust on the Shadow tab
+  {file: /./, rule: 'stock word', text: /\bStark (Hyperspace War|Commercial Combine)\b/}, // a name in Legends
   {file: /editor|game\.js|index\.html/, rule: 'American spelling', text: /\b(dialog|color|program)\b/} // code words shown as labels
 ];
 
