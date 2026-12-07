@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Diplomacy
 
-The government can open official talks with the Separatist Parliament on Raxus. Our peace channels are [+ peace_talks +]/3 established. [? if bonteri_dead : With Mina Bonteri dead, the Separatist moderates have lost their bravest voice. ?]
+As part of the government, the Caucus can open official talks with the Separatist Parliament on Raxus, with the Chancellery's seal on them. [? if peace_talks < 1 : No channel to the Separatists is open yet. ?][? if peace_talks >= 1 and peace_talks < 2 : One of the three channels a negotiation needs is open. ?][? if peace_talks >= 2 and peace_talks < 3 : Two of the three channels a negotiation needs are open. ?][? if peace_talks >= 3 : All three channels are open, and a Federal Compact could be put to the Senate. ?] [? if bonteri_dead : With Mina Bonteri dead, the Separatist moderates have lost their bravest voice. ?]
 
 - @talks: Open formal talks with the Separatist Parliament.
 - @neutrals: Ask the Council of Neutral Systems to mediate.
@@ -21,23 +21,24 @@ The government can open official talks with the Separatist Parliament on Raxus. 
 
 @talks
 view-if: peace_talks < 3
-subtitle: −1 political capital. The Hawks and the Security Bloc object.
+subtitle: −1 political capital. Our Hawks will object[? if parties_has_sec : , and so will the Security Bloc?].
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; peace_talks += 1; cis_relation += 6; sec_relation -= 5; rad_hawk += 4
 
-Envoys meet in a neutral system. The first session lasts eleven minutes. The second lasts eleven hours.
+[? if peace_talks < 2 : The envoys meet in a neutral system. The first session lasts eleven minutes. The second lasts eleven hours. ?][? if peace_talks >= 2 and peace_talks < 3 : The envoys meet again, and this time both sides bring their legal staff. The talks move on from whether to negotiate to what to negotiate. ?][? if peace_talks >= 3 : By the third round the envoys are drafting together in a single room, with the doors closed to the press. A Federal Compact is now within reach. ?]
 
 @neutrals
 view-if: peace_talks < 3
-subtitle: +1 peace channel; the Independents approve.
+count-visits-max: 9
+subtitle: Opens a channel for peace, and the Independents will approve.
 on-arrival: peace_talks += 1; ind_relation += 5; satine_mediation = 1
 
-Duchess Satine of Mandalore agrees to host talks on behalf of the Council of Neutral Systems.
+[? if @sa_diplomacy.neutrals <= 1 : Duchess Satine of Mandalore agrees to host talks on behalf of the Council of Neutral Systems, in her palace at Sundari. ?][? if @sa_diplomacy.neutrals > 1 : The Duchess hosts another round in Sundari. Her staff seat the two delegations at a round table, so that neither side has the head of it. ?]
 
 @compact
 view-if: peace_talks >= 3
-subtitle: −2 political capital. A reformed Republic in which the seceded worlds could live. Needs a Senate majority.
+subtitle: −2 political capital. Guarantees that could bring the seceded worlds home, if the Senate votes for them.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: {! Q.capital -= 2; SW.federalCompact(Q); if (Q.federal_compact) this.achieve('federal_compact'); !}
@@ -47,11 +48,11 @@ go-to: fc_outcome
 
 [+ vote_html +]
 
-[? if federal_compact : The Senate approves the Federal Compact. Seceded worlds may return with guarantees of autonomy, fair representation and an end to guild monopolies. Within weeks, system after system lowers the Confederate flag. The guns fall silent. ?][? if fc_sabotaged : The Senate approves the Compact, but on the night it is to be signed, a bomb destroys the Separatist delegation's ship. Each side blames the other. The war resumes, more bitter than before. Someone did not want peace. ?][? if not fc_passed and not vote_tabled : The Compact fails on the floor. The Chancellor's allies call it "surrender with a ribbon on it". ?]
+[? if federal_compact : The Federal Compact passes with the government's majority behind it. The seceded worlds may return with their autonomy guaranteed, fair seats in the Senate and the guilds' monopolies broken. The Confederate flag comes down over one system after another, and the fleets on both sides stand down sector by sector. ?][? if fc_sabotaged : The Compact passes, and the signing is set for the following night. A few hours before it, the Separatist delegation's ship explodes on its landing platform. Each side accuses the other, and the war resumes with a new bitterness. Whoever planted the bomb had the platform's access codes. ?][? if not fc_passed and not vote_tabled : The Compact fails on the floor, with some of the government's own partners voting against it. The hawks call it "a surrender signed in advance". ?]
 
 @recognise
 view-if: war and (war_balance <= -2 or war_weariness >= 60)
-subtitle: End the war by letting the Separatists go. The Republic would be smaller, and Palpatine would lose his war.
+subtitle: End the war by letting the Separatists go. The Republic would be smaller, and at peace.
 on-arrival: {!
 var st = SW.stance(Q, {mod: 0.35, guild: 0.55, rim: 0.6, sec: 0.05, ind: 0.55, pal: 0.0, cis: 1}, false);
 st.mod += Q.war_weariness / 200; st.ind += Q.war_weariness / 200;
@@ -63,4 +64,4 @@ else { Q.rad_hawk += 10; Q.faith -= 2; }
 
 [+ vote_html +]
 
-[? if recognized_cis : The Senate votes to let the Confederacy go. The war is over. The Republic is smaller, poorer and humbled, but it is still a republic. ?][? if not recognized_cis : The Senate refuses. "We will not dismember the Republic," thunders [? if rc_chancellor : the Security Bloc's spokesman?][? if not rc_chancellor : the Chancellor's spokesman?]. ?]
+[? if recognized_cis : The Senate votes to let the Confederacy go, and the war is over. The Republic is smaller and poorer, and it is still a republic. ?][? if not recognized_cis : The Senate refuses. "We will not dismember the Republic," says [? if rc_chancellor : a spokesman for the Senate's hawks?][? if not rc_chancellor : the Chancellor's spokesman?], to applause from the government's pods. ?]

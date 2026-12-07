@@ -1,5 +1,5 @@
 title: Security & Defence
-subtitle: The Judicial Forces, defence policy and the Senate Guard.
+subtitle: Oversee the Judicial Forces, the Senate Guard and the Republic's defences.
 is-card: true
 tags: senate_affairs
 card-image: img/card_forces.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Security & Defence Committee
 
-The Caucus chairs the Security & Defence Committee.
+The Caucus chairs the Security & Defence Committee, which pays for the Judicial Forces, confirms the Navy's officers and decides who commands the Senate Guard. The Judicial Forces are [+ judicial_forces : strength +]. [? if clones > 0 and army_oversight : The Grand Army answers to a Senate committee. ?][? if clones > 0 and not army_oversight : The Grand Army answers to the Chancellor alone. ?]
 
 - @judicials: Expand the Judicial Forces.
 - @oversight: Bring the army under Senate oversight.
@@ -36,12 +36,12 @@ The Caucus chairs the Security & Defence Committee.
 
 @judicials
 view-if: judicial_forces < 8
-subtitle: −2 treasury. +1 Judicial Forces, loyal to the Senate.
+subtitle: A heavy cost to the treasury. Stronger Judicial Forces, loyal to the Senate.
 choose-if: treasury >= 2
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: treasury -= 2; judicial_forces += 1; judicial_expansion = 1; sec_relation += 2; rad_hawk -= 3; mil_invest += 1
 
-New Judicial cruisers are commissioned, crewed by volunteers sworn to the Senate.
+The committee commissions new Judicial cruisers from the Rendili yards and crews them with volunteers sworn to the Senate. The Judicial Forces are now [+ judicial_forces : strength +].
 
 @oversight
 view-if: not army_oversight and kamino_army and (clones > 0 or kamino_known)
@@ -59,11 +59,11 @@ if (Q.ov_vote >= 50) { Q.army_oversight = 1; Q.navy_loyalty += 10; this.achieve(
 
 [+ vote_html +]
 
-[? if army_oversight : The Grand Army will answer to a standing Senate committee, which has full access to the army's orders, contingency plans and Kaminoan contracts. ?][? if not army_oversight and not rc_chancellor : The Chancellor's allies argue that "a war cannot be run by committee". The bill fails. ?][? if not army_oversight and rc_chancellor : The Security Bloc argues that "a war cannot be run by committee". The bill fails. ?]
+[? if army_oversight : The Grand Army will answer to a standing Senate committee, with full access to the army's orders, its contingency plans and the contracts with Kamino. ?][? if not army_oversight and not rc_chancellor : The Chancellor's allies argue that "a war cannot be run by committee". The bill fails. ?][? if not army_oversight and rc_chancellor : The hawks argue that "a war cannot be run by committee". The bill fails. ?]
 
 @guard
 view-if: not senate_guard_reformed
-subtitle: −1 political capital. The Red Guards would answer to the Senate, not the Chancellor.
+subtitle: −1 political capital. The Red Guards would answer to the Senate instead of the Chancellor.
 choose-if: capital >= 1 and rc_in_govt
 unavailable-subtitle: Needs 1 political capital and a seat in government.
 on-arrival: {!
@@ -76,13 +76,13 @@ if (Q.sg_vote >= 50) { Q.senate_guard_reformed = 1; Q.pal_relation -= 10; }
 
 [+ vote_html +]
 
-[? if senate_guard_reformed : The Senate Guard returns to its ancient blue robes and to the command of the Senate itself. ?][? if not senate_guard_reformed : The Guard remains under the Chancellor's office. ?]
+[? if senate_guard_reformed : The Senate Guard returns to its old blue robes and to the command of the Senate itself. Its officers take their orders from the Senate's own sergeant-at-arms, and the Chancellery must ask for its protection. ?][? if not senate_guard_reformed : The bill fails, and the Guard stays under the Chancellor's office, in red. ?]
 
 @charter
 view-if: senate_guard_reformed and not judicial_charter
 subtitle: −1 political capital. The Judicial Forces would answer to the courts, and the Chancellery could not commandeer them.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.capital -= 1; Q.security_timer = 1;
 var st = SW.stance(Q, {mod: 0.6, guild: 0.45, rim: 0.6, sec: 0.3, ind: 0.6, pal: 0.15, cis: 0.5}, true);
@@ -93,31 +93,33 @@ if (Q.jc_charter_vote >= 50) { Q.judicial_charter = 1; Q.judicial_forces += 2; Q
 
 [+ vote_html +]
 
-[? if judicial_charter : The Judicial Forces are chartered to the Supreme Court and the Senate. Their commanders take a new oath, to the law rather than to any office, and two new divisions are raised to go with it. ?][? if not judicial_charter : The charter fails. ?]
+[? if judicial_charter : The Judicial Forces are chartered to the Supreme Court and the Senate. Their commanders take a new oath, to the law and to no office, and two new divisions are raised to go with it. ?][? if not judicial_charter : The charter fails, and the Judicial Forces stay where the Chancellery can reach them. ?]
 
 @navy
 view-if: clones > 0 and navy_loyalty < 90
-subtitle: +8 Navy loyalty to the Senate; the Security Bloc objects.
+subtitle: Free. A Navy more loyal to the Senate, which the hawks will resent.
 on-arrival: navy_loyalty += 8; sec_relation -= 4; mil_invest += 1; navy_vetted += 1
 
-The committee confirms a slate of officers known for their loyalty to the constitution. A few promising officers whose loyalty runs to [+ pal_title +] rather than to the Senate, such as one Captain Tarkin, are passed over.
+[? if navy_vetted <= 1 : The committee confirms a slate of officers known for their loyalty to the constitution. A few promising officers whose loyalty runs to [+ pal_title +] and not to the Senate are passed over, among them a Captain Tarkin of Eriadu. ?][? if navy_vetted > 1 : The committee confirms another slate of the Navy's promotions, and sends back the names of officers who talk more about the Chancellery than about the Senate. The Admiralty complains of interference, and sends new names. ?]
 
 @audit
 view-if: security_audits < 3
-subtitle: −1 corruption; the Security Bloc is annoyed.
+subtitle: Free. Less corruption and some money back for the treasury, which the hawks will resent.
 on-arrival: corruption -= 1; sec_relation -= 4; treasury += 1; security_audits += 1
 
-The audit finds that the Republic has paid for the same frigate four times.
+[? if security_audits <= 1 : The audit finds that the Republic has paid for the same frigate four times, to four different yards, and that the frigate has never been built. ?][? if security_audits = 2 : The second audit follows the money for the Judicial Forces' rations and fuel. A supplier on Bespin has been paid for three years of deliveries to a base that closed before the first of them. ?][? if security_audits >= 3 : The third audit reaches the Navy's procurement office itself. Two senior officials resign before the report is published, and the savings go back to the treasury. ?]
 
 @review
-subtitle: Free. The Hawks appreciate it.
+subtitle: Free. Our Hawks will appreciate it.
 on-arrival: rad_hawk -= 3; judicial_forces += 0.1
+
+The committee spends a week with the Judicial command going through the Republic's defences sector by sector. The report is classified. Our Hawks, who asked for it, are pleased to have been taken seriously.
 
 @command
 view-if: army_oversight and not senate_command
 subtitle: −1 political capital. The army and the Guard take their orders from the Senate, if it agrees.
 choose-if: capital >= 1 and senate_guard_reformed
-unavailable-subtitle: [? if not senate_guard_reformed : The Senate Guard must answer to the Senate first. ?][? if senate_guard_reformed : Needs 1 political capital. ?]
+unavailable-subtitle: [? if not senate_guard_reformed : Needs the Senate Guard returned to the Senate's command first. ?][? if senate_guard_reformed : Needs 1 political capital. ?]
 on-arrival: {!
 Q.security_timer = 1;
 Q.capital -= 1;
@@ -129,16 +131,16 @@ if (Q.sc_vote >= 50) { Q.senate_command = 1; Q.navy_loyalty += 15; Q.sec_relatio
 
 [+ vote_html +]
 
-[? if senate_command : The Senate Command Act passes. Every order to the Grand Army and the Senate Guard must now carry the countersignature of the Senate's defence committee, and every officer swears to the Senate by name. ?][? if not senate_command : The Act fails. The army's chain of command still ends at a single desk. ?]
+[? if senate_command : The Senate Command Act passes. Every order to the Grand Army and the Senate Guard must now carry the countersignature of the Senate's defence committee, and every officer swears an oath to the Senate by name. ?][? if not senate_command : The Act fails, and the army's chain of command still ends at a single desk. ?]
 
 @patrols
 view-if: not patrol_fleets and not hutt_deal
 subtitle: −1 political capital. Standing fleets to guard the Rim's trade lanes.
 choose-if: capital >= 1 and mil_invest >= 1
-unavailable-subtitle: [? if mil_invest < 1 : We need a stronger military first. ?][? if mil_invest >= 1 : Needs 1 political capital. ?]
+unavailable-subtitle: [? if mil_invest < 1 : Needs more investment in the military first. ?][? if mil_invest >= 1 : Needs 1 political capital. ?]
 on-arrival: capital -= 1; patrol_fleets = 1; rim_hardship -= 3; trade += 3; rim_relation += 2; sec_relation += 2; security_timer = 1
 
-Regional patrol fleets take station along the Rimma, the Hydian Way and the Corellian Run. For the first time in a generation, a freighter captain on the Rim can call for help and expect it to come.
+Regional patrol fleets take station along the Rimma Trade Route, the Hydian Way and the Corellian Run. A freighter captain on the Rim who calls for help can now expect a Republic ship to answer within the day, and the pirates' prices for safe passage fall.
 
 @pirate_campaign
 view-if: patrol_fleets and not pirates_crushed and not hutt_deal
@@ -155,11 +157,11 @@ go-to: pirate_victory if pirates_crushed; pirate_defeat if not pirates_crushed
 
 @pirate_victory
 
-The Republic's task forces strike the pirate havens of the Rim one after another: the asteroid bases of the Cron Drift, the hidden docks of Florrum. The great pirate fleets that have preyed on the trade lanes for a century are broken. Only the syndicates that financed them remain.
+The Republic's task forces strike the pirate havens of the Rim one after another, from the asteroid bases of the Cron Drift to the hidden docks of Florrum. The great pirate fleets that have preyed on the trade lanes for a century are broken. The syndicates that paid for them are not, and their money moves elsewhere.
 
 @pirate_defeat
 
-The task force is ambushed in the Cron Drift. Three cruisers are lost, two more are captured and paraded on the HoloNet by the pirate lord who took them. The Republic has been humiliated by bandits, and every senator who voted for the campaign is asked why our fleets were not ready.
+The task force is ambushed in the Cron Drift. Three cruisers are lost, and two more are captured and paraded on the HoloNet by the pirate lord who took them. The Republic has been beaten by bandits, and every senator who voted for the campaign is asked why our fleets were not ready.
 
 @officers
 view-if: not officer_corps
@@ -168,60 +170,60 @@ choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; officer_corps = 1; navy_loyalty += 3; rad_hawk += 2; sec_relation -= 2; security_timer = 1
 
-The committee orders that commissions and promotions be open to every species of the Republic, and reviews every case of an officer passed over for not being human. A good many admirals are quietly furious. A good many captains are not.
+The committee orders that commissions and promotions be open to every species of the Republic, and reviews every case of an officer passed over for not being human. Some of the admirals protest in private, and a generation of Mon Calamari, Sullustan and Duros captains is promoted within the year.
 
 @demobilise
 view-if: judicial_forces >= 1
-subtitle: +1 treasury. −1 Judicial Forces. The Security Bloc and our Hawks will not like it.
+subtitle: Free. Money back for the treasury, and smaller Judicial Forces. [? if parties_has_sec : The Security Bloc and our Hawks will not like it. ?][? if not parties_has_sec : Our Hawks will not like it. ?]
 on-arrival: {! Q.treasury += 1; Q.mil_cuts = (Q.mil_cuts || 0) + 1; Q.judicial_forces = Math.max(0, Q.judicial_forces - 1); Q.sec_relation -= 2; Q.rad_hawk += 3; Q.rad_pacifist -= 2; !}
 
-A squadron of Judicial cruisers is stood down, and its crews go home. The treasury breathes a little easier. The Security Bloc asks, loudly, who will guard the lanes now.
+A squadron of Judicial cruisers is stood down, and its crews go home. The savings go back to the treasury, and the hawks ask in the Senate who will guard the lanes now.
 
 @patronage_1
 view-if: not senators_expelled and pork_v_security = 1
 subtitle: +1 political capital, and support in the Colonies and the Inner Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'security', 'rc', 1); !}
 
-The next round of Judicial cruiser contracts goes to the yards of Fondor, whose senators have been good friends to the Caucus. Kuat's lobbyists cry foul. The shipwrights of the Colonies remember who fed them.
+The next round of Judicial cruiser contracts goes to the yards of Fondor, whose senators have been good friends to the Caucus. Kuat's lobbyists cry foul, and the shipwrights of the Colonies remember who kept them in work.
 
 @patronage_2
 view-if: not senators_expelled and pork_v_security = 2
 subtitle: +1 political capital, and support in the Mid Rim and the Expansion Region. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'security', 'rc', 2); !}
 
-The Judicial Forces need new bases, and the committee finds that the best sites are all on Mid Rim worlds whose senators vote with us. Construction contracts follow, then garrisons and their payrolls. Strategists question the map. The worlds on it do not.
+The Judicial Forces need new bases, and the committee finds that the best sites are all on Mid Rim worlds whose senators vote with us. Construction contracts follow, then garrisons and their payrolls. The Judicial staff question the map, and the worlds on it are glad of the business.
 
 @patronage_3
 view-if: not senators_expelled and pork_v_security = 3
 subtitle: +1 political capital, and support in the Core Worlds. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'security', 'rc', 3); !}
 
-The Judicial Forces' new blasters and armour are ordered from Core armsmakers whose owners give generously to the Caucus, at a price the procurement officers decline to discuss. The weapons work, mostly. The donations keep coming.
+The Judicial Forces' new blasters and armour are ordered from Core armsmakers whose owners give generously to the Caucus, at a price the procurement officers decline to discuss. Most of the weapons work, and the owners' donations keep coming.
 
 @patronage_4
 view-if: not senators_expelled and pork_v_security = 4
 subtitle: +1 political capital, and support in the Outer Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'security', 'rc', 4); !}
 
-Sector militias on the Outer Rim, raised by governors who support the Caucus, are enrolled as Judicial auxiliaries and paid from the Republic's purse. Some of them even patrol. Their governors' loyalty is now on the books.
+Sector militias on the Outer Rim, raised by governors who support the Caucus, are enrolled as Judicial auxiliaries and paid from the Republic's purse. Some of them patrol, and all of them draw their pay. Their governors' loyalty is now an item in the budget.
 
 @patronage_5
 view-if: not senators_expelled and pork_v_security = 5
 subtitle: +1 political capital, and support in the Outer Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'security', 'rc', 5); !}
 
-The Judicial Forces' fuel and tibanna contracts go to Outer Rim refineries whose owners are friends of the Caucus. The price is high and the quality uneven. The refinery worlds' senators are steadfast.
+The Judicial Forces' fuel and tibanna contracts go to Outer Rim refineries whose owners are friends of the Caucus. The price is high and the quality uneven, and the refinery worlds' senators vote with us without being asked.
 
 @patronage_6
 view-if: not senators_expelled and pork_v_security = 6
 subtitle: +1 political capital, and support in the Colonies and the Inner Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'security', 'rc', 6); !}
 
-Commissions in the Judicial Forces go to the sons and daughters of great houses in the Colonies that back the Caucus. Some of them will make fine officers. All of them will raise a glass to the Caucus at their parents' tables.
+Commissions in the Judicial Forces go to the sons and daughters of great houses in the Colonies that back the Caucus. Some of them will make fine officers, and their parents will remember who signed the commissions.
 
 @idea_warboard
 view-if: idea_warboard_ok = 1
-subtitle: −1 political capital. The Hawks' plan: the war goes better and the guilds' patience grows, at the cost of more debt.
+subtitle: −1 political capital. Our Hawks' plan to run the war better, paid for with debt.
 choose-if: capital >= 1
 on-arrival: {! SW.ideaVote(Q, 'warboard'); !}
 

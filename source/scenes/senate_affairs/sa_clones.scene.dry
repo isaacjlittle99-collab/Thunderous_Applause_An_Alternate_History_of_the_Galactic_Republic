@@ -1,5 +1,5 @@
 title: Clone Army Oversight
-subtitle: Who controls the Grand Army of the Republic?
+subtitle: Decide who controls the Grand Army of the Republic.
 is-card: true
 tags: senate_affairs
 card-image: img/card_clones.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Clone Army Oversight
 
-[? if clones > 0 : The Grand Army of the Republic is [+ clones : strength +]. ?][? if clones <= 0 : The clone army of Kamino exists, but has not yet been deployed. ?] [? if army_oversight : A Senate committee oversees its commanders. ?][? if not army_oversight : It answers to the Chancellor alone. ?] [? if chips_found and not chips_removed : We know about the inhibitor chips. Removing them is underway: [+ chip_removal +]/3. ?]
+[? if clones > 0 : The Grand Army of the Republic is [+ clones : strength +]. ?][? if clones <= 0 : The clone army grown on Kamino exists, and has not yet been deployed. ?] [? if army_oversight : A Senate committee oversees its commanders. ?][? if not army_oversight : It answers to the Chancellor alone. ?] [? if chips_found and not chips_removed : We know about the inhibitor chips. [? if chip_removal < 1 : Their removal has not yet begun. ?][? if chip_removal >= 1 and chip_removal < 2 : A third of the army has been screened and cleared. ?][? if chip_removal >= 2 : Two thirds of the army has been screened and cleared. ?] ?]
 
 - @inspect: Inspect the Kaminoan facilities.
 - @citizenship: Grant citizenship to clone troopers.
@@ -28,13 +28,13 @@ var chance = Q.army_oversight ? 0.55 : 0.15;
 if (Math.random() < chance) { Q.chips_found = 1; Q.evidence += 1.5; Q.inspect_found = 1; } else { Q.inspect_found = 0; }
 !}
 
-[? if inspect_found : Our inspectors find something the Kaminoans did not want found: every clone carries a tiny organic chip in the brain, and nobody will say what it is for. A Kaminoan scientist, Nala Se, refuses to answer questions "without the Chancellor's authorisation". ?][? if not inspect_found : The Kaminoans are polite, thorough and unhelpful. Our inspectors leave impressed by the cloning vats and certain they have been shown only half the facility. ?]
+[? if inspect_found : Our inspectors find what the Kaminoans did not want found. Every clone carries a small organic chip in the brain, grown in at the earliest stage, and nobody in Tipoca City will say what it is for. The chief medical scientist, Nala Se, declines to answer any question "without the Chancellor's authorisation". ?][? if not inspect_found : The Kaminoans are polite and thorough, and tell us nothing. Our inspectors leave impressed by the cloning halls, and sure they have been shown only half of Tipoca City. ?]
 
 @citizenship
 view-if: clones > 0 and not clone_citizenship
-subtitle: −1 political capital. The clones would be citizens, with rights, not property.
+subtitle: −1 political capital. The clones would be citizens, with rights of their own.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.capital -= 1;
 var st = SW.stance(Q, {mod: 0.5, guild: 0.3, rim: 0.65, sec: 0.25, ind: 0.55, pal: 0.2, cis: 0.3}, true);
@@ -45,20 +45,21 @@ if (Q.cc_vote >= 50) { Q.clone_citizenship = 1; Q.navy_loyalty += 8; Q.clone_tru
 
 [+ vote_html +]
 
-[? if clone_citizenship : Every clone trooper is now a citizen of the Republic, with the right to refuse an unlawful order. Many troopers watch the vote live, in silence. ?][? if not clone_citizenship : The bill fails. The troopers notice. ?]
+[? if clone_citizenship : Every clone trooper is now a citizen of the Republic, with the right to refuse an unlawful order. In the barracks on Coruscant, troopers watch the vote live, in silence. ?][? if not clone_citizenship : The bill fails, and the troopers who watched the vote in their barracks take note of who voted against it. ?]
 
 @chips
 view-if: chips_found and not chips_removed
-subtitle: −3 treasury. One stage of a three-stage removal programme.
+subtitle: A cost to the treasury. One stage of a removal programme in three.
 choose-if: treasury >= 3
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: {! Q.treasury -= 3; Q.chip_removal += 1; if (Q.chip_removal >= 3) { Q.chips_removed = 1; this.achieve('chips_removed'); } !}
 
-[? if chips_removed : The last of the inhibitor chips has been removed. Whatever they were for, they will never be used. ?][? if not chips_removed : Republic medical teams work through the army one battalion at a time, citing "a routine neurological screening". The Kaminoans protest. ?]
+[? if chips_removed : The last battalion is screened, and the last of the inhibitor chips comes out. Whatever order they were meant to enforce, no trooper will hear it now. ?][? if not chips_removed and chip_removal < 2 : Republic medical teams work through the army one battalion at a time, citing "a routine neurological screening". The Kaminoans protest. ?][? if not chips_removed and chip_removal >= 2 : The screenings reach the front-line legions, and two thirds of the army is now clear. The Kaminoans have stopped protesting, and started asking who authorised the programme. ?]
 
 @limit
 view-if: clones > 6
+count-visits-max: 9
 subtitle: Fewer clones, less risk, and a harder war.
 on-arrival: clones -= 1; fear += 2; war_balance -= 1; rad_pacifist -= 4; rad_hawk += 5
 
-The Senate caps the army's size. The Chancellor calls it "a gift to the Separatists".
+[? if @sa_clones.limit <= 1 : The Senate caps the army's size. [? if rc_chancellor : The hawks call it "a gift to the Separatists". ?][? if not rc_chancellor : The Chancellor calls it "a gift to the Separatists". ?] ?][? if @sa_clones.limit > 1 : The Senate lowers the army's ceiling again. The order goes to Kamino to slow the growing of new batches, and the war goes on with fewer troopers. ?]
