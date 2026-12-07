@@ -1,4 +1,4 @@
-title: The Battle for Coruscant
+title: The Fight for the Capital
 subtitle: The Sith Lord's gambit is decided.
 tags: event
 view-if: finale and gambit and finale_day >= 3 and gambit_response_seen and not gambit_resolved
@@ -34,8 +34,20 @@ else if (Q.gb_ratio >= 0.6) { Q.civil_war_result = 'long'; Q.game_ending = 1; }
 else { Q.empire_declared = 1; Q.game_ending = 1; }
 !}
 
-= The Battle for Coruscant
+= The Fight for the Capital
 
-[? if order66 : In the first hours, the clones turn on the Jedi. The Order is almost destroyed. ?]
+The fighting begins in the government district before dawn and spreads along the skylanes as the day goes on. For most of the day nobody, in our offices or anywhere else, can say who is winning.
 
-[? if sidious_defeated : The loyalists hold. [? if gambit_kind = "coup" and pact_formed : The coup's guards surrender when they see the Defence Pact squadrons overhead. ?][? if gambit_kind = "coup" and not pact_formed : The coup's guards surrender when the Judicial Forces' cruisers appear overhead. ?][? if gambit_kind = "resists" : The men who fought our arrest throw down their arms one company at a time, until only the red-robed guards outside his door are left. ?] Palpatine is found in a sealed chamber beneath the Senate, his face ruined by his own lightning, and taken alive. **Darth Sidious** will stand trial before the Senate he tried to destroy. ?][? if sidious_escaped : The loyalists hold Coruscant. But the sealed chamber beneath the Senate is empty, and a courier ship is missing from the Chancellery's private dock. Within the week **Darth Sidious** stands [? if not dooku_dead and not dooku_turned : beside Count Dooku?][? if dooku_dead or dooku_turned : at the head of the Confederacy?] on Raxus, and the droid armies, already winning their war, have a new master. ?][? if civil_war_result = "long" : Coruscant is split block by block, and then the galaxy splits with it. The Sith Lord holds the capital and the Core, and the Free Republic the rest. ?][? if empire_declared : The loyalists are overwhelmed. By dawn, Palpatine stands before a cowed Senate and proclaims the Galactic Empire. ?]
+[? if order66 : In the first hours the clones turn on the Jedi. They have been given an order, and they carry it out. By nightfall the Order is almost gone. ?]
+
+[? if sidious_defeated : The loyalists hold. [? if gambit_kind = "coup" and pact_formed : The coup's guards surrender when they see the Defence Pact's squadrons overhead.?][? if gambit_kind = "coup" and not pact_formed : The coup's guards surrender when the Judicial Forces' cruisers appear overhead.?][? if gambit_kind = "resists" : The men who fought our arrest lay down their arms one company at a time, until only the guards in red outside his door are left.?][? if gambit_kind = "decree" : The troops at the Temple hear the Senate's broadcast and stand down, unit by unit.?][? if gambit_kind = "exposed" : His own guards are the first to leave him.?] ?]
+
+[? if sidious_defeated : Jedi find Palpatine in a sealed chamber beneath the Senate. He fights them, and loses, and is taken alive. **Darth Sidious** will stand trial before the Senate he tried to destroy. ?]
+
+[? if sidious_escaped : The loyalists hold Coruscant. But the sealed chamber beneath the Senate is empty, and a courier ship is missing from a private dock in the government district. ?]
+
+[? if sidious_escaped : Within the week **Darth Sidious** is on Raxus, [? if not dooku_dead and not dooku_turned : beside Count Dooku?][? if dooku_dead or dooku_turned : at the head of the Confederacy?], and the droid armies have a new master. ?]
+
+[? if civil_war_result = "long" : The fighting on Coruscant does not end. The city splits block by block, then the Core from the Rim, and then the galaxy. The Sith Lord holds the capital and the Core Worlds. The Free Republic holds the rest, and the senators who escaped him meet wherever they can. ?]
+
+[? if empire_declared : The loyalists are overwhelmed before nightfall. By dawn Palpatine stands before what is left of the Senate and proclaims the Galactic Empire. The senators in the chamber applaud. Most of those who would not are already under arrest. ?]

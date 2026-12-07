@@ -1,5 +1,5 @@
 title: The Senate Under Siege
-subtitle: How will the Caucus meet the Sith Lord's move?
+subtitle: The Caucus has time for one great effort.
 tags: event
 view-if: finale and gambit and finale_day >= 2 and not gambit_response_seen
 max-visits: 1
@@ -10,7 +10,11 @@ on-arrival: gambit_response_seen = 1; gambit_bonus = 0
 
 = The Senate Under Siege
 
-[? if gambit_kind = "exposed" : Exposed, Palpatine has abandoned all pretence. ?][? if gambit_kind = "decree" : The Chancellor's decree is hours old. ?][? if gambit_kind = "coup" : The coup is under way. ?][? if gambit_kind = "resists" : The arrest has failed. Palpatine has thrown off every pretence and called out everyone who still answers to him. ?] Loyal and disloyal forces are moving all over Coruscant. The Caucus has time for one great effort.
+[? if gambit_kind = "exposed" : Since the Senate heard the case against him, Palpatine has stopped pretending. He has called out everyone who still answers to him. ?][? if gambit_kind = "decree" : The Chancellor's decree is a few hours old, and it is already being enforced. ?][? if gambit_kind = "coup" : The coup is a few hours old, and it has not yet won. ?][? if gambit_kind = "resists" : Our arrest has failed. Palpatine has called out everyone who still answers to him, and they have come. ?]
+
+All over Coruscant, units loyal to the Senate and units loyal to him are moving through the same streets, and in most places nobody yet knows which is which. Our offices are still ours. The comms still work.
+
+The Caucus has time for one great effort, and only one.
 
 - @senate: Rally the Senate to stand together.
 - @jedi: Call on the Jedi Order.
@@ -18,30 +22,34 @@ on-arrival: gambit_response_seen = 1; gambit_bonus = 0
 - @army: Appeal directly to the army and the Navy.
 
 @senate
-subtitle: [? if senate_resolve >= 3 : The Senate has the resolve to stand. ?][? if senate_resolve < 3 : The Senate has never found its nerve; only the Delegation, if it exists, will stand. ?]
+subtitle: [? if senate_resolve >= 3 : The Senate has the resolve to stand. ?][? if senate_resolve < 3 : The Senate has never found its nerve[? if delegation_formed : , though the Delegation will stand?]. ?]
 on-arrival: gambit_bonus += 2 if senate_resolve >= 3; gambit_bonus += 1 if delegation_formed; faith += 2
 
-The Caucus calls the Senate into emergency session, and hundreds of senators come, in defiance of the guards at the doors.
+The Caucus calls the Senate into emergency session. [? if senate_resolve >= 3 : Hundreds of senators come, past guards who have been told to keep them out, and the chamber votes by acclamation to stand by the Republic's constitution. The vote goes out to every world.?][? if senate_resolve < 3 and delegation_formed : Fewer come than we hoped. The senators of the Delegation are all there, and they vote to stand by the Republic's constitution while the rest of the chamber stays empty.?][? if senate_resolve < 3 and not delegation_formed : Fewer come than we hoped. The chamber is half empty, and the senators who do come keep looking at the doors.?]
 
 @jedi
 subtitle: [? if jedi_relation >= 45 : The Jedi will come. ?][? if jedi_relation < 45 : The Jedi may hesitate. ?]
 on-arrival: {! Q.gambit_bonus += Q.jedi_relation >= 45 ? Q.jedi_strength * 0.35 : Q.jedi_strength * 0.15; Q.senate_jedi_pact = 1; !}
 
-The Jedi march from the Temple to the Senate building, lightsabers lit, to defend the Senate.
+[? if jedi_relation >= 45 : The Jedi come at once. They walk from the Temple to the Senate along Processional Way with their lightsabers lit, and by midday there are Jedi on every landing platform of the Senate building. ?][? if jedi_relation < 45 : The Council debates our request for an hour before it answers. Then the Jedi come, fewer than we asked for, and take up positions round the Senate building. ?]
+
+With the Jedi at its doors, the Senate and the Order stand together for the first time since the war began.
 
 @pact
-subtitle: The Pact is ready.
+subtitle: The Pact's squadrons are ready to jump.
 choose-if: pact_formed
 unavailable-subtitle: There is no Defence Pact to call on.
 on-arrival: gambit_bonus += member_forces * 0.6
 
-Defence Pact squadrons jump to Coruscant from Alderaan and Corellia.
+Bail Organa sends the signal to Alderaan himself. Within six hours the squadrons of the Defence Pact come out of hyperspace above Coruscant, from Alderaan, Corellia and the Pact's other worlds, and take station over the Senate district. Their commanders announce on an open channel that they answer to the Senate, and to nobody else.
 
 @army
 view-if: clones > 0
 subtitle: The army answers to the Senate as well.
 choose-if: chips_removed or army_oversight or senate_command
-unavailable-subtitle: The clones were bred to obey, and the Senate never took command of them.
+unavailable-subtitle: The clones were grown to obey, and the Senate never took command of them.
 on-arrival: navy_loyalty += 15; clone_trust += 2; gambit_bonus += 2
 
-The Caucus broadcasts the evidence directly to every ship and garrison of the Grand Army.
+The Caucus broadcasts the evidence, all of it, on the military channels, to every ship and garrison of the Grand Army and the Navy. [? if chips_removed : With the chips gone, the troopers listen as soldiers and judge it for themselves.?][? if not chips_removed : The commanders know that the Senate has the authority to give them orders, and they listen.?]
+
+By evening, garrison after garrison has signalled that it stands with the Senate.

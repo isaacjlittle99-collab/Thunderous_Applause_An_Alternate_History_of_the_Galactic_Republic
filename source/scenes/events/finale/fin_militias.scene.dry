@@ -10,4 +10,6 @@ on-arrival: {! Q.no_militias = 1; Q.petition_lost = (Q.petition_lost || 0) + 0.3
 
 = The Militias in the Streets
 
-The human militias are on Coruscant's streets in their thousands. They surround the apartments of Rim and alien senators, and of Caucus members, and there are beatings in the lower levels that the HoloNet does not report. The militias say they stand ready to defend the Chancellor against traitors. Nobody doubts that they will.
+The human militias come onto Coruscant's streets in their thousands, in grey tunics with the Chancellor's crest on the shoulder. They post themselves outside the apartments of senators from the Rim, of non-human senators and of the Caucus, and stay there day and night, taking the name of everyone who goes in.
+
+In the lower levels there are beatings that the HoloNet does not report. Two of our aides are among the injured. The militias' leaders say they stand ready to defend the Chancellor against traitors, and they have begun to say who the traitors are.

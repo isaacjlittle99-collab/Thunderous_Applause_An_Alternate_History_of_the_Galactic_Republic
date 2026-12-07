@@ -1,5 +1,5 @@
-title: The Petition of 2000
-subtitle: The Delegation demands that the Chancellor return his powers.
+title: The Petition of 2,000
+subtitle: The Senate asks for its powers back.
 tags: event
 view-if: finale and not gambit and finale_day >= 3 and not petition_seen
 max-visits: 1
@@ -8,9 +8,13 @@ new-page: true
 face-image: img/ev_senate.svg
 on-arrival: petition_seen = 1; petition_possible = 1 if senate_resolve >= 3 or delegation_formed
 
-= The Petition of 2000
+= The Petition of 2,000
 
-[? if petition_possible : The Delegation of 2000 has prepared a petition demanding that the Chancellor return his emergency powers to the Senate now that the war is ending. [? if petition_signatures = 0 : No more senators have signed in the last few days. ?][? if petition_signatures = 1 : One more senator has signed in the last few days. ?][? if petition_signatures > 1 : [+ petition_signatures +] more senators have signed in the last few days. ?]?][? if not petition_possible : A few senators talk of a petition demanding that the Chancellor return his powers. Too few have the courage to sign it. ?]
+[? if petition_possible : [? if delegation_formed : The Delegation of 2,000 has written its petition?][? if not delegation_formed : The Caucus and its allies have written a petition?]: eleven paragraphs demanding that the Chancellor return his emergency powers to the Senate, now that the war is ending. Signatures come in through the night, carried from office to office by aides who keep away from the turbolifts with cameras in them. ?]
+
+[? if petition_possible : [? if petition_signatures = 0 : No more senators have signed in the last few days. ?][? if petition_signatures = 1 : One more senator has signed in the last few days. ?][? if petition_signatures > 1 : [+ petition_signatures +] more senators have signed in the last few days. ?]?]
+
+[? if not petition_possible : In the corridors, a few senators talk of a petition asking the Chancellor to return his powers. Our aides take a draft round the offices of the Mid Rim. Most of the senators they visit agree with every word of it, and none of them will sign. ?]
 
 - @present: Present it to the Chancellor in person.
 - @wait: Hold it back until we know what the Jedi will do.
@@ -18,20 +22,22 @@ on-arrival: petition_seen = 1; petition_possible = 1 if senate_resolve >= 3 or d
 
 @present
 view-if: petition_possible
-subtitle: A public stand. The Chancellor will know exactly who his opponents are.
+subtitle: A public stand, and the Chancellor will know exactly who signed.
 on-arrival: petition = 1; senate_resolve += 1; faith += 1; pal_relation -= 15; mod_relation += 3; ind_relation += 3
 
-[? if padme_alive : Bail Organa, Mon Mothma and Padmé Amidala carry?][? if not padme_alive : Bail Organa and Mon Mothma carry?] the petition to the Chancellor's office. Palpatine receives them graciously, thanks them, and promises to "consider it carefully". When they have gone, he summons Mas Amedda and asks for a list of every signatory.
+[? if padme_alive : Bail Organa, Mon Mothma and Padmé Amidala carry?][? if not padme_alive : Bail Organa and Mon Mothma carry?] the petition up to the Chancellor's office, with the signatures bound in a separate volume. The Chancellor receives them standing. He reads the first page in front of them, thanks them for their candour, and promises to consider it carefully. He does not open the volume of signatures.
+
+When they have gone, he sends for [+ pal_standin_title +] and asks for a list of every senator who signed, by name and by world.
 
 @wait
 view-if: petition_possible
-subtitle: Keeps our options open.
+subtitle: Keeps the petition ready without showing our hand.
 on-arrival: petition = 0.5; senate_resolve += 0.3
 
-The petition stays in Bail Organa's safe, ready.
+The petition goes into the safe in Bail Organa's office, with the signatures, and the signatories wait. A few of them come by to ask whether their names are safe there. Organa tells them that they are, and that no one outside the room knows the combination.
 
 @nothing
 view-if: not petition_possible
 on-arrival: faith -= 1
 
-The moment passes.
+Nobody presents anything. The senators who talked of a petition go back to their committees, and the Chancellor's allies make a note of which ones talked.

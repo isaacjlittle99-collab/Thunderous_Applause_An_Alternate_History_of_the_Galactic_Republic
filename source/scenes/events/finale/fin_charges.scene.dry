@@ -22,6 +22,18 @@ SW.updateDate(Q);
 
 = Charges Before the Senate
 
-[? if charges_ok : Before a packed Senate, the Caucus lays out its case: the Damask money trail, the clone order, Gunray's Sith master, the payments and the murders. It ends with a single sentence: [? if pal_chancellor : Supreme Chancellor ?][? if not pal_chancellor : Senator ?]Palpatine is the Sith Lord Darth Sidious. For a long moment there is silence. Then the rotunda explodes. Within the hour, Palpatine's allies are deserting him. Within two, he has stopped pretending. ?][? if not charges_ok and pal_chancellor : The Caucus lays out its case, but too much of it is circumstantial. The Chancellor's allies tear it apart, piece by piece. Palpatine himself speaks last, sorrowful and dignified: he forgives his accusers, who are "frightened by the shadows of war", and asks only for the powers to protect the Republic "from those who would divide it". The Senate gives them to him. ?][? if not charges_ok and not pal_chancellor : The Caucus lays out its case, but too much of it is circumstantial. Palpatine's allies tear it apart, piece by piece. The Senator for Naboo speaks last, sorrowful and dignified: he forgives his accusers, "frightened by the shadows of our times". Sympathy for him has never been higher. ?]
+[? if charges_ok : The chamber is full, every pod, and the HoloNet carries the session live to every world that still receives it. Our senators take the Senate through the case one piece at a time. [? if damask_seen : They read the accounts of Damask Holdings into the record, and the names behind them. ?][? if kamino_known : They show who paid Kamino for an army the Senate never ordered, and through whom. ?][? if gunray_testified : They play the recording of Nute Gunray naming the master he served. ?][? if farr_dead : They describe a Kaminoan poison in a Rodian senator's wine. ?][? if dooku_turned : They show the holograms Count Dooku gave us, and match the voice in them. ?] Then they set out the payments, years of them, all leading back to one office. ?]
 
-[? if charges_ok : The game now moves day by day. ?]
+[? if charges_ok : The last sentence of the case is the shortest. [? if pal_chancellor : Supreme Chancellor ?][? if not pal_chancellor : Senator ?]Palpatine is the Sith Lord Darth Sidious. ?]
+
+[? if charges_ok : For a long moment nobody in the rotunda speaks. Then the noise starts, and it does not stop. Within the hour Palpatine's allies are leaving him, pod by pod. Within two, he has stopped pretending. ?]
+
+[? if not charges_ok and pal_chancellor : Our senators lay out the case, and too much of it is inference. The Chancellor's allies take it apart one piece at a time: a payment that could have been anyone's, a witness who has since withdrawn, a recording with no face in it. ?]
+
+[? if not charges_ok and pal_chancellor : The Chancellor speaks last, quietly. He forgives his accusers. They are frightened, he says, as everyone is frightened in a war, and he asks only for the powers he needs to protect the Republic "from those who would divide it". The Senate gives them to him. ?]
+
+[? if not charges_ok and not pal_chancellor : Our senators lay out the case, and too much of it is inference. Palpatine's allies take it apart one piece at a time: a payment that could have been anyone's, a witness who has since withdrawn, a recording with no face in it. ?]
+
+[? if not charges_ok and not pal_chancellor : The Senator for Naboo speaks last, quietly. He forgives his accusers, who have let the war frighten them into seeing enemies everywhere, and sits down to the longest applause of the session. Across the Republic, sympathy for him has never been higher. ?]
+
+[? if charges_ok : *The game now moves day by day.* ?]

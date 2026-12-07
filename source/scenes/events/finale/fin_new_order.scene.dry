@@ -1,5 +1,5 @@
 title: A Special Session of the Senate
-subtitle: The Chancellor proposes to reorganise the Republic into an Empire.
+subtitle: The Chancellor proposes an Empire.
 tags: event
 view-if: finale and not gambit and finale_day >= 8 and sidious_free and not new_order_seen
 max-visits: 1
@@ -22,9 +22,13 @@ Q.no_stance = st;
 
 = A Special Session of the Senate
 
-The Chancellor addresses the Senate, his face scarred and his voice cracking with rage. He tells them the Jedi have tried to overthrow the Republic. [? if order66 : The Jedi rebellion has been foiled, he says, and the remaining Jedi will be hunted down. ?][? if order66_failed : His order to destroy the "traitor Jedi" has been defied by his own army. He sounds, for the first time, uncertain. ?] To ensure the security and continuing stability of the galaxy, he proposes that the Republic be **reorganised into the first Galactic Empire**.
+The Chancellor calls a special session of the Senate. [? if arrest_seen : He stands at the podium with his face scarred by his own lightning, and his voice shakes with anger. ?][? if not arrest_seen : He speaks slowly, in the voice of a tired man who has been forced to act. ?] The Jedi, he tells the Senate, have tried to overthrow the Republic.
 
-The Caucus has one vote, and perhaps one last chance.
+[? if order66 : The rebellion has been put down, he says, and the Jedi who are left will be hunted down wherever they hide. ?][? if order66_failed : His order to arrest the "traitor Jedi" has been defied by his own army, and he says so. It is the first time the Senate has heard him sound uncertain. ?]
+
+To ensure the security and continuing stability of the galaxy, he proposes that the Republic be **reorganised into the first Galactic Empire**.
+
+The vote is called for the same afternoon. The Caucus has one vote, and perhaps one last chance.
 
 - @walkout: Vote no, and walk out to found a Free Republic.
 - @no: Vote no, and stay in the chamber.
@@ -33,7 +37,7 @@ The Caucus has one vote, and perhaps one last chance.
 @walkout
 subtitle: [? if member_forces >= 2 or pact_formed : The Defence Pact worlds can stand with us. ?][? if member_forces < 2 and not pact_formed : We have almost no forces of our own. ?]
 choose-if: member_forces >= 2 or pact_formed
-unavailable-subtitle: We have no forces to defend a Free Republic (needs the Defence Pact or member-world forces).
+unavailable-subtitle: Needs the Defence Pact, or member worlds' own forces, to defend a Free Republic.
 on-arrival: {!
 Q.no_vote = SW.vote(Q, Q.no_stance, 0, 'powers');
 Q.vote_html = SW.voteBanner('Declaration of the New Order', Q.no_vote);
@@ -43,7 +47,11 @@ Q.free_republic = 1; Q.civil_war_pending = 1;
 
 [+ vote_html +]
 
-[? if empire_declared : "So this is how liberty dies," Padmé had once whispered, "with thunderous applause." But this time not everyone applauds. The Ruusan Caucus and its allies rise from their pods and leave the chamber together. By nightfall, Alderaan, Chandrila, Corellia and a dozen other worlds have declared that the Republic still lives, and that it does not live on Coruscant. ?][? if not empire_declared : The Senate refuses. The Chancellor stares at the rotunda in silence, then orders the Senate dissolved. The Caucus is already gone, to the worlds of the Defence Pact, to keep the Republic alive. ?]
+[? if empire_declared : The motion carries, and the chamber rises to applaud it. [? if padme_alive : In her pod, Padmé Amidala says quietly to Bail Organa, "So this is how liberty dies. With thunderous applause."?][? if not padme_alive : In his pod, Bail Organa says quietly, to no one in particular, "So this is how liberty dies. With thunderous applause."?] ?]
+
+[? if empire_declared : Not everyone is applauding. The Ruusan Caucus and its allies rise from their pods and leave the chamber together, through doors the Senate Guard have not yet thought to close. By nightfall Alderaan, Chandrila, Corellia and a dozen other worlds have declared that the Republic still lives, and that it does not live on Coruscant. ?]
+
+[? if not empire_declared : The motion fails. The Chancellor stands at the podium and looks round the rotunda in silence for a long time. Then he declares the Senate dissolved, and the Senate Guard begin to seal the doors. By then the Caucus is gone, on ships already cleared for our home worlds, to keep the Republic alive where he cannot reach it. ?]
 
 @no
 on-arrival: {!
@@ -54,7 +62,9 @@ if (Q.no_vote >= 50) { Q.empire_declared = 1; Q.game_ending = 1; } else { Q.civi
 
 [+ vote_html +]
 
-[? if empire_declared : "So this is how liberty dies," Padmé whispers, "with thunderous applause." ?][? if not empire_declared : Against every expectation, the Senate votes the Empire down. The Chancellor orders the chamber sealed and the Senate dissolved. Those loyal to the Republic flee to their home worlds. It is civil war. ?]
+[? if empire_declared : The motion carries, and the chamber rises to applaud it. Our senators stay in their seats. [? if padme_alive : "So this is how liberty dies," Padmé Amidala says to Bail Organa, beside her. "With thunderous applause."?][? if not padme_alive : "So this is how liberty dies," Bail Organa says, to no one in particular. "With thunderous applause."?] ?]
+
+[? if not empire_declared : Against every expectation, the Senate votes the Empire down. The Chancellor orders the chamber sealed and the Senate dissolved, and the Senate Guard obey him. Our senators get out through the service levels, with half the Mid Rim behind them, and scatter to their home worlds. By morning the Republic is at war with itself. ?]
 
 @yes
 on-arrival: {!
@@ -66,4 +76,6 @@ Q.game_ending = Q.empire_declared ? 1 : 0;
 
 [+ vote_html +]
 
-The Caucus votes with the majority. Some of its senators weep.
+[? if empire_declared : The Caucus votes with the majority, and the motion carries. Our senators sit in their pods while the chamber applauds. Some of them are weeping. None of them leaves. ?]
+
+[? if not empire_declared : The Caucus votes with the Chancellor, and the motion fails all the same. He orders the Senate dissolved. The senators who voted against him flee to their home worlds to fight for the Republic, and they know which way we voted. ?]

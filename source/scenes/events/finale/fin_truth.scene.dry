@@ -16,4 +16,16 @@ else { Q.sidious_known = 0; Q.known_by = 'none'; }
 
 = The Sith Lord Revealed
 
-[? if known_by = "caucus" : The Caucus's evidence is complete. Bail Organa takes it to Master Windu in person. [? if dooku_turned : With Dooku's testimony, there can be no doubt. ?] **Supreme Chancellor Palpatine is the Sith Lord Darth Sidious.** For once, the Jedi and the Senate know it at the same moment. ?][? if known_by = "anakin" : In a private box at the Galaxies Opera House, the Chancellor tells Anakin Skywalker a story about a Sith Lord who could save the ones he loved from dying. A few days later, Palpatine reveals that he is that Sith Lord. Anakin, shaken, goes straight to Master Windu. ?][? if known_by = "none" and hunt_anakin_turned : Anakin Skywalker has known the truth since the Caucus told him, and he has kept it for his new master. Whatever Palpatine has promised him, it is enough. ?][? if known_by = "none" and not hunt_anakin_turned : The Chancellor has told Anakin Skywalker the truth: he is a Sith Lord, and only he can save Padmé from the deaths Anakin has foreseen. Anakin tells no one. ?]
+[? if known_by = "caucus" : Late in the evening, Bail Organa takes the case to the Jedi Temple himself. He goes by public air taxi, so that no Senate log will record the trip, and carries the file in an ordinary briefcase. ?]
+
+[? if known_by = "caucus" : Master **Mace Windu** reads it in the Council's antechamber, page by page, while Organa waits. [? if dooku_turned : The last pages are Count Dooku's: the holograms of a hooded man giving orders, and the voice our analysts matched. ?][? if not dooku_turned : The last pages are the payments, years of them, and the office they lead back to. ?] Windu closes the file and says aloud what both of them already know. ?]
+
+[? if known_by = "caucus" : **Supreme Chancellor Palpatine is the Sith Lord Darth Sidious.** For once, the Jedi and the Senate know it in the same hour. ?]
+
+[? if known_by = "anakin" : In a private box at the Galaxies Opera House, during a Mon Calamari ballet, the Chancellor tells Anakin Skywalker the story of Darth Plagueis, a Sith Lord who learned how to keep the ones he loved from dying. A few days later, in his office, he tells Anakin the rest. The Sith Lord who could teach him that power is the man sitting in front of him. ?]
+
+[? if known_by = "anakin" : Anakin does not draw his lightsaber. He walks out of the office, takes a speeder to the Temple, and tells Master Windu everything. ?]
+
+[? if known_by = "none" and hunt_anakin_turned : Anakin Skywalker has known the truth since the night the Caucus told him. He has told no one, and the Chancellor knows that he has told no one. They meet most evenings now, in the Chancellor's office, with the door closed. ?]
+
+[? if known_by = "none" and not hunt_anakin_turned : The Chancellor has told Anakin Skywalker the truth. He is a Sith Lord, and only the Sith can [? if padme_alive : save Padmé from the death Anakin has seen in his dreams?][? if not padme_alive : stop death itself, too late for Padmé but not for anyone else Anakin loves?]. Anakin tells no one. ?]

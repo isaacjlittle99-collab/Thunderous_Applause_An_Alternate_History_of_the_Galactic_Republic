@@ -1,4 +1,4 @@
-title: Who Rules Now?
+title: The Council's Offer
 subtitle: The Jedi have killed the Chancellor without a trial.
 tags: event
 view-if: finale and sidious_method = "killed" and not regency_seen
@@ -8,25 +8,31 @@ new-page: true
 face-image: img/ev_jedi.svg
 on-arrival: regency_seen = 1
 
-= Who Rules Now?
+= The Council's Offer
 
-The Chancellor is dead, killed by the Jedi in his own office. The Senate is in uproar. Some call Windu a liberator, others a murderer. Master Windu proposes that the Jedi Council take "temporary control of the Senate" until the Sith's influence has been rooted out.
+The Chancellor's body is still in his office when the news reaches the Senate floor. By evening the chamber has split between those who call Master Windu a liberator and those who call him a murderer, and both sides are on their feet.
 
-The Caucus must decide whether to accept.
+At midnight Windu comes to our offices. The Sith Lord's network is still in place, he says: his officials in the Chancellery, his senators, his commanders in the Navy. Until it has been rooted out, the Jedi Council proposes to take "temporary control of the Senate". It wants the Caucus to support the motion in the chamber tomorrow, so that the Republic can see it is not a coup.
+
+Windu promises that it will not be for long.
 
 - @standdown: Insist the Jedi hand power back to the Senate at once.
 - @accept: Accept temporary Jedi control. The Sith's network must be destroyed.
 
 @standdown
-subtitle: [? if jedi_relation >= 55 or senate_jedi_pact or faith >= 60 : The Jedi trust us; they will listen. ?][? if jedi_relation < 55 and not senate_jedi_pact and faith < 60 : The Jedi may not listen to us. ?]
+subtitle: [? if jedi_relation >= 55 or senate_jedi_pact or faith >= 60 : The Jedi trust us enough to listen. ?][? if jedi_relation < 55 and not senate_jedi_pact and faith < 60 : The Jedi may not listen to us. ?]
 choose-if: jedi_relation >= 55 or senate_jedi_pact or faith >= 60
-unavailable-subtitle: Our relations with the Jedi, and the Senate's own standing, are too weak to make them listen.
+unavailable-subtitle: Our relations with the Jedi, and the Senate's own standing, are too poor to make them listen.
 on-arrival: faith += 2; jedi_relation -= 3; evidence_public += 3
 
-Bail Organa and Mon Mothma go to the Jedi Temple. Windu listens, and bows. The Jedi turn over the Chancellery, the evidence and the Sith Lord's body to the Senate. The Caucus publishes everything.
+Bail Organa and Mon Mothma go to the Temple before dawn. They tell the Council, as plainly as they can, that a Republic run by the Jedi would be a victory for the Sith, however good the Jedi's intentions. Windu hears them out, and then he bows.
+
+By noon the Jedi have handed the Chancellery, the evidence and the Sith Lord's body to the Senate. The Caucus publishes everything, the duel included, and lets the Republic judge what the Jedi did.
 
 @accept
-subtitle: Order now, legitimacy later.
+subtitle: Order now, and the law later.
 on-arrival: jedi_coup = 1; game_ending = 1
 
-The Jedi Council assumes emergency authority over the Republic. The Sith are gone. So, for now, is the Senate.
+The Caucus votes for the Council's motion, and enough of the Senate follows. The Jedi Council takes emergency authority over the Republic until, in Windu's words, the work is done.
+
+Jedi Knights move into the Chancellery's offices that night. The Senate is adjourned, and no date is set for it to sit again.
