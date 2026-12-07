@@ -8,7 +8,7 @@ new-page: true
 
 = Senator Bail Antilles of Alderaan
 
-Alderaan’s senior senator is patient, precise and deeply attached to the procedures of the Ruusan constitution. He believes the Republic can be saved by people who know how the Senate actually works.
+Alderaan’s senior senator is patient and precise, and devoted to the procedures of the Ruusan constitution. He believes the Republic can still be saved by people who know how the Senate works, and he knows it better than anyone in the Caucus.
 
 [? if advisor_action_timer = 1 : Our advisors can act again next turn. ?][? if advisor_action_timer > 1 : Our advisors can act again in [+ advisor_action_timer +] turns. ?]
 
@@ -19,33 +19,33 @@ Alderaan’s senior senator is patient, precise and deeply attached to the proce
 - @go_back: Back.
 
 @antilles_concord
-subtitle: +8 relations with the Core Moderates, +3 with the Independents.
+subtitle: Warmer relations with the Core Moderates, and a little warmer with the Independents.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: mod_relation += 8; ind_relation += 3; advisor_action_timer = 5
 
-Over a long lunch in the Senate dining hall, Antilles reminds the Core Moderates how much they have in common with the Caucus.
+Over a long lunch in the senators' dining hall, Antilles reminds the Core Moderates how much they have in common with the Caucus, and how little with anyone else.
 
 @antilles_discipline
 subtitle: Calms every wing of the Caucus.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: rad_inst -= 8; rad_rimward -= 5; rad_pacifist -= 5; rad_hawk -= 5; advisor_action_timer = 5
 
-Antilles reminds the Caucus, politely and at length, that a divided opposition is no opposition at all.
+Antilles addresses the Caucus's weekly meeting, politely and at length, on the duty of loyalty. Nobody enjoys it, and the wings stop briefing against each other for a while.
 
 @antilles_procedure
-subtitle: +1 political capital; calms the coalition if we are in government.
+subtitle: +1 political capital, and a calmer coalition if we are in government.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: capital += 1; coalition_dissent -= 1 if rc_in_govt; advisor_action_timer = 5
 
-Antilles knows the Senate rulebook better than its authors did. A well-timed point of order buys the Caucus a favour or two.
+Antilles knows the Senate's standing orders better than the clerks who keep them. A point of order raised at the right moment spares another bloc an awkward vote, and that bloc owes the Caucus a favour.
 
 @antilles_bureau
 subtitle: Warms the Senate bureaucracy towards us a little.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: bureau_relation += 6; bureau_dossier -= 1; advisor_action_timer = 5
 
-Antilles has sat on more procedural committees than anyone alive. The clerks who serve them still take his calls.
+Antilles has sat on more procedural committees than any senator now sitting, and the clerks who served them still take his calls. After a few of those calls, the Caucus's bills stop gathering dust in the clerks' trays.

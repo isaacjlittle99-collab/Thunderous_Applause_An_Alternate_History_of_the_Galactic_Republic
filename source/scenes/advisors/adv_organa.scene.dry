@@ -8,7 +8,7 @@ new-page: true
 
 = Senator Bail Organa of Alderaan
 
-Viceroy, senator and husband to Alderaan’s queen, Bail Organa is a consensus-builder with friends in every bloc and, unusually, in the Jedi Temple.
+Bail Organa is Viceroy of Alderaan, its senator and husband to its queen. He builds agreement for a living, and he has friends in every bloc and, more unusually, in the Jedi Temple.
 
 [? if advisor_action_timer = 1 : Our advisors can act again next turn. ?][? if advisor_action_timer > 1 : Our advisors can act again in [+ advisor_action_timer +] turns. ?]
 
@@ -19,34 +19,34 @@ Viceroy, senator and husband to Alderaan’s queen, Bail Organa is a consensus-b
 - @go_back: Back.
 
 @organa_diplomacy
-subtitle: +5 relations with the Core Moderates and Independents, +3 with the Rimward Coalition.
+subtitle: Warmer relations with the Core Moderates and the Independents, and a little warmer with the Rimward Coalition.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: mod_relation += 5; ind_relation += 5; rim_relation += 3; advisor_action_timer = 5
 
-Organa hosts a reception at the Alderaanian embassy. By the end of the evening three blocs believe he is on their side, and he is not entirely lying.
+Organa hosts a reception at the Alderaanian embassy, and by the end of the evening three blocs believe he is on their side. He has made each of them a promise he can keep.
 
 @organa_inquiries
-subtitle: +0.3 evidence, +4 relations with the Jedi; the Council grows a little more suspicious.
+subtitle: A little more evidence, and warmer relations with the Jedi. The Council grows more suspicious.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: evidence += 0.3; jedi_relation += 4; jedi_suspicion += 0.3; advisor_action_timer = 5
 
-Organa shares tea with Jedi he has known for years. They tell him little, but what they leave unsaid is telling.
+Organa takes tea with Jedi he has known for years, in a garden room of the Temple. They tell him little. He notes which of his questions they will not answer, and brings the list back to our offices.
 
 @organa_fundraise
 view-if: difficulty < 1
-subtitle: +1 political capital; each use irritates the Institutionalists more.
+subtitle: +1 political capital. Our Institutionalists will mind it more each time.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: capital += 1; rad_inst += 3 + organa_funds * 3; organa_funds += 1; advisor_action_timer = 5
 
-The royal house of Alderaan is generous. It is also keeping count.
+[? if organa_funds <= 1 : The royal house of Alderaan makes a generous gift to the Caucus. Our Institutionalists, who like their money without a crown on it, say nothing yet. ?][? if organa_funds > 1 : Alderaan gives again, as generously as before. Our Institutionalists now complain in the open that the Caucus is becoming the House of Organa's party. ?]
 
 @organa_bureau
 subtitle: Warms the Senate bureaucracy towards us.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: bureau_relation += 8; bureau_dossier -= 1; advisor_action_timer = 5
 
-Bail Organa never forgets a clerk's name. A few quiet dinners later, the Caucus's paperwork moves a little faster.
+Bail Organa never forgets a clerk's name. After a few dinners at the Alderaanian embassy, the Caucus's papers move faster through the Senate's offices.

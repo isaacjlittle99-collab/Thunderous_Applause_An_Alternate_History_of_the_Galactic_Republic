@@ -28,7 +28,7 @@ No bloc in the Senate can govern alone, and none will govern beside a partner it
 
 @mod
 view-if: parties_has_mod
-subtitle: −1 political capital. Our relations with the Core Moderates are [+ mod_relation : relationships +], and will warm a good deal.
+subtitle: −1 political capital. Our relations with [+ mod_leader +]'s Core Moderates are [+ mod_relation : relationships +], and will warm a good deal.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; mod_relation += 15; rad_inst -= 2
@@ -42,21 +42,21 @@ on-arrival: capital -= 1; ind_relation += 15
 
 @rim
 view-if: parties_has_rim
-subtitle: −1 political capital. Our relations with the Rimward Coalition are [+ rim_relation : relationships +], and will warm a good deal.
+subtitle: −1 political capital. Our relations with [+ rim_leader +]'s Rimward Coalition are [+ rim_relation : relationships +], and will warm a good deal.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; rim_relation += 15; rad_rimward -= 2; rad_inst += 1
 
 @sec
 view-if: parties_has_sec
-subtitle: −1 political capital. Our relations with the Security Bloc are [+ sec_relation : relationships +], and will warm a good deal. Our Pacifists will disapprove.
+subtitle: −1 political capital. Our relations with [+ sec_leader +]'s Security Bloc are [+ sec_relation : relationships +], and will warm a good deal. Our Pacifists will disapprove.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; sec_relation += 15; rad_hawk -= 2; rad_pacifist += 3
 
 @guild
 view-if: parties_has_guild
-subtitle: −1 political capital. Our relations with the Commerce Guilds are [+ guild_relation : relationships +], and will warm a good deal. Our Rimward wing will disapprove.
+subtitle: −1 political capital. Our relations with [+ guild_leader +]'s Commerce Guilds are [+ guild_relation : relationships +], and will warm a good deal. Our Rimward wing will disapprove.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; guild_relation += 15; rad_rimward += 5
@@ -77,7 +77,7 @@ on-arrival: capital -= 1; cis_relation += 15; rad_hawk += 6; rad_pacifist -= 3
 
 @rfc
 view-if: rfc_formed and parties_has_rfc
-subtitle: −1 political capital. Our relations with the [+ rfc_name +] are [+ rfc_relation : relationships +], and will warm a good deal.
+subtitle: −1 political capital. Our relations with [+ rfc_leader +]'s [+ rfc_name +] are [+ rfc_relation : relationships +], and will warm a good deal.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; rfc_relation += 15

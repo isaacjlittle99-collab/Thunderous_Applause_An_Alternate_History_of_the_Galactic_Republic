@@ -89,7 +89,7 @@ if (Q.en_vote >= 50) { Q.rim_enfranchised = 1; Q.outer_sep -= 10; Q.midrim_sep -
 
 [+ vote_html +]
 
-[? if rim_enfranchised : Rim sectors that shared a single senator between dozens of worlds now send delegations sized to their populations, with seats on every major committee. The Core's delegations lose their majority on the Appropriations Committee, and their lobbyists spend the evening working out what that will cost them. ?][? if not rim_enfranchised : The Act fails. The Core's delegations vote against sharing their seats, and the Rim's senators leave the chamber together before the result is read. ?]
+[? if rim_enfranchised : Rim sectors that shared a single senator between dozens of worlds now send delegations sized to their populations, with seats on every major committee. [+ rim_leader +], who leads the Rimward Coalition, thanks the Caucus from the floor of the Senate. The Core's delegations lose their majority on the Appropriations Committee, and their lobbyists spend the evening working out what that will cost them. ?][? if not rim_enfranchised : The Act fails. The Core's delegations vote against sharing their seats, and the Rim's senators leave the chamber together before the result is read. ?]
 
 @hearings
 count-visits-max: 9

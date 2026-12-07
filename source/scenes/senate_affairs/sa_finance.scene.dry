@@ -58,7 +58,7 @@ else { Q.guild_relation -= 3; }
 
 [+ vote_html +]
 
-[? if anti_cartel : The Anti-Cartel Act passes. The guilds must sell their stakes in any trade lane they dominate, and independent haulers start bidding for routes the Trade Federation has held for a century. ?][? if not anti_cartel : The Act fails. The guilds' lobbyists work the corridors for a week before the vote, and enough of the Mid Rim's senators decide that their sectors cannot afford a quarrel with the Trade Federation. ?]
+[? if anti_cartel : The Anti-Cartel Act passes. The guilds must sell their stakes in any trade lane they dominate, and independent haulers start bidding for routes the Trade Federation has held for a century. ?][? if not anti_cartel : The Act fails. [+ guild_leader +] and the guilds' lobbyists work the corridors for a week before the vote, and enough of the Mid Rim's senators decide that their sectors cannot afford a quarrel with the Trade Federation. ?]
 
 @breakup
 view-if: not tf_broken_up and anti_cartel and (gunray_convicted or evidence >= 4 or naboo_free)

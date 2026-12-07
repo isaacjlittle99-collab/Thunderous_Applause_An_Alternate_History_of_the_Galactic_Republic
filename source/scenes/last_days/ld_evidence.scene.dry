@@ -1,5 +1,5 @@
 title: Secure the Evidence
-subtitle: Get our proof into safe hands before it can be destroyed.
+subtitle: Get copies of our proof off Coruscant before it can be destroyed.
 is-card: true
 tags: last_days
 card-image: img/card_shadow.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Secure the Evidence
 
-If [+ pal_title +] moves against us, the evidence we have gathered must survive.
+Everything we have against [+ pal_title +] sits in two safes on the fourth floor of our offices, and [+ pal_people +] know which floor it is. If he moves against us, the evidence has to outlast the night.
 
 - @do: Secure the Evidence.
 - @easy_discard
@@ -19,4 +19,6 @@ If [+ pal_title +] moves against us, the evidence we have gathered must survive.
 @do
 on-arrival: evidence_secured = 1
 
-Copies of the Caucus dossier are sent to Alderaan, Chandrila and an independent HoloNet station. Nothing new is learned. But what we know can no longer be burned, wiped or forgotten.
+Three couriers leave the Senate district before dawn, by three different spaceports, each with a copy of the dossier on a datacard sewn into a coat lining. One goes to the Royal Palace on Alderaan and one to Hanna City on Chandrila. The third goes to an independent HoloNet station on Corellia, with instructions to broadcast everything if the Caucus falls silent.
+
+By evening all three have signalled their arrival. We know nothing we did not know this morning, and nothing we know can now be burned or wiped.

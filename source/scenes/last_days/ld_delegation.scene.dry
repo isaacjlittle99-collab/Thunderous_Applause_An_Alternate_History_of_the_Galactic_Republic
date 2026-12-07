@@ -1,5 +1,5 @@
 title: Rally the Delegation
-subtitle: Gather signatures and courage for the stand against [+ pal_title +].
+subtitle: Gather names, and nerve, for the stand against [+ pal_title +].
 is-card: true
 tags: last_days
 card-image: img/card_senate.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Rally the Delegation
 
-The Delegation of 2000 meets in shadowed offices. Senators who once applauded [+ pal_title +] are asked to add their names. Every signature is a risk.
+The Delegation of 2,000 meets in back offices of the Senate Office Building with the doors locked. Senators who once applauded [+ pal_title +] are asked to add their names to its petition, and each of them knows that [+ pal_people +] will read the list.
 
 - @do: Rally the Delegation.
 - @easy_discard
@@ -19,4 +19,4 @@ The Delegation of 2000 meets in shadowed offices. Senators who once applauded [+
 @do
 on-arrival: petition_signatures += 4 + rc_r / 4; senate_resolve += 1; mod_relation += 3; ind_relation += 3
 
-Bail Organa and Mon Mothma go from office to office through the night. By dawn, dozens more senators have added their names.
+[+ rc_leader +] and the Delegation's organisers go from office to office through the night. Some senators will not open the door. By dawn, dozens more have added their names.

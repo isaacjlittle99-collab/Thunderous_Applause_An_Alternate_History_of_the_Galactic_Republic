@@ -8,7 +8,7 @@ new-page: true
 
 = Senator Garm Bel Iblis of Corellia
 
-Brilliant, stubborn and suspicious of everyone, Corellia’s senator believes democracy has to be defended, if necessary with turbolasers. He trusts no Chancellor.
+Corellia’s senator is brilliant and stubborn, and suspicious of everyone. He believes democracy has to be defended, with turbolasers if necessary, and he trusts no Chancellor and says so in the chamber.
 
 [? if advisor_action_timer = 1 : Our advisors can act again next turn. ?][? if advisor_action_timer > 1 : Our advisors can act again in [+ advisor_action_timer +] turns. ?]
 
@@ -18,25 +18,25 @@ Brilliant, stubborn and suspicious of everyone, Corellia’s senator believes de
 - @go_back: Back.
 
 @bel_iblis_corsec
-subtitle: +0.6 member-world forces; calms the Hawks.
+subtitle: Stronger forces on our member worlds, and calmer Hawks.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: member_forces += 0.6; rad_hawk -= 6; advisor_action_timer = 5
 
-Bel Iblis quietly arranges for CorSec to share training and equipment with the security forces of other Caucus worlds.
+Bel Iblis arranges for the Corellian Security Force to train and equip the planetary guards of other Caucus worlds, at Corellia's expense and without a vote in the Senate.
 
 @bel_iblis_security
-subtitle: +8 relations with the Security Bloc.
+subtitle: Warmer relations with the Security Bloc.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: sec_relation += 8; advisor_action_timer = 5
 
-The Security Bloc respects strength. Bel Iblis gives them a long talk about it.
+Bel Iblis spends an evening with the Security Bloc's senators, talking about warships and the Senate's right to command them. They disagree about almost everything else, and they part on good terms.
 
 @bel_iblis_denounce
-subtitle: −2 corruption, more support in the Core; the Commerce Guilds are furious.
+subtitle: Less corruption and more support in the Core. The guilds will be furious.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: corruption -= 2; core_rc += 1.5; guild_relation -= 6; advisor_action_timer = 5
 
-Bel Iblis names names. The galleries erupt. The trade guilds will not forget this.
+Bel Iblis rises in the chamber and reads out the names of senators on the guilds' payroll, with the sums beside them. The galleries cheer, the Vice Chair calls for order, and the guilds' lawyers start drafting writs.

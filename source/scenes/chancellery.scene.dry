@@ -1,5 +1,5 @@
 title: The Chancellery
-subtitle: The office of Supreme Chancellor and the powers it holds.
+subtitle: See the office of Supreme Chancellor and the powers it holds.
 is-pinned-card: true
 tags: advisor
 card-image: img/card_chancellery.svg
@@ -23,7 +23,7 @@ on-arrival: {! SW.chancelleryStrings(Q); SW.decreeScan(Q, this); !}
 
 [? if chan_record > 0 : [+ chan_record_html +] ?]
 
-[? if chan_can_decree : While the office holds emergency decrees, our Chancellor can rule by decree. Looking is free; a decree takes the turn. ?][? if rc_chancellor and not chan_can_decree : Our Chancellor holds no emergency decrees, but can still hand a power back to the Senate. ?]
+[? if chan_can_decree : While the office holds emergency decrees, our Chancellor can rule by decree. Looking costs nothing, and a decree takes the turn. ?][? if rc_chancellor and not chan_can_decree : Our Chancellor holds no emergency decrees, but can still hand a power back to the Senate. ?]
 
 - @reform: Enact a reform by decree.
 - @d_arrest: The Guard arrests the corrupt.
@@ -42,13 +42,13 @@ on-arrival: {! SW.chancelleryStrings(Q); SW.decreeScan(Q, this); !}
 
 @reform
 view-if: chan_can_decree
-subtitle: A committee's next step becomes law without a vote. Faith −3; the card's own cost applies.
+subtitle: A committee's next step becomes law without a vote, at the card's own cost. Faith in the Republic falls.
 choose-if: dok_any = 1
-unavailable-subtitle: No step can be decreed now: the committees' own conditions are not met.
+unavailable-subtitle: No step can be decreed now, because none of the committees' own conditions is met.
 
 = Reform by Decree
 
-Which reform will our Chancellor enact? The Senate will be told afterwards.
+Our Chancellor can enact one reform by decree. The Senate will be told afterwards.
 
 - @dr_anticartel
 - @dr_breakup
@@ -266,86 +266,86 @@ go-to: chancellery
 
 @d_arrest
 view-if: chan_can_decree and chp_guard_state = "held"
-subtitle: −1 political capital. Corruption −4, fear +3. Takes the turn.
+subtitle: −1 political capital. Less corruption, and more fear. Takes the turn.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.decree(Q, 'arrest'); !}
 
-The Senate Guard moves at dawn. A dozen officials on the guilds' and the syndicates' payrolls are taken from their offices in front of the HoloNet's cameras. It is popular. It is also exactly what a Chancellor who answered to nobody would do.
+The Senate Guard moves at dawn, and officials on the guilds' and the syndicates' payrolls are taken from their offices in front of the HoloNet's cameras. The arrests are popular. They are also what a Chancellor who answered to nobody would order, and our Institutionalists say so.
 
 @d_relief
 view-if: chan_can_decree and chp_governors_state = "held"
-subtitle: −1 political capital. Rim hardship −3. Takes the turn.
+subtitle: −1 political capital. Less hardship on the Rim. Takes the turn.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.decree(Q, 'relief'); !}
 
 The sector governors are ordered to open the Republic's stores. Food and medicine reach the Rim within weeks, without a single committee hearing.
 
 @d_banks
 view-if: chan_can_decree and chp_banks_state = "held"
-subtitle: −1 political capital. Debt −5. Takes the turn.
+subtitle: −1 political capital. Less debt. Takes the turn.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.decree(Q, 'banks'); !}
 
-The Chancellery instructs the Banking Clan to write down the Republic's debts. The bankers comply. They also take note.
+The Chancellery instructs the Banking Clan to write down the Republic's debts. The Muun directors comply, and their envoy calls on every senator who owes the Banking Clan a favour.
 
 @d_army
 view-if: chan_can_decree and chp_army_state = "held" and war
-subtitle: −1 political capital. The weakest front +1.5. Takes the turn.
+subtitle: −1 political capital. The weakest front gains ground. Takes the turn.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.decree(Q, 'army'); !}
 
 Our Chancellor orders the clone army forward on the weakest front, on the office's authority alone. The clones obey at once, as they were made to.
 
 @ceasefire
 view-if: chan_peace_ok
-subtitle: The Navy and our Hawks will resent it, and the Security Bloc will not forgive it soon. Takes the turn.
+subtitle: The Navy and our Hawks will resent it[? if parties_has_sec : , and the Security Bloc will not forgive it soon?]. Takes the turn.
 on-arrival: {! SW.chanCeasefire(Q); !}
 
-The Chancellor orders the Republic's forces to hold their fire and invites the Confederacy to talk. The Navy obeys, with bad grace. The Confederacy, after three days of silence, accepts.
+Our Chancellor orders the Republic's forces to hold their fire, and invites the Confederacy to talk. The Navy obeys with bad grace. After three days of silence from Raxus, the Confederacy accepts.
 
 @w_review
 view-if: rc_chancellor and rc_lead = "inst" and not w_review_done and not finale
-subtitle: Once. Emergency powers −2, faith +2, and the record of how they were used made public. Takes the turn.
+subtitle: Once. The Court strikes down the powers no statute authorised, and publishes how they were used. Takes the turn.
 on-arrival: {! SW.wingChancellery(Q, 'review'); !}
 
 Our Chancellor asks the Supreme Court to review every emergency power the office holds. The Court strikes down two that no statute ever authorised, and its judgment sets out, in public, exactly how each power has been used and by whom.
 
 @w_councillors
 view-if: rc_chancellor and rc_lead = "rimward" and not w_council_done and not finale
-subtitle: Once. Rim relations +8, separatism in the Outer and Mid Rim −6, our Rimward wing calmer. The Core and its Old Families resent it. Takes the turn.
+subtitle: Once. Warmer relations with the Rim, less separatism there, and a calmer Rimward wing. The Core's Old Families will resent it. Takes the turn.
 on-arrival: {! SW.wingChancellery(Q, 'councillors'); !}
 
-For the first time, the Chancellor's council has members from the Outer Rim: a Twi'lek administrator, a Rodian judge, a farmer's daughter from Ord Mantell. The Core's old houses call it a circus. The Rim calls it overdue.
+The Chancellor's council takes in members from the Outer Rim, which it has never had before: a Twi'lek administrator from Ryloth, a Rodian judge, and a farmer's daughter from Ord Mantell. The Core's old houses call it a circus, and the Rim holds parties in the streets.
 
 @w_navy
 view-if: rc_chancellor and rc_lead = "hawk" and not w_navy_done and not finale
-subtitle: Once. Navy loyalty +8. The Security Bloc, its Human-Firsters and our Pacifists resent it, and fear rises. Takes the turn.
+subtitle: Once. A Navy more loyal to the Senate, and more fear. The hawks and our own Pacifists will resent it. Takes the turn.
 on-arrival: {! SW.wingChancellery(Q, 'navy'); !}
 
-Our Chancellor retires a dozen admirals whose first loyalty was to the Chancellery's old masters, and promotes officers who have sworn to the Senate. The Security Bloc calls it a purge. The Navy calls it overdue.
+Our Chancellor retires a dozen admirals whose first loyalty was to the Chancellery's old masters, and promotes officers who have sworn to the Senate. The hawks call it a purge, and the captains who are promoted call it a long time coming.
 
 @d_address
 view-if: chan_can_decree and chp_holonet_state = "held"
-subtitle: −1 political capital. The Caucus's momentum +1. Takes the turn.
+subtitle: −1 political capital. The Caucus gains momentum. Takes the turn.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.decree(Q, 'address'); !}
 
-Every HoloNet channel carries our Chancellor's address. It is a good speech. The Office of Public Information makes sure nobody hears a reply.
+Every HoloNet channel carries our Chancellor's address, by order of the Office of Public Information, and no channel carries a reply. The speech is a good one, and the HoloNet's editors will remember that they were not asked.
 
 @d_rival
 view-if: chan_can_decree and chp_bureau_state = "held" and war_shadows_seen
-subtitle: −2 political capital. A rival bloc's support, its leader's hold on it and its relations with us all suffer. Takes the turn.
+subtitle: −2 political capital. A rival bloc loses support and its leader's grip weakens, and its relations with us sour. Takes the turn.
 choose-if: capital >= 2
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 2 political capital.
 
 = The Bureau's Files
 
-The Bureau keeps files on every bloc in the Senate. Which one will it open?
+The Bureau keeps files on every bloc in the Senate, and our Chancellor can have one of them opened.
 
 - @rv_mod
 - @rv_pal
@@ -361,66 +361,66 @@ title: [+ rv_mod_name +].
 view-if: rv_mod_ok = 1
 on-arrival: {! SW.decreeRival(Q, 'mod'); !}
 
-The Bureau's files on the [+ decree_rival_name +] find their way to the HoloNet, one at a time: a bribe here, a lie under oath there. Their senators spend the season answering questions instead of asking them. Everyone in the Senate knows where the files came from.
+The Bureau's files on the [+ decree_rival_name +] reach the HoloNet one at a time, a bribe in one week and a lie under oath the next. Their senators spend the season answering questions instead of asking them, and everyone in the Senate knows where the files came from.
 
 @rv_pal
 title: [+ rv_pal_name +].
 view-if: rv_pal_ok = 1
 on-arrival: {! SW.decreeRival(Q, 'pal'); !}
 
-The Bureau's files on the [+ decree_rival_name +] find their way to the HoloNet, one at a time: a bribe here, a lie under oath there. Their senators spend the season answering questions instead of asking them. Everyone in the Senate knows where the files came from.
+The Bureau's files on the [+ decree_rival_name +] reach the HoloNet one at a time, a bribe in one week and a lie under oath the next. Their senators spend the season answering questions instead of asking them, and everyone in the Senate knows where the files came from.
 
 @rv_guild
 title: [+ rv_guild_name +].
 view-if: rv_guild_ok = 1
 on-arrival: {! SW.decreeRival(Q, 'guild'); !}
 
-The Bureau's files on the [+ decree_rival_name +] find their way to the HoloNet, one at a time: a bribe here, a lie under oath there. Their senators spend the season answering questions instead of asking them. Everyone in the Senate knows where the files came from.
+The Bureau's files on the [+ decree_rival_name +] reach the HoloNet one at a time, a bribe in one week and a lie under oath the next. Their senators spend the season answering questions instead of asking them, and everyone in the Senate knows where the files came from.
 
 @rv_rim
 title: [+ rv_rim_name +].
 view-if: rv_rim_ok = 1
 on-arrival: {! SW.decreeRival(Q, 'rim'); !}
 
-The Bureau's files on the [+ decree_rival_name +] find their way to the HoloNet, one at a time: a bribe here, a lie under oath there. Their senators spend the season answering questions instead of asking them. Everyone in the Senate knows where the files came from.
+The Bureau's files on the [+ decree_rival_name +] reach the HoloNet one at a time, a bribe in one week and a lie under oath the next. Their senators spend the season answering questions instead of asking them, and everyone in the Senate knows where the files came from.
 
 @rv_sec
 title: [+ rv_sec_name +].
 view-if: rv_sec_ok = 1
 on-arrival: {! SW.decreeRival(Q, 'sec'); !}
 
-The Bureau's files on the [+ decree_rival_name +] find their way to the HoloNet, one at a time: a bribe here, a lie under oath there. Their senators spend the season answering questions instead of asking them. Everyone in the Senate knows where the files came from.
+The Bureau's files on the [+ decree_rival_name +] reach the HoloNet one at a time, a bribe in one week and a lie under oath the next. Their senators spend the season answering questions instead of asking them, and everyone in the Senate knows where the files came from.
 
 @rv_ind
 title: [+ rv_ind_name +].
 view-if: rv_ind_ok = 1
 on-arrival: {! SW.decreeRival(Q, 'ind'); !}
 
-The Bureau's files on the [+ decree_rival_name +] find their way to the HoloNet, one at a time: a bribe here, a lie under oath there. Their senators spend the season answering questions instead of asking them. Everyone in the Senate knows where the files came from.
+The Bureau's files on the [+ decree_rival_name +] reach the HoloNet one at a time, a bribe in one week and a lie under oath the next. Their senators spend the season answering questions instead of asking them, and everyone in the Senate knows where the files came from.
 
 @rv_rfc
 title: [+ rv_rfc_name +].
 view-if: rv_rfc_ok = 1
 on-arrival: {! SW.decreeRival(Q, 'rfc'); !}
 
-The Bureau's files on the [+ decree_rival_name +] find their way to the HoloNet, one at a time: a bribe here, a lie under oath there. Their senators spend the season answering questions instead of asking them. Everyone in the Senate knows where the files came from.
+The Bureau's files on the [+ decree_rival_name +] reach the HoloNet one at a time, a bribe in one week and a lie under oath the next. Their senators spend the season answering questions instead of asking them, and everyone in the Senate knows where the files came from.
 
 @d_investigate
 view-if: chan_can_decree and chp_bureau_state = "held" and war_shadows_seen
-subtitle: −2 political capital. +1 evidence, and the search for the Sith Lord advances. Takes the turn.
+subtitle: −2 political capital. More evidence, and the search for the Sith Lord moves on. Takes the turn.
 choose-if: capital >= 2
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 2 political capital.
 on-arrival: {! SW.decree(Q, 'investigate'); !}
 
 The loyal analysts of the Bureau of Intelligence are set loose on the questions the Caucus has been asking for years. Their reports come straight to our Chancellor's desk.
 
 @giveback
 view-if: rc_chancellor and chan_powers > 0
-subtitle: Hand one of the office's powers back to the Senate for good. Faith +3; the precedent falls by 1. Takes the turn.
+subtitle: Hand one of the office's powers back to the Senate for good. Faith in the Republic rises, and the precedent weakens. Takes the turn.
 
 = Return a Power
 
-Which power will our Chancellor give back? Each is handed back for good: what checks it takes effect as if the Senate had passed it.
+Our Chancellor can give one power back to the Senate. It is returned for good, and the check that would limit it takes effect as if the Senate had passed it.
 
 - @gb_gavel
 - @gb_guard
@@ -438,19 +438,19 @@ Which power will our Chancellor give back? Each is handed back for good: what ch
 
 @gb_gavel
 title: The gavel.
-subtitle: As if the Senate had passed an independent Speaker.
+subtitle: As if the Senate had elected an independent Speaker.
 view-if: chp_gavel_state = "held"
 on-arrival: {! SW.returnPower(Q, 'gavel'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_guard
 title: The Senate Guard.
-subtitle: As if the Senate had passed the Guard returned to the Senate.
+subtitle: As if the Senate had taken back command of the Guard.
 view-if: chp_guard_state = "held"
 on-arrival: {! SW.returnPower(Q, 'guard'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_staff
 title: The Chancellor's staff.
@@ -458,7 +458,7 @@ subtitle: As if the Senate had passed the Civil Service Act.
 view-if: chp_staff_state = "held"
 on-arrival: {! SW.returnPower(Q, 'staff'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_decrees
 title: Emergency decrees.
@@ -466,15 +466,15 @@ subtitle: As if the Senate had passed the Powers Review Act.
 view-if: chp_decrees_state = "held"
 on-arrival: {! SW.returnPower(Q, 'decrees'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_army
 title: The Grand Army.
-subtitle: As if the Senate had passed Senate oversight of the army.
+subtitle: As if the Senate had placed the army under its oversight.
 view-if: chp_army_state = "held"
 on-arrival: {! SW.returnPower(Q, 'army'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_bureau
 title: The Bureau of Intelligence.
@@ -482,23 +482,23 @@ subtitle: As if the Senate had passed the Intelligence Oversight Act.
 view-if: chp_bureau_state = "held"
 on-arrival: {! SW.returnPower(Q, 'bureau'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_holonet
 title: The HoloNet.
-subtitle: As if the Senate had passed a free press.
+subtitle: As if the Senate had guaranteed a free press.
 view-if: chp_holonet_state = "held"
 on-arrival: {! SW.returnPower(Q, 'holonet'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_term
 title: Term without end.
-subtitle: As if the Senate had passed term limits entrenched.
+subtitle: As if the Senate had entrenched the term limit.
 view-if: chp_term_state = "held"
 on-arrival: {! SW.returnPower(Q, 'term'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_jedi
 title: The Jedi Council.
@@ -506,15 +506,15 @@ subtitle: As if the Senate had passed the Jedi Independence Amendment.
 view-if: chp_jedi_state = "held"
 on-arrival: {! SW.returnPower(Q, 'jedi'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_banks
 title: The banks.
-subtitle: As if the Senate had passed the Banking Clan's independence.
+subtitle: As if the Senate had guaranteed the Banking Clan's independence.
 view-if: chp_banks_state = "held"
 on-arrival: {! SW.returnPower(Q, 'banks'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_security
 title: The Security Act.
@@ -522,12 +522,12 @@ subtitle: As if the Senate had passed the Judicial Forces Charter.
 view-if: chp_security_state = "held"
 on-arrival: {! SW.returnPower(Q, 'security'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]
 
 @gb_governors
 title: The sector governors.
-subtitle: As if the Senate had passed the Rim Assembly.
+subtitle: As if the Senate had founded the Rim Assembly.
 view-if: chp_governors_state = "held"
 on-arrival: {! SW.returnPower(Q, 'governors'); !}
 
-Our Chancellor returns [+ returned_name +] to the Senate. The Caucus's own senators are the most surprised: power is not usually given back. Faith in the Republic rises a little.
+[? if powers_returned_by_us <= 1 and @sa_emergency.return < 1 : Our Chancellor returns [+ returned_name +] to the Senate, for good. Chancellors take powers and do not hand them back, and the Caucus's own senators are the most surprised in the chamber. Faith in the Republic rises a little. ?][? if (powers_returned_by_us <= 1 and @sa_emergency.return >= 1) or powers_returned_by_us = 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The office has given power back before, and this time the senators believe it is meant. Faith in the Republic rises a little. ?][? if powers_returned_by_us > 2 : Our Chancellor returns [+ returned_name +] to the Senate, for good. The HoloNet's commentators now keep a count of the powers the office has given up, and its critics have less to say each time. Faith in the Republic rises a little. ?]

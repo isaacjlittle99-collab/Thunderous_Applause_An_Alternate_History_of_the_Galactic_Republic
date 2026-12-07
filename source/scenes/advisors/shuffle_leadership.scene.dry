@@ -8,7 +8,7 @@ new-page: true
 
 = Shuffle Leadership
 
-The Caucus can have up to three senior advisors at a time. Each one brings their wing's support at our congress and offers special actions. Dismissing an advisor angers their faction; appointing one pleases it.
+The Caucus can have up to three senior advisors at a time. Each brings the support of their wing at our congress, and each can act for us in ways of their own. Appointing an advisor pleases their wing, and dismissing one angers it.
 
 Advisors appointed: [+ n_advisors +] of 3.
 

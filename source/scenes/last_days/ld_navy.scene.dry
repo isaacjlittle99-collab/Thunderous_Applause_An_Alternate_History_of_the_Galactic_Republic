@@ -1,5 +1,5 @@
 title: Appeal to the Navy
-subtitle: Call on the officers the Caucus has stood by.
+subtitle: Call on the officers who owe the Caucus their commands.
 is-card: true
 tags: last_days
 card-image: img/card_forces.svg
@@ -17,6 +17,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 - @set_aside
 
 @do
+count-visits-max: 9
 on-arrival: {! Q.navy_loyalty += Math.min(15, 5 * (Math.min(2, Q.navy_vetted || 0) + (Q.officer_corps ? 1 : 0) + (Q.senate_command ? 1 : 0))); !}
 
-Admirals receive personal messages from the senators who stood by them. Some reply. A few cruisers change their patrol routes.
+[? if @ld_navy.do <= 1 : Admirals receive personal messages from the senators who stood by them. Some of them reply, and a few cruisers change their patrol routes to keep within reach of Coruscant. ?][? if @ld_navy.do > 1 : More of the Navy's captains answer our messages. One of them sends us, unasked, a copy of the fleet's latest standing orders. ?]
