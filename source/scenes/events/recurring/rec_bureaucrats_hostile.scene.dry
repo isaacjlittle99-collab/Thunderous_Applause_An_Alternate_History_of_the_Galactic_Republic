@@ -9,28 +9,30 @@ on-arrival: bureau_warn_hostile = 1
 
 = The Knives Come Out
 
-A friendly committee secretary warns us over caf: files about the Caucus are being assembled, leaks are being prepared, and the Vice Chair's office has been asking which of our partners could be persuaded to govern without us.
+A committee secretary who still likes us asks one of our aides to join her for caf, in a café two levels below the Senate where nobody from the Senate goes. Files on the Caucus are being assembled, she says. Leaks are being prepared. And the Vice Chair's office has been asking which of our partners could be persuaded to govern without us.
 
-The Senate bureaucracy is **[+ bureau_relation : relationships +]** towards us, and its case against the Caucus is half built. Every turn they stay cold, the file grows; when it is complete, they strike. [? if rc_chancellor and not constructive_vonc : When the case is complete, or if relations collapse, they will manufacture a crisis around our Chancellor, our partners will abandon us, and the government will fall, as Valorum's did. ?][? if rc_chancellor and constructive_vonc : When the case is complete, or if relations collapse, they will manufacture a crisis around our Chancellor. The constructive no-confidence rule should keep the government standing. ?][? if not rc_chancellor : When the case is complete, or if relations collapse, they will "reorganise" the committees and force the Caucus out of government. ?]
+The Senate bureaucracy is **[+ bureau_relation : relationships +]** towards us, and its case against the Caucus is half built. Every turn they stay cold the file grows, and when it is complete they will strike. [? if rc_chancellor and not constructive_vonc : They will manufacture a crisis around our Chancellor, our partners will abandon us, and the government will fall[? if vonc_passed : , as Valorum's did?]. ?][? if rc_chancellor and constructive_vonc : They will manufacture a crisis around our Chancellor. The constructive no-confidence rule should keep the government standing. ?][? if not rc_chancellor : They will "reorganise" the committees and force the Caucus out of government. ?]
+
+*If relations collapse completely, they will not wait for the file.*
 
 - @truce: Offer the guilds a truce.
 - @valorum_way: Make the bureaucrats an offer they understand.
 - @brace: Brace for it.
 
 @truce
-subtitle: The guilds and their clerks relax, and the file stops growing for a while; the Rimward wing is furious.
+subtitle: The file will stop growing for a while, and our Rimward wing will be furious.
 on-arrival: guild_relation += 8; bureau_relation += 8; bureau_dossier -= 1; rad_rimward += 5; guild_embargo -= 1; guild_patience += 8
 
-The Caucus quietly drops two bills the guilds dislike. Their lobbyists call off the clerks, for now.
+The Caucus quietly drops two bills the guilds dislike. Their lobbyists have lunch with the senior clerks, and the clerks find other things to do. Our Rimward senators learn about the dropped bills from the order paper.
 
 @valorum_way
-subtitle: −2 political capital; buys time, and some of the file goes missing.
+subtitle: −2 political capital. It will buy time, and some of the file will go missing.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; bureau_relation += 14; bureau_dossier -= 2; corruption += 0.5
 
-Promotions, postings, a new wing for the Senate Archives. It is exactly the kind of deal the Caucus came to the Senate to end.
+Promotions, postings to pleasant worlds, and a new wing for the Senate Archives, with a director's office the senior clerks have wanted for years. It is exactly the kind of deal the Caucus came to the Senate to end, and it works.
 
 @brace
 
-The Caucus prepares for the worst and keeps working.
+The Caucus prepares for the worst and keeps working. Our staff start keeping copies of everything they send to a committee, and the date they sent it.

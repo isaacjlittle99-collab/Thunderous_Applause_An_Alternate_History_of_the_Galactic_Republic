@@ -10,9 +10,11 @@ on-arrival: hutt_terms_seen = 1
 
 = Ryloth's Terms
 
-Orn Free Taa receives the Caucus's emissaries in a private box above the Senate floor, surrounded by Twi'lek attendants and the smell of spice. The Hutt-space Machine runs the Rimward Coalition, and its price is simple.
+Orn Free Taa receives the Caucus's emissaries in a private box above the Senate floor, among Twi'lek attendants and the smell of spice. The Hutt-space Machine runs the Rimward Coalition, and the Machine has a price.
 
-"The Hutt clans have long memories and deep accounts," he says. "They can open doors for a government that understands the Rim. Their spies know things about Coruscant that your investigators do not. Their credits can be very generous. And my Coalition can always use friends in government." He smiles. "All we ask is that the government leaves the Rim's affairs to the Rim. No crusades over the slave markets. No warships hunting honest traders. No new rules for the guilds. Let commerce breathe."
+"The Hutt clans have long memories and deep accounts," he says. "They can open doors for a government that understands the Rim. Their spies know things about Coruscant that your investigators do not, and their credits can be very generous. My Coalition can always use friends in government." He lets that sit for a moment. "All we ask is that the government leaves the Rim's affairs to the Rim. No crusades over the slave markets. No warships chasing honest traders. No new rules for the guilds."
+
+Below them, the Senate is voting on something else. Neither of our emissaries could say afterwards what it was.
 
 - @accept: Accept the Hutts' terms.
 - @refuse: Refuse to deal with the cartels.
@@ -21,10 +23,10 @@ Orn Free Taa receives the Caucus's emissaries in a private box above the Senate 
 subtitle: The Machine's friendship, for as long as we keep our side of the bargain.
 on-arrival: {! SW.huttAccept(Q); !}
 
-The deal is never written down. Orn Free Taa does not need it to be: everyone in the box knows what was agreed, and the Hutts will be watching.
+The deal is never written down. Orn Free Taa does not need it to be. Everyone in the box knows what was agreed, and the clans will be watching to see that it holds. Our emissaries leave by the service corridor, and the attendants show them the way.
 
 @refuse
 subtitle: The Rimward Coalition's leaders will turn to someone else.
 on-arrival: {! SW.huttTurn(Q, 'the Caucus refused their terms'); !}
 
-Orn Free Taa's smile does not move. "A pity," he says. "Others in this Senate are more understanding." Within the week, his senators are seen dining with the Chancellor's people.
+Orn Free Taa's smile does not move. "A pity," he says. "Others in this Senate are more understanding." Within the week his senators are seen dining with the Chancellor's people, and the Rimward Coalition's votes start going elsewhere.

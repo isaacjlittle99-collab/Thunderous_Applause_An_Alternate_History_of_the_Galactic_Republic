@@ -9,7 +9,11 @@ on-arrival: arrests_warned = 1
 
 = Lists of Names
 
-A clerk in the Senate Bureau of Intelligence, risking her career, brings us a copy of a document. It lists every senator who signed the Delegation's statement, with notes on their families, their debts and their "associations". Under the Security Act, the Chancellor can order their detention without trial.
+The clerk asks to meet in the Senate's public gallery, where there are too many people for anyone to notice two more. She works in the records section of the Bureau of Intelligence. She sits down beside our aide, watches the debate for ten minutes, and leaves a datacard on the bench when she goes.
+
+The datacard holds a copy of a document drawn up in the Chancellery. It lists every senator who signed the Delegation's petition, with notes on each: their families, their debts, their "associations". Some of the notes are years old. Some were added last week.
+
+Under the Security Act, the Chancellor can order every person on the list detained without trial. The clerk did not say why she brought it. She has not come back to work.
 
 *If nothing changes, the arrests will begin next turn.*
 
@@ -18,19 +22,19 @@ A clerk in the Senate Bureau of Intelligence, risking her career, brings us a co
 - @stand: Stand firm. Let him try.
 
 @tame
-subtitle: The Delegation backs down; the arrests are called off, at a cost.
+subtitle: The arrests will be called off, at a cost to our Pacifists' trust.
 on-arrival: arrests_tamed = 1; senate_resolve -= 1; rad_pacifist += 4; faith -= 1
 
-The Delegation issues a second, humbler statement. The lists go back into a drawer. They are not destroyed.
+The Delegation issues a second statement, more careful than the first. Our Pacifists, who wrote the first one, stop speaking to the leadership. The lists go back into a drawer in the Chancellery, and the arrests do not come. Our friends in the Bureau report that the lists have not been destroyed. They are being kept up to date.
 
 @scatter
-subtitle: −1 political capital. If the arrests come, the Caucus will survive them, though gravely weakened.
+subtitle: −1 political capital. If the arrests come, the Caucus will survive them, badly weakened.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; arrests_hedged = 1
 
-Caucus leaders quietly leave Coruscant for their home worlds. Copies of our files go with them.
+Over the following week our leaders leave Coruscant one at a time, on ordinary transports, for their home worlds. Copies of our files go with them in diplomatic pouches. The senators who stay behind know which offices to empty first, and where to go if the Guard comes to the door.
 
 @stand
 
-The Caucus will not be frightened into silence.
+The Caucus will not be frightened into silence. Our senators go to the chamber the next morning as usual, and the Delegation's petition stays on the record with every name still on it.

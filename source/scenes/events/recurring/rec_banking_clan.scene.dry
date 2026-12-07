@@ -2,6 +2,7 @@ title: The Banking Clan's Price
 subtitle: The Republic owes the Muuns too much, and they know it.
 tags: event
 view-if: debt >= 20 and banking_clan_timer <= 0 and not finale and not game_ending
+count-visits-max: 9
 priority: 2
 new-page: true
 face-image: img/ev_trade.svg
@@ -9,26 +10,26 @@ on-arrival: banking_clan_timer = 8
 
 = The Banking Clan's Price
 
-The Republic owes the InterGalactic Banking Clan [+ debt_txt +], and the Clan's chairman, **San Hill**, has come to Coruscant to discuss it. He is very polite. He would like the Republic to be polite in return.
+The Republic owes the InterGalactic Banking Clan [+ debt_txt +], and the Clan's chairman, **San Hill**, has come to Coruscant to discuss it. [? if @rec_banking_clan <= 1 : He takes a suite at the top of the Muunilinst embassy, receives senators one at a time, and serves them tea. He is very polite. He would like the Republic to be polite in return. ?][? if @rec_banking_clan > 1 : He is back in his suite at the Muunilinst embassy, with the same tea and a new list of requests. The Republic's debt has grown since his last visit, and so has his patience with it, he says, though not by as much. ?]
 
 - @deregulate: Lift the rules on the Banking Clan's lending.
 - @seat: Give the Clan's friends the Finance chair.
 - @refuse: Refuse, and pay the higher rates.
 
 @deregulate
-subtitle: The guilds are pleased and San Hill's star rises; corruption grows.
+subtitle: The guilds will be pleased, and corruption will grow.
 on-arrival: guild_relation += 6; corruption += 2; banking_dereg = 1; debt -= 1; guild_grievance -= 0.1
 
-The Clan's lending rules are relaxed "for the duration". Credits flow, and so does influence.
+The Clan's lending rules are relaxed "for the duration". Credits flow through the Core's markets, and so does influence. Within the season the Clan's subsidiaries are lending to half the committees' favourite contractors.
 
 @seat
-subtitle: The Finance & Commerce chair goes to the guilds; the debt is eased a little.
+subtitle: The Finance & Commerce chair will go to the guilds.
 on-arrival: {! if (Q.chair_finance === 'rc') Q.lost_finance = 1; Q.chair_finance = 'guild'; Q.guild_relation += 8; Q.debt -= 2; Q.rad_rimward += 4; !}
 
-The Finance & Commerce Committee passes to the guilds' nominee. [? if lost_finance : The Caucus loses the chair, and with it the right to write the budget. ?]
+The Finance & Commerce Committee passes to the guilds' nominee, and the debt is eased a little. [? if lost_finance : The Caucus loses the chair, and with it the right to write the budget. ?]Our Rimward wing asks who will speak for the Rim's convoys now.
 
 @refuse
-subtitle: Interest rises for two years; the guilds tighten their embargo.
+subtitle: Interest will rise for two years.
 on-arrival: {! Q.debt_premium_until = Q.date + 24; Q.guild_embargo += 1; Q.guild_relation -= 5; Q.faith += 0.5; SW.guildPatience(Q, -8, 'refusing the Banking Clan'); !}
 
-The Republic will not be lectured by its creditors. San Hill bows, and raises the rate.
+The Republic will not be lectured by its creditors. San Hill bows, thanks the Caucus for its time, and raises the rate. The guilds, who borrow from the same Clan, tighten their embargo on the worlds that voted with us.

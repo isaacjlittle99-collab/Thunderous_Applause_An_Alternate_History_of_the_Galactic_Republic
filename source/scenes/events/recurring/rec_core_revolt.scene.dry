@@ -9,28 +9,30 @@ on-arrival: core_revolt_timer = 8; core_revolts += 1
 
 = The Core Revolts Against the Levy
 
-The Core worlds that built the Caucus (Alderaan, Chandrila, Corellia and their neighbours) have paid the levy year after year. Their great houses, banks and merchant families say they are done. Delegations that have voted with the Caucus for a generation threaten to sit with the opposition, and the patrons who fund our campaigns have stopped returning our calls.
+[? if core_revolts <= 1 : The Core worlds that built the Caucus, Alderaan, Chandrila, Corellia and their neighbours, have paid the levy year after year. Their great houses, banks and merchant families say they are done paying it. ?][? if core_revolts > 1 : The Core's great houses are in revolt against the levy again. They say that they were promised an end to it, and that they remember who made the promise. ?]
+
+Delegations that have voted with the Caucus for a generation are threatening to sit with the opposition. The patrons who fund our campaigns have stopped returning our calls, and their secretaries are very sorry about it.
 
 - @repeal: Repeal the levy, and promise no new one for two years.
 - @hold: Hold firm. The Core can afford it.
 - @compensate: Soften the blow with subsidies for Core industry.
 
 @repeal
-subtitle: The patrons are mollified; the treasury loses its most reliable tax.
+subtitle: The patrons will be mollified, and the treasury will lose its most reliable tax.
 on-arrival: {! Q.levy_ban_until = Q.date + 24; Q.patrons_goodwill += 20; Q.rad_inst -= 3; !}
 
-The levy goes. The Core's great houses send polite notes of thanks, and, eventually, donations.
+The levy goes. The Core's great houses send polite notes of thanks, and in time their donations. The treasury's officials, who will now have to find the money elsewhere, send a note of a different kind.
 
 @hold
-subtitle: The Institutionalists are furious, and our Core support erodes.
+subtitle: Our Institutionalists will be furious.
 on-arrival: {! Q.rad_inst += 6; Q.core_rc -= 2; Q.colonies_rc -= 1; Q.mod_relation -= 6; !}
 
-The Caucus stands by the levy. Several Core senators stop attending Caucus meetings.
+The Caucus stands by the levy. Several Core senators stop attending our meetings, and the Core Moderates make a point of inviting them to theirs. Our support in the Core and the Colonies slips.
 
 @compensate
-subtitle: −2 treasury. The patrons calm down a little; the Rimward wing grumbles.
+subtitle: A heavy cost to the treasury. Our Rimward wing will grumble.
 choose-if: treasury >= 2
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: {! Q.treasury -= 2; Q.patrons_goodwill += 10; Q.rad_rimward += 3; !}
 
-Contracts for Corellian shipyards and Alderaanian firms soften the blow, at the treasury's expense.
+Contracts for the Corellian shipyards and Alderaan's engineering firms soften the blow, at the treasury's expense. The patrons calm down a little. Our Rimward senators ask whether the Rim will be getting contracts too, and are told that it will be considered.

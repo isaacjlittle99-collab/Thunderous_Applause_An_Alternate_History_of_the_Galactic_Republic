@@ -9,7 +9,7 @@ on-arrival: bacta_crisis_timer = 8; bacta_crises += 1
 
 = The Bacta Shortage
 
-Bacta, the healing fluid that only Thyferra produces, is running out. The Xucphra and Zaltin cartels have doubled their prices. Wounded soldiers wait for tanks, and on the Rim, ordinary clinics have none at all.
+[? if bacta_crises <= 1 : Bacta, the healing fluid that only Thyferra produces, is running out. The Xucphra and Zaltin cartels have doubled their prices, and say that the war is to blame. ?][? if bacta_crises > 1 : The bacta is running out again. The Thyferran cartels have raised their prices once more, and their spokesmen use the same explanation as last time. ?][? if war : Wounded soldiers wait days for a tank. ?]On the Rim, ordinary clinics have none at all, and the doctors there have gone back to methods their teachers thought they would never need.
 
 - @subsidise: Subsidise bacta for hospitals.
 - @requisition: Requisition the cartels' stocks.
@@ -17,27 +17,27 @@ Bacta, the healing fluid that only Thyferra produces, is running out. The Xucphr
 - @market: Let the market decide.
 
 @subsidise
-subtitle: −2 treasury. The shortage eases, and the public notices.
+subtitle: A heavy cost to the treasury. The public will notice.
 choose-if: treasury >= 2
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: treasury -= 2; faith += 1; bacta -= 30
 
-The Republic pays the cartels' prices so the hospitals do not have to.
+The Republic pays the cartels' prices so that the hospitals do not have to. The tanks are full again within the month. The cartels' shareholders on Thyferra have a good quarter, and the treasury's auditors write a long memorandum about it.
 
 @requisition
-subtitle: The shortage ends at once; the guilds are furious.
+subtitle: The shortage will end at once, and the guilds will be furious.
 on-arrival: {! Q.guild_relation -= 8; Q.bacta -= 40; Q.corruption -= 0.5; Q.guild_embargo += 1; SW.guildPatience(Q, -10, 'the requisition of bacta'); !}
 
-Judicial officers seal the cartels' warehouses on Thyferra. The bacta flows; so do the lawsuits.
+Judicial officers seal the cartels' warehouses on Thyferra and ship the stocks to the hospitals under guard. The bacta flows, and so do the lawsuits. The Commerce Guilds call it piracy under a Senate seal, and every guild with warehouses of its own takes note.
 
 @ration
-subtitle: The war goes a little better; the Rim's clinics go without.
+subtitle: The war will go a little better, and the Rim's clinics will go without.
 on-arrival: faith -= 2; war_balance += 0.5; bacta -= 20; rim_hardship += 2
 
-Every tank goes to the front. Civilians are told to wait.
+Every tank goes to the front. Civilian hospitals are told to wait, and the waiting lists are published, because the law requires it. The Rim reads them closely.
 
 @market
-subtitle: Nothing is spent; the poor pay, and someone gets rich.
+subtitle: Nothing will be spent, and the poor will pay.
 on-arrival: faith -= 2; rim_hardship += 2; corruption += 1; bacta -= 10
 
-Prices rise until demand falls. It falls first on the Rim.
+Prices rise until demand falls. It falls first on the Rim, where nobody can pay, and last in the Core, where a few private clinics are making more money than they ever have.

@@ -7,9 +7,11 @@ new-page: true
 face-image: img/ev_senate.svg
 on-arrival: {! SW.appointOpen(Q); !}
 
-= Who Chairs [+ ap_com_name +]?
+= The [+ ap_com_name +] Chair
 
-The Caucus holds the chair of the [+ ap_com_name +] Committee. Whoever sits in it will decide what the committee puts to the Senate, and the Caucus's factions each want one of their own there.
+The Caucus holds the chair of the [+ ap_com_name +] Committee, and has to decide who sits in it. [? if ap_com = "finance" : The chair decides which of the guilds' affairs reach the Senate floor, and which of the Banking Clan's. ?][? if ap_com = "judiciary" : The chair sees the Bureau of Intelligence's reports before anyone else in the Senate, and decides which inquiries go ahead. ?][? if ap_com = "security" : The chair signs off on the fleet's budget, and sits with the admirals at every briefing. ?][? if ap_com = "rimaffairs" : The chair decides whether the relief convoys sail, and the Rim watches closely who holds it. ?][? if ap_com = "constitution" : The chair controls the Senate's procedures, and every amendment to the Constitution passes through it. ?][? if ap_com = "jedi" : The chair is the Senate's line to the Temple, and the Jedi Council takes note of who holds it. ?]
+
+Each of our wings wants one of its own in the chair, and the wings that feel most neglected want it most.
 
 - @a: [+ ap_a_name +] of [+ ap_a_world +].
 - @b: [+ ap_b_name +] of [+ ap_b_world +].
@@ -17,21 +19,21 @@ The Caucus holds the chair of the [+ ap_com_name +] Committee. Whoever sits in i
 
 @a
 view-if: ap_a_ok
-subtitle: [+ ap_a_faction +]. Their faction will be pleased.
+subtitle: [+ ap_a_faction +]. Their wing will be pleased.
 on-arrival: {! SW.appointChoose(Q, 'a'); !}
 
-[+ ap_chosen_name +] takes the chair of the [+ ap_com_name +] Committee. The [+ ap_chosen_faction +] are pleased to see one of their own in it.
+[+ ap_chosen_name +] takes the chair of the [+ ap_com_name +] Committee, and moves into its offices the same afternoon. The [+ ap_chosen_faction +] are pleased to see one of their own in it. The other wings make a note of who was passed over.
 
 @b
 view-if: ap_b_ok
-subtitle: [+ ap_b_faction +]. Their faction will be pleased.
+subtitle: [+ ap_b_faction +]. Their wing will be pleased.
 on-arrival: {! SW.appointChoose(Q, 'b'); !}
 
-[+ ap_chosen_name +] takes the chair of the [+ ap_com_name +] Committee. The [+ ap_chosen_faction +] are pleased to see one of their own in it.
+[+ ap_chosen_name +] takes the chair of the [+ ap_com_name +] Committee, and moves into its offices the same afternoon. The [+ ap_chosen_faction +] are pleased to see one of their own in it. The other wings make a note of who was passed over.
 
 @c
 view-if: ap_c_ok
-subtitle: [+ ap_c_faction +]. Their faction will be pleased.
+subtitle: [+ ap_c_faction +]. Their wing will be pleased.
 on-arrival: {! SW.appointChoose(Q, 'c'); !}
 
-[+ ap_chosen_name +] takes the chair of the [+ ap_com_name +] Committee. The [+ ap_chosen_faction +] are pleased to see one of their own in it.
+[+ ap_chosen_name +] takes the chair of the [+ ap_com_name +] Committee, and moves into its offices the same afternoon. The [+ ap_chosen_faction +] are pleased to see one of their own in it. The other wings make a note of who was passed over.

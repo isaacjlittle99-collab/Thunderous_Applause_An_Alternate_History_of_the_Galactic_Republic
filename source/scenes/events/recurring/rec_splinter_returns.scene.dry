@@ -1,4 +1,4 @@
-title: A Splinter Returns?
+title: Coming Home
 subtitle: A small breakaway party thinks of going home.
 tags: event
 view-if: reunion_ready = 1 and not reunion_done and not finale and not game_ending
@@ -7,33 +7,33 @@ priority: 2
 new-page: true
 face-image: img/ev_senate.svg
 
-= A Splinter Returns?
+= Coming Home
 
-The [+ rfc_name_now +] have not prospered on their own. With the [+ reunion_wing_name +] now leading the [+ reunion_parent_name +], many of their senators are asking why they ever left, and the [+ reunion_parent_name +] have offered to take them back.
+The [+ rfc_name_now +] have not prospered on their own. Their offices get smaller every session, and their senators are tired of voting with nobody. With the [+ reunion_wing_name +] now leading the [+ reunion_parent_name +], many of them are asking why they ever left, and the [+ reunion_parent_name +] have offered to take them back.
 
 - @welcome: Welcome their return.
 - @stay_out: Stay out of it.
 - @home: Ask Onaconda Farr to bring them home to the Caucus instead.
 
 @welcome
-subtitle: They rejoin the bloc they left; that bloc's relations with us +4.
+subtitle: They will rejoin the bloc they left, which will thank us for it.
 on-arrival: {! SW.reunionResolve(Q, 'welcome'); !}
 go-to: reunion_result
 
 @stay_out
-subtitle: They rejoin the bloc they left.
+subtitle: They will rejoin the bloc they left.
 on-arrival: {! SW.reunionResolve(Q, 'stay'); !}
 go-to: reunion_result
 
 @home
 view-if: reunion_home_ok
-subtitle: −2 political capital. They were our Rimward wing: they rejoin the Caucus, and the wing returns, calmer.
+subtitle: −2 political capital. Our old Rimward wing will come home to the Caucus, calmer than it left.
 on-arrival: {! SW.reunionResolve(Q, 'home'); !}
 go-to: reunion_result
 
 @reunion_result
 new-page: true
 
-= A Splinter Returns
+= The Splinter Returns
 
-[? if reunion_to = "rc" : Onaconda Farr meets them one by one. In the end most of them come home, and the Caucus's Rimward benches fill again. ?][? if reunion_to != "rc" : Their senators cross the floor and take their seats again with the [+ reunion_parent_name +], under the [+ reunion_wing_name +]. ?]
+[? if reunion_to = "rc" : Onaconda Farr meets them one at a time, in his office, with the door closed. In the end most of them come home, and the Caucus's Rimward benches fill again. Farr gives the first of them back their old seats himself, and makes sure the cameras in the press gallery are watching. ?][? if reunion_to != "rc" : Their senators cross the floor and take their seats again with the [+ reunion_parent_name +], under the [+ reunion_wing_name +]. Their party is wound up by a vote of its own members, and its offices are let to someone else. ?]

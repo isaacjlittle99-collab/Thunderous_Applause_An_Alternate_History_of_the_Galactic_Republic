@@ -8,7 +8,7 @@ on-arrival: {! Q.unease_level = Q.unease_next; Q.unease_next += 20; Q.jedi_suspi
 
 = A Disturbance in the Force
 
-[? if unease_level = 40 : Bail Organa's Jedi friends are troubled. "The dark side is growing," one tells him. "We cannot see where it comes from. It is as though we are standing inside it." ?][? if unease_level = 60 : Jedi visions grow cloudy. Master Yoda admits to the Council that the Order's ability to use the Force is diminishing. The Caucus hears of it only as rumour. ?][? if unease_level = 80 : Even non-Force-users feel it now: a heaviness in the Senate's corridors, a sense of a trap about to close. ?]
+[? if unease_level = 40 : Bail Organa's friends at the Temple are troubled, and one of them says so over dinner. "The dark side is growing," she tells him. "We cannot see where it comes from. It is as if we were standing inside it." Organa repeats it at the next meeting of the Caucus's leaders, and nobody quite knows what to do with it. ?][? if unease_level = 60 : The Jedi's visions are failing them. Master Yoda has told the Council that the Order's hold on the Force is weakening, and that he does not know why. The Caucus hears it third-hand, from a Knight who should not have repeated it, and the Temple denies it the next day. ?][? if unease_level = 80 : People who have never given the Force a thought are feeling it now. Senators complain of sleeping badly. Staff in the Senate Office Building keep their doors open, and nobody can say what they are listening for. Our Jedi friends have stopped trying to explain it. ?]
 
 - @ok: We must act while we still can.
 

@@ -9,6 +9,6 @@ on-arrival: war_turning_ready = 0
 
 = The Front Gives Way
 
-The reports reach the War Council faster than it can read them. The droid foundries of the Confederacy are outbuilding Kamino, and on every front the clone legions are giving ground they bled for a year ago. [? if worlds_lost_list : Worlds the Republic swore to defend are flying the Confederacy's colours: [+ worlds_lost_list +]. ?] [? if sidious_fled : And it is Darth Sidious, not Count Dooku, who gives the droid armies their orders now. ?]
+[? if war_turning_count <= 1 : The reports reach the War Council faster than its staff can summarise them. The Confederacy's foundries are turning out droids faster than the Republic can replace its losses, and on every front its armies are giving up ground they took a year ago. ?][? if war_turning_count > 1 : The front has broken again. The ground the Republic won back is being lost a second time, and the War Council's staff have stopped redrawing the maps between briefings. ?][? if worlds_lost_list : Worlds the Republic swore to defend now fly the Confederacy's colours: [+ worlds_lost_list +]. ?][? if sidious_fled : The droid armies take their orders from Darth Sidious now. ?]
 
-The admirals have stopped promising victory by the spring. On the HoloNet, for the first time, commentators ask in public what a Separatist peace would look like, and whether the Republic would survive it.
+The admirals no longer promise victory by any date. On the HoloNet, commentators who would not have said it a season ago are describing what a Separatist peace might look like, and how much of the Republic would be left after one.

@@ -9,15 +9,17 @@ on-arrival: hutt_deal_seen = 1
 
 = A Deal with the Hutts
 
-Jabba the Hutt's emissaries are on Coruscant. The Hutt clans control the hyperspace lanes through their space, the fastest routes to the Outer Rim sieges. They will open them to the Republic's fleets, for a price: no more questions about their trade, their slaves or their senators.
+Jabba the Hutt's emissaries are on Coruscant, in a rented tower in the Senate district with their own guards at the door. The Hutt clans control the hyperspace lanes through their space, the fastest routes to the sieges of the Outer Rim. They will open them to the Republic's fleets, for a price: no more questions about their trade, their slaves or their senators.
 
-[? if not rc_chancellor and chair_security != "rc" : The government will decide. We can only try to sway the Senate. ?]
+The admirals want the lanes. Our Rim senators know what the price will mean on the worlds the Hutts own.
+
+[? if not rc_chancellor and chair_security != "rc" : The government will decide. The Caucus can only try to sway the Senate. ?]
 
 - @deal: Make the deal.
 - @refuse: Refuse to deal with gangsters.
 
 @deal
-subtitle: Faster to the Rim. The syndicates' hold will be beyond our reach.
+subtitle: The fleets will reach the Rim faster, and the syndicates will be beyond our reach.
 on-arrival: {!
 if (SW.warCommand(Q) || SW.huttGovWants(Q)) Q.hutt_deal_vote = 100;
 else {
@@ -27,10 +29,10 @@ else {
 if (Q.hutt_deal_vote >= 50) SW.huttDeal(Q);
 !}
 
-[? if hutt_deal : The treaty is signed in a Hutt palace on Tatooine. Within weeks Republic fleets pour through Hutt space to the Outer Rim sieges, and the clans' accounts on Coruscant grow fat. ?][? if not hutt_deal : The government will not deal with the Hutts, and the Senate will not make it. The emissaries go home. ?]
+[? if hutt_deal : The treaty is signed in a Hutt palace on Tatooine, in a hall that smells of the animals Jabba keeps under the floor. Within weeks Republic fleets are pouring through Hutt space to the Outer Rim sieges, and the clans' accounts on Coruscant grow fat. ?][? if not hutt_deal : The government will not deal with the Hutts, and the Senate will not make it. The emissaries give up their tower and go home. ?]
 
 @refuse
-subtitle: The syndicates stay within reach of the law.
+subtitle: The syndicates will stay within reach of the law.
 on-arrival: {!
 if (SW.warCommand(Q) || !SW.huttGovWants(Q)) Q.hutt_deal_vote = 100;
 else {
@@ -40,4 +42,4 @@ else {
 if (Q.hutt_deal_vote < 50) SW.huttDeal(Q, true);
 !}
 
-[? if hutt_deal : We could not hold the Senate. The government signs with the Hutts anyway, and their fleets pour into Hutt space. ?][? if not hutt_deal : The Hutts' emissaries go home without a treaty. The road to the Rim stays long, but the cartels stay where the law can reach them. ?]
+[? if hutt_deal : We could not hold the Senate. The government signs with the Hutts anyway, and the fleets pour into Hutt space. The clans send the Caucus a copy of the treaty, with their compliments. ?][? if not hutt_deal : The Hutts' emissaries go home without a treaty. The road to the Rim stays long, and the cartels stay where the law can reach them. ?]

@@ -2,27 +2,30 @@ title: Famine on the Rim
 subtitle: Crop failures and blockades are starving Rim worlds.
 tags: event
 view-if: rim_hardship >= 55 and famine_timer <= 0 and not finale
+count-visits-max: 9
 new-page: true
 face-image: img/ev_rim.svg
 on-arrival: {! Q.famine_timer = 6; Q.outer_sep += 3; Q.midrim_sep += 2; Q.faith -= 1; !}
 
 = Famine on the Rim
 
-Famine has struck a dozen Outer Rim systems. [? if war : War has cut their supply lanes. ?][? if not war : The guilds have raised shipping prices again. ?] Separatist agitators are telling the starving that the Republic has abandoned them, and they are not entirely wrong.
+[? if @rec_famine <= 1 : Famine has reached a dozen systems in the Outer Rim. ?][? if @rec_famine > 1 : The famine on the Rim has spread again, to systems that came through the last one with nothing to spare. ?][? if war : The war has cut their supply lanes, and the convoys that still run are carrying munitions, not grain. ?][? if not war : The guilds have raised their shipping rates again, and the freighters no longer stop at worlds that cannot pay. ?]
+
+Separatist agitators are working the ration queues, telling people that the Republic has forgotten them. It is hard to argue with them. The Senate's relief committee is still debating who should pay.
 
 - @aid: Mount an emergency aid effort.
 - @pressure: Pressure the government to act.
 
 @aid
-subtitle: −2 political capital. A real difference.
+subtitle: −2 political capital. The grain will reach the worlds that need it.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; rim_hardship -= 5; outer_sep -= 4; outer_rc += 2; faith += 1
 
-Caucus worlds send grain ships under their own flags.
+[? if @rec_famine <= 1 : Caucus worlds in the Core and the Mid Rim load grain ships to the hatches and send them out under their own flags. ?][? if @rec_famine > 1 : The grain fleets sail again under the same flags as before, and this time the crews know the routes. ?][? if war : They run the Confederate pickets with their transponders lit, and most of them get through. ?][? if not war : The guilds' freight offices refuse to handle them, so they land at the Rim's own spaceports and unload by hand. ?] On the worlds they reach, the agitators find fewer people willing to listen.
 
 @pressure
-subtitle: Some help arrives, slowly.
+subtitle: Some help will come, slowly.
 on-arrival: rim_hardship -= 1.5; rc_momentum += 0.3
 
-The government promises a relief package "in due course".
+The government promises a relief package "in due course". Our senators read the names of the starving worlds into the record at every sitting until the first ships leave. By then some of those worlds have stopped answering the Senate's calls.

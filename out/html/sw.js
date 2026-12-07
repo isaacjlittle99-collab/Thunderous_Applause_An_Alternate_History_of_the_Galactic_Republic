@@ -269,6 +269,7 @@
     for (var wds = 0; wds < WDS.length; wds++) D[WDS[wds]] = '';
     var WDN = ['walkout_go', 'walkouts', 'splinters', 'wk_us', 'wk_cis', 'wk_govt', 'wk_govt_w'];
     for (var wdn = 0; wdn < WDN.length; wdn++) D[WDN[wdn]] = 0;
+    D.wk_motive = ' '; D.wk_creed = ' ';
     // radicalism: per wing, and the unrest it causes
     for (var rdw in SW.WINGS) { D['rad_' + rdw] = 0; D['rad_why_' + rdw] = ''; D['rad_why2_' + rdw] = ''; D['rad_warned_' + rdw] = -99; }
     for (var rdb = 0; rdb < SW.CONGRESS_BLOCS.length; rdb++) D[SW.CONGRESS_BLOCS[rdb] + '_rad_crisis'] = -99;
@@ -2970,6 +2971,9 @@
     Q.walkout_ready = pick;
     Q.wk_wing = pick; Q.wk_wing_name = SW.wingName(pick); Q.wk_bloc = b; Q.wk_bloc_name = SW.name(Q, b);
     Q.wk_leader = SW.LEADERS[c] ? SW.LEADERS[c].name : SW.wingName(pick); Q.wk_leader_id = c;
+    // what drives the leader who walks out, and what the wing stands for, for the walkout's page
+    Q.wk_motive = (SW.LEADER_MINDS[c] && SW.LEADER_MINDS[c].motive) || (SW.LEADERS[c] && SW.LEADERS[c].blurb) || ' ';
+    Q.wk_creed = SW.WINGS[pick].creed ? 'The ' + Q.wk_wing_name + ' want ' + SW.WINGS[pick].creed + '.' : ' ';
     Q.wk_winner = SW.wingName(winner); Q.wk_winner_leader = SW.LEADERS[SW.wingCandidate(Q, winner)] ? SW.LEADERS[SW.wingCandidate(Q, winner)].name : '';
     Q.wk_found = dest.found || ''; Q.wk_join = dest.join || '';
     Q.wk_join_name = dest.join === 'rc' ? 'the Ruusan Caucus' : (dest.join ? 'the ' + SW.name(Q, dest.join) : '');

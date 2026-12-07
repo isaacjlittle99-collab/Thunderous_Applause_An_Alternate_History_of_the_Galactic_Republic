@@ -10,6 +10,8 @@ on-arrival: {! Q.public_info_ready = 0; Q.public_info_seen = 1; Q.chan_holonet =
 
 = The Office of Public Information
 
-Under the emergency powers, the Chancellery founds an Office of Public Information to "counter enemy propaganda". Within a season it licenses every HoloNet channel in the Core. Channels that keep their licences carry the Chancellery's briefings word for word. The others go dark.
+Under the emergency powers, the Chancellery sets up an Office of Public Information to "counter enemy propaganda". Within a season it has licensed every HoloNet channel in the Core. The channels that keep their licences read the Chancellery's briefings word for word at the top of every hour. The others lose their relays and go dark.
 
-[? if rc_chancellor : The order bears our Chancellor's seal. The Caucus's own newsfeeds have never been so well received, and the Caucus's oldest friends in the press have never been so quiet. ?][? if not rc_chancellor : The Caucus's statements now reach the galaxy only where the Office allows them to. ?] No free press stands in the way: the HoloNet's independent foundations were never built.
+[? if rc_chancellor : The order bears our own Chancellor's seal. The Caucus's statements have never been carried so widely, and our oldest friends in the press have never been so quiet. ?][? if not rc_chancellor : The Caucus's statements now reach the galaxy only where the Office allows them to. ?]
+
+[? if free_press >= 1 : The independent service the Caucus helped to fund is still broadcasting, from relays outside the Core. The Office's lawyers are looking for a regulation that reaches it. ?][? if free_press < 1 : No independent service stands in the Office's way. Nobody in the Senate ever paid for one. ?]

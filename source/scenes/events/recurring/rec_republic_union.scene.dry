@@ -9,26 +9,28 @@ face-image: img/ev_senate.svg
 
 = Talk of Union
 
-Neither the [+ mod_name_now +] nor the [+ ind_name_now +] are what they were. Their leaders have been meeting quietly, and now they say it openly: a single party of the centre, a Republic Union, would carry more weight in the Senate than two small ones. Both blocs will vote on it.
+Neither the [+ mod_name_now +] nor the [+ ind_name_now +] are what they were. Their leaders have been meeting in private for months, and now they say it in public: a single party of the centre, a Republic Union, would carry more weight in the Senate than two small ones. Both blocs will vote on it at their next conferences.
+
+The Core's old families like the idea. The Independents' younger senators, who left the big blocs on purpose, like it less.
 
 - @encourage: Encourage the union.
 - @stay_out: Stay out of it.
 - @oppose: Quietly discourage it.
 
 @encourage
-subtitle: −1 political capital. The union becomes much more likely, and the new party will remember who helped.
+subtitle: −1 political capital. The union will be far more likely.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.unionVote(Q, 'encourage'); !}
 go-to: union_result
 
 @stay_out
-subtitle: The blocs decide for themselves.
+subtitle: The blocs will decide for themselves.
 on-arrival: {! SW.unionVote(Q, 'stay'); !}
 go-to: union_result
 
 @oppose
-subtitle: The union becomes much less likely; both blocs' relations with us −3.
+subtitle: The union will be far less likely, and both blocs will resent it.
 on-arrival: {! SW.unionVote(Q, 'oppose'); !}
 go-to: union_result
 
@@ -37,4 +39,4 @@ new-page: true
 
 = Talk of Union
 
-[? if union_passed : Both blocs vote for it. The Independents fold into the Core Moderates, who now sit as the [+ mod_name_now +], under [+ mod_leader +]. ?][? if not union_passed : The vote fails: too many in both blocs would rather lead a small party than follow in a larger one. ?]
+[? if union_passed : Both blocs vote for it. The Independents fold into the Core Moderates, who now sit as the [+ mod_name_now +] under [+ mod_leader +]. The new party's senators take a block of pods in the centre of the chamber, and the other blocs start counting their votes again. ?][? if not union_passed : The vote fails. Too many senators in both blocs would rather lead a small party than follow in a larger one, and they say so, at length, in the conference halls. ?]

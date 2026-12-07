@@ -9,13 +9,15 @@ on-arrival: amedda_files_ready = 0; amedda_files_seen = 1
 
 = The Vice Chair's Files
 
-Mas Amedda is not the Sith Lord. But the files the Caucus now holds on him would end any career in the Senate: bills ruled out of order for money, appointments sold from the Vice Chair's office, and a private line to someone he will not name.
+The files on Mas Amedda fill two datacards and a box of flimsiplast copies, and our investigators have checked every page twice. He is not the Sith Lord. What he is would end any career in the Senate.
+
+Bills were ruled out of order for money. Appointments were sold from the Vice Chair's office, at prices that rose with the importance of the committee. And there is a private comm line from his office, encrypted and routed through three relays, to someone whose name appears nowhere in his records. He uses it most evenings.
 
 - @leak: Leak his dealings to the HoloNet.
 - @quiet: Keep it quiet.
 
 @leak
-subtitle: He falls, and the Senate's staff breathe easier. But someone will learn how close we are.
+subtitle: He will fall, and someone will learn how close we are.
 on-arrival: {!
 Q.amedda_removed = 1; Q.vice_chair = 'Ask Aak';
 Q.bureau_relation += 10; Q.faith += 1;
@@ -25,9 +27,9 @@ SW.raiseAlarm(Q, 0, 5);
 
 Within a day the files are on every HoloNet feed. Mas Amedda resigns the gavel before the Senate can take it from him, and Ask Aak of Malastare is elected Vice Chair. The Senate's permanent staff, who spent years watching their work sold, are quietly delighted.
 
-Somewhere in the Senate, someone reads the same feeds, and understands exactly how much the Caucus knows.
+The private line from the Vice Chair's office is cut the same night, at the other end. Whoever was on it has read the same feeds, and now knows how much the Caucus has found.
 
 @quiet
 subtitle: He stays in place, and nobody learns what we know.
 
-The files go into the safe with the rest. Mas Amedda keeps the gavel, and the Caucus keeps its secret.
+The files go into the safe with the rest. Mas Amedda keeps the gavel and his evening calls, and the Caucus keeps its secret, and the number of the line.

@@ -2,6 +2,7 @@ title: We Are Being Watched
 subtitle: Someone has noticed our investigation.
 tags: event
 view-if: leak_pending = 1 and not finale
+count-visits-max: 9
 priority: 3
 new-page: true
 face-image: img/ev_shadow.svg
@@ -14,23 +15,25 @@ else { Q.evidence -= 0.3; }
 
 = We Are Being Watched
 
-[? if leak_severity = 2 : One of our investigators has been found dead in a lower-levels apartment: "a speeder accident", the Coruscant Security Force says. Several of her files are missing. ?][? if leak_severity = 1 : Our offices have been broken into. Nothing of value was taken, except some of our investigation files. ?] Someone knows what we are doing.
+[? if leak_severity = 2 and @rec_leak <= 1 : One of our investigators is found dead in an apartment in the lower levels, a long way from where she lived. The Coruscant Security Force calls it a speeder accident, and closes the file the same day. The case she was carrying has not been found, and several of her files are missing from our offices too. ?][? if leak_severity = 2 and @rec_leak > 1 : Another of our investigators is dead. He was found at the foot of a maintenance shaft in the Works, and the Security Force has already decided that he fell. The datacards he took home that night were not on him. ?][? if leak_severity = 1 and @rec_leak <= 1 : Our offices are broken into overnight. The locks were opened, not forced, and nothing of value was taken except a drawer of investigation files and the log of who had signed them out. ?][? if leak_severity = 1 and @rec_leak > 1 : Our offices are searched again, more carefully this time. The files were put back almost where they had been. Our clerk noticed only because she keeps them in the order she read them. ?]
+
+Someone knows what we are doing, and wants us to know that they know.
 
 - @careful: Proceed more carefully.
 - @public: Go public about the intimidation.
 - @jedi: Ask the Jedi to protect our people.
 
 @careful
-subtitle: Slower investigations for a while.
+subtitle: Our investigations will be slower for a while.
 on-arrival: investigate_timer += 2; rad_inst -= 2
 
-The Caucus moves its files to an Alderaanian diplomatic vault.
+The Caucus moves its files to a diplomatic vault in the Alderaanian embassy, where nobody can enter without the Viceroy's seal. Our investigators work in pairs, change their routes and file fewer reports. The work goes slower, and our Institutionalists, who were nervous about it from the start, are relieved.
 
 @public
-subtitle: Builds resolve; the shadow learns how much we know.
+subtitle: The Senate will be angry, and the people watching us will learn how much we know.
 on-arrival: senate_resolve += 0.6; grand_plan += 2; faith -= 0.5
 
-The Caucus denounces the break-in. Many senators are shaken. So, perhaps, is someone else.
+The Caucus denounces the intimidation from the Senate floor and names the date, the time and the files. Senators who had never taken the investigation seriously come to our offices to ask what else we know. So, through some intermediary, does someone else.
 
 @jedi
 subtitle: [? if jedi_relation >= 50 : The Jedi will help. ?][? if jedi_relation < 50 : The Jedi may refuse. ?]
@@ -38,4 +41,4 @@ choose-if: jedi_relation >= 50
 unavailable-subtitle: Our relations with the Jedi are too weak.
 on-arrival: jedi_suspicion += 0.8; jedi_relation -= 2; investigators_protected = 1
 
-Two Jedi Knights quietly take up residence near our offices.
+Two Jedi Knights take rooms in a building across the plaza from our offices, and one of them rides with our investigators when they go out at night. The Temple asks the Caucus to keep the arrangement to itself. It also asks, more carefully, what our investigators have found.

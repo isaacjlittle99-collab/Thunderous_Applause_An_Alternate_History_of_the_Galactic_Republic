@@ -9,9 +9,11 @@ on-arrival: coup_warned = 1
 
 = Officers' Talk
 
-Fleet officers loyal to Wilhuff Tarkin have been meeting aboard a Star Destroyer above Eriadu. They talk about a Senate too weak to win the war, and about what disciplined men could do about it.
+Fleet officers loyal to Wilhuff Tarkin have been meeting aboard a Star Destroyer in orbit over Eriadu. A Caucus friend on the Admiralty staff has seen the guest list. They talk about a Senate too weak to win the war, and about what a few disciplined men could do about it.
 
-*With fear this high and the Navy wavering, the Security Bloc could attempt a coup.*
+Nobody at the meetings has said the word "coup". Nobody has needed to.
+
+*With fear this high and the Navy wavering, the Security Bloc could try to take power by force.*
 
 - @purge: Have the plotters reassigned.
 - @reassure: Reassure the fleet.
@@ -19,19 +21,19 @@ Fleet officers loyal to Wilhuff Tarkin have been meeting aboard a Star Destroyer
 
 @purge
 view-if: chair_security = "rc" or rc_chancellor
-subtitle: The Navy's loyalty to the Senate rises; the Security Bloc is furious.
+subtitle: The fleet will answer to the Senate, and Tarkin will not forgive it.
 on-arrival: navy_loyalty += 15; sec_relation -= 10; rad_hawk += 3
 
-The plotters find themselves commanding supply depots on the far side of the galaxy.
+The orders go out through the Security Committee in the ordinary way. Within a month the officers from Eriadu are commanding supply depots on the far side of the galaxy, and their replacements have been chosen by people we trust. Tarkin protests in the Senate. Our Hawks, who liked some of those officers, protest in caucus.
 
 @reassure
-subtitle: −1 political capital; the Navy's loyalty rises.
+subtitle: −1 political capital. The fleet will feel heard.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; navy_loyalty += 10
 
-Caucus senators tour the fleet, promise new ships and better pay, and listen to the officers' complaints.
+Caucus senators tour the fleet. They promise new ships and better pay, and they sit in the wardrooms and listen to the officers' complaints until the officers run out of them. Some of the talk aboard the ships over Eriadu stops.
 
 @ignore
 
-Officers always talk.
+We let it go. The Admiralty has always had officers who think they could run the Republic better, and few of them have ever tried.

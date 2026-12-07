@@ -9,29 +9,29 @@ on-arrival: empire_warned = 1
 
 = A Firmer Hand
 
-The Chancellor now holds powers no Chancellor has held since the Ruusan Reformation. In the Senate's corridors his allies speak openly of a "more secure and stable order", and of how tiresome it is to renew the emergency every year.
+The Chancellor now holds powers that no Chancellor has held since the Ruusan Reformation. In the Senate's corridors his allies talk openly of "a more secure and stable order", and of how tiresome it is to renew the emergency every year. A draft of something longer than an emergency decree is said to be circulating among his staff. Nobody outside the Chancellery has seen it.
 
-*If he gathers much more power while the Senate stays this timid, the next crisis could be the excuse he needs to proclaim a new order.*
+*If he gathers much more power while the Senate stays this timid, the next crisis could give him the excuse he needs to proclaim a new order.*
 
 - @rally: Rally the Senate against him.
 - @sunset: Force a sunset review now.
 - @wait: There is nothing to be done yet.
 
 @rally
-subtitle: −1 political capital; Senate resolve rises.
+subtitle: −1 political capital. The Senate will find its nerve.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; senate_resolve += 1.5; pal_relation -= 5
 
-Caucus senators speak against "the creeping crown" in every debate for a month. The galleries listen.
+For a month Caucus senators speak against "the creeping crown" in every debate, whatever the debate is about. The phrase is picked up by the HoloNet, then by senators outside the Caucus. The Chancellor's allies stop talking about a new order in the corridors.
 
 @sunset
 view-if: emergency_sunset
-subtitle: The sunset clause forces a vote: two powers lapse.
+subtitle: Some of the Chancellor's powers will lapse.
 on-arrival: emergency_powers -= 2; senate_resolve += 0.5; pal_relation -= 8
 
-The Caucus invokes the Sunset Amendment. Two of the Chancellor's powers lapse before his allies can renew them.
+The Caucus invokes the Sunset Amendment, and the clerks start the clock. Two of the Chancellor's powers lapse before his allies can find the votes to renew them, and the Chancellery's lawyers spend a week looking for a way round the amendment.
 
 @wait
 
-The Caucus watches, and waits.
+The Caucus watches, and counts the Chancellor's powers, and waits for a better moment.

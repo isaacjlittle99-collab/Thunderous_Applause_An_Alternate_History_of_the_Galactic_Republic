@@ -2,13 +2,16 @@ title: The Machine Delivers
 subtitle: The Hutt-space Machine keeps its side of the bargain.
 tags: event
 view-if: hutt_offer_ok = 1 and not finale and not game_ending
+count-visits-max: 9
 priority: 2
 new-page: true
 face-image: img/ev_rim.svg
 
 = The Machine Delivers
 
-A messenger from Orn Free Taa's office arrives with a sealed datapad and a message: the Hutt clans are pleased with the Caucus's understanding of Rim affairs, and wish to show it.
+[? if @rec_hutt_offer <= 1 : A messenger from Orn Free Taa's office arrives at ours with a sealed datapad and a message. The Hutt clans are pleased with the Caucus's understanding of Rim affairs, and they wish to show it. ?][? if @rec_hutt_offer > 1 : Orn Free Taa's messenger is back, with another sealed datapad. The clans remain pleased with the Caucus, and the Machine pays its debts. ?]
+
+The Hutt-space Machine keeps its side of a bargain, and expects the same. Nobody in our offices writes down what was asked for in return.
 
 - @evidence: Ask for what the Hutts' spies know.
 - @capital: Accept the clans' generosity.
@@ -18,16 +21,16 @@ A messenger from Orn Free Taa's office arrives with a sealed datapad and a messa
 subtitle: The Hutts' spies watch Coruscant's back offices.
 on-arrival: {! SW.huttOffer(Q, 'evidence'); !}
 
-The datapad holds the movements of shipments, credits and men around the Chancellery for the last year: who met whom, and who paid. Not all of it makes sense yet.
+The datapad holds a year of movements around the Chancellery: shipments, credits and visitors, who met whom, and who paid. [? if @rec_hutt_offer <= 1 : Not all of it makes sense yet. Our investigators start with the payments. ?][? if @rec_hutt_offer > 1 : Some of the names are new. Our investigators set them beside the last datapad's and start again. ?]
 
 @capital
-subtitle: +2 political capital, and a little more corruption.
+subtitle: +2 political capital, from money nobody can trace.
 on-arrival: {! SW.huttOffer(Q, 'capital'); !}
 
-Credits arrive through a dozen respectable channels. Nobody asks where they came from.
+Credits arrive through a dozen respectable channels: shipping firms, a charitable foundation on Ryloth, a law practice in the Senate district. None of them asks for a receipt.
 
 @coalition
-subtitle: The Rimward Coalition's goodwill, and its votes.
+subtitle: The Rimward Coalition's votes will be ours.
 on-arrival: {! SW.huttOffer(Q, 'coalition'); !}
 
-[? if hutt_joined : Orn Free Taa brings the Rimward Coalition into the government, and takes a seat at the cabinet table with a satisfied sigh. ?][? if not hutt_joined : The Rimward Coalition's senators are told to treat the Caucus as friends. For now, they do. ?]
+[? if hutt_joined : Orn Free Taa brings the Rimward Coalition into the government, and takes his seat at the cabinet table with a satisfied sigh. ?][? if not hutt_joined : The Rimward Coalition's senators are told to treat the Caucus as friends. In the next division they vote with us to a man. ?]

@@ -2,6 +2,7 @@ title: The Sunset Review
 subtitle: The emergency powers are up for renewal.
 tags: event
 view-if: emergency_sunset and emergency_powers >= 1 and sunset_timer <= 0 and new_session_seen != bby and not finale
+count-visits-max: 9
 new-page: true
 face-image: img/ev_senate.svg
 on-arrival: {!
@@ -14,7 +15,9 @@ Q.renew_st = renew;
 
 = The Sunset Review
 
-Under the Sunset Amendment, the Chancellor's emergency powers expire unless the Senate renews them each year. [? if rc_chancellor : The powers sit with our own Chancellor now. The Security Bloc says the crisis demands them; the Caucus's own reformers say it is time to give the Senate its authority back. ?][? if not rc_chancellor : The Chancellor's allies say the crisis demands it. Others say it is time to give the Senate its authority back. ?]
+[? if @rec_sunset_review <= 1 : Under the Sunset Amendment, the Chancellor's emergency powers expire unless the Senate renews them each year. This is the first review the amendment has forced, and the press gallery is full. ?][? if @rec_sunset_review > 1 : The year has come round, and with it the Sunset Amendment's review of the emergency powers. The Senate knows the arguments by heart now, and so does the press gallery. ?]
+
+[? if rc_chancellor and parties_has_sec : The powers sit with our own Chancellor. The Security Bloc says the crisis demands them. The Caucus's own reformers say it is time to give the Senate its authority back. ?][? if rc_chancellor and not parties_has_sec : The powers sit with our own Chancellor. The hawks in the Senate say the crisis demands them. The Caucus's own reformers say it is time to give the Senate its authority back. ?][? if not rc_chancellor : The Chancellor's allies say the crisis demands the powers. Others say it is time to give the Senate its authority back. ?]
 
 - @lapse: Vote to let the powers lapse.
 - @renew: Vote to renew them.
@@ -28,7 +31,7 @@ if (Q.sr_vote < 50) { Q.emergency_powers = Math.max(0, Q.emergency_powers - 2); 
 
 [+ vote_html +]
 
-[? if sunset_lapsed : The renewal fails, and two of the Chancellor's emergency powers lapse at midnight. The Sunset Amendment works exactly as intended. ?][? if not sunset_lapsed : The Senate renews the powers for another year. ?]
+[? if sunset_lapsed : The renewal fails, and two of the Chancellor's emergency powers lapse at midnight. The clerks strike them from the register the next morning. The Sunset Amendment does what it was written to do. ?][? if not sunset_lapsed : The Senate renews the powers for another year. Our senators voted against, and the record shows it. ?]
 
 @renew
 on-arrival: {!
@@ -39,4 +42,4 @@ Q.rad_pacifist += 4;
 
 [+ vote_html +]
 
-The Caucus votes to renew. The powers remain.
+The Caucus votes to renew, and the powers remain for another year. Our Pacifists, who campaigned for the Sunset Amendment, do not understand what it was for if the Caucus will not use it.

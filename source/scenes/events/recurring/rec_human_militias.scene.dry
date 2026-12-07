@@ -2,6 +2,7 @@ title: Human Militias
 subtitle: Uniformed young humans march on the Core worlds.
 tags: event
 view-if: pal_wing = "new_order" and parties_has_pal and militia_timer <= 0 and date >= 24 and not hhc_discredited and not sidious_defeated and not pal_disgraced and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_shadow.svg
@@ -9,7 +10,9 @@ on-arrival: {! Q.militia_timer = 6 + Math.floor(Math.random() * 3); Q.fear += 3;
 
 = Human Militias
 
-On Corulag, Coruscant and Kuat, young humans in grey tunics march through the streets in step. They call themselves volunteers for order. They stand outside the offices of Rim and alien senators, chanting, and take down the names of everyone who goes in. Janus Greejatus calls them "the Republic's conscience". Some of the Rim's senators have stopped coming to the rotunda.
+[? if militia_events <= 1 : On Corulag, Coruscant and Kuat, young humans in grey tunics are marching through the streets in step. They call themselves volunteers for order. ?][? if militia_events > 1 : The grey-tunicked militias are marching again, in more cities and in greater numbers, and they have started wearing armbands. ?] They stand outside the offices of Rim and alien senators, chanting, and take down the name of everyone who goes in.
+
+Janus Greejatus calls them "the Republic's conscience". Some of the Rim's senators have stopped coming to the rotunda, and send their votes by proxy from their apartments.
 
 - @crackdown: Have the Judicial Forces break up the militias.
 - @investigate: Investigate who is paying for them.
@@ -22,17 +25,17 @@ unavailable-subtitle: Needs 1 political capital.
 subtitle: −1 political capital. The Core will call it heavy-handed.
 on-arrival: {! Q.capital -= 1; Q.fear -= 2; SW.wingShift(Q, 'new_order', -5); Q.core_rc -= 0.3; Q.rim_relation += 3; !}
 
-The Judicial Forces disperse the marches and arrest the ringleaders. The militias go quiet, for now, and the Rim's senators come back to the rotunda.
+The Judicial Forces disperse the marches and arrest the ringleaders, and the HoloNet shows the arrests in full. The militias go quiet, and the Rim's senators come back to the rotunda. Some of the Core's newsfeeds ask whether the Judicial Forces were sent against the right people.
 
 @investigate
 view-if: chair_judiciary = "rc" or evidence >= 3
 subtitle: The trail of credits may lead somewhere interesting.
 on-arrival: {! Q.evidence += 0.5; SW.wingShift(Q, 'new_order', -3); SW.updateSithStage(Q); !}
 
-The militias' funding runs through a dozen charities and a shipping firm on Corulag, and from there into the accounts of men close to the Chancellery. It proves nothing yet. It is not nothing.
+[? if @rec_human_militias <= 1 : The militias' money runs through a dozen charities and a shipping firm on Corulag, and from there into the accounts of people close to the Chancellery. ?][? if @rec_human_militias > 1 : The new money for the militias comes through different charities, but it ends in the same few accounts close to the Chancellery. ?] It proves nothing yet. Our investigators add it to the file, and keep a copy somewhere else.
 
 @ignore
 subtitle: Their movement will grow.
 on-arrival: {! Q.fear += 2; SW.wingShift(Q, 'new_order', 3); !}
 
-The marches go on. Each week there are a few more of them.
+The marches go on, and each week there are a few more marchers. On the Rim the HoloNet shows them every evening, and nobody there has to ask what they are marching for.

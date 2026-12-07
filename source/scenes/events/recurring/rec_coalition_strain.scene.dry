@@ -15,21 +15,23 @@ Q.coalition_mood_v = Q.coalition_dissent + (4 - (Q.collapse_at || 4));
 
 = Strains in the Coalition
 
-The [+ strain_name +] complain that the Caucus is setting the government's agenda without consulting them. [? if minority_govt and rc_chancellor : The minority government's standing with the blocs it relies on is now **[+ coalition_mood_v : coalition_dissent +]**. ?][? if not minority_govt or not rc_chancellor : The coalition's mood is now **[+ coalition_mood_v : coalition_dissent +]**. ?]
+The [+ strain_name +] complain that the Caucus is setting the government's agenda without consulting them. [? if strain_bloc = "mod" : Their senators say that the Caucus treats the Core as a treasury and nothing more. ?][? if strain_bloc = "guild" : Their senators say that every bill the Caucus brings forward costs the guilds something, and that the guilds were promised otherwise. ?][? if strain_bloc = "rim" : Their senators say that the Rim's relief keeps slipping down the government's list. ?][? if strain_bloc = "sec" : Their senators say that the Caucus is starving the fleet to pay for its reforms. ?][? if strain_bloc = "ind" : Their senators say that they were promised a voice in government, and have been given a vote. ?][? if strain_bloc = "rfc" : Their senators say that the Caucus has forgotten why they left it. ?]
+
+[? if minority_govt and rc_chancellor : The minority government's standing with the blocs it relies on is now **[+ coalition_mood_v : coalition_dissent +]**. ?][? if not minority_govt or not rc_chancellor : The coalition's mood is now **[+ coalition_mood_v : coalition_dissent +]**. ?]
 
 - @soothe: Reassure them with a concession.
 - @hold: Hold firm.
 
 @soothe
-subtitle: −1 political capital; calms the coalition.
+subtitle: −1 political capital. The coalition will settle down.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! Q.capital -= 1; Q.coalition_dissent -= 1; Q[Q.strain_bloc + '_relation'] += 4; !}
 
-A few committee posts and a friendly speech settle things down, for now.
+A committee post changes hands, and the Caucus's leaders make a speech about the value of partnership that the [+ strain_name +] are allowed to read before it is given. Their complaints stop, until the next bill.
 
 @hold
-subtitle: The Caucus is pleased; the coalition is not.
+subtitle: Our own members will be pleased, and the coalition will not.
 on-arrival: {! Q[Q.strain_bloc + '_relation'] -= 4; Q.rad_inst -= 2; !}
 
-The Caucus holds its ground.
+The Caucus holds its ground. Our Institutionalists approve of a leadership that does not trade its programme for quiet. The [+ strain_name +] take note, and vote with the government a little less reliably.
