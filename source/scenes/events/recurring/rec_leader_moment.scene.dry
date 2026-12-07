@@ -9,7 +9,7 @@ on-arrival: {! SW.leaderMomentOpen(Q); !}
 
 = [+ lm_title +]
 
-**[+ lm_leader +]** of the [+ lm_group_name +] is [+ lm_reason +]. *[+ lm_motive +]*
+**[+ lm_leader +]** of the [+ lm_group_name +] is [+ lm_reason +]. [+ lm_creed +] *[+ lm_motive +]*
 
 [? if lm_ultimatum : "[+ lm_ask +]" ?][? if not lm_ultimatum : [+ lm_offer +] [+ lm_leader +] asks what the Caucus needs. ?]
 
