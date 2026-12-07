@@ -9,12 +9,20 @@ on-arrival: archive_gap_known = 1; evidence += 0.5; kamino_hunt += 1 if quigon_a
 
 = A Hole in the Archives
 
-[? if quigon_alive : Qui-Gon Jinn has been hunting the Sith Master for years. Now he brings the Caucus a strange discovery. ?][? if not quigon_alive : A Jedi archivist, troubled, confides in the Caucus. ?] Somewhere beyond the Outer Rim, near the Rishi Maze, gravity charts show a star system with no planet listed. Someone has deleted it from the Jedi Archives. The last Jedi to access those records was Master **Sifo-Dyas**, who died, conveniently, shortly before the Naboo crisis.
+[? if quigon_alive : Qui-Gon Jinn has spent the years since Naboo looking for the Sith Master, mostly in places the Council has not asked him to look. He comes to the Caucus's offices late in the evening, alone, with a star chart on a datapad. ?][? if not quigon_alive : A Jedi archivist asks to meet one of our senators away from the Temple. She chooses a tapcaf on the Uscru levels, takes the table furthest from the door, and puts a star chart on a datapad between them. ?]
+
+The chart shows a region beyond the Outer Rim, south of the Rishi Maze. The gravity readings there show a cluster of stars drawn towards a point where something heavy should be: a star, with planets. The Jedi Archives list nothing there at all.
+
+"Someone has removed it," [? if quigon_alive : Qui-Gon says?][? if not quigon_alive : the archivist says?]. "Not lost. Removed. The Archives do not lose things."
+
+The access log for that sector has one name on it in the last fifteen years: Master **Sifo-Dyas**, who died shortly before the Naboo crisis.
 
 *Shadow Investigations can now pursue the missing system.*
 
-- @ok: Note it.
+- @ok: Add the missing system to our questions.
 
 @ok
 
-The Caucus quietly adds the missing system to its list of questions.
+We add the missing system to the Caucus's private list of questions, under the name of a dead Jedi. Nobody writes it into a briefing note.
+
+[? if quigon_alive : Before he leaves, Qui-Gon asks us to tell no one at the Temple that he came. ?][? if not quigon_alive : The archivist asks us not to contact her at the Temple. She will find us when she has more. ?]

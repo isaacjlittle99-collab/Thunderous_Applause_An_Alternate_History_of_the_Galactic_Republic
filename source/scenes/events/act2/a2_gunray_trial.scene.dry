@@ -14,13 +14,17 @@ Q.deal_pct = Math.round(SW.clamp(Q.gunray_chance + 0.18, 0.05, 0.9) * 100);
 
 = The Trial of Nute Gunray
 
-This is trial number **[+ gunray_stage +]** of the Neimoidian viceroy for the invasion of Naboo. His defence team is the most expensive in the galaxy. Witnesses keep changing their testimony, and one has disappeared. Our prosecutors estimate their chance of a conviction at about [+ gunray_pct +]%.
+[? if gunray_stage <= 1 : The trial of **Nute Gunray**, Viceroy of the Trade Federation, opens before the Supreme Court at the Judicial Arcology. The charge is the invasion of Naboo. The defence is the most expensive on Coruscant: forty advocates, a hundred clerks, and a motion to dismiss for every day on the calendar. ?][? if gunray_stage >= 2 : Gunray is back before the Supreme Court for trial number [+ gunray_stage +]. The defence has new advocates and old motions. The public gallery is half empty now, and the HoloNet sends a junior reporter. ?]
 
-There is another option. Gunray is terrified, not of the court but of someone else. If he were offered protection and leniency, he might talk.
+[? if gunray_stage <= 1 : The witnesses are the problem. Two Federation officers who gave statements on Naboo have since remembered events differently. A third, a technician from the droid control ship, has not been seen at his lodgings for a month. ?][? if gunray_stage >= 2 : The witnesses have not improved. The statements taken on Naboo are older now and easier to attack, and our prosecutors spend most of each session defending them. ?]
+
+Our prosecutors put their chance of a conviction at about [+ gunray_pct +]%.
+
+There is another way. Gunray is frightened, and not of the court. He sleeps with a light on in his cell, and he has asked more than once for a guard he can choose himself. Offered protection and leniency, he might talk.
 
 - @prosecute: Press for a conviction.
 - @deal: Offer Gunray leniency in return for testimony.
-- @drop: Let the case run without the Caucus's involvement.
+- @drop: Let the case run without the Caucus.
 
 @prosecute
 subtitle: About [+ gunray_pct +]% chance of a conviction.
@@ -29,20 +33,28 @@ if (Math.random() < Q.gunray_chance) { Q.gunray_convicted = 1; Q.evidence += 2.5
 else { Q.gunray_stage += 1; Q.corruption += 1.5; Q.faith -= 1; Q.gunray_result = 'acquitted'; }
 !}
 
-[? if gunray_result = "convicted" : Guilty. Facing life in a Coruscant prison, Gunray breaks. He tells the court about a hooded figure called **Darth Sidious**, who ordered the blockade and the invasion by hologram. He swears he never saw the man's face. ?][? if gunray_result = "acquitted" : The court cannot reach a verdict. Gunray walks free for now, and the Trade Federation keeps its seat. The HoloNet calls it "the best justice money can buy". ?]
+[? if gunray_result = "convicted" : Guilty. The verdict is read in a courtroom so quiet that the clerks' styluses can be heard. Facing life in a Coruscant prison, Gunray asks to speak before he is sentenced. ?]
+
+[? if gunray_result = "convicted" : He tells the court about a hooded figure who called himself **Darth Sidious**. Sidious ordered the blockade and then the invasion, always by hologram and always at night. Gunray swears he never saw the man's face. Asked how Sidious knew what the Senate would do, he says only, "He always knew." ?]
+
+[? if gunray_result = "acquitted" and gunray_stage <= 2 : The court cannot reach a verdict. Gunray leaves the Arcology under a Federation escort, and the Trade Federation keeps its seat in the Senate. The HoloNet calls it "the best justice money can buy". The case goes back on the court's calendar. ?][? if gunray_result = "acquitted" and gunray_stage > 2 : Again the court cannot reach a verdict, and again Gunray leaves the Arcology under a Federation escort. The HoloNet gives it a paragraph. The case goes back on the calendar, and two of our prosecutors ask to be moved to other work. ?]
 
 @deal
-subtitle: About [+ deal_pct +]% chance he talks; no conviction either way.
+subtitle: About [+ deal_pct +]% chance he talks, and no conviction either way.
 on-arrival: {!
 var c = SW.clamp(Q.gunray_chance + 0.18, 0.05, 0.9);
 if (Math.random() < c) { Q.evidence += 2; Q.gunray_testified = 1; Q.gunray_stage = 5; Q.guild_relation += 2; Q.gunray_result = 'talked'; }
 else { Q.gunray_stage += 1; Q.gunray_result = 'refused'; Q.corruption += 0.5; }
 !}
 
-[? if gunray_result = "talked" : Under sealed testimony, Gunray describes the Sith Lord who gave his orders, **Darth Sidious**, and admits Sidious seemed to know the Senate's private business before the Senate did. In exchange he keeps his title. Many in the Caucus find the bargain distasteful. ?][? if gunray_result = "refused" : Gunray considers the offer for a long time, then refuses. "You cannot protect me," he says. "No one can." ?]
+[? if gunray_result = "talked" : Gunray gives his testimony under seal, in a closed room of the Arcology, with his own guards outside the door. He describes the Sith Lord who gave his orders, **Darth Sidious**: a hooded figure on a hologram, who knew the Senate's private business before the Senate did. He names no one else. ?]
+
+[? if gunray_result = "talked" : In exchange he keeps his title and serves no sentence. Many in the Caucus find the bargain hard to stomach, and the Trade Federation's senators thank us for our discretion. ?]
+
+[? if gunray_result = "refused" : Gunray considers the offer for a long time, then refuses. "You cannot protect me," he says. "No one can." The next morning his advocates ask the court to note that the defendant has declined a private approach from the prosecution, and the court notes it. ?]
 
 @drop
 subtitle: Let the courts do their work.
 on-arrival: gunray_stage += 1
 
-The trial grinds on without us, and ends inconclusively.
+The trial grinds on without us and ends without a verdict. The Federation's advocates file their costs, and the court sets a new date.

@@ -117,10 +117,10 @@ E.convertJSONToGame(fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8'), (
       STATES[sk](Q); SW.everyVisit(Q);
       let text = '', choices = [];
       if (id !== top) try { eng.goToScene(top); } catch (e) { /* reported when the scene itself is rendered */ }
-      const before = (eng.state.currentContent || []).length;
+      const prior = eng.state.currentContent || [], before = prior.length, first = prior[0];
       try { eng.goToScene(id); } catch (e) { found.push(id + ' [' + sk + ']: fails to open: ' + String(e.message).slice(0, 100)); continue; }
       const all = eng.state.currentContent || [];
-      text = pageText(all.length >= before ? all.slice(before) : all);
+      text = pageText(before && all[0] === first && all.length >= before ? all.slice(before) : all);
       try {
         choices = (eng.getCurrentChoices() || []).map((c) => '- ' + oneLine(c.title) + (c.subtitle ? '  \n  *' + oneLine(c.subtitle) + '*' : '') + (c.canChoose === false ? ' (locked)' : ''));
       } catch (e) { found.push(id + ' [' + sk + ']: choices fail: ' + String(e.message).slice(0, 100)); }

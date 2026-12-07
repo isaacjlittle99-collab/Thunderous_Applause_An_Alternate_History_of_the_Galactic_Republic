@@ -8,28 +8,38 @@ face-image: img/ev_chancellery.svg
 
 = The Chancellery Grows
 
-In the name of efficiency, the Chancellor's office has absorbed the staff of six Senate committees, the Senate Bureau of Intelligence's liaison office, and the Senate Guard's command. Each step was small and reasonable. Together they amount to a second government, answerable to [? if pal_chancellor : one man?][? if not pal_chancellor : one man, and he is not the Chancellor?]. [? if rc_in_govt : The Caucus sits in this government. Whatever it says now, it says from inside the cabinet room. ?]
+In the name of efficiency, the Chancellor's office has taken over the staff of six Senate committees, the liaison office of the Senate Bureau of Intelligence and the command of the Senate Guard. Each transfer was small, and each came with a sensible memorandum. Together they amount to a second government inside the Executive Building, answerable to [? if pal_chancellor : one man?][? if not pal_chancellor : one man, and he is not the Chancellor?].
+
+[? if rc_in_govt : The Caucus sits in this government. Whatever we say now, we say from inside the cabinet room, and our ministers' signatures are on some of the transfer orders. ?]
+
+The committee chairs who lost their staff have complained, and they have been given new offices with better views.
 
 - @resist: [? if rc_in_govt : Object inside the cabinet. ?][? if not rc_in_govt : Resist the transfers in committee. ?]
 - @accept: Accept them. The Senate does need to work better.
 - @transparency: Demand full transparency about who works for whom.
 
 @resist
-subtitle: −1 political capital. Slows the Chancellery's growth; it will be remembered.
+subtitle: −1 political capital. It slows the Chancellery's growth, and it will be remembered.
 choose-if: capital >= 1
 unavailable-subtitle: Not enough political capital.
 on-arrival: capital -= 1; grand_plan -= 2; pal_relation -= 6; senate_resolve += 0.3; bureau_captured = -1
 
-[? if rc_in_govt : The Caucus's ministers refuse to sign the transfer orders, and several are quietly reversed. The Chancellor's office thanks its coalition partners for their "vigilance". ?][? if not rc_in_govt : The Caucus forces several transfers to be reversed. The Chancellor's office thanks the Caucus for its "vigilance". ?]
+[? if rc_in_govt : Our ministers refuse to sign the remaining transfer orders, and several of the earlier ones are quietly reversed. The Chancellor's office thanks its coalition partners for their "vigilance". ?][? if not rc_in_govt : We force the transfers into committee, and several are reversed on the vote. The Chancellor's office thanks the Caucus for its "vigilance". ?]
+
+The thanks arrive in writing. Within the month, two of our senators find their committee assignments changed by the Vice Chair's office.
 
 @accept
-subtitle: Less gridlock, more power in one office.
+subtitle: Less gridlock, and more power in one office.
 on-arrival: corruption -= 2; grand_plan += 3; faith += 1; pal_relation += 3; bureau_captured = 1
 
-The Senate becomes noticeably more efficient. Decisions that took years now take weeks, because they are no longer really being made by the Senate.
+The Senate becomes noticeably more efficient. Decisions that took years now take weeks, because the Senate is no longer really making them.
+
+The Chancellery drafts the bills, schedules the votes and briefs the committees, and the committees approve what they are given.
 
 @transparency
-subtitle: A little evidence; some resolve.
+subtitle: A little evidence, and some resolve in the Senate.
 on-arrival: evidence += 0.4; senate_resolve += 0.3; pal_relation -= 2
 
-The published staff rolls make interesting reading. A dozen names appear on no census of any world in the Republic.
+The Chancellery publishes its staff rolls, eleven thousand names long. Our researchers check them against the census rolls of the member worlds.
+
+Twelve names appear on no census anywhere in the Republic. All twelve work in the same office, on the floor below the Chancellor's own.

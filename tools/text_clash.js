@@ -252,10 +252,10 @@ function goneCheck(done) {
       let text = '';
       try {
         if (id !== top) eng.goToScene(top);
-        const before = (eng.state.currentContent || []).length;
+        const prior = eng.state.currentContent || [], before = prior.length, first = prior[0];
         eng.goToScene(id);
         const all = eng.state.currentContent || [];
-        text = flat(all.length >= before ? all.slice(before) : all);
+        text = flat(before && all[0] === first && all.length >= before ? all.slice(before) : all);
         text += ' ' + (eng.getCurrentChoices() || []).map((c) => flat(c.title) + ' ' + flat(c.subtitle || '')).join(' ');
       } catch (e) { continue; }
       const names = GONE_NAMES.filter(([re]) => re.test(text)).map(([, w]) => w);
