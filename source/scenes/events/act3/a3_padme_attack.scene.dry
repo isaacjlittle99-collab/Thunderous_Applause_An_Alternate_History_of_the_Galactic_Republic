@@ -10,30 +10,42 @@ on-arrival: padme_attack_seen = 1
 
 = An Attempt on Senator Amidala
 
-A bomb destroys Senator Amidala's ship on its landing platform on Coruscant. She survives because she was disguised as one of her pilots; her decoy, Cordé, does not. A second attempt follows days later. Padmé was on her way to vote against the Military Creation Act.
+The Naboo cruiser touches down on a landing platform in the Senate District a little after dawn, with three starfighters as its escort. The pilots climb down from their cockpits. On the cruiser's ramp, the woman in the Senator's robes has almost reached the deck when the bomb goes off.
 
-The Chancellor offers her the protection of the Jedi: Obi-Wan Kenobi and his apprentice, Anakin Skywalker.
+She is **Cordé**, Amidala's decoy, and she dies on the platform. Senator **Padmé Amidala**, who flew in as one of the escort pilots, kneels beside her for a minute before her guards pull her away.
+
+She had come to Coruscant to vote against the Military Creation Act.
+
+Two nights later, two kouhuns, poisonous centipedes, are let into her apartment through a window. Her Jedi guard is in the corridor. The assassin who sent them is shot down over the city, and dies in an alley before she can name her employer.
+
+The Chancellor's office offers the Senator the protection of the Jedi: **Obi-Wan Kenobi** and his apprentice, **Anakin Skywalker**.
 
 - @jedi: Accept the Jedi's protection.
-- @naboo: Rely on Naboo's own security and go into hiding.
+- @naboo: Rely on Naboo's own security, and send her into hiding.
 - @investigate: Track down whoever hired the assassin.
 
 @jedi
-subtitle: She will be safe. Anakin will be very close to her.
+subtitle: She will be safe, and Anakin will be very close to her.
 on-arrival: padme_jedi_guard = 1; anakin_fall += 0.3
 
-Anakin Skywalker is given the job of escorting Senator Amidala back to Naboo. He has not seen her in ten years. He has thought about her every day.
+Skywalker is given the task of escorting Senator Amidala home to Naboo, travelling as refugees on a freighter. He has not seen her for ten years. He has thought about her, he tells the freighter's cook, every day.
+
+Kenobi stays on Coruscant to follow the assassin's trail.
 
 @naboo
-subtitle: Safer from scandal; Anakin feels shut out.
+subtitle: Safer from scandal, but Anakin will feel shut out.
 on-arrival: anakin_fall += 0.5; padme_hidden = 1
 
-Padmé retreats to the Lake Country under Naboo's own guards. Anakin, refused the assignment, sulks at the Temple and confides in [+ pal_title +].
+Amidala goes to the Lake Country under the Naboo Royal Guard, and her schedule is sealed. Nobody outside her household knows where she sleeps.
+
+Skywalker is refused the assignment. He spends the following week at the Temple, angry, and two evenings of it in [+ pal_title +]'s office.
 
 @investigate
-subtitle: −1 political capital. Follows the trail.
+subtitle: −1 political capital. We follow the trail.
 choose-if: capital >= 1
 unavailable-subtitle: Not enough political capital.
 on-arrival: capital -= 1; padme_jedi_guard = 1; evidence += 0.8; kamino_hunt += 1
 
-The assassin, a changeling named Zam Wesell, is killed by her employer before she can talk: a bounty hunter in Mandalorian armour, using a toxic dart that only one world in the galaxy manufactures. The trail leads somewhere beyond the Rishi Maze.
+The assassin was a Clawdite changeling named **Zam Wesell**. She was killed in the alley by her own employer, with a dart shot from above by a man in Mandalorian armour, who flew off before the Jedi reached the roof.
+
+Our people take the dart to a cook in the Coco Town district who once worked the Outer Rim. He knows it at once. A saberdart, he says, and only one world makes them, out past the Rishi Maze, where the Archives show nothing.

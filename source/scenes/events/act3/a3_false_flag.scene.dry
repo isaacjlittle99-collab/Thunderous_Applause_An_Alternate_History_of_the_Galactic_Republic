@@ -10,26 +10,36 @@ on-arrival: false_flag_seen = 1; fear += 18; faith -= 3; crisis_months = 0
 
 = Fire on Coruscant
 
-A bomb has torn through the Senate Office Building, killing hundreds, among them three senators. Within hours, a group calling itself the Rim Liberation Front claims responsibility. [? if chancellor_bloc = "pal" : The Chancellor's office calls for emergency powers and the immediate creation of an army. [? if kamino_army and not kamino_known : One, it emerges, happens to be ready on a planet called Kamino. ?][? if kamino_army and kamino_known : The clone army on Kamino, it says, is ready. ?] ?][? if chancellor_bloc != "pal" : Senator Palpatine leads the call for emergency powers and an army. ?]
+The bomb goes off at 0940, Coruscant time, in the eastern atrium of the Senate Office Building, while the morning committees are filing in. By noon the count is in the hundreds. Three senators are among the dead.
 
-[? if evidence >= 6 or jedi_suspicion >= 6 : Something about the attack is wrong. Our investigators have seen this pattern before: the Rim Liberation Front's weapons were bought with Damask money. ?]
+At 1300 a group calling itself the **Rim Liberation Front** claims the attack in a message sent to every news desk on Coruscant at once. Nobody on the HoloNet has heard of it before.
+
+[? if chancellor_bloc = "pal" : By evening the Chancellor's office has asked the Senate for emergency powers and an army. [? if kamino_army and not kamino_known : An army, it emerges, happens to be ready, on a planet called Kamino. ?][? if kamino_army and kamino_known : The clone army on Kamino, it says, is ready to sail. ?] ?][? if chancellor_bloc != "pal" : By evening Senator Palpatine is leading the call for emergency powers and an army, and the Chommell Circle's senators are collecting signatures in the corridors. ?]
+
+[? if evidence >= 6 or jedi_suspicion >= 6 : Our investigators come to the Caucus's offices after midnight with what they have. The Front's explosives came from a Federation depot that was written off as destroyed two years ago. Its credits came through a Muun bank, from an account opened by Damask Holdings. It knew which atrium doors the Senate Guard leaves unwatched at the change of shift, which is not public. ?]
 
 [? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting them will break that pledge.** ?]
 
 - @expose: Expose the attack as a provocation.
-- @oppose: Oppose emergency powers. We will not be stampeded.
-- @support: Support emergency powers. The Republic must be protected.
+- @oppose: Oppose the emergency powers. We will not be stampeded.
+- @support: Support the emergency powers. The Republic must be protected.
 
 @expose
 view-if: evidence >= 6 or jedi_suspicion >= 6
-subtitle: If we are right, this could break the Sith's plan. If not, it will break us.
+subtitle: If we are right, it could break the Sith's plan. If not, it will break us.
 on-arrival: {!
 var ok = Math.random() < 0.45 + (Q.evidence - 6) * 0.1 + (Q.jedi_suspicion - 5) * 0.05;
 if (ok) { Q.ff_exposed = 1; Q.evidence += 2; Q.evidence_public += 2; Q.fear -= 10; Q.senate_resolve += 2; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_pal'] *= 0.7; Q.grand_plan -= 10; this.achieve('false_flag'); }
 else { Q.ff_exposed = 0; Q.premature_accusations += 1; Q.faith -= 2; for (var j = 0; j < SW.REGIONS.length; j++) Q[SW.REGIONS[j] + '_rc'] *= 0.85; Q.emergency_powers += 2; Q.clones = Q.kamino_army ? 3 : 0; }
 !}
 
-[? if ff_exposed : The Caucus lays out the evidence: the Front's funding, its weapons, its impossible knowledge of the Senate's security. The demands for emergency powers collapse in a storm of questions. Somewhere, a carefully laid plan has just failed. ?][? if not ff_exposed : The accusation sounds monstrous: that someone within the Republic would murder its own senators. The Caucus is shouted down. The emergency powers pass anyway, and the Caucus is blamed for "dividing the Republic in its hour of grief". ?]
+[? if ff_exposed : We put it before the Senate in the morning session, one document at a time: the depot that was written off, the Muun account, the atrium doors and the guard roster. Nobody shouts. The senators read along on their pods' screens. ?]
+
+[? if ff_exposed : By the afternoon the motion for emergency powers has lost its sponsors one by one, and it is withdrawn before the vote. That evening the Judicial Department opens an inquiry into the Rim Liberation Front, and finds that its members cannot be traced to any world on the Rim. ?]
+
+[? if not ff_exposed : The accusation sounds monstrous: that someone inside the Republic would murder its own senators. Our evidence is real, but it is circumstantial, and the chamber is in no mood to weigh it. The Caucus is shouted down from three sides. ?]
+
+[? if not ff_exposed : The emergency powers pass the same afternoon, and the HoloNet blames the Caucus for "dividing the Republic in its hour of grief". Our polls fall across every region. ?]
 
 @oppose
 subtitle: Principled, and unpopular.
@@ -43,6 +53,8 @@ Q.rad_pacifist -= 5;
 
 [+ vote_html +]
 
+[? if ff_vote >= 50 : The powers pass over our votes. The Chancellery can now raise an army without the Senate's consent, and the HoloNet's coverage of the funerals runs alongside the result. Our Pacifists thank us for standing firm. Most of the public does not. ?][? if ff_vote < 50 : The powers fall short. The Senate will not be rushed, even now, and the Chancellery withdraws its request for redrafting. In the corridors, senators who voted with us are careful not to be seen talking to our staff. ?]
+
 @support
 subtitle: The public demands action.
 on-arrival: {!
@@ -54,3 +66,5 @@ Q.rad_pacifist += 8;
 !}
 
 [+ vote_html +]
+
+[? if ff_vote >= 50 : The powers pass with our votes. The Chancellery can now raise an army without the Senate's consent, and it begins the same night. Our Pacifist wing meets in the Caucus's offices until dawn, and three of its senators ask for their dissent to be recorded. ?][? if ff_vote < 50 : Even with our votes the powers fall short, and the Chancellery has to redraft its request. Our Pacifist wing has not forgiven us for trying. ?]

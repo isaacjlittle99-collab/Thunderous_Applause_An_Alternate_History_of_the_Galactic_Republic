@@ -17,11 +17,15 @@ Q.ep_cost = 2 + (Q.mca_result === 'passed' ? 1 : 0);
 
 = The Battle of Geonosis
 
-[? if seceded_total < 5 : Few worlds have actually left the Republic. It does not matter. Someone has armed the Confederacy anyway, and someone wants this war. ?] On Geonosis, the Jedi have discovered a vast droid army being built for the Confederacy. Obi-Wan Kenobi has been captured, and Anakin Skywalker and Padmé Amidala have gone after him. The Jedi Council is sending every Knight it has. They will be massacred without support.
+[? if seceded_total < 5 : Few worlds have actually left the Republic. It makes no difference now. Someone has armed the Confederacy all the same, and someone wants this war. ?]
 
-[? if kamino_army : The clone army of Kamino is ready, but the Senate has never authorised it. ?][? if not kamino_army : The clone army was decommissioned. The Republic has only the Judicial Forces ([+ judicial_forces : strength +]) and whatever member worlds will send. ?] [? if mca_result = "oversight" : Under the Caucus's amendment, any army deployed now would answer to a Senate oversight committee. ?]
+The signal comes from **Geonosis**, a desert world in the Outer Rim, relayed through Tatooine and garbled at both ends. **Obi-Wan Kenobi** has found the droid foundries of the Confederacy: hundreds of ships, millions of battle droids, more coming off the lines each day. He has been captured. **Anakin Skywalker** and **Padmé Amidala** have gone after him and have not been heard from since.
 
-[? if not kamino_army : There is no army to deploy, so nobody moves to grant the Chancellor emergency powers. ?][? if kamino_army and not rc_chancellor : In an emergency session, a Gungan representative rises to move that the Senate grant the Chancellor **emergency powers** to deploy the army. ?][? if kamino_army and pal_chancellor : Palpatine accepts the suggestion with every appearance of reluctance. ?][? if kamino_army and rc_chancellor : In an emergency session, the Security Bloc moves that the Senate grant **our own Chancellor, [+ chancellor +],** emergency powers to deploy the army. Senator Palpatine, of all people, speaks warmly in favour. The decision is ours. ?]
+The Jedi Council is sending every Knight it can reach, two hundred of them. Against an army that size, without support, they will be killed in the arena.
+
+[? if kamino_army : The clone army of Kamino is ready to sail, but the Senate has never authorised it. ?][? if not kamino_army : The clone army was disbanded. The Republic has the Judicial Forces, [+ judicial_forces : strength +], and whatever its member worlds will send. ?] [? if mca_result = "oversight" : Under the Caucus's amendment to the Military Creation Act, any army sent now would answer to a Senate oversight committee. ?]
+
+[? if not kamino_army : There is no army to deploy, so nobody moves to grant the Chancellor emergency powers. ?][? if kamino_army and not rc_chancellor : In an emergency session, Junior Representative **Jar Jar Binks** of Naboo rises to move that the Senate grant the Chancellor **emergency powers** to deploy the army. ?][? if kamino_army and pal_chancellor : Palpatine accepts the suggestion with every appearance of reluctance. ?][? if kamino_army and rc_chancellor : In an emergency session, the Security Bloc moves that the Senate grant **our own Chancellor, [+ chancellor +],** emergency powers to deploy the army. Senator Palpatine, of all people, speaks warmly in favour. The decision is ours. ?]
 
 [? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting them will break that pledge.** ?]
 
@@ -32,21 +36,21 @@ Q.ep_cost = 2 + (Q.mca_result === 'passed' ? 1 : 0);
 
 @powers_no
 view-if: kamino_army
-subtitle: The Pacifists will be proud.
+subtitle: The Pacifists will be proud of us.
 on-arrival: geo_choice = "no"; rad_pacifist -= 5; rad_hawk += 5
 go-to: geo_vote
 
 @powers_yes
 view-if: kamino_army
-subtitle: [? if rc_chancellor : The powers would be ours. The Hawks will be relieved; the Pacifists will remember. ?][? if not rc_chancellor : The Hawks will be relieved. ?]
+subtitle: [? if rc_chancellor : The powers would be ours. The Hawks will be relieved, and the Pacifists will remember. ?][? if not rc_chancellor : The Hawks will be relieved. ?]
 on-arrival: geo_choice = "yes"; rad_hawk -= 5; rad_pacifist += 8
 go-to: geo_vote
 
 @oversight
 view-if: kamino_army and not army_oversight
-subtitle: −1 political capital. An army, but answerable to the Senate.
+subtitle: −1 political capital. An army, but one that answers to the Senate.
 choose-if: capital >= 1 and (senate_resolve >= 2 or rc_in_govt or rc_r >= 15)
-unavailable-subtitle: Needs 1 political capital, and either some Senate resolve, a seat in government, or a large Caucus.
+unavailable-subtitle: Needs 1 political capital, and a Senate with some resolve, a seat in government or a large Caucus.
 on-arrival: capital -= 1; geo_choice = "oversight"
 go-to: geo_vote
 
@@ -99,8 +103,10 @@ SW.senateSession(Q);
 
 [+ vote_html +]
 
-[? if geo_outcome = "powers" : The Senate grants [? if rc_chancellor : our ?][? if not rc_chancellor : the ?] Chancellor emergency powers, to thunderous applause. Within hours, [+ chancellor +] authorises the creation of the **Grand Army of the Republic**. Clone troopers led by Master Yoda arrive on Geonosis in time to rescue the surviving Jedi. ?][? if geo_outcome = "oversight" : The Senate itself orders the clones into battle, under a standing oversight committee. The Chancellor receives no new powers. Clone troopers arrive on Geonosis in time to rescue the surviving Jedi. ?][? if geo_outcome = "none" and not kamino_army : With no clone army, the Republic sends what it has. Judicial cruisers [? if pact_formed : and Defence Pact squadrons ?]race to Geonosis and arrive too late for many of the Jedi. The Republic has kept its constitution, but its first battle has been bloody. ?][? if geo_outcome = "none" and kamino_army : The Senate refuses to hand over its authority. Judicial cruisers [? if pact_formed : and Defence Pact squadrons ?]race to Geonosis and arrive too late for many of the Jedi. The Republic has kept its constitution, but its first battle has been bloody. ?]
+[? if geo_outcome = "powers" : The Senate grants [? if rc_chancellor : our ?][? if not rc_chancellor : the ?]Chancellor emergency powers, to thunderous applause. Within the hour, [+ chancellor +] signs the order creating the **Grand Army of the Republic**. ?][? if geo_outcome = "oversight" : The Senate itself orders the clones into battle, under a standing committee of its own members. The Chancellor receives no new powers, and the order goes out over the committee chair's signature. ?][? if geo_outcome = "none" and not kamino_army : With no clone army, the Republic sends what it has. ?][? if geo_outcome = "none" and kamino_army : The Senate will not hand over its authority, and the clones stay on Kamino. The Republic sends what else it has. ?]
 
-[? if tf_lead_used : Somewhere in the Judicial Department, an analyst remembers page six hundred of the Trade Federation's droid-inspection report: the Geonosian supplier was building for the Confederacy all along. The Caucus adds it to the file. ?]
+[? if geo_outcome = "powers" or geo_outcome = "oversight" : Clone troopers under Master Yoda land on Geonosis as the droids close on the arena. They take out the survivors, Kenobi, Skywalker and Amidala among them, and fight on across the plains until the Confederacy's ships break orbit. Of the two hundred Jedi who went in, fewer than half come out. ?][? if geo_outcome = "none" : Judicial cruisers [? if pact_formed : and the Defence Pact's squadrons ?]race to Geonosis and arrive too late for most of the Jedi in the arena. Kenobi, Skywalker and Amidala are brought out alive. The Republic has kept its constitution, and its first battle has been bloody. ?]
 
-The Separatist senators walk out of the rotunda for the last time. The **[+ war_name +]** [? if kamino_army : have ?][? if not kamino_army : has ?]begun.
+[? if tf_lead_used : In the Judicial Department, an analyst remembers page six hundred and twelve of the Trade Federation's droid inspection report. The Geonosian contractor was building for the Confederacy all along. The Caucus adds the page to its file. ?]
+
+That afternoon the Separatist senators walk out of the rotunda for the last time, and the guards close the doors behind them. The **[+ war_name +]** [? if kamino_army : have ?][? if not kamino_army : has ?]begun.

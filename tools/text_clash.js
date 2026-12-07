@@ -51,7 +51,7 @@ const ALLOW = {
 // scenes read once a game, or reference text
 const NOT_NARRATIVE = new Set(['ending_slides', 'game_over', 'episode_crawl', 'credits', 'library', 'root']);
 // lines of the interface that are the same wherever they appear, by their first words
-const SHARED = [/^our advisors can act again in/, /^we pledged the x no new/, /^our relations with the order are/];
+const SHARED = [/^our advisors can act again in/, /^we pledged the x no new/, /^our relations with the order are/, /^from now on events move month by month/];
 // pages that are two versions of one page (the story mode's copy of the main page)
 const SAME_PAGE = [['main', 'main_story']];
 
