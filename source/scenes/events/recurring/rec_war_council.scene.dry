@@ -9,11 +9,11 @@ on-arrival: {! SW.warCouncilOpen(Q); !}
 
 = The War Council
 
-**The Battle of [+ battle_name +].** The Confederacy struck at [+ battle_desc +], on [+ battle_front +]. [? if battle_won : Republic forces carry the day, at terrible cost. ?][? if not battle_won : Republic forces are thrown back, and the HoloNet is full of grim images. ?]
+**The Battle of [+ battle_name +].** The Confederacy struck at [+ battle_desc +], on [+ battle_front +]. [? if battle_won : Republic forces carry the day, and the casualty lists run for pages. ?][? if not battle_won : Republic forces are thrown back, and the HoloNet shows the retreat. ?]
 
 **The fronts:** [+ wc_fronts +]. The Republic is fighting for [+ war_aim_text +].
 
-[? if wc_command : The War Council follows the Caucus's lead. Where does the Republic commit its strength this season? ?][? if not wc_command : The Chancellor's War Council means to [+ wc_gov_text +]. The Caucus can lobby for a different priority (1 political capital, and no guarantee), or let the plan stand. ?]
+[? if wc_command : The War Council follows the Caucus's lead, and the Caucus decides where the Republic commits its strength this season. ?][? if not wc_command : The Chancellor's War Council means to [+ wc_gov_text +]. The Caucus can lobby for a different priority, at a cost of 1 political capital and with no guarantee of success, or let the plan stand. ?]
 
 - @outer: Relieve the Outer Rim sieges.
 - @mid: Secure the Hydian Way.
@@ -23,7 +23,7 @@ on-arrival: {! SW.warCouncilOpen(Q); !}
 
 @outer
 view-if: wc_command or wc_gov_plan != "outer"
-subtitle: The Rim front gains; the Rim is grateful, the Core feels exposed. [? if not wc_command : (Lobbying: 1 political capital.)?]
+subtitle: [? if not wc_command : −1 political capital to lobby. ?]The Rim front will gain, and the Core will feel exposed.
 choose-if: wc_command or capital >= 1
 unavailable-subtitle: Lobbying needs 1 political capital.
 on-arrival: {! SW.warCouncilPriority(Q, 'outer'); !}
@@ -31,7 +31,7 @@ go-to: war_dilemma
 
 @mid
 view-if: wc_command or wc_gov_plan != "mid"
-subtitle: The Hydian Way front gains; trade recovers and the guilds approve. [? if not wc_command : (Lobbying: 1 political capital.)?]
+subtitle: [? if not wc_command : −1 political capital to lobby. ?]The Hydian Way front will gain, and trade will recover.
 choose-if: wc_command or capital >= 1
 unavailable-subtitle: Lobbying needs 1 political capital.
 on-arrival: {! SW.warCouncilPriority(Q, 'mid'); !}
@@ -39,7 +39,7 @@ go-to: war_dilemma
 
 @core
 view-if: wc_command or wc_gov_plan != "core"
-subtitle: The Core front gains and fear eases; the Rim feels abandoned. [? if not wc_command : (Lobbying: 1 political capital.)?]
+subtitle: [? if not wc_command : −1 political capital to lobby. ?]The Core front will gain, and the Rim will feel abandoned.
 choose-if: wc_command or capital >= 1
 unavailable-subtitle: Lobbying needs 1 political capital.
 on-arrival: {! SW.warCouncilPriority(Q, 'core'); !}
@@ -47,7 +47,7 @@ go-to: war_dilemma
 
 @hold
 view-if: wc_command or wc_gov_plan != "hold"
-subtitle: −1 treasury. Every front steadies, and the war weighs more on everyone. [? if not wc_command : (Lobbying: 1 political capital.)?]
+subtitle: [? if not wc_command : −1 political capital to lobby. ?]Every front will steady, at a cost to the treasury and to everyone's patience.
 choose-if: wc_command or capital >= 1
 unavailable-subtitle: Lobbying needs 1 political capital.
 on-arrival: {! SW.warCouncilPriority(Q, 'hold'); !}

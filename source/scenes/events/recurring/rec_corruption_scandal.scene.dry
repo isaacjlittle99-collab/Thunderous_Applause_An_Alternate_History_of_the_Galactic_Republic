@@ -20,26 +20,28 @@ Q.faith -= 1.5;
 
 = Scandal in the Senate
 
-The HoloNet has another scandal: a senator of the [+ scandal_name +] took bribes from a shipping cartel to block an anti-piracy bill. [? if scandal_ours : Worse, the senator is one of ours, and the money came through the guild-linked donors we accepted. ?] Faith in the Senate sinks a little further.
+[? if scandals_n <= 1 : The HoloNet has a new scandal. A senator of the [+ scandal_name +] took bribes from a shipping cartel to keep an anti-piracy bill in committee, and the cartel kept the receipts. ?][? if scandals_n = 2 : The HoloNet has another scandal. A senator of the [+ scandal_name +] has been selling places on a construction committee, and the buyers' contracts are on the HoloNet beside the price list. ?][? if scandals_n = 3 : Another scandal breaks. A senator of the [+ scandal_name +] has been laundering spice money through a charity for war orphans, and the charity has never paid for an orphan. ?][? if scandals_n > 3 : Another scandal breaks, and the HoloNet has stopped putting them at the top of the hour. This time it is a senator of the [+ scandal_name +], and the details are much like the last time. ?][? if scandal_ours : Worse, the senator is one of ours, and the money came through the guild-linked donors we accepted. ?]
+
+Faith in the Senate sinks a little further. In the Core's cafés the joke is that the Senate needs a committee on corruption, and that the seats on it would sell well.
 
 - @punish: Demand the senator's expulsion.
 - @reform: Use it to push for stronger ethics rules.
 - @protect: [? if scandal_ours : Protect our own. ?][? if not scandal_ours : Let their bloc handle it. ?]
 
 @punish
-subtitle: Less corruption; the bloc is offended.
+subtitle: Corruption will fall, and the bloc will be offended.
 on-arrival: {! Q.corruption -= 1.5; Q.faith += 0.5; if (!Q.scandal_ours) Q[Q.scandal_bloc + '_relation'] -= 5; else { Q.rad_inst += 5; Q.faith += 1; } !}
 
-The senator is expelled. [? if scandal_ours : The Caucus's willingness to punish its own earns grudging respect. ?]
+The Senate votes to expel the senator, and the Guard escorts them out of the building that afternoon. [? if scandal_ours : The Caucus's readiness to punish its own earns some grudging respect outside it. Inside it, our Institutionalists ask why the donors were accepted in the first place. ?][? if not scandal_ours : The [+ scandal_name +] vote against the expulsion to a senator, and they will remember who moved it. ?]
 
 @reform
-subtitle: Builds the case for an Ethics Commission.
+subtitle: It will strengthen the case for an Ethics Commission.
 on-arrival: corruption -= 0.5; ethics_push += 1; senate_resolve += 0.2; rc_momentum += 0.5
 
-The Caucus uses the scandal to demand real ethics enforcement. Its proposal for a Senate Ethics Commission gains co-sponsors.
+The Caucus uses the scandal to demand real enforcement of the Senate's ethics rules. Our proposal for an independent Ethics Commission picks up co-sponsors from blocs that would not have touched it a month ago, and several of them say so in the press gallery.
 
 @protect
-subtitle: [? if scandal_ours : The Caucus's reputation suffers. ?][? if not scandal_ours : The bloc appreciates our discretion. ?]
+subtitle: [? if scandal_ours : The Caucus's reputation will suffer. ?][? if not scandal_ours : The bloc will appreciate our discretion. ?]
 on-arrival: {! if (Q.scandal_ours) { Q.faith -= 1; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] *= 0.96; } else { Q[Q.scandal_bloc + '_relation'] += 3; Q.corruption += 0.5; } !}
 
-The storm passes, slowly.
+[? if scandal_ours : The Caucus stands by its senator, and the story runs for weeks. Every day it runs, a few more voters decide that we are no different from the rest. ?][? if not scandal_ours : The Caucus says that it is a matter for the [+ scandal_name +], and the [+ scandal_name +] say very little. The story fades within a fortnight. ?]

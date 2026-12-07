@@ -10,7 +10,7 @@ on-arrival: {! SW.roadEventDone(Q); if (Q.dooku_movement || Q.war) Q.satine_frie
 
 = Satine's Envoy
 
-[? if @rec_road_pacifist_chance <= 1 : An envoy from Duchess **Satine Kryze** of Mandalore arrives at our offices with a letter in the Duchess's own hand. The Council of Neutral Systems, she writes, will stand with anyone in the Senate who means [? if war : to work for a negotiated end to the war?][? if not war : to keep the Republic out of a war?]. ?]
+[? if @rec_road_pacifist_chance <= 1 : An envoy from Duchess **Satine Kryze** of Mandalore arrives at our offices with a letter in the Duchess's own hand. The Council of Neutral Systems, she writes, will stand with anyone in the Senate who means [? if war : to work for a negotiated end to the war?][? if not war : to keep the peace?]. ?]
 
 [? if @rec_road_pacifist_chance <= 1 : The neutral worlds have found someone in the Senate to talk to. ?]
 

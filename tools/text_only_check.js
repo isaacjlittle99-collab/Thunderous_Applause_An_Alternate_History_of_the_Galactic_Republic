@@ -56,7 +56,7 @@ function visitRefs(cond, problems) {
 const KNOWN = new Set(['true', 'false', 'and', 'or', 'not', 'if']);
 function noteQualities(text) {
   let m;
-  const js = /\bQ\.([a-zA-Z_]\w*)|\bQ\[\s*['"]([a-zA-Z_]\w*)['"]\s*\]/g;
+  const js = /\b[QD]\.([a-zA-Z_]\w*)|\bQ\[\s*['"]([a-zA-Z_]\w*)['"]\s*\]/g; // Q.x, and D.x for the script's defaults
   while ((m = js.exec(text))) KNOWN.add(m[1] || m[2]);
 }
 function noteDendry(text) { M.qualitiesIn(String(text).replace(/\{![\s\S]*?!\}/g, '')).forEach((q) => KNOWN.add(q)); }

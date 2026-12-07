@@ -17,19 +17,19 @@ on-display: {! if (typeof SW !== 'undefined' && SW.drawRegionMap) SW.drawRegionM
 
 = Election of the Supreme Chancellor
 
-[? if valorum_fallen and elections_held = 0 : With Valorum brought down, the Senate must choose a new Supreme Chancellor. ?][? if govt_fell_now : The government of Chancellor [+ el_incumbent +] has fallen. [? if fall_reason = "collapse" : The [+ walkout_name +] walked out of the coalition and brought it down. ?][? if fall_reason = "bureaucrats" : A crisis manufactured by the Senate bureaucracy brought it down. ?][? if fall_reason = "vonc" : The Senate withdrew its confidence. ?][? if fall_reason = "budget" : The Senate rejected its budget twice in a row. ?][? if fall_reason = "withdrew" : The Caucus withdrew its support. ?][? if fall_reason = "confidence" : The Senate voted down the Chancellor's call for a fresh mandate. ?] The Senate must choose who will lead the Republic for the next four years. ?][? if not govt_fell_now and (elections_held > 0 or not valorum_fallen) : Supreme Chancellor [+ el_incumbent +]'s term has run its course, and the Senate must choose who will lead the Republic for the next four years. ?] Each bloc will back the candidate it trusts most. If no one wins a majority on the first ballot, the two leading candidates go to a second.
+[? if valorum_fallen and elections_held = 0 : With Valorum gone, the Senate must choose a new Supreme Chancellor. ?][? if govt_fell_now : The government of Chancellor [+ el_incumbent +] has fallen. [? if fall_reason = "collapse" : The [+ walkout_name +] walked out of the coalition and brought it down. ?][? if fall_reason = "bureaucrats" : A crisis manufactured by the Senate bureaucracy brought it down. ?][? if fall_reason = "vonc" : The Senate withdrew its confidence. ?][? if fall_reason = "budget" : The Senate rejected its budget twice in a row. ?][? if fall_reason = "withdrew" : The Caucus withdrew its support. ?][? if fall_reason = "confidence" : The Senate voted down the Chancellor's call for a fresh mandate. ?] The Senate must choose who will lead the Republic for the next four years. ?][? if not govt_fell_now and (elections_held > 0 or not valorum_fallen) : Supreme Chancellor [+ el_incumbent +]'s term has run its course, and the Senate must choose who will lead the Republic for the next four years. ?] Each bloc will back the candidate it trusts most. If nobody wins a majority on the first ballot, the two leading candidates go to a second, and the Senate votes again the same afternoon.
 
 [+ el_text +]
 
 {!<div id="el_region_map"></div>!}
 
-[? if el_broken : Voters are losing patience with a Senate that cannot govern. Since the government fell apart, Palpatine's bloc and the separatists have gained ground across the galaxy. ?]
+[? if el_broken : Voters are losing patience with a Senate that cannot govern. Since the government fell apart, the blocs that promise a strong hand have gained ground across the galaxy, and so have the separatists. ?]
 
 [? if el_warchest : **Money in the race.** [+ el_warchest_text +] ?]
 
 [? if el_mom_note : [+ el_mom_text +] ?]
 
-[? if naboo_sympathy and el_has_pal : The Senate is moved by the plight of Naboo, and Senator Palpatine is widely seen as the sympathetic candidate. ?]
+[? if naboo_sympathy and el_has_pal : The Senate is moved by the plight of Naboo, and Senator Palpatine is widely seen as the sympathetic candidate. His staff make sure the pictures from Theed are on every screen in the Senate Office Building. ?]
 
 - @el_run: Run a Caucus candidate for Supreme Chancellor.
 - @el_back_mod: Endorse [+ mod_leader +] of the Core Moderates.
@@ -48,7 +48,7 @@ new-page: true
 
 = Our Nominee
 
-Who will carry the Caucus's banner? Each of our leading figures appeals to different blocs. Whoever we choose will lead the Caucus whether they win or lose.
+The Caucus has to choose who carries its banner. Each of our leading figures appeals to different blocs, and each has friends and enemies across the floor. Whoever we choose will lead the Caucus afterwards, whether they win or lose.
 
 - @nom_antilles: Bail Antilles of Alderaan.
 - @nom_organa: Bail Organa of Alderaan.
@@ -94,13 +94,13 @@ go-to: el_campaign
 
 @el_back_rim
 view-if: el_has_rim
-subtitle: A Rim Chancellor would be a revolution. The Core will not like it.
+subtitle: A Rim Chancellor would be a revolution, and the Core will not like it.
 on-arrival: {! SW.elBack(Q, 'rim'); Q.rim_relation += 6; Q.rad_rimward -= 5; Q.rad_inst += 4; !}
 go-to: el_campaign
 
 @el_back_sec
 view-if: el_has_sec
-subtitle: The Hawks will approve; the Pacifists will not.
+subtitle: Our Hawks will approve, and our Pacifists will not.
 on-arrival: {! SW.elBack(Q, 'sec'); Q.sec_relation += 6; Q.rad_hawk -= 5; Q.rad_pacifist += 8; !}
 go-to: el_campaign
 
@@ -116,7 +116,7 @@ on-arrival: {! Q.el_whip = SW.whipText(Q, Q.el_cands, Q.el_backing, '_r'); Q.el_
 
 = The Campaign
 
-The Caucus is backing **[+ el_backing_name +]**. Before the Senate votes, we can court other blocs with political capital, or win them with promises. We have [+ capital +] political capital.
+The Caucus is backing **[+ el_backing_name +]**. Before the Senate votes, we can court other blocs with political capital or win them with promises. Our whips have the numbers on a single sheet, and they change by the hour. We have [+ capital +] political capital.
 
 [+ el_whip +]
 
@@ -137,7 +137,7 @@ subtitle: [? if el_pledges_made = 0 : Up to two pledges per election. ?][? if el
 
 = A Policy Pledge
 
-Which promise will the Caucus make? Each one wins over a bloc, and each one ties our hands for the next four years.
+Each promise the Caucus makes will win over a bloc, and each one will tie our hands for the next four years. The blocs will hold us to them at every budget.
 
 - @pl_no_tariffs: Promise the guilds no trade-route tariffs.
 - @pl_no_levy: Promise the Moderates no levy on the Core.
@@ -179,8 +179,8 @@ go-to: el_campaign
 @el_expose
 view-if: el_has_pal and el_backing != "pal" and el_bought_amt > 0 and not el_exposed
 choose-if: evidence >= 4
-unavailable-subtitle: We need stronger evidence (4 or more) to name the money.
-subtitle: Name the backers buying votes for Palpatine. The purchased votes melt away.
+unavailable-subtitle: Needs stronger evidence than we have.
+subtitle: The bought votes for Palpatine will melt away.
 on-arrival: {!
 Q.el_exposed = 1;
 var a = Q.el_bought_amt;
@@ -190,14 +190,14 @@ Q.corruption -= 1; Q.faith += 0.5; Q.pal_relation -= 12; Q.grand_plan += 2;
 SW.momentum(Q, 0.5, 'exposing the money behind Palpatine');
 !}
 
-The Caucus lays out the money trail: shell companies on Muunilinst, donations routed through shipping cartels, a holding company no one can explain. The senators who had quietly been promised favours suddenly find they have not made up their minds after all. [? if naboo_sympathy : The sympathy for Naboo cools when the Senate sees who paid for it. ?]
+The Caucus lays out the money trail in the press gallery: shell companies on Muunilinst, donations routed through shipping cartels, and a holding company nobody can explain. The senators who had quietly been promised favours find that they have not made up their minds after all. [? if naboo_sympathy : The sympathy for Naboo cools when the Senate sees who paid for it. ?]
 
 - @el_campaign: Continue the campaign.
 
 @el_court_mod
 view-if: el_backing != "mod" and not el_courted_mod and parties_has_mod
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 subtitle: −1 political capital.
 on-arrival: {! Q.capital -= 1; Q.el_courted_mod = 1; Q['bonus_mod_for_' + Q.el_backing] = (Q['bonus_mod_for_' + Q.el_backing] || 0) + 14 + Q.mod_relation / 10; !}
 go-to: el_campaign
@@ -205,7 +205,7 @@ go-to: el_campaign
 @el_court_ind
 view-if: not el_courted_ind and parties_has_ind
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 subtitle: −1 political capital.
 on-arrival: {! Q.capital -= 1; Q.el_courted_ind = 1; Q['bonus_ind_for_' + Q.el_backing] = (Q['bonus_ind_for_' + Q.el_backing] || 0) + 14 + Q.ind_relation / 10; !}
 go-to: el_campaign
@@ -213,24 +213,24 @@ go-to: el_campaign
 @el_court_rim
 view-if: el_backing != "rim" and not el_courted_rim and parties_has_rim
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
-subtitle: −1 political capital. Promises to the Rim make the Institutionalists nervous.
+unavailable-subtitle: Needs 1 political capital.
+subtitle: −1 political capital. Promises to the Rim will make our Institutionalists nervous.
 on-arrival: {! Q.capital -= 1; Q.el_courted_rim = 1; Q.rad_inst += 2; Q['bonus_rim_for_' + Q.el_backing] = (Q['bonus_rim_for_' + Q.el_backing] || 0) + 14 + Q.rim_relation / 10; !}
 go-to: el_campaign
 
 @el_court_sec
 view-if: el_backing != "sec" and not el_courted_sec and parties_has_sec
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
-subtitle: −1 political capital. The Pacifists will grumble.
+unavailable-subtitle: Needs 1 political capital.
+subtitle: −1 political capital. Our Pacifists will grumble.
 on-arrival: {! Q.capital -= 1; Q.el_courted_sec = 1; Q.rad_pacifist += 3; Q['bonus_sec_for_' + Q.el_backing] = (Q['bonus_sec_for_' + Q.el_backing] || 0) + 14 + Q.sec_relation / 10; !}
 go-to: el_campaign
 
 @el_court_guild
 view-if: not el_courted_guild and parties_has_guild
 choose-if: capital >= 2
-unavailable-subtitle: The guilds are expensive. We need 2 political capital.
-subtitle: −2 political capital. The Rimward wing will be furious.
+unavailable-subtitle: The guilds are expensive. Needs 2 political capital.
+subtitle: −2 political capital. Our Rimward wing will be furious.
 on-arrival: {! Q.capital -= 2; Q.el_courted_guild = 1; Q.rad_rimward += 8; Q.guild_relation += 5; Q['bonus_guild_for_' + Q.el_backing] = (Q['bonus_guild_for_' + Q.el_backing] || 0) + 16 + Q.guild_relation / 10; !}
 go-to: el_campaign
 
@@ -263,7 +263,7 @@ go-to: el_attack_result
 
 @el_attack_result
 
-[? if el_attack_ok : Our dossier on Palpatine's dealings with the Trade Federation's backers is damaging. Senators who were ready to vote for him begin to hesitate. ?][? if not el_attack_ok : The attack falls flat. With no real proof, it looks like a smear against a grieving senator from an invaded world, and Palpatine's dignified reply wins him sympathy. ?]
+[? if el_attack_ok : Our dossier on Palpatine's dealings with the Trade Federation's backers is damaging, and the dates in it are hard to explain away. Senators who were ready to vote for him begin to hesitate. ?][? if not el_attack_ok and naboo_sympathy : The attack falls flat. With no real proof, it looks like a smear against a grieving senator from an invaded world, and Palpatine's dignified reply wins him sympathy. ?][? if not el_attack_ok and not naboo_sympathy : The attack falls flat. With no real proof, it looks like a smear against one of the Senate's most respected members, and Palpatine's dignified reply wins him sympathy. ?]
 
 - @el_campaign: Continue the campaign.
 
@@ -279,7 +279,7 @@ new-page: true
 
 [+ el_result +]
 
-No candidate has a majority. **[+ eb_a_name +]** and **[+ eb_b_name +]** go to a second ballot; everyone else is out. For an hour the corridors of the Senate Building become a marketplace.
+No candidate has a majority. **[+ eb_a_name +]** and **[+ eb_b_name +]** go to a second ballot, and everyone else is out. For an hour the corridors of the Senate Building become a marketplace, and every bloc that lost its candidate has something to sell.
 
 [? if eb_ours_in : [+ eb_backing_name +] is still in the race. [? if eb_has_out : The [+ eb_out_name +], whose candidate [+ eb_out_cand +] is out, are now free to vote for whomever they like. ?] ?][? if eb_ours_out : [+ eb_backing_name +] is out. The Caucus's [+ eb_rc_seats +]% of the Senate could decide the second ballot, and both finalists know it. ?]
 
@@ -292,26 +292,26 @@ No candidate has a majority. **[+ eb_a_name +]** and **[+ eb_b_name +]** go to a
 @eb_court
 view-if: eb_ours_in and eb_has_out
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 subtitle: −1 political capital.
 on-arrival: {! Q.capital -= 1; SW.courtEliminated(Q); !}
 go-to: el_second
 
 @eb_pledge
 view-if: eb_ours_in and eb_has_out and eb_pledge_ok and el_pledges_made < 2
-subtitle: Their votes for our pledge. It will bind us for four years.
+subtitle: Their votes, for our pledge. It will bind us for four years.
 on-arrival: {! SW.makePledge(Q, Q.eb_pledge, Q.eb_out_main, 12); Q.el_pledges_made += 1; !}
 go-to: el_second
 
 @eb_deal_a
 view-if: eb_ours_out and not eb_a_rc
-subtitle: In return: the [+ eb_a_chair_name +] chair and a place in the government. [? if eb_a = "pal" : The Pacifists will be appalled. ?]
+subtitle: In return, the [+ eb_a_chair_name +] chair and a place in the government. [? if eb_a = "pal" : Our Pacifists will be appalled. ?]
 on-arrival: {! SW.kingmaker(Q, 'a'); if (Q.eb_a === 'pal') { Q.rad_pacifist += 6; Q.rad_inst += 3; } !}
 go-to: el_second
 
 @eb_deal_b
 view-if: eb_ours_out and not eb_b_rc
-subtitle: In return: the [+ eb_b_chair_name +] chair and a place in the government. [? if eb_b = "pal" : The Pacifists will be appalled. ?]
+subtitle: In return, the [+ eb_b_chair_name +] chair and a place in the government. [? if eb_b = "pal" : Our Pacifists will be appalled. ?]
 on-arrival: {! SW.kingmaker(Q, 'b'); if (Q.eb_b === 'pal') { Q.rad_pacifist += 6; Q.rad_inst += 3; } !}
 go-to: el_second
 
@@ -328,11 +328,11 @@ go-to: el_result_rc if el_winner = "rc"; el_result_other if el_winner != "rc"
 on-arrival: {! Q.gov_minority_swing = 0; SW.prepareRcCoalitions(Q); Q.rc_chancellor_count = (Q.rc_chancellor_count || 0) + 1; !}
 achievement: caucus_chancellor
 
-= [+ el_winner_name +] is elected!
+= [+ el_winner_name +] Is Elected
 
 [+ el_result +]
 
-The rotunda erupts. For the first time in a generation, a reformer holds the Republic's highest office. Now [+ el_winner_name +] must assemble a governing coalition.
+[? if rc_chancellor_count <= 1 : The rotunda erupts. For the first time in a generation a reformer holds the Republic's highest office, and the Caucus's pods are on their feet before the result has been read in full. ?][? if rc_chancellor_count > 1 : The Caucus holds the Chancellery again. The applause from our pods is long and loud, and the other blocs sit through it with the patience of people who have heard it before. ?] Now [+ el_winner_name +] must put together a governing coalition.
 
 [? if coal_all_blocked : **No coalition the Caucus could lead has both the seats and partners willing to sit together.** Only a minority government is possible this time. ?]
 
@@ -442,9 +442,9 @@ SW.assignChairs(Q);
 
 [+ el_result +]
 
-[? if el_pal_won and chancellor = "Palpatine" and el_incumbent != "Palpatine" : Senator Palpatine of Naboo accepts the office with quiet humility, promising to "end the corruption and paralysis of the Senate". The galleries applaud. ?][? if el_pal_won and chancellor = "Palpatine" and el_incumbent = "Palpatine" : Chancellor Palpatine begins another term with the same quiet humility, and the same promise to "end the corruption and paralysis of the Senate". The galleries applaud, a little less loudly than before. ?][? if el_pal_won and chancellor != "Palpatine" : [+ chancellor +] takes the office that Palpatine himself cannot. Everyone in the rotunda knows whose Chancellor this is. ?][? if not el_pal_won : [+ el_winner_name +] forms a government: the [+ coalition_name +]. ?]
+[? if el_pal_won and chancellor = "Palpatine" and el_incumbent != "Palpatine" : Senator Palpatine of Naboo accepts the office with quiet humility, and promises to "end the corruption and paralysis of the Senate". The galleries applaud for a long time. ?][? if el_pal_won and chancellor = "Palpatine" and el_incumbent = "Palpatine" : Chancellor Palpatine begins another term with the same quiet humility, and the same promise to "end the corruption and paralysis of the Senate". The galleries applaud, a little less loudly than before. ?][? if el_pal_won and chancellor != "Palpatine" : [+ chancellor +] takes the office that Palpatine himself cannot. Everyone in the rotunda knows whose Chancellor this is. ?][? if not el_pal_won : [+ el_winner_name +] forms a government: the [+ coalition_name +]. ?]
 
-[? if gov_minority_swing : No coalition can command a majority, and the Chancellor must govern as a minority. Voters lose patience with a Senate that cannot govern: Palpatine's bloc and the separatists gain. ?]
+[? if gov_minority_swing : No coalition can command a majority, and the Chancellor must govern as a minority. Voters are losing patience with a Senate that cannot govern, and the blocs that promise a strong hand gain, and so do the separatists. ?]
 
 [? if el_invited and el_deal_won : [+ el_winner_name +] keeps the bargain struck between the ballots: the Caucus is invited into the government, and the [+ el_deal_chair_name +] chair is ours if we join. ?][? if el_invited and not el_deal_won and el_rc_needed : The Chancellor needs the Caucus's votes for a majority, and has invited us into the government, with a share of the committee chairs. ?][? if el_invited and not el_deal_won and not el_rc_needed : The Chancellor's office has invited the Caucus to join the governing coalition, with a share of the committee chairs. ?] [? if el_invited : [+ el_join_price +] ?][? if not el_invited and el_walkout_blocks : The [+ walkout_name +], who walked out on the Caucus, sit in the new government and will not have us. ?][? if not el_invited and not el_walkout_blocks : The new government does not need the Caucus, and has not asked for it. ?]
 
@@ -453,12 +453,12 @@ SW.assignChairs(Q);
 
 @el_join
 view-if: el_invited
-subtitle: [? if el_pal_won : Palpatine's coalition gives us chairs and access, but ties our name to his. ?][? if not el_pal_won : Committee chairs, and a share of responsibility. ?] [+ el_join_bureau +]
+subtitle: [? if el_pal_won : Palpatine's coalition will give us chairs and access, and tie our name to his. ?][? if not el_pal_won : Committee chairs, and a share of the responsibility. ?] [+ el_join_bureau +]
 on-arrival: {! SW.joinGovernment(Q); if (Q.el_pal_won) { Q.rad_pacifist += 4; Q.pal_relation += 5; } !}
 go-to: el_chairs
 
 @el_oppose
-subtitle: Freedom to criticise, but no committee chairs. [? if el_rc_needed : Without us, the new government may have no majority. ?]
+subtitle: Freedom to criticise, and no committee chairs. [? if el_rc_needed : Without us, the new government may have no majority. ?]
 on-arrival: {!
 if (Q.el_rc_needed) {
     var g2 = SW.formCoalitionAuto(Q, Q.el_winner, false);
@@ -468,16 +468,16 @@ if (Q.el_rc_needed) {
 SW.assignChairs(Q); Q.rc_momentum += 0.5;
 !}
 
-The Caucus will hold the new government to account from the opposition benches. [? if gov_minority_swing : Without us, the Chancellor can only govern as a minority, and voters lose patience with a Senate that cannot govern: Palpatine's bloc and the separatists gain. ?]
+The Caucus will hold the new government to account from the opposition pods. [? if gov_minority_swing : Without us the Chancellor can only govern as a minority. Voters are losing patience with a Senate that cannot govern, and the blocs that promise a strong hand gain, and so do the separatists. ?]
 
 @el_chairs
 new-page: true
 
 = Committee Chairs
 
-[? if gov_minority_swing and rc_chancellor and govt_seats < 50 : The Caucus governs as a minority. Voters lose patience with a Senate that cannot form a majority: Palpatine's bloc and the separatists gain. ?]
+[? if gov_minority_swing and rc_chancellor and govt_seats < 50 : The Caucus governs as a minority. Voters are losing patience with a Senate that cannot form a majority, and the blocs that promise a strong hand gain, and so do the separatists. ?]
 
-Every new government shares out the committee chairs afresh. The Caucus has [+ leverage +] leverage to spend, and holds [+ rc_chairs +] of the [+ chair_cap +] chairs our partners will let us have: each partner insists on at least one for itself, and chairs promised in the coalition talks are theirs. Each chair unlocks new Senate Affairs cards.
+Every new government shares out the committee chairs afresh. The Caucus has [+ leverage +] leverage to spend, and holds [+ rc_chairs +] of the [+ chair_cap +] chairs our partners will let us have. Each partner insists on at least one chair for itself, and chairs promised in the coalition talks are theirs. Each chair we hold unlocks new Senate Affairs cards.
 
 [? if pledge_count > 0 : Our pledges this term: [+ pledge_text +]. ?]
 
@@ -525,7 +525,7 @@ go-to: el_chairs
 view-if: chair_judiciary != "rc"
 choose-if: leverage >= 20 and rc_chairs < chair_cap and not chair_res_judiciary
 unavailable-subtitle: [? if chair_res_judiciary : Promised to the [+ chair_res_judiciary_name +] in the coalition talks. ?][? if not chair_res_judiciary and rc_chairs >= chair_cap : Our partners will not give up another chair. ?][? if not chair_res_judiciary and rc_chairs < chair_cap : Not enough leverage. ?]
-subtitle: Courts, investigations and intelligence. Vital for unmasking the Sith.
+subtitle: Courts, investigations and intelligence. Vital for finding the Sith Lord.
 on-arrival: chair_judiciary = "rc"; leverage -= 20; rc_chairs += 1
 go-to: el_chairs
 
@@ -540,4 +540,4 @@ go-to: el_chairs
 @el_chairs_done
 on-arrival: {! SW.assignChairs(Q); Q.leverage = 0; !}
 
-The committee assignments are confirmed. The new government begins its work.
+The committee assignments are confirmed, and the new chairs move into their offices. The new government begins its work.
