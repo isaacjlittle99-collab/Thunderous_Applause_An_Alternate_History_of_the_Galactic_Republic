@@ -1,5 +1,5 @@
 title: A Trooper's Warning
-subtitle: A clone trooper named Fives has discovered something terrible.
+subtitle: A clone trooper has a scan he needs a senator to see.
 tags: event
 view-if: war and clones >= 3 and date >= 156 and not chips_found and not fives_seen
 max-visits: 1
@@ -10,32 +10,52 @@ on-arrival: fives_seen = 1
 
 = A Trooper's Warning
 
-A clone ARC trooper named **Fives** has escaped Kaminoan custody. He claims that every clone carries an organic **inhibitor chip** in his brain, and that the chips are a hidden program to make the clones obey a secret order without question. The Kaminoans call it a malfunction. The Chancellor has asked that Fives be returned to him "for treatment". If we do nothing, Fives will not survive the week.
+The call comes to our offices a little after the third watch, from a public terminal in the Works. The caller gives his name as **Fives**, CT-27-5555, an ARC trooper of the 501st Legion. He has a medical scan, he says, and he needs a senator to see it.
 
-*This is a window that will not open again.*
+He sends it before anyone agrees. It shows the brain of a clone, and inside it, near the base of the skull, an organic device no bigger than a seed. Fives says the brain is his own. He had the device cut out on Kamino by a medical droid, against orders, and he has it with him in a sample case.
 
-- @shelter: Shelter Fives and let him testify before the Senate.
-- @jedi: Take his evidence to the Jedi Council.
+Every clone carries one, he says. The one in his squadmate Tup began to fail at Ringo Vinda, and Tup shot the Jedi general he served under, with no warning and no reason he could give afterwards.
+
+[? if chancellor_bloc = "pal" : The Kaminoans call it a malfunction. The Chancellery has asked for Fives to be brought to its own medical centre "for treatment", and the Coruscant Guard are searching the lower levels for him. ?][? if chancellor_bloc != "pal" : The Kaminoans call it a malfunction. Their security service has asked the Coruscant Guard to send Fives back to Tipoca City "for treatment", and the Guard are searching the lower levels for him. ?]
+
+He will call again in an hour.
+
+*Whatever we decide, there will not be another chance to hear him.*
+
+- @shelter: Bring him in, and let him testify before the Senate.
+- @jedi: Take him and his evidence to the Jedi Council.
 - @ignore: It is a military matter. Stay out of it.
 
 @shelter
-subtitle: [? if army_oversight or chair_security = "rc" or rc_chancellor : Our authority over the army lets us protect him. ?][? if not army_oversight and chair_security != "rc" and not rc_chancellor : Without oversight powers, this means defying the Chancellor. ?]
+subtitle: [? if army_oversight or chair_security = "rc" or rc_chancellor : Our authority over the army lets us protect him. ?][? if not army_oversight and chair_security != "rc" and not rc_chancellor : We have no authority over the army, so this means defying the Chancellor. ?]
 choose-if: army_oversight or chair_security = "rc" or senate_resolve >= 4
-unavailable-subtitle: Needs Senate oversight of the army, the Security chair, or strong Senate resolve.
+unavailable-subtitle: Needs Senate oversight of the army, the chair of Security & Defence, or a resolute Senate.
 on-arrival: chips_found = 1; evidence += 2.5; jedi_suspicion += 1; fives_alive = 1; pal_relation -= 10; clone_trust += 2
 achievement: fives
 
-Fives testifies behind closed doors to the oversight committee. Republic medics confirm the chips. [? if chancellor_bloc = "pal" : The Chancellor's office insists?][? if chancellor_bloc != "pal" : The Kaminoans insist?] they are "a routine safety measure". Nobody believes it. Fives asks only that his brothers be freed.
+Two of our aides bring Fives up from the Works in the back of a cargo speeder, under a tarpaulin. The next morning he testifies to the oversight committee behind closed doors, with his helmet on the table in front of him and the sample case beside it.
+
+That afternoon Republic medics scan three troopers of the Coruscant Guard. All three carry the chip. [? if chancellor_bloc = "pal" : The Chancellery sends the committee a forty-page report calling it "a routine safety measure".?][? if chancellor_bloc != "pal" : The Kaminoans send the committee a forty-page report calling it "a routine safety measure".?] No one on the committee believes it.
+
+Fives asks for one thing: that the chips be taken out of his brothers. He asks nothing for himself.
 
 @jedi
-subtitle: [? if jedi_relation >= 45 : The Jedi may act. ?][? if jedi_relation < 45 : The Jedi may not listen. ?]
+subtitle: [? if jedi_relation >= 45 : The Council may act on it. ?][? if jedi_relation < 45 : The Council may not listen. ?]
 choose-if: jedi_relation >= 45
-unavailable-subtitle: Our relations with the Jedi are too weak.
+unavailable-subtitle: Our relations with the Jedi are too poor.
 on-arrival: {! Q.jedi_suspicion += 2; if (Math.random() < 0.55) { Q.chips_found = 1; Q.evidence += 1.5; Q.fives_result = 1; } else { Q.fives_result = 0; } !}
 
-[? if fives_result : The Jedi examine Fives and confirm the chips. Obi-Wan Kenobi quietly orders scans of his own battalion. ?][? if not fives_result : Before the Jedi can examine him, Fives is shot "resisting arrest" by [? if chancellor_bloc = "pal" : Chancellery guards?][? if chancellor_bloc != "pal" : Kaminoan security?]. The Jedi are left with suspicions and nothing more. ?]
+[? if fives_result : Our aides take Fives to the Temple by a service entrance, after dark. Master **Shaak Ti**, who watched over the clones' training on Kamino, has him scanned in the Halls of Healing and finds the scar exactly where he said it would be. She opens the sample case herself. ?]
+
+[? if fives_result : The next morning **Obi-Wan Kenobi** orders scans of the first twelve troopers of his own battalion, without telling the Senate. All twelve carry the chip. Kenobi reports it to the Council, and the Council tells no one. ?]
+
+[? if not fives_result : Fives never reaches the Temple. [? if chancellor_bloc = "pal" : Chancellery guards?][? if chancellor_bloc != "pal" : Kaminoan security officers?] catch him on a landing platform two levels below the place where our aides were waiting, and shoot him "resisting arrest". ?]
+
+[? if not fives_result : The sample case is not among his effects. His body goes back to Kamino sealed. The Jedi have his word as we report it, and our copy of one scan, and nothing more. ?]
 
 @ignore
 on-arrival: fives_dead = 1
 
-Fives is shot "resisting arrest" in the Coruscant underworld. The chips stay where they are.
+We do not take the second call. Three days later a short report from the Coruscant Guard records that a deserter, CT-27-5555, was shot resisting arrest in a warehouse in the Works. No sample case is listed among his effects.
+
+His body goes back to Kamino. Nobody asks to see the scan, and our copy stays in a locked drawer in the Senate Office Building. The chips stay where they are.

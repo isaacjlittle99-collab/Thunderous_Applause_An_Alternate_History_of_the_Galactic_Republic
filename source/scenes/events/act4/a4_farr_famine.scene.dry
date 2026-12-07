@@ -9,29 +9,39 @@ on-arrival: farr_famine_seen = 1
 
 = Rodia Starves
 
-The war has cut Rodia off from its food supplies. Onaconda Farr, desperate, admits to the Caucus that the Separatists have offered to feed Rodia if it changes sides. He has not said yes. Not yet.
+The war has cut Rodia off from the grain worlds that feed it. Separatist frigates hold the hyperlanes into the Savareen sector, and the Republic's convoys go elsewhere. On Rodia, the ration has been cut twice.
+
+Senator **Onaconda Farr** comes to the Caucus's offices after midnight. He has not slept, and he does not sit down. The Separatists have offered to feed Rodia, he tells us, if Rodia changes sides. He has not said yes.
+
+"Not yet," he says. "Ask me again in a month, when the children are hungrier."
 
 - @aid: Send Caucus aid to Rodia at once.
 - @deal: Let him make his own arrangements.
 - @report: Report the Separatist approach to the Chancellor.
 
 @aid
-subtitle: −2 political capital. Rodia is fed, and Farr is grateful.
+subtitle: −2 political capital. Rodia will be fed, and Farr will be grateful.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; farr_protected = 1; rad_rimward -= 6; rim_relation += 5
 
-Caucus grain ships break the blockade around Rodia. Farr weeps openly in the Senate.
+We charter grain ships from Alderaan and Chandrila and send them through with a Judicial escort. They break the blockade around Rodia in the second week.
+
+When the first ship lands, Farr thanks the Senate from his pod. He weeps while he does it and does not try to hide it. The Rimward Coalition's senators stand for him.
 
 @deal
 subtitle: Farr may find his own way out. It is dangerous.
 on-arrival: peace_talks += 0.5; farr_compromised = 1
 
-Farr opens a quiet line to Raxus. He tells almost no one, not even his own aide, Lolo Purs. Almost.
+We tell Farr that Rodia's arrangements are Rodia's business. He thanks us and leaves before dawn.
+
+That week he opens a quiet line to Raxus, through a trader on Ryloth. He tells almost no one, not even his own aide and Junior Representative, **Lolo Purs**. She learns of it anyway.
 
 @report
 view-if: not rc_chancellor
-subtitle: The Chancellor is grateful; Farr is humiliated.
+subtitle: The Chancellor will be grateful, and Farr humiliated.
 on-arrival: {! Q[Q.chancellor_bloc + '_relation'] += 4; Q.rad_rimward += 10; Q.adv_farr = 0; Q.farr_relation_broken = 1; !}
 
-Farr is summoned to the Chancellor's office. He leaves the Caucus's leadership circle that week.
+We pass the Separatist offer to the Chancellery, with Farr's name on it. He is summoned to the Chancellor's office the next morning and kept there for three hours.
+
+Farr leaves the Caucus's circle of advisors that week. He does not explain, and our Rimward senators do not need him to.

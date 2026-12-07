@@ -9,11 +9,15 @@ on-arrival: labyrinth_seen = 1
 
 = The Labyrinth
 
-On Cato Neimoidia, the Jedi have captured Nute Gunray's mechno-chair, with the hologram transmitter he used to speak to his master. Its signal logs point not to the Outer Rim but to Coruscant, to the abandoned factory district called the Works.
+[? if not gunray_convicted : The Jedi take the Trade Federation's citadel on Cato Neimoidia after a long siege, but not its master. **Nute Gunray** escapes in a shuttle with two of his aides. He leaves behind his mechno-chair, the walking throne he uses at home, and built into its back is a hologram transmitter. ?][? if gunray_convicted : The Jedi take the Trade Federation's citadel on Cato Neimoidia after a long siege. **Nute Gunray** has been in a Republic prison since his conviction, but his mechno-chair is still in the throne room, and built into its back is a hologram transmitter. His deputies have gone on using it. ?]
 
-The Jedi want to search the Works themselves. Our investigators think they could find out who has been using the building first, if the Judicial Forces will back them. Whoever waits in the Works will not wait long.
+The Temple's technicians spend nine days on it. The transmitter has spoken to one contact only, a few times a month, on a frequency routed through relays in the Outer Rim. The relays are decoys. The last of them sends the signal back to Coruscant, to the Works, the old factory district south of the Senate, and to a LiMerge power station there that has stood empty for decades.
 
-- @judicials: Follow the trail with the Judicial Forces.
+Our investigators watch the station for a week. The dust on its stairs has been disturbed. A line that should be dead draws current twice a week, always after dark.
+
+The Jedi want to go in themselves. Our investigators would rather learn first who has been using the building, and they could, if the Judicial Forces will back them with a raid. Whoever it is will not use it much longer.
+
+- @judicials: Raid the station with the Judicial Forces.
 - @council: Hand everything to the Jedi Council.
 
 @judicials
@@ -26,10 +30,18 @@ if (ok) { Q.labyrinth_result = 1; Q.evidence += 3; Q.jedi_suspicion += 1; SW.cle
 else { Q.labyrinth_result = 0; Q.investigators_lost += 1; Q.evidence -= 1; Q.judicial_forces -= 1; Q.fear += 2; }
 !}
 
-[? if labyrinth_result : The raid finds a hidden chamber, a Sith holocron, and a list of access codes that open doors in the Chancellery district. It is the closest anyone has come to him. ?][? if not labyrinth_result : The Works were a trap. The building collapses on the raiding party. Two investigators die, and the trail goes cold in the rubble. ?]
+[? if labyrinth_result : The Judicial Forces go in before dawn, forty officers and two of our investigators. Below the turbine hall they find a door that is on none of the station's plans, and behind it a bare chamber: a holoprojector, a single chair, and a small pyramid of dark crystal that none of them will touch. ?]
+
+[? if labyrinth_result : In a drawer is a list of access codes. Our investigators try one of them that night, and it opens a service door in the Chancellery district. Nobody has come this close to him before. ?]
+
+[? if not labyrinth_result : The Judicial Forces go in before dawn. They are halfway across the turbine hall when the charges go off. The roof comes down on the raiding party, and by the time the rescue droids reach them two of our investigators are dead. ?]
+
+[? if not labyrinth_result : Whatever was below the station is under the rubble now. The Coruscant Security Force's report blames an old gas line, and the trail ends there. ?]
 
 @council
-subtitle: The Jedi take up the hunt; they will be watching more closely.
+subtitle: The Jedi will take up the hunt themselves.
 on-arrival: jedi_suspicion += 2; evidence += 1; jedi_relation += 4
 
-The Council sends Masters Windu and Kenobi into the Works. They find nothing but dust and footprints. But the Jedi are now certain that the Sith Lord is on Coruscant, and close to power.
+The Council sends Masters **Mace Windu** and **Obi-Wan Kenobi** into the Works. They find the station empty and its lower levels swept clean, except for a line of footprints in the dust that stops at a blank wall.
+
+Kenobi stands in the turbine hall for a long time. He tells our liaison afterwards that the dark side is as strong there as if someone had left an hour before, and that whoever used the place has not left Coruscant. The Council doubles its watch on the Senate district. It does not tell the Senate why.

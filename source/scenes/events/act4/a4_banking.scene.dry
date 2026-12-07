@@ -1,5 +1,5 @@
 title: The Banking Bill
-subtitle: More troops, or a chance at peace?
+subtitle: The banks could pay for more troops, if the Senate lets them.
 tags: event
 view-if: war and date >= 144 and not banking_bill_seen
 max-visits: 1
@@ -9,13 +9,17 @@ on-arrival: banking_bill_seen = 1
 
 = The Banking Bill
 
-The war is bankrupting the Republic. [? if rc_chancellor : The Security Bloc and the guilds propose?][? if not rc_chancellor : The Chancellor's allies propose?] to **deregulate the banks** so the Republic can borrow enough for [? if kamino_army : five million more clone troopers?][? if not kamino_army : a crash expansion of the Judicial Forces and the member-world fleets, since there is no clone army to grow?]. [? if bonteri_contact : At the same moment, Mina Bonteri has persuaded the Separatist Parliament to vote on a peace overture, if the Republic will show restraint. ?]
+The war is bankrupting the Republic. Its treasury borrows from the InterGalactic Banking Clan at rates that rise every quarter, and the Clan, which also lends to the Confederacy, sees no reason to lower them.
 
-- @peace: Oppose deregulation and give the peace overture a chance.
+[? if rc_chancellor : [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] and the guilds propose?][? if not rc_chancellor : The Chancellor's allies propose?] to **deregulate the banks**, so that the Republic can borrow enough for [? if kamino_army : five million more clone troopers?][? if not kamino_army : a crash expansion of the Judicial Forces and the member worlds' fleets, since there is no clone army to grow?]. The bill would lift the limits on lending that the Senate set after the last banking crisis, two centuries ago.
+
+[? if bonteri_contact and not bonteri_dead : At the same moment, word comes from Raxus that Mina Bonteri has persuaded the Separatist Parliament to vote on a peace overture, if the Republic shows restraint. ?][? if bonteri_contact and bonteri_dead : On Raxus, the senators who stood with the late Mina Bonteri have revived her motion for a peace overture, if the Republic shows restraint. ?]
+
+- @peace: Oppose deregulation. The Republic cannot borrow its way out of this war.
 - @clones: Support deregulation to fund the war.
 
 @peace
-subtitle: [? if bonteri_contact : +1 peace channel. The Security Bloc is furious. ?][? if not bonteri_contact : The Security Bloc is furious. ?]
+subtitle: [? if bonteri_contact : It gives the peace overture a chance, and [? if parties_has_sec : the Security Bloc?][? if not parties_has_sec : the Chommell Circle?] will be furious. ?][? if not bonteri_contact : [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] will be furious. ?]
 on-arrival: {!
 var st = {pal: 0.95, sec: 0.95, mod: 0.5, guild: 0.75, ind: 0.45, rim: 0.3, rfc: 0.25};
 Q.bk_vote = SW.vote(Q, st, 0, '-regulate');
@@ -27,10 +31,12 @@ Q.sec_relation -= 6; Q.rad_pacifist -= 4;
 
 [+ vote_html +]
 
-[? if banking_dereg : The deregulation passes anyway. The banks lend, [? if kamino_army : the clone vats fill, ?][? if not kamino_army : the recruiting offices fill, ?]and the peace overture dies. ?][? if not banking_dereg : The deregulation fails. [? if bonteri_contact : On Raxus, Mina Bonteri's peace motion passes. It is the first real hope in a year. ?] ?]
+[? if banking_dereg : The deregulation passes over our votes. The banks lend, [? if kamino_army : the growing chambers on Kamino fill, ?][? if not kamino_army : the recruiting offices fill, ?]and the Republic's debt to the Muuns doubles within the year. ?][? if banking_dereg and bonteri_contact : On Raxus, the peace overture is withdrawn before it reaches a vote. ?]
+
+[? if not banking_dereg : The deregulation fails, and the senators of [? if parties_has_sec : the Security Bloc?][? if not parties_has_sec : the Chommell Circle?] say we have cost the Republic an army. [? if bonteri_contact : A week later, on Raxus, the Separatist Parliament passes the peace motion by a narrow margin. It is the first real hope of an end to the war in a year. ?] ?]
 
 @clones
-subtitle: The war goes better; corruption and debt grow.
+subtitle: The war will go better, and corruption and debt will grow.
 on-arrival: {!
 var st = {pal: 0.95, sec: 0.95, mod: 0.5, guild: 0.75, ind: 0.45, rim: 0.3, rfc: 0.25};
 Q.bk_vote = SW.vote(Q, st, 1, '-regulate');
@@ -40,3 +46,7 @@ Q.rad_hawk -= 4; Q.rad_pacifist += 6;
 !}
 
 [+ vote_html +]
+
+[? if banking_dereg : The deregulation passes with our votes. The banks lend, [? if kamino_army : the growing chambers on Kamino fill, ?][? if not kamino_army : the recruiting offices fill, ?]and the war goes better for a season. ?][? if banking_dereg and bonteri_contact : On Raxus, the peace overture is withdrawn before it reaches a vote. ?]
+
+[? if banking_dereg : The Republic's debt to the Muuns doubles within the year, and our Pacifist wing reminds the Caucus whose money it is. ?][? if not banking_dereg : Even with our votes the bill fails. The banks keep their limits, and [? if parties_has_sec : the Security Bloc?][? if not parties_has_sec : the Chommell Circle?] blames the Pacifists in every wing of the Senate but ours. ?]

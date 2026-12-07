@@ -1,5 +1,5 @@
 title: The Temple Bombing
-subtitle: A bomb has exploded inside the Jedi Temple.
+subtitle: A bomb goes off inside the Jedi Temple.
 tags: event
 view-if: war and date >= 156 and not temple_bombing_seen
 max-visits: 1
@@ -9,19 +9,31 @@ on-arrival: temple_bombing_seen = 1; jedi_standing -= 6
 
 = The Temple Bombing
 
-A bomb has exploded in the hangar of the Jedi Temple, killing [? if clones > 0 : workers and clone troopers?][? if clones <= 0 : workers?]. The Jedi Order's own investigation points to a young Padawan, **Ahsoka Tano**, Anakin Skywalker's apprentice. The Order has expelled her and handed her over for a military tribunal presided over by an admiral named Tarkin. The public mood has turned sharply against the Jedi.
+At the start of the day shift a bomb goes off in the hangar of the Jedi Temple. It kills [? if clones > 0 : workers and clone troopers?][? if clones <= 0 : workers?] who were loading a transport, and brings down part of the landing deck.
 
-- @defend: Insist on a civilian trial with a proper defence.
+The bomb walked in. A munitions worker carried it in his own body as nano-droids, without knowing, and his wife **Letta Turmond** had put them there. She confesses to the Jedi within a day. The next morning she is found strangled in her cell at the Temple. The only visitor logged at her door that night is the Padawan **Ahsoka Tano**, Anakin Skywalker's apprentice.
+
+Ahsoka runs. She is caught in the lower levels four days later and expelled from the Order, and the Council hands her over to a military tribunal, with Admiral **Wilhuff Tarkin** prosecuting.
+
+The HoloNet has reached its verdict already. The Jedi, it says, cannot police their own.
+
+- @defend: Insist on a civilian trial, with a proper defence.
 - @tribunal: Let the military tribunal proceed.
 
 @defend
-subtitle: Justice for Ahsoka, and perhaps the truth.
+subtitle: A fair hearing for Ahsoka, and perhaps the truth.
 on-arrival: {! Q.jedi_relation += 4; Q.sec_relation -= 4; Q.faith += 1; Q.ahsoka_saved = 1; Q.anakin_fall -= 0.5; if (Math.random() < 0.6) { Q.evidence += 0.5; Q.jedi_standing += 3; } !}
 
-Senator Amidala herself acts as Ahsoka's counsel. Anakin finds the real bomber, another Padawan, just in time. Ahsoka is cleared, but she leaves the Order anyway. "The Council didn't trust me," she tells Anakin. "Why should I trust myself to them?"
+The Caucus forces the case out of the military's hands and into a civilian court. [? if padme_alive : **Padmé Amidala** takes Ahsoka's defence herself?][? if not padme_alive : The Caucus's best advocate takes Ahsoka's defence?], and keeps the court sitting long enough for Anakin to finish his own search.
+
+On the third day Anakin brings in the real bomber: **Barriss Offee**, a Padawan of the Order. She confesses in open court. [? if jedi_generals : She did it, she says, because the Order has become an army, and someone had to say so. ?][? if not jedi_generals : She did it, she says, because the Order has stood by while a war is fought in its name. ?]
+
+Ahsoka is cleared. The Council offers to take her back, and she refuses. She tells Anakin that the Council did not trust her, and that she has to learn to trust herself without it.
 
 @tribunal
-subtitle: The Security Bloc approves; Anakin is furious.
+subtitle: [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] will approve, and Anakin will not forgive it.
 on-arrival: sec_relation += 3; anakin_fall += 1; jedi_relation -= 4
 
-Anakin clears his apprentice only at the last minute, and with no help from the Senate. He does not forget who stood by and who did not.
+The tribunal sits in a military courtroom, in front of three officers of the Navy. Tarkin asks for the death penalty. The Caucus says nothing.
+
+Anakin finds the real bomber on his own, with an hour to spare: **Barriss Offee**, a Padawan of the Order, who confesses in front of the tribunal. Ahsoka is cleared, and she leaves the Order anyway. Anakin does not forget that the Senate let the tribunal go ahead.

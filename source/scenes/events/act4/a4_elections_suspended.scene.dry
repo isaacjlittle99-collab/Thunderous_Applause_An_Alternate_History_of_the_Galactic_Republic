@@ -10,6 +10,8 @@ on-arrival: election_suspended = 1; senate_resolve += 1; faith -= 3; next_electi
 
 = No Elections in Wartime
 
-The Chancellor's term has ended. But using the emergency powers the Senate granted him, he has announced that the election of a new Supreme Chancellor will be "deferred until the conclusion of hostilities". The Senate's protests are noted.
+The Chancellor's term has ended. Under the emergency powers the Senate granted him, he has announced that the election of a new Supreme Chancellor will be "deferred until the conclusion of hostilities". The announcement is read to the chamber by the Vice Chair, between a report on supply convoys and a vote on naming a cruiser.
 
-[? if not term_limits_protected : A Term Limits Amendment would have made this impossible. ?]
+The Senate's protests are noted in the record. The Delegation's senators ask for a debate, and the Vice Chair rules that the emergency powers leave nothing to debate. The Chommell Circle votes to uphold the ruling[? if parties_has_sec : , and the Security Bloc votes with it?].
+
+[? if not term_limits_protected : A Term Limits Amendment, written into the constitution, would have made this impossible. Our Institutionalists have been saying so for years. ?]
