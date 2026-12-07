@@ -2,6 +2,7 @@ title: A Fleet Declares
 subtitle: A sector fleet pledges itself to the Senate.
 tags: event
 view-if: road_event_ready = "hawk_chance" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_war.svg
@@ -9,4 +10,10 @@ on-arrival: {! SW.roadEventDone(Q); Q.navy_loyalty = Math.min(100, Q.navy_loyalt
 
 = A Fleet Declares
 
-The commander of a Colonies sector fleet announces that his ships will answer to the Senate's Judicial Department in any constitutional crisis. Two more follow within the week.
+[? if @rec_road_hawk_chance <= 1 : The commander of a sector fleet in the Colonies announces, in an order of the day read on every ship, that his crews will answer to the Senate's Judicial Department in any constitutional crisis. His officers drafted it with our Hawks over a month of quiet dinners. ?]
+
+[? if @rec_road_hawk_chance <= 1 : Within the week two more sector fleets have said the same. The Admiralty, asked for comment, gives none. ?]
+
+[? if @rec_road_hawk_chance > 1 : Another sector fleet declares for the Senate, in an order of the day that follows the first one almost word for word. Its commander sends a copy to our offices before he sends one to the Admiralty. ?]
+
+[? if @rec_road_hawk_chance > 1 : The Judicial Department has more ships it can count on in a crisis, and the Chancellery has noticed. ?]

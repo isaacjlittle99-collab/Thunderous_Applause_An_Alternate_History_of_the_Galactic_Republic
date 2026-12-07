@@ -2,6 +2,7 @@ title: Procedure Over Purpose
 subtitle: The Rim tires of a Caucus that talks about procedure.
 tags: event
 view-if: road_event_ready = "inst_setback" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_senate.svg
@@ -9,4 +10,10 @@ on-arrival: {! SW.roadEventDone(Q); SW.momentum(Q, -0.5, 'a Caucus lost in proce
 
 = Procedure Over Purpose
 
-The Convention's committees argue for a month over the wording of a single clause. On the Rim, where children still go hungry, the HoloNet runs the transcripts as comedy. Our own Rimward wing is not laughing.
+[? if @rec_road_inst_setback <= 1 : The Convention's committees argue for a month over the wording of a single clause, on the precedence of emergency decrees. On the Rim, where children still go hungry, the HoloNet runs the transcripts as comedy. ?]
+
+[? if @rec_road_inst_setback <= 1 : Our Rimward wing is not laughing. Its senators ask in caucus whether the Convention will feed anyone, and get a lecture on drafting. ?]
+
+[? if @rec_road_inst_setback > 1 : The Convention's committees have stalled again, this time over the numbering of its articles. The Rim's broadcasters have stopped calling it comedy and started calling it contempt. ?]
+
+[? if @rec_road_inst_setback > 1 : Our Rimward wing says much the same in caucus, at length, and the Caucus loses ground in the polls. ?]

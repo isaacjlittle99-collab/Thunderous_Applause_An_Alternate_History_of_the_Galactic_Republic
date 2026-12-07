@@ -445,6 +445,7 @@
     });
     D.threat_warn_ready = 0; D.threat_warn_id = ''; D.threat_due_ready = 0; D.threat_due_id = ''; D.threat_id = '';
     D.threat_group_name = ''; D.threat_leader = ''; D.threat_old_leader = ''; D.threat_how = ''; D.threat_averted = 0; D.threat_left_senate = 0;
+    D.threat_motive = ' '; D.threat_demand = ' ';
     D.threats_seen = 0; D.threats_averted = 0; D.threats_happened = 0;
     D.rim_defected = 0; D.rfc_defected = 0; D.rimward_defected = 0; D.sec_folded = 0;
     for (var tk in SW.TRACKS) D['track_' + tk] = 0;
@@ -7388,6 +7389,13 @@
       if (T.start(Q)) { Q.threat_warn_ready = 1; Q.threat_warn_id = id; }
     }
   };
+  // display text only: what drives the leader behind a threat, from SW.LEADER_MINDS and SW.LEADERS
+  SW.threatMind = function (Q, T) {
+    var lid = T.kind === 'bloc' ? Q[T.group + '_leader_id'] : Q.rimward_leader_id;
+    var L = SW.LEADERS[lid] || {}, M = SW.LEADER_MINDS[lid] || {};
+    Q.threat_motive = M.motive || L.blurb || ' ';
+    Q.threat_demand = L.demand ? 'What ' + (L.name || 'their leader') + ' asks of the Caucus is ' + L.demand + '.' : ' ';
+  };
   SW.threatBegin = function (Q) {
     var id = Q.threat_warn_id, T = SW.THREATS[id];
     Q.threat_warn_ready = 0;
@@ -7404,6 +7412,7 @@
     Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : (SW.leader(Q, 'rimward').name || '');
     Q[id + '_threat_leader_name'] = Q.threat_leader;
     Q.threats_seen = (Q.threats_seen || 0) + 1;
+    SW.threatMind(Q, T);
   };
   // Called at the deadline. Returns '' if the threat comes to pass, or how it was averted.
   SW.threatAverted = function (Q, id) {
@@ -7424,6 +7433,7 @@
     Q.threat_group_name = T.kind === 'bloc' ? SW.name(Q, T.group) : 'our Rimward wing';
     Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : (SW.leader(Q, 'rimward').name || '');
     Q.threat_old_leader = Q[id + '_threat_leader_name'] || Q.threat_leader;
+    SW.threatMind(Q, T);
     var how = SW.threatAverted(Q, id);
     Q[id + '_threat'] = 0;
     Q.threat_how = how;

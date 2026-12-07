@@ -1,12 +1,19 @@
-title: Dooku's Answer
-subtitle: Count Dooku's agents strike back on the Rim.
+title: The Separatists' Answer
+subtitle: The Separatists strike back on the Rim.
 tags: event
 view-if: road_event_ready = "rimward_setback" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_separatist.svg
 on-arrival: {! SW.roadEventDone(Q); SW.addCaucusRad(Q, 'rimward', 6, 'secession'); Q.outer_sep += 4; !}
 
-= Dooku's Answer
+= The Separatists' Answer
 
-Dooku answers the Caucus's overtures with his own: a Rim world that had been listening to us is torn apart by riots his agents started, and its leaders declare for the Confederacy. Our Rimward wing blames the Caucus for moving too slowly.
+[? if @rec_road_rimward_setback <= 1 : The Separatists answer our overtures to the Rim with one of their own. On a Rim world that had been listening to us, riots break out over the price of grain, started, our delegates say, by [? if dooku_movement and not dooku_turned : Count Dooku's agents?][? if not dooku_movement or dooku_turned : Separatist agents?]. Within the week its leaders have declared for the Separatists. ?]
+
+[? if @rec_road_rimward_setback <= 1 : Our Rimward wing blames the Caucus for moving too slowly. ?]
+
+[? if @rec_road_rimward_setback > 1 : It happens again. Another Rim world that had been listening to us is torn apart by riots, and its new leaders declare for the Separatists before our delegates can get there. ?]
+
+[? if @rec_road_rimward_setback > 1 : Our Rimward wing says the Caucus is always one world too late. ?]

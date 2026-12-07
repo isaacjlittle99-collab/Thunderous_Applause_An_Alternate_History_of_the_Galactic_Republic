@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Finds text that will not read true every time the player sees it.
 //
-// Usage: node tools/text_clash.js [repo] [--changed] [--base origin/main] [--gone]
+// Usage: node tools/text_clash.js [repo] [--changed] [--base origin/main] [--gone] [--repeatable]
 //
 // Build first (npm run build). Three checks:
 //   1. One-off wording ("for the first time", "in living memory", "at last" ...) in a passage that can be read more
@@ -32,6 +32,7 @@ const args = process.argv.slice(2);
 const flag = (n) => { const k = args.indexOf(n); if (k < 0) return false; args.splice(k, 1); return true; };
 const CHANGED = flag('--changed');
 const GONE = flag('--gone');
+const LIST_REPEATABLE = flag('--repeatable'); // print the scenes that can be read more than once
 const kb = args.indexOf('--base'); const BASE = kb >= 0 ? args.splice(kb, 2)[1] : 'origin/main';
 const repo = path.resolve(args[0] || path.join(__dirname, '..'));
 const M = require(path.join(repo, 'out/html/editor/dry_model.js'));
@@ -185,6 +186,7 @@ for (const rel of files) {
   const mine = !changed || changed.has(rel);
   const repeats = !NOT_NARRATIVE.has(top) && !oneOff(model);
   if (repeats) repeatable++;
+  if (repeats && LIST_REPEATABLE) console.log('repeatable: ' + rel);
   for (const sec of model.sections) {
     const id = sec.id ? top + '.' + sec.id : top;
     const body = M.bodyText(sec);

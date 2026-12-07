@@ -2,7 +2,7 @@
 // Renders every passage of every scene, as the player would read it, in four states of the game, and writes the
 // text to one Markdown file per area, to read a rewrite through. Also reports text that renders wrongly.
 //
-// Usage: node tools/render_text.js [repo] [outdir] [--only <scene id prefix>]
+// Usage: node tools/render_text.js [repo] [outdir] [--only <scene id prefix>[,<prefix>...]]
 //
 // Build first (npm run build). Each passage is opened in its own engine (whether or not it could fire then), a
 // choice's passage after its scene's first page, so the scene's own set-up has run:
@@ -104,7 +104,7 @@ E.convertJSONToGame(fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8'), (
   if (err) throw err;
   const found = [];
   const pages = {};
-  const ids = Object.keys(G.scenes).filter((id) => AREA[id.split('.')[0]] !== undefined && (!ONLY || id.indexOf(ONLY) === 0)).sort();
+  const ids = Object.keys(G.scenes).filter((id) => AREA[id.split('.')[0]] !== undefined && (!ONLY || ONLY.split(',').some((p) => id.indexOf(p) === 0))).sort();
   for (const id of ids) {
     const top = id.split('.')[0];
     const area = AREA[top];

@@ -72,6 +72,8 @@ for (const f of baseFiles) {
     for (const r of refs(M.bodyText(sec) + '\n' + sec.props.map((p) => p.value).join('\n')).names) KNOWN.add(r);
   }
 }
+// a quality the script sets now: assembled paragraphs may add display text built from data the game already holds
+for (const f of ['out/html/sw.js', 'out/html/sw_ui.js']) { try { noteQualities(fs.readFileSync(path.join(repo, f), 'utf8')); } catch (e) { /* not there */ } }
 // a quality set in a scene file (on-arrival: x = 1), and qdisplay names
 for (const f of baseFiles) if (/qdisplays\/(\w+)\.qdisplay\.dry$/.test(f)) KNOWN.add(RegExp.$1);
 

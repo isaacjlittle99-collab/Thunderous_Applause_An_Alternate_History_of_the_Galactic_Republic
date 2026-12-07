@@ -9,4 +9,8 @@ on-arrival: {! SW.threatBegin(Q); !}
 
 = Envoys from Raxus
 
-[+ threat_leader +] of the Rimward Coalition has been meeting envoys from Raxus. The Coalition's worlds have waited generations for the Core to listen to them, and Count Dooku is listening now. In the corridors, Coalition senators talk openly of crossing the floor to the Separatist Caucus.
+[+ threat_leader +] of the Rimward Coalition has been meeting envoys from Raxus in a hotel in the Federal District, more than once. The Coalition's worlds have waited generations for the Core to listen to them, and the Confederacy is listening now. In the corridors, Coalition senators talk openly of crossing the floor to the Separatist Caucus.
+
+[+ threat_motive +]
+
+*Within four turns the Coalition needs a reason to stay: cordial relations with us, a step on the Rim, Slavery or Syndicates tracks, or a new leader at its head. Otherwise it crosses the floor.*

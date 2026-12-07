@@ -9,7 +9,6 @@ on-arrival: {! Q.empire_declared = 1; Q.game_ending = 1; Q.early_empire = 1; Q.s
 
 = The New Order, Early
 
-A bomb in the Senate district. A rumour of a Jedi plot. Within a week the Chancellor addresses a frightened Senate: the Republic, he says, must be reorganised into a safer and more secure society.
+A bomb goes off in the Senate district. A rumour of a Jedi plot follows it within the day. Before the week is out, the Chancellor addresses a frightened Senate. The Republic, he says, must be reorganised into a safer and more secure society.
 
-There is no vote worth the name. The Senate that gave him eight emergency powers has nothing left to refuse him with.
-
+There is no vote worth the name. The Senate that gave him [+ emergency_powers : powers +] emergency powers has nothing left to refuse him with.

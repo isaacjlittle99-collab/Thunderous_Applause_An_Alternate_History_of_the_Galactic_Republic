@@ -2,6 +2,7 @@ title: Hawks over the Rim
 subtitle: A Hawk senator calls for a punitive campaign in the Rim.
 tags: event
 view-if: lead_event_ready = "hawk_bad" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_war.svg
@@ -9,4 +10,6 @@ on-arrival: {! SW.leadEventDone(Q); Q.rim_relation -= 5; Q.rad_pacifist += 5; Q.
 
 = Hawks over the Rim
 
-One of our Hawks, carried away on a HoloNet panel, calls for the Rim's disloyal worlds to be "brought to heel". The Separatists replay the clip on every Rim world, and our Pacifists demand an apology that our Hawks will not give.
+[? if @rec_lead_hawk_bad <= 1 : One of our Hawks, carried away on a HoloNet panel, calls for the Rim's disloyal worlds to be "brought to heel". The Separatists replay the clip on every Rim world within a day. Our Pacifists demand an apology, and our Hawks will not give one. ?]
+
+[? if @rec_lead_hawk_bad > 1 : Our Hawks have said it again. A Hawk senator tells a rally in the Core that the Rim needs "a firmer hand than the Senate has given it". The Separatists broadcast it across the Rim with subtitles, and our Pacifists ask the leadership to choose between its Hawks and the Rim. ?]

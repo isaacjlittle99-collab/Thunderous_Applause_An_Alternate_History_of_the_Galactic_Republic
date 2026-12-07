@@ -9,6 +9,6 @@ on-arrival: corp_donors_ready = 0; capital += 2; corruption += 2
 
 = Corporate Donors
 
-A week after the committee's vote, the Caucus's treasurer finds the accounts unexpectedly healthy. Shipping concerns, mining consortia and a Corellian freight line have all discovered a sudden enthusiasm for the Caucus's work. None of them asks for anything in return. None of them has to.
+[? if dereg_count <= 1 : A week after the vote, the Caucus's treasurer finds the accounts unexpectedly healthy. Shipping concerns, mining consortia and a Corellian freight line have all discovered a sudden enthusiasm for the Caucus's work. None of them asks for anything in return. ?][? if dereg_count = 2 : The donations arrive again after the vote, from the same shipping concerns and mining consortia, and from two new ones that have heard how grateful the Caucus can be. The treasurer stops remarking on it. ?][? if dereg_count >= 3 : The guilds' money comes in as regularly as a salary now. Our Rimward senators have started asking, in caucus, which of the donors they are meant to thank. ?]
 
 [? if dereg_count >= 3 : At a reception on the Corporate Sector's embassy level, a Commerce Guild executive mentions, quite casually, that the guilds' security forces are at the Senate's disposal "should the Republic ever need friends in a hurry". ?]

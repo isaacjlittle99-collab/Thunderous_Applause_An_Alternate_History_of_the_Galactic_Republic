@@ -2,6 +2,7 @@ title: Satine's Envoy
 subtitle: The Duchess of Mandalore offers her help.
 tags: event
 view-if: road_event_ready = "pacifist_chance" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_peace.svg
@@ -9,4 +10,10 @@ on-arrival: {! SW.roadEventDone(Q); if (Q.dooku_movement || Q.war) Q.satine_frie
 
 = Satine's Envoy
 
-An envoy from Duchess Satine Kryze arrives at the Caucus's offices: the Council of Neutral Systems will stand with anyone who means to end the war and not merely win it. The neutral worlds have found a party in the Senate to speak to.
+[? if @rec_road_pacifist_chance <= 1 : An envoy from Duchess **Satine Kryze** of Mandalore arrives at our offices with a letter in the Duchess's own hand. The Council of Neutral Systems, she writes, will stand with anyone in the Senate who means [? if war : to work for a negotiated end to the war?][? if not war : to keep the Republic out of a war?]. ?]
+
+[? if @rec_road_pacifist_chance <= 1 : The neutral worlds have found someone in the Senate to talk to. ?]
+
+[? if @rec_road_pacifist_chance > 1 : The Duchess's envoy is back with another letter. The Council of Neutral Systems has met again, and its members want the Caucus to know that their offer stands. ?]
+
+[? if @rec_road_pacifist_chance > 1 : A few of the neutral worlds' senators have begun to sit with ours in committee. ?]

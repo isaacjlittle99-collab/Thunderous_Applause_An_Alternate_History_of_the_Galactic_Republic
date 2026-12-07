@@ -2,6 +2,7 @@ title: The Ministries Push Back
 subtitle: Officials slow-walk the Caucus's Rim programmes.
 tags: event
 view-if: lead_event_ready = "rimward_bad" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_law.svg
@@ -9,4 +10,6 @@ on-arrival: {! SW.leadEventDone(Q); Q.bureau_relation -= 6; Q.rim_hardship += 1;
 
 = The Ministries Push Back
 
-The permanent staff of Coruscant's ministries have never liked the Rim's demands, and they like a Caucus led by the Rimward faction even less. Relief manifests go missing. Grant applications are returned for the wrong form. Nobody refuses anything. Nothing happens.
+[? if @rec_lead_rimward_bad <= 1 : The permanent staff of Coruscant's ministries have never liked the Rim's demands, and they like a Caucus led by its Rimward wing even less. Relief manifests go missing. Grant applications come back for the wrong form. Nobody refuses anything, and nothing happens. ?]
+
+[? if @rec_lead_rimward_bad > 1 : The ministries are pushing back again. A relief convoy for the Rim waits three weeks in orbit over Coruscant for a customs stamp, and our Rimward senators cannot find the official who could give it. ?]

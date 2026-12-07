@@ -2,6 +2,7 @@ title: The Rim Turns Out
 subtitle: Volunteers across the Rim campaign for the Caucus.
 tags: event
 view-if: lead_event_ready = "rimward_good" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_rim.svg
@@ -9,4 +10,6 @@ on-arrival: {! SW.leadEventDone(Q); Q.outer_rc += 1; Q.midrim_rc += 1; SW.moment
 
 = The Rim Turns Out
 
-With the Rimward faction leading the party, the Rim's own people come to the Caucus. On Rodia, Ryloth and a hundred smaller worlds, volunteers knock on doors, run broadcasts from cargo holds and send their savings to the Caucus's campaign.
+[? if @rec_lead_rimward_good <= 1 : With the Rimward wing leading the Caucus, the Rim's own people come to us. On farming worlds and mining moons across the Rim, volunteers knock on doors, run broadcasts from cargo holds and send their savings to the Caucus. ?]
+
+[? if @rec_lead_rimward_good > 1 : The Rim turns out for the Caucus again, and the volunteers are better organised this time. Freighter crews carry our broadcasts from system to system, and the donations arrive in small coins from a great many people. ?]
