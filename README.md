@@ -336,6 +336,20 @@ Build first, then run the tools from the repository root.
    node tools/offline_smoke.js "$PWD" /tmp/offline-shots
    ```
 
+## Writing the game's text
+
+New and changed text follows the style guide, `docs/STYLE.md` (the voice, what the player is told, British
+spelling, a glossary), and the lore sheet, `docs/LORE.md` (canon first, Legends where canon is silent).
+Five tools check a rewrite:
+
+- `node tools/text_only_check.js` reports anything in a `.dry` file that changed apart from its text;
+- `node tools/js_text_check.js` does the same for the scripts, against `origin/main`;
+- `node tools/style_lint.js` flags the phrases the style guide avoids, and American spellings;
+- `node tools/text_clash.js` flags one-off wording in text that can be read more than once, and sentences shared
+  between scenes;
+- `node tools/render_text.js "$PWD" /tmp/text` writes out the text of every scene, as a player would read it, in
+  four states of the game.
+
 ## Adding music
 
 The game ships without music. To add your own (for example, public-domain recordings):

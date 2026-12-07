@@ -29,6 +29,7 @@ const ALLOW = [
   {file: /./, rule: 'stock phrase', text: /War in the Shadows/}, // the event's name
   {file: /./, rule: 'stock word', text: /\btrust\b[^.]*\bunwavering\b/i}, // a band of trust on the Shadow tab
   {file: /./, rule: 'stock word', text: /\bStark (Hyperspace War|Commercial Combine)\b/}, // a name in Legends
+  {file: /editor\.js$/, rule: 'em dash or spaced dash', text: /- @id: Label/}, // the syntax of a choice line, quoted in the editor's help
   {file: /editor|game\.js|index\.html/, rule: 'American spelling', text: /\b(dialog|color|program)\b/} // code words shown as labels
 ];
 
