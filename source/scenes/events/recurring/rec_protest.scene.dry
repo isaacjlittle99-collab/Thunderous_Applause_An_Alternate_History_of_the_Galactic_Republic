@@ -33,4 +33,4 @@ on-arrival: peace_talks += 0.5; rad_pacifist -= 3; war_weariness -= 3
 subtitle: The war's supporters in the Senate will approve.
 on-arrival: rad_hawk -= 4; sec_relation += 3; rad_pacifist += 5; fear += 1
 
-We ask the marchers to go home, and the Senate to hold its nerve. Our Hawks are relieved.[? if parties_has_sec : The Security Bloc says it is glad the Caucus has come to its senses. ?] Our Pacifists walk out of the next caucus meeting, and some of them march anyway.
+We ask the marchers to go home, and the Senate to hold its nerve. Our Hawks are relieved. [? if parties_has_sec : The Security Bloc says it is glad the Caucus has come to its senses. ?] Our Pacifists walk out of the next caucus meeting, and some of them march anyway.
