@@ -11,4 +11,4 @@ on-arrival: by_decree_ready = 0
 
 [+ by_decree_text +]
 
-Chancellor [+ chancellor +] rules by decree now. The Senate meets, debates, and is told.
+[? if by_decrees <= 1 : Chancellor [+ chancellor +] has begun to govern by decree. The Senate still meets and still debates, and afterwards it is told what has been decided. ?][? if by_decrees > 1 and by_decrees <= 3 : Chancellor [+ chancellor +] governs by decree now. The Senate meets, debates, and is told afterwards. ?][? if by_decrees > 3 : The decrees have become routine. The Senate's clerks file each one as it arrives, and few senators read past the heading. ?]

@@ -1,5 +1,5 @@
-title: What Are We Fighting For?
-subtitle: The Senate must set the Republic's war aims.
+title: What the War Is For
+subtitle: The Senate sets the Republic's war aims.
 tags: event
 view-if: war and war_begins_seen and war_aim = "" and not finale and not game_ending
 max-visits: 1
@@ -8,28 +8,30 @@ new-page: true
 face-image: img/ev_war.svg
 on-arrival: {! Q.wc_command = SW.warCommand(Q); !}
 
-= What Are We Fighting For?
+= What the War Is For
 
-The war has begun, and the Senate must decide what it is for. The answer will shape every season of fighting: where the fleets go, whether anyone talks to the enemy, and which of the Caucus's factions can stomach it.
+The war has begun, and the Senate has still not said what it is for. Whatever it decides will shape every season of the fighting: where the fleets go, whether anyone talks to the enemy, and which of the Caucus's wings can live with it.
 
-[? if wc_command : The Caucus [? if rc_chancellor : holds the Chancellery?][? if not rc_chancellor : chairs the Security & Defence Committee?], so our view will carry. ?][? if not wc_command and chancellor_bloc != "rim" : The Chancellor's allies want **total victory**. If we propose something else, the Senate will vote on it. ?][? if not wc_command and chancellor_bloc = "rim" : The Chancellor's allies want **the liberation of the Rim**. If we propose something else, the Senate will vote on it. ?]
+Our Hawks want the Confederacy beaten and its leaders tried. Our Pacifists want talks opened before the next campaign begins. The Rimward wing wants the seceded worlds back, and the grievances that drove them out put right.
 
-- @victory: Total victory: the Confederacy must surrender.
+[? if wc_command : The Caucus [? if rc_chancellor : holds the Chancellery?][? if not rc_chancellor : chairs the Security & Defence Committee?], so our choice will stand. ?][? if not wc_command and chancellor_bloc != "rim" : The Chancellor's allies want **total victory**. If we propose something else, the Senate will vote on it. ?][? if not wc_command and chancellor_bloc = "rim" : The Chancellor's allies want **the liberation of the Rim**. If we propose something else, the Senate will vote on it. ?]
+
+- @victory: Total victory. The Confederacy must surrender.
 - @peace: A negotiated peace, as soon as one can be had.
-- @rim: The liberation of the Rim: win back the worlds that left, and fix why they left.
+- @rim: The liberation of the Rim. Win back the worlds that left, and put right what drove them out.
 
 @victory
-subtitle: The war goes a little faster; fear runs higher and the peace talks wither. The Hawks are pleased, the Pacifists are not.
+subtitle: A faster war, with more fear and no room for talks. Our Hawks want this.
 on-arrival: {! Q.wc_command = SW.warCommand(Q); SW.setWarAim(Q, 'victory'); !}
 go-to: aims_result
 
 @peace
-subtitle: The war goes slower; the talks grow. The Pacifists are pleased, the Hawks are not.
+subtitle: A slower war, with room for the peace talks to grow. Our Pacifists want this.
 on-arrival: {! Q.wc_command = SW.warCommand(Q); SW.setWarAim(Q, 'peace'); !}
 go-to: aims_result
 
 @rim
-subtitle: The Outer Rim front gets priority, and Rim reforms win seceded worlds back. The Rimward wing is pleased.
+subtitle: The Outer Rim front comes first, and Rim reforms can win seceded worlds back. Our Rimward wing wants this.
 on-arrival: {! Q.wc_command = SW.warCommand(Q); SW.setWarAim(Q, 'rim'); !}
 go-to: aims_result
 
@@ -37,5 +39,4 @@ go-to: aims_result
 
 [+ vote_html +]
 
-[? if wa_overruled : The Senate rejects our proposal. The Republic will fight for **[+ war_aim_text +]**. ?][? if not wa_overruled : The Republic will fight for **[+ war_aim_text +]**. ?]
-
+[? if wa_overruled : The Senate rejects our proposal and adopts the Chancellor's. The Republic will fight for **[+ war_aim_text +]**, and the Caucus will have to explain to its own wings why it could not stop it. ?][? if not wa_overruled : The Republic will fight for **[+ war_aim_text +]**. The Senate's resolution is read to the fleets the next morning, and the HoloNet prints it in full. The wings of the Caucus that wanted something else accept it, for now. ?]

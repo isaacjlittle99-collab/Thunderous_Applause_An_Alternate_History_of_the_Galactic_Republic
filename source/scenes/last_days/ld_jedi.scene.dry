@@ -1,5 +1,5 @@
 title: Coordinate with the Jedi Council
-subtitle: Make sure the Jedi act with the Senate, not alone.
+subtitle: Make sure the Jedi act with the Senate, and not on their own.
 is-card: true
 tags: last_days
 card-image: img/card_jedi.svg
@@ -10,13 +10,14 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Coordinate with the Jedi Council
 
-The Jedi Council is deciding what to do about [+ pal_title +]. The Council trusts the Caucus enough to let the Senate be part of that decision.
+The Jedi Council is deciding what to do about [+ pal_title +], in sessions closed even to most of the Order. It trusts the Caucus enough to let the Senate have a part in that decision.
 
 - @do: Coordinate with the Jedi Council.
 - @easy_discard
 - @set_aside
 
 @do
+count-visits-max: 9
 on-arrival: senate_jedi_pact = 1; jedi_relation += 2; jedi_suspicion += 1.5 if evidence >= 6
 
-Master Windu agrees: if the Jedi move against [+ pal_title +], a Senate delegation will stand with them and the Supreme Court will be told at once. [? if evidence >= 6 : The Caucus's evidence goes to the Council with the agreement. ?]
+[? if @ld_jedi.do <= 1 : Master Windu agrees. If the Jedi move against [+ pal_title +], a Senate delegation will stand with them, and the Supreme Court will be told at once. ?][? if @ld_jedi.do > 1 : The Council's liaison comes to our offices again after dark, and the two sides go over the plan once more: who will be in the room, and who will tell the Court. ?] [? if evidence >= 6 : Our evidence goes to the Council with the agreement. ?]

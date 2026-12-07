@@ -1,5 +1,5 @@
 title: The Battle of Naboo
-subtitle: The Queen has returned to free her world.
+subtitle: The Queen has gone home to take back her world.
 tags: event
 view-if: naboo_crisis and date >= 18
 max-visits: 1
@@ -22,25 +22,29 @@ Q.fear -= 3;
 
 = The Battle of Naboo
 
-Queen Amidala has returned to Naboo with the two Jedi and allied herself with the Gungans. In a single day her forces capture the Federation viceroy, Nute Gunray, and a young boy from Tatooine named **Anakin Skywalker** destroys the droid control ship.
+Queen Amidala has gone home. With two Jedi beside her and the Gungan army in the field, she takes back Theed in a single day. Viceroy **Nute Gunray** is arrested in his own throne room. In orbit, a nine-year-old pilot from Tatooine named **Anakin Skywalker** destroys the Federation's droid control ship, and the droid army stops where it stands.
 
-But the victory has a dark edge. The Jedi were attacked by a tattooed warrior with a red lightsaber: a **Sith**, the first seen in a thousand years. He was killed in the fight.
+The Jedi report something else to their Council. In the generator complex below the palace they fought a Zabrak warrior with a red blade and the training of a **Sith**, an order the Jedi have counted extinct for a thousand years. He is dead.
 
-[? if quigon_alive : Against the odds, Master **Qui-Gon Jinn** survived the duel, gravely wounded. He has insisted on training the boy Skywalker himself, and is already asking a question the Council would rather ignore: if this was the apprentice, where is the master? ?][? if not quigon_alive : Master **Qui-Gon Jinn** fell in the duel. His apprentice, Obi-Wan Kenobi, has promised to train the boy Skywalker. The Council is uneasy about it. ?]
+[? if quigon_alive : Master **Qui-Gon Jinn** survived the duel, badly wounded. He has taken the boy as his Padawan over the Council's doubts, and he keeps putting to the Council the question it would prefer to leave alone. "The Sith have always come in pairs," he says. "If this was the apprentice, where is the master?" ?][? if not quigon_alive : Master **Qui-Gon Jinn** died in the duel. His apprentice, **Obi-Wan Kenobi**, has promised to train the boy in his place, and the Council has agreed without enthusiasm. ?]
 
-Anakin's mother, Shmi, remains a slave on Tatooine.
+Anakin's mother, Shmi, is still a slave on Tatooine. On Coruscant, the Senate has a viceroy in custody and must decide what to do with him.
 
-- @trial: Demand that Gunray face trial before the Supreme Court.
-- @settle: Accept a negotiated settlement with the Trade Federation.
+- @trial: Gunray must stand trial before the Supreme Court.
+- @settle: Settle with the Trade Federation, and spare the Senate a trial.
 
 @trial
-subtitle: Justice, and perhaps answers about who gave the Federation its orders.
+subtitle: The guilds will fight it, but a trial may show who gave the Federation its orders.
 on-arrival: gunray_stage = 1; guild_relation -= 6; faith += 1; rc_momentum += 0.5
 
-The Caucus insists Gunray stand trial. The Federation hires the most expensive lawyers in the galaxy.
+We put the motion to the Senate, and it carries on the votes of the Rim and the Core's reformers. Gunray is held at the Judicial Arcology to await trial.
+
+Within a week the Trade Federation has retained the most expensive advocates on Coruscant. Its senators begin to vote against the Caucus on bills that have nothing to do with Naboo, and the Commerce Guilds vote with them.
 
 @settle
-subtitle: The guilds will be grateful. The Rim will call it a cover-up.
+subtitle: The guilds will be grateful, and the Rim will call it a cover-up.
 on-arrival: gunray_stage = 0; guild_relation += 6; corruption += 2; rim_relation -= 3; guild_embargo -= 1
 
-A settlement is reached. The Federation pays reparations to Naboo and keeps its Senate seat. Gunray keeps his title.
+The settlement is signed in a committee room of the Senate Office Building. The Federation pays reparations to Naboo and keeps its seat in the Senate. Gunray keeps his title.
+
+The Commerce Guilds' senators thank us in the corridor. On the Rim, the HoloNet's commentators call it a cover-up, and the Rimward Coalition's senators say so in the rotunda the next morning.

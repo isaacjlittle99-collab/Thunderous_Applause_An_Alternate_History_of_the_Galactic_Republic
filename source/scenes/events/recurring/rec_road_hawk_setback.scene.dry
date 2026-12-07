@@ -1,12 +1,19 @@
-title: Saber-Rattling
+title: Sabre-Rattling
 subtitle: Our Hawks' talk of force alarms the neutral worlds.
 tags: event
 view-if: road_event_ready = "hawk_setback" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_senate.svg
 on-arrival: {! SW.roadEventDone(Q); SW.addCaucusRad(Q, 'pacifist', 6, ''); Q.ind_relation -= 4; Q.rim_relation -= 4; !}
 
-= Saber-Rattling
+= Sabre-Rattling
 
-A Hawk senator tells the HoloNet that the Senate's forces are ready to deal with 'traitors anywhere, including in the Chancellery'. The Independents and the Rim hear a Caucus planning a coup. Our Pacifists hear it too.
+[? if @rec_road_hawk_setback <= 1 : One of our Hawks tells a HoloNet panel that the Senate's forces are ready to deal with "traitors anywhere, including in the Chancellery". He means it as a warning to the Chancellor. ?]
+
+[? if @rec_road_hawk_setback <= 1 : The Independents and the Rim hear a Caucus planning a coup, and their senators say so on the floor the next day. Our Pacifists hear it too, and want to know who approved the remark. Nobody did. ?]
+
+[? if @rec_road_hawk_setback > 1 : Our Hawks are talking about force again. This time it is a speech to a veterans' association, in which a Hawk senator promises that the Senate's ships "will know where to point their guns when the hour comes". ?]
+
+[? if @rec_road_hawk_setback > 1 : The Independents and the Rim hear a threat. Our Pacifists ask the leadership, again, to rein its Hawks in. ?]

@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Coalition Affairs
 
-The [+ coalition_name +] is [+ coalition_mood_v : coalition_dissent +]. [? if minority_govt and rc_chancellor and minority_support_n > 0 : It relies on [+ minority_support_names +] to pass its bills, and every bill the Senate votes down tries their patience. ?][? if minority_govt and rc_chancellor and minority_support_n = 0 : No bloc has promised it anything: every bill is a fight, and every defeat tries the Senate's patience. ?][? if not constructive_vonc and not minority_govt : If its mood reaches collapsing, our partners will walk out and bring the government down. ?][? if not constructive_vonc and minority_govt : If its mood reaches collapsing, its support will melt away and bring the government down. ?][? if constructive_vonc : If its mood reaches collapsing, a partner or supporter will walk out. ?]
+The [+ coalition_name +] is [+ coalition_mood_v : coalition_dissent +]. [? if minority_govt and rc_chancellor and minority_support_n > 0 : It relies on [+ minority_support_names +] to pass its bills, and every bill the Senate votes down tries their patience. ?][? if minority_govt and rc_chancellor and minority_support_n = 0 : No bloc has promised it anything, so every bill is a fight, and every defeat tries the Senate's patience. ?][? if not constructive_vonc and not minority_govt : If its mood reaches collapsing, our partners will walk out and bring the government down. ?][? if not constructive_vonc and minority_govt : If its mood reaches collapsing, its support will melt away and bring the government down. ?][? if constructive_vonc : If its mood reaches collapsing, a partner or supporter will walk out. ?]
 
 [? if terms_open > 0 : Our partners' terms: [+ terms_html +] ?]
 
@@ -23,44 +23,44 @@ The [+ coalition_name +] is [+ coalition_mood_v : coalition_dissent +]. [? if mi
 - @set_aside
 
 @concede
-subtitle: −1 political capital. −2 coalition dissent; the Caucus grumbles.
+subtitle: −1 political capital. Calms the coalition, and our own wings will grumble.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; coalition_dissent -= 2; rad_rimward += 3; rad_pacifist += 2
 
-A carefully worded joint statement papers over the cracks.
+A joint statement, worded with great care by both sides' staff, papers over the cracks. Our Rimward wing and our Pacifists read the concessions in it, and do not like them.
 
 @more_time
 view-if: terms_can_extend
-subtitle: −1 political capital. Six more months on the demand that falls due first; that partner's relations −3. Once per demand.
+subtitle: −1 political capital. Six more months on the demand that falls due first, and that partner will think less of us. Once per demand.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.termsExtend(Q); !}
 
 [+ terms_extend_note +]
 
 @chair
 view-if: rc_chairs >= 1
-subtitle: −3 coalition dissent; we lose a chair.
+subtitle: Calms the coalition a good deal, and we lose a chair.
 on-arrival: {!
 for (var i = SW.COMMITTEES.length - 1; i >= 0; i--) { var c = SW.COMMITTEES[i]; if (Q['chair_' + c] === 'rc') { var partner = Q.govt_blocs.filter(function (b) { return b !== 'rc'; })[0] || (Q.minority_support || [])[0] || 'mod'; Q['chair_' + c] = partner; Q.lost_chair = SW.COMMITTEE_NAMES[c]; Q.lost_chair_to = SW.name(Q, partner); break; } }
 Q.coalition_dissent -= 3;
 SW.recomputeGovt(Q);
 !}
 
-We hand the [+ lost_chair +] Committee to the [+ lost_chair_to +]. They are mollified.
+We hand the [+ lost_chair +] Committee to the [+ lost_chair_to +], with its staff and its files. They are mollified, and our other chairs wonder which of them will be next.
 
 @mandate
 view-if: mandate_ok
-subtitle: A confidence vote; our whips expect about [+ cv_outlook +]%. Win, and the term starts afresh (it counts as a new term) with a calm coalition; lose, and the government falls.
+subtitle: A vote of confidence, and our whips expect about [+ cv_outlook +]%. If we win, the term starts afresh with a calm coalition. If we lose, the government falls.
 on-arrival: {! SW.confidenceVote(Q); !}
 
 [+ vote_html +]
 
-[? if cv_won : The Senate renews its confidence in Chancellor [+ chancellor +]. The coalition closes ranks, the next election is four years away, and the Caucus has momentum. ?][? if not cv_won : The gamble fails. The Senate withdraws its confidence, and a new Chancellor election will follow. ?]
+[? if cv_won : The Senate renews its confidence in Chancellor [+ chancellor +]. The coalition closes ranks behind the government, the next election is four years away, and the Caucus comes out of the vote with momentum. ?][? if not cv_won : The gamble fails. The Senate withdraws its confidence, and the Chancellery's staff begin packing before the result has been read out. The Senate will elect a new Chancellor. ?]
 
 @collapse
 subtitle: The Senate will choose a new Chancellor.
 on-arrival: election_due = 1; govt_fell_now = 1; fall_reason = "withdrew"; rc_momentum += 0.5; rad_inst += 4
 
-The Caucus withdraws from the government. A new Chancellor election will follow.
+The Caucus withdraws its ministers and its votes from the government, and the coalition no longer has a majority. The Senate will elect a new Chancellor.

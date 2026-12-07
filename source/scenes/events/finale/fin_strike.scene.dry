@@ -10,4 +10,8 @@ on-arrival: {! Q.strike_seen = 1; Q.sidious_free = 1; Q.anakin_fallen = Q.anakin
 
 = The Sith Strike First
 
-Nobody stops him. The Jedi suspect, but they cannot prove. The Senate fears, but it cannot see. [? if anakin_fallen : Anakin Skywalker, promised the power to save Padmé, kneels before his master and takes a new name: **Darth Vader**. ?][? if not anakin_fallen : Anakin Skywalker, sensing something terribly wrong, refuses the Chancellor's summons and goes to Padmé instead. ?] Darth Sidious prepares to give the order he has waited fifteen years to give.
+No one moves against him. The Jedi suspect him and cannot prove it. Our own case falls short of what a court would need, and the Senate has not seen even that much.
+
+[? if anakin_fallen : That night Anakin Skywalker goes to the Chancellor's office alone. He has been promised the power to save [? if padme_alive : Padmé?][? if not padme_alive : the people he loves?], and he believes it. He leaves the office with a new name: **Darth Vader**. ?][? if not anakin_fallen : That night the Chancellor sends for Anakin Skywalker. Anakin cannot say what is wrong, but he does not go. He goes to [? if padme_alive : Padmé?][? if not padme_alive : the Temple?] instead, and stays there until morning. ?]
+
+In his office, Darth Sidious sits down to give the order he has been preparing since before the war began.

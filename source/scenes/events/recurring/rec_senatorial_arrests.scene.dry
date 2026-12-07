@@ -20,6 +20,8 @@ if (Q.arrests_hedged) {
 
 = The Senatorial Arrests
 
-Before dawn, the Senate Guard, in its new red armour, comes for the signatories of the Delegation's statement. Senators are taken from their apartments in their nightclothes. The HoloNet calls them "conspirators against the Republic".
+They come before dawn. The Senate Guard, in its new red armour, goes from building to building through the Senate district with the list in hand, and the senators who signed the Delegation's petition are taken from their apartments in their nightclothes. Some of them are allowed to dress. Most are not.
 
-[? if arrests_survived : Because our leaders had scattered, most of them escape. But the Caucus on Coruscant is broken: our advisors are in hiding, half our senators have resigned or fled, and our funds are frozen. We will have to rebuild from almost nothing. ?][? if arrests_broke : With its leaders in cells and its funds seized, the Caucus is finished as a force in the Senate. Without it, nothing stands between the Chancellor and the throne. The Republic falls, quietly, within the month. ?]
+By the time the HoloNet wakes up, the Chancellery has a statement ready. It calls them "conspirators against the Republic", and it does not name them.
+
+[? if arrests_survived : Because our leaders scattered in time, most of them escape. But the Caucus on Coruscant is broken. Our advisors are in hiding, half our senators have resigned or fled, and our accounts have been frozen by an order nobody signed in public. We will have to rebuild from almost nothing, from worlds the Chancellery cannot reach. ?][? if arrests_broke : With its leaders in cells and its funds seized, the Caucus is finished as a force in the Senate. Nobody is left to stand between the Chancellor and the throne. Within the month, without a vote of any kind, the Republic is gone. ?]

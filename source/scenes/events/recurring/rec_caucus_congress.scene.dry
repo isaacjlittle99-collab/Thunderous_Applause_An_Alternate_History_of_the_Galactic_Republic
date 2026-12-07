@@ -1,5 +1,5 @@
 title: The Caucus in Congress
-subtitle: Our own delegates choose who leads the party.
+subtitle: Our own delegates choose the faction that leads the party.
 tags: event
 view-if: rc_congress_ready = 1
 priority: 2
@@ -30,7 +30,7 @@ on-display: {! if (typeof SW !== 'undefined' && SW.drawCongress) SW.drawCongress
 view-if: rcg_c1
 choose-if: rcg_can_pay
 unavailable-subtitle: Needs 1 political capital.
-subtitle: −1 political capital. The losers will remember it.
+subtitle: −1 political capital. The factions that lose will remember it.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'back', 1); !}
 go-to: rcg_ballot
 
@@ -38,7 +38,7 @@ go-to: rcg_ballot
 view-if: rcg_c2
 choose-if: rcg_can_pay
 unavailable-subtitle: Needs 1 political capital.
-subtitle: −1 political capital. The losers will remember it.
+subtitle: −1 political capital. The factions that lose will remember it.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'back', 2); !}
 go-to: rcg_ballot
 
@@ -46,7 +46,7 @@ go-to: rcg_ballot
 view-if: rcg_c3
 choose-if: rcg_can_pay
 unavailable-subtitle: Needs 1 political capital.
-subtitle: −1 political capital. The losers will remember it.
+subtitle: −1 political capital. The factions that lose will remember it.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'back', 3); !}
 go-to: rcg_ballot
 
@@ -54,44 +54,44 @@ go-to: rcg_ballot
 view-if: rcg_c4
 choose-if: rcg_can_pay
 unavailable-subtitle: Needs 1 political capital.
-subtitle: −1 political capital. The losers will remember it.
+subtitle: −1 political capital. The factions that lose will remember it.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'back', 4); !}
 go-to: rcg_ballot
 
 @adv1
 view-if: rcg_c1 and rcg_c1_adv != ""
 choose-if: rcg_adv_ok
-unavailable-subtitle: Our advisors have already acted.
-subtitle: Uses our advisors' action.
+unavailable-subtitle: Our advisors have already acted recently.
+subtitle: Uses our advisors' action, and no political capital.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'adv', 1); !}
 go-to: rcg_ballot
 
 @adv2
 view-if: rcg_c2 and rcg_c2_adv != ""
 choose-if: rcg_adv_ok
-unavailable-subtitle: Our advisors have already acted.
-subtitle: Uses our advisors' action.
+unavailable-subtitle: Our advisors have already acted recently.
+subtitle: Uses our advisors' action, and no political capital.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'adv', 2); !}
 go-to: rcg_ballot
 
 @adv3
 view-if: rcg_c3 and rcg_c3_adv != ""
 choose-if: rcg_adv_ok
-unavailable-subtitle: Our advisors have already acted.
-subtitle: Uses our advisors' action.
+unavailable-subtitle: Our advisors have already acted recently.
+subtitle: Uses our advisors' action, and no political capital.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'adv', 3); !}
 go-to: rcg_ballot
 
 @adv4
 view-if: rcg_c4 and rcg_c4_adv != ""
 choose-if: rcg_adv_ok
-unavailable-subtitle: Our advisors have already acted.
-subtitle: Uses our advisors' action.
+unavailable-subtitle: Our advisors have already acted recently.
+subtitle: Uses our advisors' action, and no political capital.
 on-arrival: {! SW.resolveCaucusCongress(Q, 'adv', 4); !}
 go-to: rcg_ballot
 
 @stay_out
-subtitle: Every faction will respect it.
+subtitle: Every faction will respect our neutrality.
 on-arrival: {! SW.resolveCaucusCongress(Q, ''); !}
 go-to: rcg_ballot
 
@@ -119,7 +119,7 @@ on-display: {! if (typeof SW !== 'undefined' && SW.drawCongress) SW.drawCongress
 view-if: rcg_deadlock
 new-page: true
 
-= Congress Deadlocked
+= The Second Ballot
 
 [+ rcg_round2 +]
 

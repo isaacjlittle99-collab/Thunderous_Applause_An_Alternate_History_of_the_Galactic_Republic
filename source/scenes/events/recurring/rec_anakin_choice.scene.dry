@@ -9,6 +9,14 @@ on-arrival: anakin_choice_seen = 1; anakin_light = 1; anakin_fall = 0; jedi_rela
 
 = Anakin's Choice
 
-Anakin Skywalker asks to address the Jedi Council. He tells them everything: his marriage, his nightmares, Palpatine's long and flattering friendship, and the things the Chancellor has begun to say to him about power. Then he asks the Council what it wants him to be.
+Anakin Skywalker asks to speak to the Jedi Council, and asks for the chamber to be closed while he does. The doors at the top of the High Council tower are sealed for the afternoon.
 
-The Masters are silent for a long time. Then Obi-Wan Kenobi stands beside his old apprentice. Whatever the Order becomes now, Anakin will help to make it, and he has chosen the light to do it.
+He tells the Masters everything he has kept from them. [? if padme_married and wedding_accepted : He talks about his marriage to Padmé Amidala, which the Council blessed, and about how afraid he is of losing her. ?][? if padme_married and not wedding_accepted : He tells them about his marriage to Padmé Amidala, which he hid from them. ?][? if not padme_married : He talks about the people he is afraid of losing, and how little the Code ever let him say about it. ?]
+
+He tells them about the nightmares he has had for years, and about his evenings with Palpatine: the praise, the confidences, and lately a different kind of talk, about what the Jedi are too timid to teach him and who might teach it to him instead.
+
+When he has finished, he asks the Council what it wants him to be.
+
+Nobody answers for a long time. Then [? if quigon_alive : Qui-Gon Jinn ?][? if not quigon_alive : Obi-Wan Kenobi ?] gets up and goes to stand beside him. Mace Windu looks at the two of them, and nods.
+
+Anakin leaves the tower that evening with his old master. He does not go to Palpatine's office again, and Palpatine does not send for him.

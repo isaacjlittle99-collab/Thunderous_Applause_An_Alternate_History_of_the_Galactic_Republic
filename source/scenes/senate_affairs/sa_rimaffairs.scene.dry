@@ -1,5 +1,5 @@
 title: Outer Rim Affairs
-subtitle: Relief, piracy, slavery and representation for the Rim.
+subtitle: Write the Senate's laws for the Rim, from relief to the slave trade.
 is-card: true
 tags: senate_affairs
 card-image: img/card_rim.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Outer Rim Affairs Committee
 
-The Caucus chairs the Outer Rim Affairs Committee. Hardship on the Rim is [+ rim_hardship : level +].
+The Caucus chairs the Outer Rim Affairs Committee, which drafts the Senate's laws for the Mid and Outer Rim and hears the worlds the Core forgets. Hardship on the Rim is [+ rim_hardship : level +]. [? if not slavery_abolished : The slave markets of Hutt space still trade in the open, and the Republic's law does not reach them. ?][? if slavery_abolished and not slavery_enforced : Slavery is outlawed on paper, and the markets of Hutt space go on trading regardless. ?][? if slavery_enforced : The slave markets of Hutt space are closed, and Judicial patrols keep them closed. ?]
 
 - @relief_act: Put the Rim Relief Act to the Senate.
 - @relief: Launch a Rim relief programme.
@@ -34,25 +34,25 @@ The Caucus chairs the Outer Rim Affairs Committee. Hardship on the Rim is [+ rim
 
 @relief
 view-if: rim_hardship > 15
-subtitle: −2 treasury. A lasting reduction in Rim hardship.
+subtitle: A heavy cost to the treasury. A lasting easing of hardship on the Rim.
 choose-if: treasury >= 2
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: treasury -= 2; rim_relief += 1; rim_hardship -= 4; outer_sep -= 2; rim_relation += 3
 
-The Rim Relief Programme funds clinics, shipyards and grain ships for a hundred worlds.
+[? if rim_relief <= 1 : The Rim Relief Programme pays for clinics, repair yards and grain ships on the poorest worlds of the Outer Rim, with a Caucus official in each sector to see the money arrives. ?][? if rim_relief > 1 : The committee widens the relief programme to more of the Rim's sectors. Each new clinic and grain depot carries the Republic's crest, which on some of these worlds has not been seen for a generation. ?]
 
 @piracy
 view-if: rim_hardship > 20 and not war
-subtitle: −1 treasury. Less hardship; the Security Bloc approves.
+subtitle: A cost to the treasury. Less hardship on the Rim[? if parties_has_sec : , and the Security Bloc will approve?].
 choose-if: treasury >= 1
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: treasury -= 1; rim_hardship -= 2; sec_relation += 3; judicial_forces += 0.2
 
-Judicial patrol frigates begin escorting convoys through the Rim's worst lanes.
+The committee pays for Judicial frigates to escort convoys through the worst lanes of the Outer Rim. Fewer freighters go missing, and the pirates move their hunting grounds further from the patrols.
 
 @abolition
 view-if: not slavery_abolished and slavery_report
-subtitle: −1 political capital. A historic act. The Hutts will retaliate.
+subtitle: −1 political capital. Slavery outlawed everywhere, Hutt space included. The Hutt cartels will retaliate.
 choose-if: capital >= 1 and rc_in_govt
 unavailable-subtitle: Needs 1 political capital and a seat in government.
 on-arrival: {!
@@ -71,11 +71,11 @@ if (Q.ab_vote >= 50) {
 
 [+ vote_html +]
 
-[? if slavery_abolished : Slavery is outlawed throughout the Republic and its client territories, Hutt space included. The cartels respond with raids and blockades, but slave markets from Tatooine to Nar Shaddaa begin to empty. ?][? if not slavery_abolished : The Hutts' friends in the Senate quietly kill the bill. ?]
+[? if slavery_abolished : Slavery is outlawed throughout the Republic and its client territories, Hutt space included. The cartels answer with raids on Rim shipping and a blockade of the Ootmian Pabol, and the slave markets from Tatooine to Nar Shaddaa begin to empty all the same. Owners free their slaves before the Judicial Forces can be sent to do it for them. ?][? if not slavery_abolished : The bill fails. Senators whose sectors trade with the Hutt cartels vote against it, and a few more find business elsewhere on the day of the vote. ?]
 
 @enfranchise
 view-if: not rim_enfranchised and rim_relief_act
-subtitle: −1 political capital. Full representation for the Rim: a lasting cure for separatism, if it passes.
+subtitle: −1 political capital. Full representation for the Rim, which would ease separatism for good if it passes.
 choose-if: capital >= 1 and rc_in_govt
 unavailable-subtitle: Needs 1 political capital and a seat in government.
 on-arrival: {!
@@ -89,13 +89,14 @@ if (Q.en_vote >= 50) { Q.rim_enfranchised = 1; Q.outer_sep -= 10; Q.midrim_sep -
 
 [+ vote_html +]
 
-[? if rim_enfranchised : Outer Rim sectors gain the delegations their populations deserve, and seats on every major committee. For the first time in centuries, the Rim has a real voice in the Republic. ?][? if not rim_enfranchised : The Core will not share power. The Rim takes note. ?]
+[? if rim_enfranchised : Rim sectors that shared a single senator between dozens of worlds now send delegations sized to their populations, with seats on every major committee. [+ rim_leader +], who leads the Rimward Coalition, thanks the Caucus from the floor of the Senate. The Core's delegations lose their majority on the Appropriations Committee, and their lobbyists spend the evening working out what that will cost them. ?][? if not rim_enfranchised : The Act fails. The Core's delegations vote against sharing their seats, and the Rim's senators leave the chamber together before the result is read. ?]
 
 @hearings
-subtitle: Free. The Rim is heard; builds the case for abolition.
+count-visits-max: 9
+subtitle: Free. The Rim is heard, and the case for abolition grows.
 on-arrival: rim_relation += 3; outer_sep -= 1; slavery_campaign += 0.3
 
-Rim witnesses testify before the committee. Their stories make the news.
+[? if @sa_rimaffairs.hearings <= 1 : A freighter captain who lost her ship to pirates in the Hydian Way testifies before the committee, and after her a woman who was sold at auction on Tatooine as a girl. The HoloNet carries the second testimony in full, and the Core's evening bulletins run it twice. ?][? if @sa_rimaffairs.hearings > 1 : The committee hears another day of witnesses from the Rim: sector officials, relief workers, and people who have crossed half the galaxy at their own expense to be heard. Some of it reaches the HoloNet, and the Rim's delegations note that the Caucus is still listening. ?]
 
 @relief_act
 view-if: not rim_relief_act
@@ -113,13 +114,13 @@ if (Q.ra_vote >= 50) { Q.rim_relief_act = 1; Q.rim_relief += 1; Q.rim_hardship -
 
 [+ vote_html +]
 
-[? if rim_relief_act : The Rim Relief Act passes. Relief for the Rim is no longer a favour the Core grants in a good year: it is the law, with a budget line of its own. ?][? if not rim_relief_act : The Act fails. Relief stays at the mercy of each year's budget. ?]
+[? if rim_relief_act : The Rim Relief Act passes. Relief for the Rim stops being a favour the Core grants in a good year, and becomes law, with a budget line of its own that a hostile Chancellor would need a vote of the Senate to cut. ?][? if not rim_relief_act : The Act fails. Relief for the Rim stays at the mercy of each year's budget and of whichever bloc writes it. ?]
 
 @assembly
 view-if: rim_enfranchised and not rim_assembly
 subtitle: −1 political capital. The Rim governs its own affairs within the Republic, if the Senate agrees.
 choose-if: capital >= 1 and rim_relation >= 55
-unavailable-subtitle: [? if rim_relation < 55 : The Rim does not trust us enough yet. ?][? if rim_relation >= 55 : Needs 1 political capital. ?]
+unavailable-subtitle: [? if rim_relation < 55 : Needs closer relations with the Rimward Coalition. The Rim does not trust us enough yet. ?][? if rim_relation >= 55 : Needs 1 political capital. ?]
 on-arrival: {!
 Q.rimaffairs_timer = 1;
 Q.capital -= 1;
@@ -134,7 +135,7 @@ if (Q.as_vote >= 50) {
 
 [+ vote_html +]
 
-[? if rim_assembly : The Rim Assembly meets for the first time on Ord Mantell: a parliament for the Mid and Outer Rim, with its own budget and the right to run its own affairs within the Republic. The Separatists' envoys find the Rim's worlds suddenly less interested in leaving. ?][? if not rim_assembly : The Core's delegations will not share sovereignty. The Rim takes note, and Raxus takes heart. ?]
+[? if rim_assembly : The Rim Assembly meets for the first time on Ord Mantell. It is a parliament for the Mid and Outer Rim, with its own budget and the right to run the Rim's affairs within the Republic. [? if cis_formed : The Separatist envoys touring the Rim find their audiences thinning, and some of the worlds that had been listening to Raxus send their delegates to Ord Mantell instead. ?][? if not cis_formed : The secessionist clubs on the Rim lose their best argument, and some of their members stand for the Assembly. ?] ?][? if not rim_assembly : The Act fails. The Core's delegations will not share sovereignty with a parliament on the Rim, [? if cis_formed : and the Separatist broadcasts from Raxus replay the result for a week. ?][? if not cis_formed : and the Rim's secessionist clubs hold meetings that night on a dozen worlds. ?] ?]
 
 @slavery_report
 view-if: not slavery_report
@@ -143,13 +144,13 @@ choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! Q.capital -= 1; Q.slavery_report = 1; Q.slavery_campaign += 0.5; Q.anakin_fall -= 1; Q.outer_rc += 1.5; Q.midrim_rc += 1.5; Q.colonies_rc += 0.5; SW.computeSupport(Q); Q.rimaffairs_timer = 1; !}
 
-The committee's report runs to four thousand pages: the slave markets of Tatooine and Nar Shaddaa, the Zygerrian slavers, the shipping lines that carry their cargo and the senators who look away. It is read into the record, page by page, and the HoloNet broadcasts every word. [? if anakin_found : Somewhere in the Temple, a young Jedi reads it all. ?]
+The committee's report runs to four thousand pages. It covers the slave markets of Tatooine and Nar Shaddaa, the Zygerrian slavers who supply them, the shipping lines that carry their cargo, and the senators who have looked away. It is read into the record page by page, and the HoloNet broadcasts every word. [? if anakin_found : At the Jedi Temple, a young Padawan from Tatooine reads all four thousand pages. ?]
 
 @enforce
 view-if: slavery_abolished and not slavery_enforced
 subtitle: −1 political capital. Send the Judicial Forces into the slave markets.
 choose-if: capital >= 1 and syndicates_broken
-unavailable-subtitle: [? if not syndicates_broken : The slave markets are protected by the syndicates. ?][? if syndicates_broken : Needs 1 political capital. ?]
+unavailable-subtitle: [? if not syndicates_broken : Needs the crime syndicates broken first. Their gunmen guard the slave markets. ?][? if syndicates_broken : Needs 1 political capital. ?]
 on-arrival: {!
 Q.rimaffairs_timer = 1;
 Q.capital -= 1; Q.slavery_enforced = 1; Q.anakin_fall -= 1; Q.rim_relation += 5; Q.faith += 1;
@@ -158,7 +159,7 @@ if (!Q.shmi_freed && !Q.shmi_dead) { Q.shmi_freed = 1; Q.shmi_freed_now = 1; }
 SW.computeSupport(Q);
 !}
 
-Judicial frigates land on Tatooine, Nar Shaddaa and Zygerria with abolition orders and the force to back them. Chains are cut in the open, on the HoloNet, in markets that have traded people for a thousand years.
+Judicial frigates land on Tatooine, Nar Shaddaa and Zygerria with abolition orders and the troops to enforce them. Officers cut the chains in the open market squares, with HoloNet crews filming, in markets that have traded people for a thousand years. On Tatooine the transmitters that kept slaves from running are switched off one by one.
 
 @sentience
 view-if: not sentience_rights
@@ -176,53 +177,53 @@ if (Q.sr_vote >= 50) { Q.sentience_rights = 1; Q.rim_relation += 3; Q.outer_rc +
 
 [+ vote_html +]
 
-[? if sentience_rights : The Senate proclaims that every sentient being in the Republic, human or not, holds the same rights under its laws. In the Core, some of the old families call it the end of civilisation. On the Rim, crowds gather to hear it read. ?][? if not sentience_rights : The declaration is voted down. In the Core, the human-first clubs celebrate. ?]
+[? if sentience_rights : The Senate proclaims that every sentient being in the Republic, human or not, holds the same rights under its laws. In the Core, some of the old families call it the end of civilisation. On the Rim, crowds gather in the market squares to hear it read. ?][? if not sentience_rights : The declaration is voted down. The human-first clubs of the Core hold a dinner to celebrate, and the delegations of a hundred non-human worlds take note of who voted against it. ?]
 
 @patronage_1
 view-if: not senators_expelled and pork_v_rimaffairs = 1
 subtitle: +1 political capital, and support in the Outer Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'rimaffairs', 'rc', 1); !}
 
-Relief for the Rim goes out through sector governors who have pledged their support to the Caucus, and the contracts go to their cousins. Most of the grain arrives. The governors make sure everyone knows whom to thank.
+Relief for the Rim goes out through sector governors who have pledged their support to the Caucus, and the shipping contracts go to their cousins. Most of the grain arrives, and the governors make sure everyone knows whom to thank for it.
 
 @patronage_2
 view-if: not senators_expelled and pork_v_rimaffairs = 2
 subtitle: +1 political capital, and support in the Outer Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'rimaffairs', 'rc', 2); !}
 
-New hyperspace beacons, long promised to the Outer Rim, go up in sectors whose senators vote with us. The sectors next door, which did not, keep navigating by dead reckoning. Everyone draws the obvious lesson.
+New hyperspace beacons, long promised to the Outer Rim, go up in sectors whose senators vote with us. The neighbouring sectors, which voted the other way, keep plotting their jumps from the old charts, and their senators reconsider their votes.
 
 @patronage_3
 view-if: not senators_expelled and pork_v_rimaffairs = 3
 subtitle: +1 political capital, and support in the Mid Rim and the Expansion Region. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'rimaffairs', 'rc', 3); !}
 
-The committee grants charters to settle a string of newly surveyed worlds in the Expansion Region, every one of them to a consortium with friends in the Caucus. The settlers will come later. The gratitude comes at once.
+The committee grants charters to settle newly surveyed worlds in the Expansion Region, and each one goes to a consortium with friends in the Caucus. The settlers will take years to arrive. The consortia's donations arrive within the month.
 
 @patronage_4
 view-if: not senators_expelled and pork_v_rimaffairs = 4
 subtitle: +1 political capital, and support in the Outer Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'rimaffairs', 'rc', 4); !}
 
-In three disputed Outer Rim systems, each claimed by two rival governments, the committee recognises the claimants who have pledged their votes to the Caucus. The losers appeal to the Senate. The Senate is busy.
+In disputed Outer Rim systems, each claimed by two rival governments, the committee recognises the claimants who have pledged their votes to the Caucus. The losing claimants appeal to the full Senate, and their appeals wait at the bottom of its calendar.
 
 @patronage_5
 view-if: not senators_expelled and pork_v_rimaffairs = 5
 subtitle: +1 political capital, and support in the Core Worlds. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'rimaffairs', 'rc', 5); !}
 
-Mining rights on a dozen Outer Rim worlds are sold, cheaply, to Core Worlds firms whose directors support the Caucus. The Core is pleased. The miners on those worlds were not consulted.
+Mining rights on Outer Rim worlds are sold cheaply to Core Worlds firms whose directors support the Caucus. The firms' boards are pleased, and the miners who live on those worlds learn of the sale from the HoloNet.
 
 @patronage_6
 view-if: not senators_expelled and pork_v_rimaffairs = 6
 subtitle: +1 political capital, and support in the Mid Rim and the Expansion Region. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'rimaffairs', 'rc', 6); !}
 
-Grants to resettle refugees from the troubled Rim go to Mid Rim worlds whose senators vote with us, at a generous rate per head. The refugees get a roof, mostly. Their hosts get a windfall, and a reason to stay loyal.
+Grants to resettle refugees from the Outer Rim go to Mid Rim worlds whose senators vote with us, at a generous rate for each refugee. Most of the refugees get a roof, and their hosts get a windfall and a reason to keep voting with the Caucus.
 
 @idea_devbank
 view-if: idea_devbank_ok = 1
-subtitle: −1 political capital. The Rimward wing's plan: Rim hardship and separatism fall for three years; the guilds lose patience.
+subtitle: −1 political capital. Our Rimward wing's plan for the Rim's hardship and separatism, which the guilds dislike.
 choose-if: capital >= 1
 on-arrival: {! SW.ideaVote(Q, 'devbank'); !}
 

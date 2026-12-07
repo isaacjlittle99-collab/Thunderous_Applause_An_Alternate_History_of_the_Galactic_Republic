@@ -239,7 +239,7 @@ E.convertJSONToGame(json, (err, G) => {
     expect('capital is capped at ' + (ep === 2 ? 4 : 3), Q.capital <= (ep === 2 ? 4 : 3), true);
     expect('the run is on the record', [Q.history_tries === res.tries, typeof Q.history_forced], [true, 'string']);
     const t = text(eng);
-    expect('the crawl names the episode and reads cleanly', [t.indexOf(SW.EPISODES[ep].name.toUpperCase()) >= 0, /Your Caucus holds \d+%/.test(t), bad(t)], [true, true, false]);
+    expect('the crawl names the episode and reads cleanly', [t.indexOf(SW.EPISODES[ep].name.toUpperCase()) >= 0, /The Ruusan Caucus holds \d+%/.test(t), bad(t)], [true, true, false]);
     expect(ep === 3 ? 'no undo in Revenge of the Sith' : 'undo is allowed', viewable(eng, 'easy_discard'), ep !== 3);
     chooseId(eng, /take_seat$/);
     const d0 = Q.date, why = playOn(eng, 250, mulberry(ep));
@@ -279,9 +279,9 @@ E.convertJSONToGame(json, (err, G) => {
   {
     const a = fresh(Q => { Q.episode = 2; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.chancellor_since = Q.date - 36; Q.kamino_known = 1; Q.seceded_total = 12; }).Q;
     const h = SW.crawlHtml(a).replace(/<[^>]+>/g, ' ');
-    expect('Attack of the Clones: his years in office, the walkouts, and what we know of Kamino', [/for three years/.test(h), /12% of the Senate/.test(h), /Your Caucus knows/.test(h), bad(h)], [true, true, true, false]);
+    expect('Attack of the Clones: his years in office, the walkouts, and what we know of Kamino', [/for three years/.test(h), /12% of the Senate/.test(h), /The Ruusan Caucus knows what the rotunda does not/.test(h), bad(h)], [true, true, true, false]);
     a.kamino_known = 0;
-    expect('without the Caucus\'s own finding, only rumours', /Rumours say/.test(SW.crawlHtml(a)), true);
+    expect('without the Caucus\'s own finding, only rumours', /There are rumours/.test(SW.crawlHtml(a)), true);
     const b = fresh(Q => { Q.episode = 3; Q.war = 1; Q.war_began = Q.date - 24; Q.war_balance = -5; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.emergency_powers = 5; }).Q;
     const k = SW.crawlHtml(b).replace(/<[^>]+>/g, ' ');
     expect('Revenge of the Sith: the war\'s years, how it goes, his powers', [/raged for two years/.test(k), /losing ground/.test(k), /five emergency powers/.test(k), bad(k)], [true, true, true, false]);

@@ -9,24 +9,32 @@ on-arrival: tarkin_rising = 1
 
 = The Butcher of the Rim
 
-**Wilhuff Tarkin** of Eriadu, a former officer of the Outland Regions Security Force, has crushed a pirate confederation in the Seswenna sector with breathtaking ruthlessness. The pirates are gone. So are several villages that may or may not have sheltered them. The Security Bloc has found a new champion, and [+ sec_leader +] a dangerous rival. If fear grips the Senate, Tarkin could take the bloc's leadership, and he believes in rule through fear of force.
+**Wilhuff Tarkin** of Eriadu, once an officer of the Outland Regions Security Force, has broken a pirate confederation in the Seswenna sector. He did it in six weeks, with sector militia and two borrowed cruisers, and the pirates are gone.
+
+So are several villages on the moons where the pirates went to ground. Tarkin's report says they sheltered the enemy. Survivors who reached Eriadu say they did not, and that there was no warning before the bombardment.
+
+The Security Bloc has found a champion, and [+ sec_leader +] a dangerous rival. Tarkin believes that order rests on the fear of force, and says so in public. If fear grows in the Senate, he could take the bloc's leadership.
 
 - @praise: Praise his effectiveness.
 - @condemn: Condemn his brutality.
 - @ignore: Say nothing.
 
 @praise
-subtitle: The Security Bloc approves; the Rim is appalled. Tarkin's star rises faster.
+subtitle: The Security Bloc will approve, the Rim will be appalled, and Tarkin will rise faster.
 on-arrival: sec_relation += 6; rim_relation -= 6; rad_hawk -= 3; rad_rimward += 5; rim_hardship -= 1; tarkin_rising = 2
 
-Tarkin sends a brief, correct note of thanks.
+We praise the end of the Seswenna pirates in the rotunda, and say nothing about the moons. The Security Bloc's senators applaud. The Rimward Coalition's sit in silence, and our own Rimward wing asks for a meeting.
+
+Tarkin sends a brief, correct note of thanks on Eriadu's official paper.
 
 @condemn
-subtitle: The Rim is grateful; the Security Bloc is not. Tarkin's rise slows.
+subtitle: The Rim will be grateful, the Security Bloc will not, and Tarkin's rise will slow.
 on-arrival: rim_relation += 5; sec_relation -= 6; rad_pacifist -= 3; rad_hawk += 3; faith += 0.5; tarkin_rising = 0.5
 
-Tarkin does not reply. He remembers.
+We read the survivors' statements into the Senate's record and ask the Judicial Department to open an inquiry. The Rimward Coalition votes with us. The Security Bloc calls it an insult to every officer on the Rim, and our own Hawks are uneasy.
+
+Tarkin does not reply. His office requests a copy of the record.
 
 @ignore
 
-The Caucus says nothing.
+We say nothing. The Security Bloc's senators notice, and so do the Rim's.

@@ -2,30 +2,35 @@ title: The Weary Republic
 subtitle: Protests against the war spread across the Core.
 tags: event
 view-if: war and war_weariness >= 45 and protest_timer <= 0 and not finale
+count-visits-max: 9
 new-page: true
 face-image: img/ev_peace.svg
 on-arrival: {! Q.protest_timer = 5; Q.faith -= 1; !}
 
 = The Weary Republic
 
-Millions have died. The war has no end in sight. Protesters fill the plazas of Coruscant, Alderaan and Chandrila, demanding peace. [? if pal_chancellor : The Chancellor's office warns of "Separatist agitators" and asks for new security powers to keep order. ?]
+[? if @rec_protest <= 1 : Millions have died, and the war has no end in sight. Protesters fill the plazas of Coruscant, Alderaan and Chandrila to demand peace. ?][? if @rec_protest > 1 : The peace marches are back, and larger. This time the crowds come from the Core's working levels as well as its universities, and they stay in the plazas overnight. ?][? if pal_chancellor : The Chancellor's office blames "Separatist agitators", and asks the Senate for new powers to keep order. ?]
+
+Our Pacifists are in the crowds already. Our Hawks want the leadership to say, before the HoloNet says it for us, that the war must be won.
 
 - @join: March with the protesters.
 - @channel: Channel their anger into a peace initiative.
 - @order: Call for calm and support the war effort.
 
 @join
-subtitle: The Pacifists and the public cheer; the Hawks are furious.
+subtitle: Our Pacifists will cheer, and our Hawks will be furious.
 on-arrival: rad_pacifist -= 8; rad_hawk += 6; faith += 1; core_rc += 1; colonies_rc += 1; senate_resolve += 0.3
 
-Mon Mothma speaks to a million people on the Senate Plaza.
+[? if @rec_protest <= 1 : Our senators march at the head of the column, and Mon Mothma speaks to a million people from the steps of the Senate Plaza. ?][? if @rec_protest > 1 : Our senators march again, and the crowd on the Senate Plaza knows the Caucus's speakers by name now. ?] The HoloNet carries it across the Core. Our Hawks watch from their offices and draft a statement of their own, which the leadership persuades them not to release.
 
 @channel
-subtitle: Builds peace channels.
+subtitle: It will open channels for peace.
 on-arrival: peace_talks += 0.5; rad_pacifist -= 3; war_weariness -= 3
 
-The Caucus collects a billion signatures for a negotiated peace.
+[? if @rec_protest <= 1 : The Caucus turns the marches into a petition for a negotiated peace, and collects signatures on every world that will let our volunteers set up a table. ?][? if @rec_protest > 1 : The Caucus opens the petition for a negotiated peace again, and the signatures come in faster than before. ?] The petition gives the crowds somewhere to go home to, and gives the Caucus a reason to talk to the other side.
 
 @order
-subtitle: The Hawks and the Security Bloc approve.
+subtitle: The war's supporters in the Senate will approve.
 on-arrival: rad_hawk -= 4; sec_relation += 3; rad_pacifist += 5; fear += 1
+
+We ask the marchers to go home, and the Senate to hold its nerve. Our Hawks are relieved. [? if parties_has_sec : The Security Bloc says it is glad the Caucus has come to its senses. ?] Our Pacifists walk out of the next caucus meeting, and some of them march anyway.

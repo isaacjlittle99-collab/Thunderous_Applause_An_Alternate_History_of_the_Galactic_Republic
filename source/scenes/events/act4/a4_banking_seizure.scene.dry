@@ -9,21 +9,25 @@ on-arrival: {! Q.banking_seizure_seen = 1; if (Q.guild_leader_id === 'clovis') S
 
 = The Banking Clan Crisis
 
-After a scandal involving the Muun banker Rush Clovis, the InterGalactic Banking Clan is in chaos. The Chancellor proposes to place it under the "temporary supervision" of the Office of the Chancellor. The Banking Clan finances both sides of the war.
+The **InterGalactic Banking Clan** is in chaos. Its senator, **Rush Clovis** of Scipio, has been accused of selling the Clan's loans to the Separatists, and its board on Muunilinst has stopped meeting. Interest payments due to the Republic's suppliers have been missed for a month.
 
-[? if banking_independent : The Banking Independence Act forbids exactly this. The Chancellor's proposal is dead on arrival. ?]
+The Chancellor proposes to place the Clan under the "temporary supervision" of the Office of the Chancellor until order is restored. The Clan finances both sides of the war. Whoever supervises it will see the accounts of both.
 
-[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting them will break that pledge.** ?]
+[? if banking_independent : The Banking Independence Act forbids exactly this, and the Chancellor's proposal is dead before it is read. ?]
+
+[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting the seizure will break that pledge.** ?]
 
 - @oppose: Oppose the takeover.
-- @support: Support it: someone must restore order.
+- @support: Support it. Someone must restore order.
 - @blocked: The law forbids it.
 
 @blocked
 view-if: banking_independent
 on-arrival: evidence += 0.5; senate_resolve += 0.5
 
-The proposal is withdrawn. Rush Clovis, before vanishing, sends the Caucus a datacard of the Clan's loans to both sides. Several are guaranteed by the Chancellor's own office.
+The proposal is withdrawn the same afternoon. Two days later, Rush Clovis leaves Coruscant on a private ship and is not seen again.
+
+Before he goes, he sends the Caucus a datacard by courier. It holds the Clan's ledger of loans to both sides of the war, with the guarantors. Several of the loans to the Confederacy are guaranteed by an account in the Chancellor's own office.
 
 @oppose
 view-if: not banking_independent
@@ -36,7 +40,7 @@ if (Q.bs_vote >= 50) { Q.emergency_powers += 1; Q.banks_seized = 1; Q.war_balanc
 
 [+ vote_html +]
 
-[? if banks_seized : The Banking Clan now answers to the Chancellor. Whoever controls the money controls the war, on both sides. ?][? if not banks_seized : The proposal fails. ?]
+[? if banks_seized : The supervision passes over our votes. The Banking Clan now answers to the Chancellor, and the Chancellor's office can read every loan it makes, to the Republic and to the Confederacy alike. Whoever controls the money controls both sides of the war. ?][? if not banks_seized : The proposal fails. The Muuns restore their own board within the month, and the Chancellor's office says it respects the Senate's decision. ?]
 
 @support
 view-if: not banking_independent
@@ -48,3 +52,5 @@ if (Q.bs_vote >= 50) { Q.emergency_powers += 1; Q.banks_seized = 1; Q.war_balanc
 !}
 
 [+ vote_html +]
+
+[? if banks_seized : The supervision passes with our votes. The Banking Clan now answers to the Chancellor, who can read every loan it makes, to the Republic and to the Confederacy alike. In the Senate's records office, our researchers ask for the first supervision report, and are told it is classified. ?][? if not banks_seized : Even with our votes the proposal fails. The Muuns restore their own board within the month, and the Chancellor's office notes which of our senators spoke for it. ?]

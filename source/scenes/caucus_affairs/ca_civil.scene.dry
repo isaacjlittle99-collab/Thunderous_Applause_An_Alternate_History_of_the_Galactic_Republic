@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Friends of the Republic
 
-The Senate is not the Republic. Its strength lies with the billions who still believe in it: civic leagues, free journalists, teachers, veterans of the Judicial Forces.
+The Senate is only part of the Republic. The rest is the billions of people who still believe in it, on worlds most senators never visit: the civic leagues, the independent newsfeeds, the schoolteachers and the veterans of the Judicial Forces. The Caucus can reach them directly.
 
 - @networks: Build civic networks across member worlds.
 - @holonet: Fund an independent HoloNet foundation.
@@ -21,31 +21,32 @@ The Senate is not the Republic. Its strength lies with the billions who still be
 
 @networks
 view-if: faith < 85
-subtitle: −1 political capital. More faith; broader support for the Caucus.
+subtitle: −1 political capital. More faith in the Republic, and more support for the Caucus everywhere.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! Q.capital -= 1; Q.faith += 1.5; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] += 0.7 * SW.unity(Q); !}
 
-"Friends of the Republic" societies spring up on hundreds of worlds.
+New "Friends of the Republic" societies meet in town halls and lecture rooms across the member worlds, and the Caucus sends speakers to as many of them as it can.
 
 @holonet
 view-if: free_press < 3
-subtitle: −1 political capital. Protects the free press; harder to silence later.
+subtitle: −1 political capital. The free press will be harder to silence.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; free_press += 1; faith += 0.5; evidence += 0.2
 
-An independent HoloNet foundation, funded from a dozen worlds, begins broadcasting from Chandrila.
+[? if free_press <= 1 : An independent HoloNet foundation, paid for by subscribers on a dozen worlds, begins broadcasting from Chandrila. Its charter forbids any owner to hold more than a twentieth of it. ?][? if free_press = 2 : A second foundation opens a newsroom on Alderaan, with the first one's charter and some of its reporters. ?][? if free_press >= 3 : The independent foundations pool their correspondents into one network, with bureaus on every major hyperlane. Closing it now would take more than a court order. ?]
 
 @clones
 view-if: clones > 0 and clone_trust < 8
-subtitle: The clones trust the Senate more; the Security Bloc objects.
+count-visits-max: 9
+subtitle: The clones will trust the Senate more. [? if parties_has_sec : The Security Bloc will object. ?]
 on-arrival: clone_trust += 1; navy_loyalty += 3; sec_relation -= 3; faith += 0.5
 
-The Caucus asks a simple question in the Senate: are the clone troopers citizens of the Republic they die for? Nobody has a good answer.
+[? if @ca_civil.clones <= 1 : The Caucus asks a question on the floor of the Senate: whether the clone troopers are citizens of the Republic they serve. The Chancellery's spokesman has no answer, and the HoloNet notices that he has none. ?][? if @ca_civil.clones > 1 : The Caucus raises the clone troopers' status again, this time with letters from their own officers read into the record. The Chancellery's answers grow shorter each time the question is asked. ?]
 
 @volunteers
 subtitle: Free. A little more faith in the Republic.
 on-arrival: faith += 0.6
 
-Caucus volunteers clean up a lower-levels district of Coruscant. The HoloNet notices.
+Caucus volunteers spend a week in one of the lower-level districts of Coruscant, repairing air scrubbers and staffing a clinic. A few HoloNet crews follow them down.

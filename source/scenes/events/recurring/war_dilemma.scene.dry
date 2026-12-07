@@ -4,11 +4,11 @@ face-image: img/ev_war.svg
 
 = [+ wd_heading +]
 
-[? if wc_lobby_failed : Our lobbying fails. The War Council will [+ wc_plan_text +]. ?][? if not wc_lobby_failed : The War Council will [+ wc_plan_text +]. ?]
+[? if wc_lobby_failed : Our lobbying has failed, and the War Council will [+ wc_plan_text +]. ?][? if not wc_lobby_failed : The War Council will [+ wc_plan_text +]. ?]
 
 [? if wd_has : [+ wd_text +] ?]
 
-[? if wd_has and not wc_command : The Chancellor's people mean to [+ wd_def_label +]. If the Caucus wants otherwise, it will have to carry the Senate. ?]
+[? if wd_has and not wc_command : The Chancellor's people mean to [+ wd_def_label +]. If the Caucus wants something else, it will have to win a vote in the Senate first. ?]
 
 - @opt_a: [+ wd_a_label +]
 - @opt_b: [+ wd_b_label +]
@@ -29,7 +29,7 @@ go-to: war_dilemma_result
 @no_dilemma
 view-if: not wd_has
 
-The orders go out, and the fleets move.
+The orders go out from the War Room, and the fleets move.
 
 @war_dilemma_result
 

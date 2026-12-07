@@ -1,5 +1,5 @@
-title: The Lost Twenty-First
-subtitle: Master Dooku has left the Jedi Order.
+title: The Lost Twenty
+subtitle: A Jedi Master has left the Order.
 tags: event
 view-if: date >= 21 and naboo_free
 max-visits: 1
@@ -7,28 +7,34 @@ new-page: true
 face-image: img/ev_jedi.svg
 on-arrival: dooku_left = 1
 
-= The Lost Twenty-First
+= The Lost Twenty
 
-Master **Dooku**, one of the most respected Jedi of his generation and Qui-Gon Jinn's old teacher, has renounced the Order. He has reclaimed his family's title as Count of Serenno. In a rare public statement, he condemns the Senate as "a marketplace of bribes" and the Jedi as "its obedient servants".
+Master **Dooku**, one of the Order's great duellists and once Qui-Gon Jinn's teacher, has given up his place among the Jedi. The Archives will add his bust to the hall of the Lost, the twentieth Master in the Order's history to walk away. He has gone home to Serenno and taken back his family's title and fortune as its Count.
 
-Many in the Caucus quietly agree with the first half of that.
+He has also given an interview to the HoloNet, which Jedi do not do. In it he calls the Senate "a marketplace of bribes" and the Jedi "its obedient servants".
+
+Many in the Caucus agree with the first half of that, though few would say so on the HoloNet.
 
 - @meet: Invite Count Dooku to address the Caucus on Senate reform.
-- @ask: Ask the Jedi why he really left.
+- @ask: Ask the Jedi Council why he really left.
 - @ignore: Let him go.
 
 @meet
-subtitle: A powerful critic of corruption, and perhaps a future channel of communication.
+subtitle: A powerful critic of corruption, and a contact we may want one day.
 on-arrival: dooku_contact = 1; dooku_doubt += 2; jedi_relation -= 3; corruption -= 0.5
 
-Dooku's address to the Caucus is brilliant, cold and unsettling. He leaves a private comm code with Bail Organa. "Should you ever wish to speak frankly," he says.
+Dooku speaks to the Caucus for forty minutes without notes. He knows which committee chairs take guild money, and how much. Our senators applaud, and some of them are uneasy afterwards without being able to say why.
+
+On his way out he gives Senator **Bail Organa** a private comm code. "Should you ever wish to speak frankly," he says.
 
 @ask
 subtitle: The Jedi may tell us something.
 on-arrival: jedi_suspicion += 0.5; jedi_relation += 2
 
-The Council's answer is evasive. Master Yoda alone seems troubled. "Lost, he is. Searching for something, he was, in the archives, before he left."
+The Council's reply comes through the Temple's liaison to the Senate. Master Dooku's reasons, it says, are his own.
+
+Then Master **Yoda** asks to see our messenger in person. "Troubled by the Senate, he was," he says. "Troubled also by something in the Archives. Searching for it, he was, before he left." He does not say what it was.
 
 @ignore
 
-The Count of Serenno departs Coruscant. Few notice.
+The Count of Serenno leaves Coruscant on his own ship. The HoloNet runs the interview twice and then moves on to the reparations for Naboo. Within a month, few senators remember what he said.

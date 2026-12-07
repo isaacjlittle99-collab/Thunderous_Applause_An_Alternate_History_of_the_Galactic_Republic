@@ -9,28 +9,30 @@ on-arrival: bureau_warn_cold = 1
 
 = Lost in Committee
 
-Caucus amendments have started to go missing. Hearings are postponed for "scheduling reasons". Briefing papers arrive the morning after the vote. The Senate bureaucracy has turned **cold** towards the Caucus.
+Caucus amendments have started to go missing between the drafting office and the committee room. Hearings are postponed for "scheduling reasons". Briefing papers arrive the morning after the vote they were meant for. When our staff complain, the committee secretaries apologise, and nothing changes.
 
-They dislike the company we keep in government and the reforms we have pushed through. Until relations improve, **our reform bills lose support in committee** (3 points off every vote we sponsor). And every turn they stay cold, they **build a case against us**: files, leaks, partners who could govern without us. If the case is completed (about a year and a half of cold relations, faster if they turn hostile), they will strike and bring us down.
+The Senate bureaucracy has turned **cold** towards the Caucus. Its senior clerks dislike the company we keep in government and the reforms we have pushed through, and they have long memories and permanent jobs.
+
+*While they stay cold, every reform bill we sponsor loses votes in committee. Every turn they stay cold, they also build a case against us: files, leaks, and partners who could govern without us. If the case is completed, after about a year and a half of cold relations or sooner if they turn hostile, they will strike and bring us down.*
 
 - @soothe: Make concessions to the committee staff.
 - @expose: Expose the obstruction publicly.
 - @carry_on: Carry on regardless.
 
 @soothe
-subtitle: −1 political capital; the bureaucrats are mollified for now.
+subtitle: −1 political capital. The clerks will be mollified for a while.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; bureau_relation += 10
 
-New office space, a few promotions, a quiet word that the Caucus is "not unreasonable". The missing amendments reappear.
+New office space, a few promotions, and a quiet word in the right ear that the Caucus is "not unreasonable". The missing amendments reappear in the committee files the following week, filed under the wrong headings.
 
 @expose
-subtitle: The Senate takes note; the bureaucrats take it personally.
+subtitle: The Senate will take note, and the clerks will take it personally.
 on-arrival: senate_resolve += 0.5; faith += 0.5; bureau_relation -= 5
 
-The HoloNet runs the story of the amendments that vanished. The Senate is briefly outraged. The bureaucracy is not briefly anything.
+The HoloNet runs the story of the amendments that vanished, with copies of the drafts and the dates. The Senate is briefly outraged. The bureaucracy is not briefly anything, and the committee secretaries stop apologising to our staff.
 
 @carry_on
 
-The Caucus will not be bullied by clerks. The clerks make a note of it.
+The Caucus will not be bullied by clerks. The clerks make a note of it, in the files they are keeping.

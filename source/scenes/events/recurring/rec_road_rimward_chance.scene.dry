@@ -2,6 +2,7 @@ title: A Governor Changes Sides
 subtitle: A Rim governor who joined the Confederacy wants to come back.
 tags: event
 view-if: road_event_ready = "rimward_chance" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_rim.svg
@@ -9,4 +10,8 @@ on-arrival: {! SW.roadEventDone(Q); if ((Q.outer_seceded || 0) > 0.02) Q.outer_s
 
 = A Governor Changes Sides
 
-The governor of a dozen worlds in the Outer Rim, who took them into the Confederacy two years ago, sends word through the Caucus's Rim delegates: he would rather be heard on Coruscant than ruled from Raxus. His worlds' flags go back up over their capitols within the month.
+[? if @rec_road_rimward_chance <= 1 : The governor of a group of Outer Rim worlds sends word through our Rim delegates. He has [? if war : spent two years in the Confederacy?][? if not war : spent a year listening to the Separatists?], and he would rather be heard on Coruscant than ruled from anywhere else. ?]
+
+[? if @rec_road_rimward_chance > 1 : Another Rim governor sends word through our delegates, encouraged by the last. His terms are the same: a hearing on Coruscant, and relief for his worlds' farmers. ?]
+
+[? if war : Within the month the Republic's flags go back up over his capitols. ?][? if not war : Within the month his worlds' talk of leaving the Republic has stopped. ?]

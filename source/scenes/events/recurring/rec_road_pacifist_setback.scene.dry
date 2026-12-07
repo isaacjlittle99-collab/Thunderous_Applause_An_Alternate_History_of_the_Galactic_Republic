@@ -2,6 +2,7 @@ title: The War Party's Riposte
 subtitle: The war's champions turn on the peace movement.
 tags: event
 view-if: road_event_ready = "pacifist_setback" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_war.svg
@@ -9,4 +10,8 @@ on-arrival: {! SW.roadEventDone(Q); Q.fear += 3; SW.addCaucusRad(Q, 'hawk', 6, '
 
 = The War Party's Riposte
 
-The Security Bloc's speakers call the Caucus's peace movement a gift to the Confederacy, and a bombing on a Colonies world gives them their proof. Fear rises, and our own Hawks wonder aloud whose side the leadership is on.
+[? if @rec_road_pacifist_setback <= 1 : [? if parties_has_sec : The Security Bloc's speakers?][? if not parties_has_sec : The Chancellor's allies?] call our peace movement a gift to the Separatists. The next week a bomb goes off in a transit station on a Colonies world, and Separatist sympathisers are blamed within the hour. ?]
+
+[? if @rec_road_pacifist_setback > 1 : The Caucus's opponents have found another stick to beat the peace movement with: a Separatist broadcast that quotes one of our Pacifists, approvingly and at length. The clip runs on every HoloNet channel in the Core. ?]
+
+Fear rises, and our own Hawks ask aloud whose side the leadership is on.

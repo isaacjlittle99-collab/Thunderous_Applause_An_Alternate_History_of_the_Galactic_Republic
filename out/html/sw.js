@@ -35,7 +35,7 @@
   SW.BLOC_SHORT = {rc: 'RC', mod: 'CM', pal: 'CC', guild: 'CG', rim: 'RW', sec: 'SB', ind: 'IND', cis: 'SEP', rfc: 'RFC'};
 
   SW.FACTIONS = ['inst', 'rimward', 'pacifist', 'hawk'];
-  SW.FACTION_NAMES = {inst: 'Institutionalists', rimward: 'Rimward', pacifist: 'Pacifists', hawk: 'Hawks'};
+  SW.FACTION_NAMES = {inst: 'Institutionalists', rimward: 'Rimward wing', pacifist: 'Pacifists', hawk: 'Hawks'};
 
   SW.COMMITTEES = ['finance', 'judiciary', 'security', 'rimaffairs', 'constitution', 'jedi'];
   SW.COMMITTEE_NAMES = {
@@ -269,6 +269,7 @@
     for (var wds = 0; wds < WDS.length; wds++) D[WDS[wds]] = '';
     var WDN = ['walkout_go', 'walkouts', 'splinters', 'wk_us', 'wk_cis', 'wk_govt', 'wk_govt_w'];
     for (var wdn = 0; wdn < WDN.length; wdn++) D[WDN[wdn]] = 0;
+    D.wk_motive = ' '; D.wk_creed = ' '; D.lm_creed = ' ';
     // radicalism: per wing, and the unrest it causes
     for (var rdw in SW.WINGS) { D['rad_' + rdw] = 0; D['rad_why_' + rdw] = ''; D['rad_why2_' + rdw] = ''; D['rad_warned_' + rdw] = -99; }
     for (var rdb = 0; rdb < SW.CONGRESS_BLOCS.length; rdb++) D[SW.CONGRESS_BLOCS[rdb] + '_rad_crisis'] = -99;
@@ -346,6 +347,7 @@
     D.trail_debate_for = -1; D.trail_endorse_for = -1; D.trail_research_for = -1; D.trail_gaffe_for = -1; D.trail_smear_for = -1;
     D.guild_patience = 60; D.guild_hurt_turn = -99; D.guild_patience_why = ''; D.guild_lobby = 0; D.guild_lobby_halved = 0; D.guild_step_ready = 0;
     D.guild_step_1 = 0; D.guild_step_2 = 0; D.guild_step_3 = 0; D.guild_step_4 = 0; D.guild_step_5 = 0; D.gs_step = 0; D.gs_heading = ''; D.gs_world = 'Rodia'; D.gs_leader = ''; D.gs_why = ''; D.gs_open = 0; D.gs_senate_ok = 0; D.gs_vote = 0;
+    D.guild_step_count_1 = 0; D.guild_step_count_2 = 0; D.guild_step_count_3 = 0; D.guild_step_count_4 = 0; D.guild_step_count_5 = 0;
     D.guild_steps_total = 0; D.guild_blockades = 0; D.guild_defections = 0; D.patrons_goodwill = 60; D.patron_adj = 0; D.rim_donors = 0; D.inflation = 0;
     D.rev_streak_tariffs = 0; D.rev_streak_levy = 0; D.rev_streak_loan = 0; D.rev_streak_bonds = 0; D.rev_streak_spice = 0; D.rev_streak_print = 0; D.rev_streak_none = 0;
     D.budget_defeats = 0; D.budget_defeats_total = 0; D.budget_falls = 0; D.bd_reactions = ''; D.bd_stances = ''; D.bd_outlook = 0; D.el_warchest_text = ''; D.el_warchest = 0; D.levy_ban_until = -99;
@@ -445,6 +447,7 @@
     });
     D.threat_warn_ready = 0; D.threat_warn_id = ''; D.threat_due_ready = 0; D.threat_due_id = ''; D.threat_id = '';
     D.threat_group_name = ''; D.threat_leader = ''; D.threat_old_leader = ''; D.threat_how = ''; D.threat_averted = 0; D.threat_left_senate = 0;
+    D.threat_motive = ' '; D.threat_demand = ' ';
     D.threats_seen = 0; D.threats_averted = 0; D.threats_happened = 0;
     D.rim_defected = 0; D.rfc_defected = 0; D.rimward_defected = 0; D.sec_folded = 0;
     for (var tk in SW.TRACKS) D['track_' + tk] = 0;
@@ -676,17 +679,17 @@
   SW.LEADERS = {
     // Rimward Coalition
     teem: {group: 'rim', name: 'Ainlee Teem', tag: 'populist', firm: 0.5, relBase: 32,
-      views: {rim: 0.05}, blurb: 'A Malastare populist. Wants the Rim\'s place in the Republic: seats, an end to slavery and to humancentrism. Will bargain for it.',
+      views: {rim: 0.05}, blurb: 'Malastare\'s senator, and the Rim\'s loudest populist. He wants Rim seats in the Senate and an end to slavery and to the Core\'s humancentrism, and he will bargain to get them.',
       rise: function (Q) { return 0.35 + 0.1 * on(Q.rim_enfranchised) + 0.15 * on(Q.rim_hardship < 45); }},
     orn_free_taa: {group: 'rim', name: 'Orn Free Taa', tag: 'dealmaker', firm: 0.2, relBase: 36,
       views: {regulate: -0.12, powers: 0.05, oversight: -0.05}, likes: {guild: 12, mod: 6}, rimGriev: -0.15, rimSep: -0.15,
-      blurb: 'Ryloth\'s senator. Trades votes for favours, and the guilds pay well.',
+      blurb: 'Ryloth\'s senator. He trades votes for favours, and the guilds pay well.',
       rise: function (Q) { return 0.15 + 0.2 * on(Q.corruption > 62) + 0.1 * on(Q.rim_relief >= 1) + 0.15 * on(Q.rim_enfranchised); }},
     ardana: {group: 'rim', name: 'Tal Ardana', tag: 'radical', firm: 0.9, relBase: 20,
       views: {rim: 0.15, regulate: 0.2, powers: -0.1, army: -0.15, peace: 0.15, vonc: 0.15},
       likes: {mod: -15, guild: -20, sec: -15, cis: 15, rfc: 10}, refuses: ['mod', 'guild', 'sec'],
       rimGriev: 0.15, rimSep: 0.2, pull: function (Q) { return Q.rim_hardship > 40 ? 0.1 : -0.05; },
-      blurb: 'An Ord Mantell firebrand who has had enough talk. Reform now, or the Rim goes its own way, and she listens to Dooku.',
+      blurb: 'A firebrand from Ord Mantell who has had enough of talk. She wants reform for the Rim now, and no longer much cares whether the Senate gives it or the Rim takes it.',
       rise: function (Q) {
         var lostRim = (Q.secession_where || '').indexOf('outer') >= 0 || (Q.secession_where || '').indexOf('midrim') >= 0;
         return 0.05 + Math.max(0, Q.rim_hardship - 45) / 30 + 0.2 * on(lostRim) + 0.1 * on(Q.dooku_movement) + 0.3 * on((Q.rim_radical || 0) >= 2) -
@@ -695,52 +698,52 @@
     // Commerce Guilds
     dod: {group: 'guild', name: 'Lott Dod', tag: 'Trade Federation', firm: 0.6, relBase: 22,
       views: {regulate: -0.05, rim: -0.05}, likes: {pal: 5},
-      blurb: 'The Trade Federation\'s man in the Senate. Defends its monopolies to the last.',
+      blurb: 'The Trade Federation\'s senator. He defends its monopolies clause by clause.',
       rise: function (Q) { return 0.35 - 0.2 * on(Q.tf_broken_up) + 0.05 * on(Q.guild_relation < 30); }},
     san_hill: {group: 'guild', name: 'San Hill', tag: 'hardliner', firm: 0.85, relBase: 14,
       views: {regulate: -0.2, peace: 0.1, army: -0.1, powers: -0.05}, likes: {cis: 20, rc: -10}, refuses: ['rim', 'rfc'],
       guildGriev: 0.25,
-      blurb: 'Chairman of the Banking Clan. Already halfway to the Confederacy.',
+      blurb: 'Chairman of the InterGalactic Banking Clan, and already halfway out of the Republic.',
       rise: function (Q) {
         return 0.1 + (Q.guild_embargo || 0) * 0.05 + 0.25 * on(Q.tf_broken_up) + 0.2 * on(Q.dooku_movement) +
           0.1 * on(Q.trade_tax) + 0.1 * on(Q.guild_relation < 20);
       }},
     clovis: {group: 'guild', name: 'Rush Clovis', tag: 'pragmatist', firm: 0.3, relBase: 34,
       views: {regulate: 0.1, oversight: 0.05}, likes: {rc: 8, mod: 6}, guildGriev: -0.15,
-      blurb: 'A Scipio banker who thinks the guilds would do better inside a reformed Republic.',
+      blurb: 'A banker from Scipio who thinks the guilds would do better inside a reformed Republic than outside it.',
       available: function (Q) { return Q.date >= 96 && !Q.banking_seizure_seen; },
       rise: function (Q) { return 0.15 + 0.15 * on(Q.banking_reformed) + 0.15 * on(Q.guild_relation > 35) + 0.1 * on(Q.war && Q.war_weariness > 30); }},
     // Core Moderates
     valorum: {group: 'mod', name: 'Finis Valorum', tag: 'establishment reformer', firm: 0.5, relBase: 42,
-      views: {regulate: 0.05, oversight: 0.05}, blurb: 'The Chancellor. A decent man trapped in a slow machine.',
+      views: {regulate: 0.05, oversight: 0.05}, blurb: 'A decent Core patrician who has spent his life inside the Senate\'s procedures, and still believes in them.',
       // fallen as Chancellor, he can stand again for the Moderates' leadership a year on (three, if we pursued his scandal), unless he works for us
       available: function (Q) { return !Q.valorum_fallen || (!Q.adv_valorum && Q.valorum_fell_date >= 0 && Q.date >= Q.valorum_fell_date + (Q.valorum_scandal ? 36 : 12)); },
       rise: function (Q) { return 0.4; }},
     quill: {group: 'mod', name: 'Davan Quill', tag: 'establishment', firm: 0.6, relBase: 38,
       views: {regulate: -0.05, powers: 0.05, rim: -0.05}, likes: {guild: 6},
-      blurb: 'The Core establishment\'s safe pair of hands. Distrusts anything new.',
+      blurb: 'The Core establishment\'s safe pair of hands. He distrusts anything new.',
       available: function (Q) { return Q.valorum_fallen || Q.date >= 21; },
       rise: function (Q) { return 0.35 + 0.1 * on(Q.corruption > 60) + 0.1 * on(Q.fear > 35); }},
     fang_zar: {group: 'mod', name: 'Fang Zar', tag: 'reformist', firm: 0.3, relBase: 50,
       views: {oversight: 0.12, powers: -0.12, rim: 0.05}, likes: {rc: 10}, pull: 0.05,
-      blurb: 'Sern Prime\'s senator. Believes the Senate must take its authority back.',
+      blurb: 'Sern Prime\'s senator. He believes the Senate must take its authority back.',
       available: function (Q) { return Q.date >= 60; },
       rise: function (Q) {
         return 0.2 + 0.15 * on(Q.faith < 45) + 0.2 * on(Q.senate_resolve >= 3) + 0.15 * on(Q.emergency_powers >= 3) + 0.2 * on(Q.delegation_formed);
       }},
     // Security Bloc
     hask: {group: 'sec', name: 'Orvos Hask', tag: 'law and order', firm: 0.5, relBase: 28,
-      blurb: 'A Colonies moderate. Will back anyone who clears the lanes of pirates and pays for the Republic\'s defence.',
+      blurb: 'A moderate from the Colonies. He will back anyone who clears the lanes of pirates and pays for the Republic\'s defence.',
       rise: function (Q) { return 0.35 + 0.1 * on(Q.fear < 35); }},
     tarkin: {group: 'sec', name: 'Wilhuff Tarkin', tag: 'hardliner', firm: 0.85, relBase: 20,
       views: {powers: 0.08, army: 0.1, oversight: -0.05, peace: -0.12, rim: -0.1}, likes: {pal: 15, rim: -15, rfc: -15},
       refuses: ['rim', 'rfc'], pull: function (Q) { return Q.fear > 35 ? 0.08 : 0; },
-      blurb: 'Eriadu\'s rising star. Believes in rule through fear of force.',
+      blurb: 'Eriadu\'s rising star. He believes in rule through the fear of force.',
       available: function (Q) { return Q.tarkin_rising > 0; },
       rise: function (Q) { return 0.1 + 0.15 * Q.tarkin_rising + Math.max(0, Q.fear - 35) / 40 + 0.2 * on(Q.war && Q.war_balance < 0) + 0.1 * on(Q.dooku_movement); }},
     danu: {group: 'sec', name: 'Giddean Danu', tag: 'constitutional hawk', firm: 0.3, relBase: 40,
       views: {oversight: 0.12, powers: -0.1, army: 0.05}, likes: {rc: 8, mod: 6},
-      blurb: 'Kuat\'s senator. Wants a strong defence, under the Senate\'s control.',
+      blurb: 'Kuat\'s senator. He wants a strong defence, under the Senate\'s control.',
       available: function (Q) { return Q.date >= 36; },
       rise: function (Q) {
         return 0.25 + 0.1 * on(Q.army_oversight) + 0.15 * on(Q.senate_resolve >= 3) + 0.15 * on(Q.emergency_powers >= 4) +
@@ -748,21 +751,21 @@
       }},
     // Independents
     vell: {group: 'ind', name: 'Tamsar Vell', tag: 'broker', firm: 0.4, relBase: 40,
-      blurb: 'Speaks for the unaligned worlds. Wants the war ended at the table, but stands by the Republic once it fights, and wants it reformed.',
+      blurb: 'The voice of the unaligned worlds. He wants the Senate reformed and its quarrels settled at the table, and he stands by the Republic when it has to fight.',
       rise: function (Q) { return 0.35; }},
     satine: {group: 'ind', name: 'Satine Kryze', tag: 'neutralist', firm: 0.6, relBase: 42,
       views: {peace: 0.2, army: -0.15, powers: -0.1}, likes: {sec: -10, pal: -5, cis: 5},
-      blurb: 'Duchess of Mandalore, voice of the Council of Neutral Systems. Peace above all.',
+      blurb: 'Duchess of Mandalore and voice of the Council of Neutral Systems. She puts peace above everything.',
       available: function (Q) { return Q.dooku_movement || Q.war; },
       rise: function (Q) { return 0.15 + Q.war_weariness / 100 + 0.1 * on(Q.peace_talks >= 1) + 0.1 * on(Q.satine_friend); }},
     shale: {group: 'ind', name: 'Corwin Shale', tag: 'isolationist', firm: 0.7, relBase: 30,
       views: {army: -0.1, rim: -0.1, regulate: -0.05, peace: 0.05}, likes: {rc: -5},
-      blurb: 'Wants Coruscant\'s hands off his worlds: seats and rights for the Rim, but no new taxes and no new powers for the Republic.',
+      blurb: 'He wants Coruscant\'s hands off his worlds. He backs seats and rights for the Rim, and opposes every new tax and every new power for the Republic.',
       rise: function (Q) { return 0.15 + 0.1 * on(Q.treasury < 2) + 0.1 * on(Q.rim_hardship > 45) + 0.1 * on(Q.war_weariness > 40); }},
     // Rim Freedom Caucus (only if the Rimward wing splits away)
     farr: {group: 'rfc', name: 'Onaconda Farr', tag: 'pragmatist', firm: 0.35, relBase: 45,
       views: {rim: 0.05}, likes: {rc: 8},
-      blurb: 'Rodia\'s senator. Left the Caucus, but still talks to it.',
+      blurb: 'Rodia\'s senator. He left the Caucus, and he still talks to it.',
       available: function (Q) { return !Q.farr_dead; },
       rise: function (Q) { return 0.4; }},
     tandeth: {group: 'rfc', name: 'Mira Tandeth', tag: 'radical', firm: 0.8, relBase: 28,
@@ -773,22 +776,22 @@
     // the leaders of the wings that have none of the original leaders
     doran: {group: 'mod', name: 'Tessaly Doran', tag: 'old family', firm: 0.7, relBase: 30,
       views: {rim: -0.1, powers: 0.08, oversight: -0.05}, likes: {pal: 12, rim: -10, rfc: -10},
-      blurb: 'Lady of an old Corulag house. She speaks for the Core\'s ancient human families, and she listens to Palpatine.',
+      blurb: 'The head of an old Corulag house. She speaks for the Core\'s ancient human families, and thinks the Republic was better run when they ran it.',
       rise: function (Q) { return 0.15 + 0.04 * Math.min(5, Q.hhc_heat || 0) + 0.1 * on(Q.fear > 45) + 0.1 * on(Q.pal_chancellor || (Q.pal_relation || 0) > 50) - 0.3 * on(Q.hhc_discredited); }},
     brask: {group: 'guild', name: 'Aldo Brask', tag: 'war industrialist', firm: 0.75, relBase: 26,
       views: {army: 0.15, powers: 0.1, peace: -0.15, oversight: -0.1, regulate: -0.1}, likes: {pal: 15, sec: 10, rim: -5},
-      blurb: 'Fondor\'s senator, and the voice of the yards and foundries that build the Republic\'s war.',
+      blurb: 'Fondor\'s senator, and the voice of the yards and foundries that build the Republic\'s warships.',
       available: function (Q) { return SW.wingActive(Q, 'mic'); },
       rise: function (Q) { return 0.25 + 0.03 * Math.min(15, Q.war_turns || 0) + 0.04 * Math.min(5, Q.clones || 0) + 0.1 * on((Q.debt || 0) >= 20) + 0.1 * on(Q.banking_dereg) - 0.15 * on(Q.peace_talks >= 1); }},
     // Palpatine's lieutenants: each speaks for a wing of his bloc, and one of them succeeds him if he falls
     amedda: {group: 'pal', name: 'Mas Amedda', tag: 'centralist', firm: 0.6, relBase: 30,
       views: {powers: 0.15, oversight: -0.1}, likes: {mod: 6, sec: 6},
-      blurb: 'The Vice Chair of the Senate, and the manager of the Chancellor\'s machine.',
+      blurb: 'The Senate\'s Vice Chair. He runs the rotunda\'s procedure, and the bloc\'s machine behind it.',
       available: function (Q) { return !Q.amedda_arrested && !Q.amedda_removed; },
       rise: function (Q) { return 0.4; }},
     pestage: {group: 'pal', name: 'Sate Pestage', tag: 'centralist', firm: 0.6, relBase: 28,
       views: {powers: 0.15, oversight: -0.1}, likes: {mod: 4, sec: 6},
-      blurb: 'A fixer from Palpatine\'s Naboo years, who now runs his appointments.',
+      blurb: 'A fixer from Palpatine\'s years on Naboo, who has run his appointments ever since.',
       available: function (Q) { return !!(Q.amedda_arrested || Q.amedda_removed); },
       rise: function (Q) { return 0.4; }},
     greejatus: {group: 'pal', name: 'Janus Greejatus', tag: 'new order', firm: 0.9, relBase: 15,
@@ -797,7 +800,7 @@
       rise: function (Q) { return 0.1 + 0.04 * Math.min(6, Q.hhc_heat || 0) + 0.12 * on(Q.rim_enfranchised) + 0.08 * on(Q.rim_assembly) + 0.1 * on(Q.sentience_rights) - 0.3 * on(Q.hhc_discredited); }},
     dangor: {group: 'pal', name: 'Ars Dangor', tag: 'devotee', firm: 0.85, relBase: 20,
       views: {powers: 0.25, oversight: -0.2}, likes: {rc: -5},
-      blurb: 'Palpatine\'s most devoted adviser. He serves the man, not the Republic.',
+      blurb: 'Palpatine\'s most devoted adviser. His loyalty is to the man, and the Republic comes second.',
       rise: function (Q) {
         if (Q.sidious_known || Q.pal_disgraced) return -0.45;
         return 0.1 + Math.min(0.25, (Q.pal_office_months || 0) / 200) + 0.6 * on(Q.pal_chancellor) + (Q.pal_chancellor ? 0.1 * Math.min(6, Q.emergency_powers || 0) : 0);
@@ -805,29 +808,29 @@
 
     // Caucus factions. agenda(Q) is true when the faction's demands are not being met.
     ryder: {group: 'inst', name: 'Horox Ryder', tag: 'mainstream', firm: 0.5,
-      demand: 'an honest Senate (an Ethics Commission or lower corruption)',
-      blurb: 'A veteran Core senator. Steady, procedural, and tired of scandals.',
+      demand: 'an honest Senate, by an Ethics Commission or by less corruption',
+      blurb: 'A veteran Core senator, steady and procedural, and tired of scandals.',
       agenda: function (Q) { return Q.corruption > 62 && !Q.anti_corruption; },
       rise: function (Q) { return 0.35; }},
     papanoida: {group: 'inst', name: 'Chi Eekway Papanoida', tag: 'proceduralist', firm: 0.7,
       demand: 'an Ethics Commission now, and sunset clauses on any emergency powers',
-      blurb: 'Pantora\'s senator. The constitution is not negotiable.',
+      blurb: 'Pantora\'s senator. For her the constitution is not negotiable.',
       agenda: function (Q) { return (Q.corruption > 58 && !Q.anti_corruption) || (Q.emergency_powers >= 3 && !Q.emergency_sunset && !Q.rc_chancellor); },
       rise: function (Q) { return 0.05 + Math.max(0, Q.corruption - 64) / 30 + 0.1 * on(Q.emergency_powers >= 3 && !Q.emergency_sunset) + Math.max(0, Q.rad_inst - 40) / 60; }},
     taneel: {group: 'inst', name: 'Terr Taneel', tag: 'dealmaker', firm: 0.25,
-      demand: 'corruption kept from spiralling, and a seat at the table',
-      blurb: 'An Emberlene veteran of a hundred committee deals. Prefers results to purity.',
+      demand: 'a seat at the table, and corruption kept within bounds',
+      blurb: 'An Emberlene veteran of a hundred committee deals, who prefers results to purity.',
       agenda: function (Q) { return Q.corruption > 70 && !Q.anti_corruption; },
       rise: function (Q) { return 0.15 + 0.2 * on(Q.rc_in_govt) + Math.max(0, 25 - Q.rad_inst) / 60; }},
 
     tills: {group: 'rimward', name: 'Meena Tills', tag: 'mainstream', firm: 0.5,
-      demand: 'relief for the Rim, an end to slavery, Rim representation',
-      blurb: 'Mon Calamari\'s senator. Wants the Rim treated as part of the Republic.',
+      demand: 'relief for the Rim, an end to slavery and Rim seats in the Senate',
+      blurb: 'Mon Calamari\'s senator. She wants the Rim treated as part of the Republic.',
       agenda: function (Q) { return (Q.rim_hardship > 40 && !Q.rim_enfranchised) || (Q.date >= 60 && !Q.slavery_abolished && Q.slavery_campaign < 1); },
       rise: function (Q) { return 0.35; }},
     corvane: {group: 'rimward', name: 'Jessa Corvane', tag: 'radical', firm: 0.8,
       demand: 'enfranchisement and abolition now, and no deals with the guilds',
-      blurb: 'A Dantooine firebrand. Thinks the Caucus has made too many excuses.',
+      blurb: 'A firebrand from Dantooine who thinks the Caucus has made too many excuses.',
       agenda: function (Q) {
         return (Q.rim_hardship > 36 && !Q.rim_enfranchised) || (Q.date >= 60 && !Q.slavery_abolished && Q.slavery_campaign < 2) ||
           (Q.rc_in_govt && (Q.govt_blocs || []).indexOf('guild') >= 0);
@@ -835,20 +838,20 @@
       rise: function (Q) { return 0.05 + Math.max(0, Q.rim_hardship - 42) / 30 + Math.max(0, Q.rad_rimward - 40) / 60 + 0.1 * on(Q.rim_sep_high) + 0.3 * on((Q.rim_radical || 0) >= 2); }},
     rusk: {group: 'rimward', name: 'Hollin Rusk', tag: 'gradualist', firm: 0.25,
       demand: 'steady relief for the Rim, and a start on abolition',
-      blurb: 'A Bakuran pragmatist. Half a loaf now beats a whole one never.',
+      blurb: 'A pragmatist from Bakura, who will take half a loaf now over the whole loaf never.',
       agenda: function (Q) { return (Q.rim_hardship > 50 && Q.rim_relief < 1 && !Q.rim_enfranchised) || (Q.date >= 84 && !Q.slavery_abolished && Q.slavery_campaign < 1); },
       rise: function (Q) { return 0.15 + 0.15 * on(Q.rim_relief >= 1) + 0.15 * on(Q.rim_enfranchised) + Math.max(0, 25 - Q.rad_rimward) / 60; }},
 
     venn: {group: 'pacifist', name: 'Aya Venn', tag: 'mainstream', firm: 0.5,
       demand: 'talks with the Separatists and fewer emergency powers',
-      blurb: 'A Chandrilan lawyer. Law before arms, but no fool about either.',
+      blurb: 'A Chandrilan lawyer who puts law before arms, and is no fool about either.',
       agenda: function (Q) {
         return (Q.war && Q.peace_talks < 2) || (!Q.rc_chancellor && Q.emergency_powers >= 4) || (Q.dooku_movement && !Q.war && Q.peace_talks < 1);
       },
       rise: function (Q) { return 0.35; }},
     shen: {group: 'pacifist', name: 'Tamra Shen', tag: 'absolutist', firm: 0.8,
       demand: 'peace talks above all, no emergency powers, and no Caucus militias',
-      blurb: 'An Alderaanian absolutist. Every weapon built is a war made likelier.',
+      blurb: 'An Alderaanian absolutist, for whom every weapon built makes a war more likely.',
       agenda: function (Q) {
         return (Q.war && Q.peace_talks < 3) || (!Q.rc_chancellor && Q.emergency_powers >= 2) ||
           (Q.dooku_movement && !Q.war && Q.peace_talks < 1) || (Q.pact_formed && !Q.war);
@@ -862,20 +865,20 @@
 
     kelt: {group: 'hawk', name: 'Varo Kelt', tag: 'mainstream', firm: 0.5,
       demand: 'a Defence Pact and a firm line against the Separatists',
-      blurb: 'A Corellian veteran of the Judicial Forces. Wants the Republic able to defend itself.',
+      blurb: 'A Corellian veteran of the Judicial Forces, who wants the Republic able to defend itself.',
       agenda: function (Q) { return (Q.dooku_movement && !Q.pact_formed && Q.member_forces < 3) || (Q.war && Q.war_balance < 0); },
       rise: function (Q) { return 0.35; }},
     voss: {group: 'hawk', name: 'Darra Voss', tag: 'militarist', firm: 0.8,
       demand: 'a Defence Pact, more forces, and victory without compromise',
-      blurb: 'An Anaxes hawk. Talks are for after the war is won.',
+      blurb: 'A hawk from Anaxes, who wants the Republic armed before it talks to anyone.',
       agenda: function (Q) {
         return (Q.dooku_movement && !Q.pact_formed) || (Q.war && Q.war_balance < 2) ||
           (Q.date >= 96 && Q.member_forces < 2 && Q.judicial_forces < 5) || (Q.war && Q.peace_talks >= 2);
       },
       rise: function (Q) { return 0.05 + Math.max(0, Q.fear - 35) / 45 + 0.15 * on(Q.war && Q.war_balance < 0) + Math.max(0, Q.rad_hawk - 40) / 60; }},
     morn: {group: 'hawk', name: 'Talia Morn', tag: 'constitutional hawk', firm: 0.3,
-      demand: 'forces under Senate command: oversight of the clone army and a Defence Pact',
-      blurb: 'A Chandrilan admiral\'s daughter. A strong Republic, but a lawful one.',
+      demand: 'an army under the Senate\'s command, and a Defence Pact',
+      blurb: 'A Chandrilan admiral\'s daughter, who wants a Republic strong enough to fight and bound by its own laws.',
       agenda: function (Q) {
         return (Q.dooku_movement && !Q.pact_formed && Q.member_forces < 3 && Q.judicial_forces < 5) ||
           (Q.clones > 0 && !Q.army_oversight) || (Q.war && Q.war_balance < -3);
@@ -923,7 +926,7 @@
         mc(function (Q) { return Q.budget_rev === 'levy'; }, -2, 'the levy on the Core')]},
     fang_zar: {motive: 'Fang Zar has watched the Senate hand away its powers one emergency at a time. He will work with anyone who wants them back, and with no one who wants more.',
       cares: [mc(function (Q) { return Q.emergency_powers >= 3 && !Q.rc_chancellor; }, -2, 'the Chancellor\'s emergency powers'), mc(function (Q) { return Q.emergency_sunset; }, 2, 'sunset clauses'),
-        mc(function (Q) { return Q.term_limits_protected; }, 1, 'entrenched term limits'), mc(function (Q) { return Q.delegation_formed; }, 1, 'the Delegation of 2000')]},
+        mc(function (Q) { return Q.term_limits_protected; }, 1, 'entrenched term limits'), mc(function (Q) { return Q.delegation_formed; }, 1, 'the Delegation of 2,000')]},
     hask: {motive: 'Orvos Hask wants order, and a Republic able to keep it. He is a moderate who will deal with anyone serious about the pirates and the Republic\'s defence, and he grows fiercer when the lanes are unsafe.',
       cares: [mc(function (Q) { return Q.judicial_forces >= 5; }, 2, 'a stronger Judicial Force'), mc(function (Q) { return Q.pact_formed; }, 1, 'the Defence Pact'),
         mc(function (Q) { return Q.rim_hardship > 45 || (Q.trade || 60) < 35; }, -1, 'piracy on the lanes'), mc(function (Q) { return Q.fear > 45; }, -1, 'the disorder')]},
@@ -1022,7 +1025,7 @@
         }
       }
     }
-    return {score: SW.clamp(score, -6, 6), reason: best || 'keeping their own counsel'};
+    return {score: SW.clamp(score, -6, 6), reason: best || 'giving nothing away'};
   };
   // How firmly a group holds its line: the leader's temperament, hardened by anger, softened by goodwill.
   SW.firm = function (Q, group) {
@@ -1042,31 +1045,31 @@
   // An angry bloc leader with poor relations makes demands; a pleased one with good relations offers help.
   SW.LEADER_DEMANDS = {
     guild: {ask: function (Q) { return tariffsOn(Q) ? 'Drop the trade-route tariffs, or the guilds\' credit lines close.' : 'Stop regulating the guilds, or the credit lines close.'; },
-      label: 'Give the guilds what they want.', cost: 0, acceptSub: 'The guilds ease off and the embargo lifts a little; the Rimward wing is furious.',
+      label: 'Give the guilds what they want.', cost: 0, acceptSub: 'The guilds ease the embargo, and our Rimward wing will be furious.',
       accept: function (Q) { Q.trade_tax = 0; Q.tariff_ban_until = Q.date + 24; Q.guild_regulations = 0; SW.guildPatience(Q, 15); Q.guild_embargo = Math.max(0, Q.guild_embargo - 2); Q.corruption += 1; Q.rad_rimward += 5; },
       refuseSub: 'The guild embargo tightens.', refuse: function (Q) { Q.guild_embargo += 1; }},
     rim: {ask: function () { return 'Relief for the Rim, now, or our votes go to whoever will feed our worlds.'; },
-      label: 'Send relief convoys.', cost: 2, acceptSub: '−2 treasury. Less hardship on the Rim.',
+      label: 'Send relief convoys.', cost: 2, acceptSub: 'A heavy cost to the treasury. Less hardship on the Rim.',
       accept: function (Q) { Q.treasury -= 2; Q.rim_hardship -= 3; Q.rim_relief += 0.5; },
-      refuseSub: 'Separatism grows on the Rim.', refuse: function (Q) { Q.outer_sep += 2; Q.midrim_sep += 1; }},
-    sec: {ask: function () { return 'Money for the fleet, or the Security Bloc votes against everything the Caucus sponsors.'; },
-      label: 'Fund the fleet.', cost: 2, acceptSub: '−2 treasury. Stronger forces; the Pacifists object.',
+      refuseSub: 'Separatist feeling grows on the Rim.', refuse: function (Q) { Q.outer_sep += 2; Q.midrim_sep += 1; }},
+    sec: {ask: function () { return 'Money for the fleet, or we vote against every bill the Caucus puts its name to.'; },
+      label: 'Fund the fleet.', cost: 2, acceptSub: 'A heavy cost to the treasury, and our Pacifists will object.',
       accept: function (Q) { Q.treasury -= 2; Q.judicial_forces += 0.5; Q.rad_pacifist += 4; if (Q.war) SW.pushFront(Q, SW.weakestFront(Q), 1); },
-      refuseSub: 'Fear rises, and the Hawks grow restless.', refuse: function (Q) { Q.fear += 2; Q.rad_hawk += 3; }},
-    mod: {ask: function () { return 'Slow down. Give the Senate a year without another constitutional fight.'; },
-      label: 'Agree to a pause.', cost: 0, acceptSub: 'Constitutional and judicial reform waits a while; the Institutionalists approve, the Rimward wing does not.',
+      refuseSub: 'Fear rises, and our Hawks grow restless.', refuse: function (Q) { Q.fear += 2; Q.rad_hawk += 3; }},
+    mod: {ask: function () { return 'Slow down. Give the Senate a year without another fight over the constitution.'; },
+      label: 'Agree to a pause.', cost: 0, acceptSub: 'Reform of the constitution and the courts waits a year, and our Rimward wing will object.',
       accept: function (Q) { Q.constitution_timer = Math.max(Q.constitution_timer || 0, 4); Q.judiciary_timer = Math.max(Q.judiciary_timer || 0, 4); Q.rad_inst -= 3; Q.rad_rimward += 3; },
       refuseSub: 'The Core Moderates will be harder to work with.', refuse: function () {}},
-    ind: {ask: function () { return 'Exempt the unaligned worlds from your levies, or find your majorities elsewhere.'; },
-      label: 'Grant the exemption.', cost: 1, acceptSub: '−1 treasury.',
+    ind: {ask: function () { return 'Exempt the unaligned worlds from your levies, or find your majorities somewhere else.'; },
+      label: 'Grant the exemption.', cost: 1, acceptSub: 'A cost to the treasury.',
       accept: function (Q) { Q.treasury -= 1; },
-      refuseSub: 'The unaligned worlds drift away from Coruscant.', refuse: function (Q) { Q.corporate_sep += 1; Q.midrim_sep += 1; }}
+      refuseSub: 'The unaligned worlds drift further from Coruscant.', refuse: function (Q) { Q.corporate_sep += 1; Q.midrim_sep += 1; }}
   };
   SW.LEADER_DEMANDS.rfc = SW.LEADER_DEMANDS.rim;
   SW.LEADER_OFFERS = {
-    guild: 'The guilds are prepared to be helpful, for now.', rim: 'The Rimward Coalition remembers who stood by it.',
-    sec: 'The Security Bloc respects a Caucus that takes defence seriously.', mod: 'The Core Moderates are ready to work with us.',
-    ind: 'The unaligned worlds are inclined to be friendly.', rfc: 'Our old Rimward friends want to work together again.'
+    guild: 'The guilds are prepared to be helpful, for as long as it pays them.', rim: 'The Rimward Coalition remembers who stood by it when the convoys stopped.',
+    sec: 'The Security Bloc has decided that the Caucus takes defence seriously.', mod: 'The Core Moderates are ready to do business with us.',
+    ind: 'The unaligned worlds are inclined, this season, to be friendly.', rfc: 'Our old Rimward friends want to work with us again.'
   };
   SW.leaderMomentCheck = function (Q) {
     if (Q.lm_ready || Q.leader_moment_timer > 0 || Q.finale || Q.game_ending || Q.date < 24) return;
@@ -1087,6 +1090,9 @@
     Q.lm_ready = 0; Q[g + '_asked'] = Q.date; Q.leader_moment_timer = 6;
     Q.lm_leader = L.name || Q[g + '_leader']; Q.lm_group_name = SW.name(Q, g);
     Q.lm_reason = SW.leaderMood(Q, g).reason; Q.lm_motive = mind.motive || L.blurb || '';
+    // which of the bloc's wings the leader comes from, and what that wing wants
+    var lw = SW.LEADER_WING[Q[g + '_leader_id']];
+    Q.lm_creed = lw && SW.WINGS[lw] && SW.WINGS[lw].creed ? 'In the bloc\'s own quarrels its leader sides with the ' + SW.wingSpan(lw) + ', who want ' + SW.WINGS[lw].creed + '.' : ' ';
     Q.lm_title = (Q.lm_ultimatum ? 'An Ultimatum from ' : 'An Offer from ') + Q.lm_leader;
     Q.lm_ask = d.ask(Q); Q.lm_label = d.label; Q.lm_cost = d.cost; Q.lm_accept_sub = d.acceptSub; Q.lm_refuse_sub = d.refuseSub;
     Q.lm_offer = SW.LEADER_OFFERS[g] || '';
@@ -1427,20 +1433,20 @@
     var L = SW.LEADERS[id], t = [];
     var isFaction = SW.FACTIONS.indexOf(g) >= 0;
     if (isFaction) {
-      if (L.firm >= 0.7) t.push('Expect the ' + SW.FACTION_NAMES[g] + ' to lose patience quickly, to forgive slowly, and to break away sooner.');
+      if (L.firm >= 0.7) t.push('Expect the ' + SW.FACTION_NAMES[g] + ' to lose patience quickly and forgive slowly. They will break away sooner than before.');
       else if (L.firm <= 0.35) t.push('Expect the ' + SW.FACTION_NAMES[g] + ' to be patient, and to accept compromises they would once have refused.');
       else t.push('The ' + SW.FACTION_NAMES[g] + ' should be no more or less patient than before.');
       t.push('They want ' + L.demand + '.');
     } else {
       var nm = SW.name(Q, g);
-      if (L.firm >= 0.7) t.push('The ' + nm + ' will vote as one block, hold grudges, and be hard to court.');
-      else if (L.firm <= 0.35) t.push('The ' + nm + ' will be open to bargains, quick to forgive, and swayed by good relations.');
+      if (L.firm >= 0.7) t.push('The ' + nm + ' will vote as one and hold grudges, and they will be hard to court.');
+      else if (L.firm <= 0.35) t.push('The ' + nm + ' will be open to bargains and quick to forgive, and good relations will sway them.');
       else t.push('The ' + nm + ' will be no harder or easier to deal with than before.');
       var ref = (L.refuses || []).filter(function (b) { return Q.parties.indexOf(b) >= 0; });
       if (ref.length) t.push(L.name + ' will not govern alongside the ' + ref.map(function (b) { return SW.name(Q, b); }).join(' or the ') + '.');
-      if (L.rimSep > 0.2) t.push('Their rhetoric will feed separatism on the Rim.');
-      if (L.rimSep < 0) t.push('They will take some of the heat out of Rim separatism.');
-      if (L.guildGriev > 0.2) t.push('They will push the guilds toward the Confederacy.');
+      if (L.rimSep > 0.2) t.push('Their speeches will feed separatist feeling on the Rim.');
+      if (L.rimSep < 0) t.push('They will take some of the heat out of separatism on the Rim.');
+      if (L.guildGriev > 0.2) t.push('They will push the guilds towards the Confederacy.');
     }
     return t.join(' ');
   };
@@ -1463,84 +1469,84 @@
   SW.WINGS = {
     // the Core Moderates
     ruusan: {bloc: 'mod', name: 'Ruusan Republicans', leaders: ['valorum', 'fang_zar'], color: '#6fa8d6', ink: '#2f6fae', lit: '#8cbbe3', base: 44,
-      home: {colonies: 1, midrim: 0.3}, creed: 'clean government and slow reform within the old rules',
+      home: {colonies: 1, midrim: 0.3}, creed: 'clean government, and reform at the Senate\'s own pace',
       grow: function (Q) { return 0.35 + 0.04 * SW.TRACKS.hhc.level(Q) + 0.1 * on(Q.rim_enfranchised) + 0.06 * on(Q.rim_assembly); }},
     establishment: {bloc: 'mod', name: 'Core Establishment', leaders: ['quill'], color: '#d8cb8c', ink: '#7a6a2e', lit: '#d8cb8c', base: 34,
-      home: {core: 1}, creed: 'order and trade, and change only if necessary',
+      home: {core: 1}, creed: 'order and trade, and change only when it cannot be avoided',
       grow: function (Q) { return 0.3 + 0.1 * on(Q.fear > 45) + 0.1 * on(SW.reformCount(Q) >= 3); }},
     old_families: {bloc: 'mod', name: 'Old Families', leaders: ['doran'], color: '#8c7b4e', ink: '#6b5a2e', lit: '#b8a46e', base: 12,
-      home: {core: 1.5}, creed: 'humancentric and traditionalist, and receptive to Palpatine'},
+      home: {core: 1.5}, creed: 'the old human houses of the Core kept at the head of the Republic, and listen gladly to Palpatine'},
     // the Commerce Guilds
     corporatists: {bloc: 'guild', name: 'Corporatists', leaders: ['dod'], color: '#d08f2a', ink: '#9a6312', lit: '#e0a548', base: 46,
-      home: {corporate: 1, midrim: 0.6}, creed: 'the Trade Federation\'s way: monopolies, low taxes, and friends in the Senate',
+      home: {corporate: 1, midrim: 0.6}, creed: 'the Trade Federation\'s monopolies left alone and its taxes kept low',
       grow: function (Q) {
         return 0.45 - 0.08 * on(Q.naboo_crisis || Q.naboo_free) - 0.04 * Math.min(4, Q.gunray_stage || 0) - 0.05 * on(Q.tf_probe) -
           0.35 * on(Q.gunray_convicted) - 0.15 * on(Q.suspect_dod) - 0.2 * on(Q.tf_broken_up) + 0.05 * on(Q.guild_relation < 30);
       }},
     confederates: {bloc: 'guild', name: 'Confederates', leaders: ['san_hill'], color: '#7d4e9e', ink: '#6a3f8a', lit: '#b48ad6', base: 30,
-      home: {corporate: 1.2, outer: 0.4}, creed: 'the Techno Union and the Banking Clan, who see the Republic as a broken, humancentric state that means to seize their wealth',
+      home: {corporate: 1.2, outer: 0.4}, creed: 'the Techno Union and the Banking Clan out of a Republic they believe means to seize their wealth',
       grow: function (Q) {
         return SW.LEADERS.san_hill.rise(Q) + 0.12 * on(tariffsOn(Q)) + 0.05 * Math.min(3, Q.guild_regulations || 0) + 0.03 * Math.min(5, Q.hhc_heat || 0) - 0.1 * on(Q.hhc_discredited);
       }},
     free_traders: {bloc: 'guild', name: 'Free Traders', leaders: ['clovis'], color: '#e6c46a', ink: '#8f7410', lit: '#e6c46a', base: 10,
-      home: {colonies: 0.8, midrim: 0.8}, creed: 'commerce inside a lawful Republic, with honest courts and a navy to guard the lanes',
+      home: {colonies: 0.8, midrim: 0.8}, creed: 'commerce inside a lawful Republic, with honest courts and a navy to guard the hyperlanes',
       grow: function (Q) {
         return 0.05 + 0.1 * Math.min(3, Q.dereg_count || 0) + 0.15 * on(Q.anti_cartel) + 0.15 * on(Q.tf_broken_up) + 0.15 * on(Q.pirates_crushed) + 0.15 * on(Q.syndicates_broken);
       }},
     mic: {bloc: 'guild', name: 'Military-Industrial Complex', leaders: ['brask'], color: '#5e6670', ink: '#4a525b', lit: '#9aa3ad', base: 14,
-      home: {core: 0.8, colonies: 1}, creed: 'the yards and foundries that profit from the war: for the clone army and a strong Chancellor',
+      home: {core: 0.8, colonies: 1}, creed: 'the war contracts to keep coming, and with them a clone army and a strong Chancellor',
       hidden: function (Q) { return !(Q.war || (Q.corporate_seceded || 0) >= 0.3); },
       grow: function (Q) { return SW.LEADERS.brask.rise(Q) + 0.5 * on(SW.wingGone(Q, 'confederates') && SW.wingGone(Q, 'corporatists')); }},
     // the Rimward Coalition
     // the Rim starts in the Hutt-space Machine's hands; the Populists win it as the Rim's grievances are answered
     populists: {bloc: 'rim', name: 'Rim Populists', leaders: ['teem'], color: '#e8843f', ink: '#c4520f', lit: '#f0985a', base: 30,
-      home: {midrim: 1, outer: 0.7}, creed: 'a place for the Rim inside the Republic: an end to humancentrism and slavery, and seats for the Rim',
+      home: {midrim: 1, outer: 0.7}, creed: 'the Rim inside the Republic as an equal, with seats of its own and an end to slavery',
       grow: function (Q) {
         return 0.1 + 0.1 * on(Q.rim_relief_act) + 0.1 * on(Q.rim_enfranchised) + 0.08 * on(Q.slavery_report) + 0.08 * on(Q.slavery_abolished) +
           0.06 * on(Q.sentience_rights) + 0.08 * on(Q.corruption < 50) + 0.05 * on(Q.rim_hardship < 45);
       }},
     hutt_machine: {bloc: 'rim', name: 'Hutt-space Machine', leaders: ['orn_free_taa'], color: '#a06a38', ink: '#86552a', lit: '#c99260', base: 44,
-      home: {outer: 1.2}, creed: 'deals, patronage and the cartels',
+      home: {outer: 1.2}, creed: 'their share of the deals and the patronage, and the cartels\' goodwill',
       grow: function (Q) {
         return 0.35 + 0.15 * on(Q.corruption > 55) + 0.1 * on(Q.hutt_deal) - 0.15 * on(Q.slavery_abolished) - 0.1 * on(Q.anti_corruption) - 0.5 * on(Q.syndicates_broken);
       }},
     radicals: {bloc: 'rim', name: 'Rim Radicals', leaders: ['ardana'], color: '#b63d1c', ink: '#9c3214', lit: '#e0603c', base: 16,
-      home: {outer: 1.2}, creed: 'reform now: they no longer believe the Republic can change, and many listen to Dooku'},
+      home: {outer: 1.2}, creed: 'reform at once, though many no longer believe the Republic will grant it and listen to Dooku instead'},
     // the Security Bloc
     law_order: {bloc: 'sec', name: 'Law and Order Moderates', leaders: ['hask'], color: '#8aa0b4', ink: '#4f6578', lit: '#a8bccd', base: 48,
-      home: {colonies: 1, core: 0.4}, creed: 'broadly moderate: order, a Republic that pays for its defence, and lanes cleared of pirates'},
+      home: {colonies: 1, core: 0.4}, creed: 'order, and a Republic that pays for its own defence and clears its hyperlanes of pirates'},
     human_first: {bloc: 'sec', name: 'Human-Firsters', leaders: ['tarkin'], color: '#56606b', ink: '#3c4650', lit: '#b0a99b', base: 22,
-      home: {outer: 0.8, core: 0.6}, creed: 'order through force, and the High Human Culture',
+      home: {outer: 0.8, core: 0.6}, creed: 'order by force, and the High Human Culture above every other',
       grow: function (Q) { return SW.LEADERS.tarkin.rise(Q) + 0.03 * Math.min(5, Q.hhc_heat || 0) - 0.2 * on(Q.hhc_discredited); }},
     const_hawks: {bloc: 'sec', name: 'Constitutional Hawks', leaders: ['danu'], color: '#5b8fc0', ink: '#2f5f8f', lit: '#8ab6de', base: 20,
-      home: {core: 0.9, colonies: 0.6}, creed: 'a strong defence under the Senate\'s control'},
+      home: {core: 0.9, colonies: 0.6}, creed: 'a strong defence, kept under the Senate\'s control'},
     // the Independents
     brokers: {bloc: 'ind', name: 'Brokers', leaders: ['vell'], color: '#6ea07a', ink: '#4c8459', lit: '#8cbc97', base: 46,
-      home: {midrim: 1}, creed: 'a negotiated end to the war, loyalty to the Republic once it fights, and a reformed Republic'},
+      home: {midrim: 1}, creed: 'a negotiated peace and a reformed Republic, and stay loyal to it while the war goes on'},
     neutralists: {bloc: 'ind', name: 'Neutralists', leaders: ['satine'], color: '#acd2a2', ink: '#4f8a43', lit: '#acd2a2', base: 22,
-      home: {outer: 0.9, midrim: 0.4}, creed: 'Mandalore\'s peace: neutrality, and an end to war'},
+      home: {outer: 0.9, midrim: 0.4}, creed: 'Mandalore\'s kind of peace, and no part in the war'},
     isolationists: {bloc: 'ind', name: 'Isolationists', leaders: ['shale'], color: '#3e6c4b', ink: '#3e6c4b', lit: '#7fae8b', base: 22,
-      home: {midrim: 0.8, outer: 0.5}, creed: 'leave the member worlds alone: seats and rights for the Rim, but no new powers for Coruscant',
+      home: {midrim: 0.8, outer: 0.5}, creed: 'the member worlds left alone, with seats and rights for the Rim but no new powers for Coruscant',
       grow: function (Q) {
         return SW.LEADERS.shale.rise(Q) + 0.05 * Math.min(6, Q.emergency_powers || 0) + 0.1 * on(Q.fleet_levy) + 0.1 * on(Q.budget_rev === 'levy' || tariffsOn(Q)) +
           0.03 * Math.min(6, Q.chan_powers || 0) + 0.1 * on(Q.kamino_army && !Q.army_oversight);
       }},
     // the Rim Freedom Caucus, when it exists
     rfc_pragmatists: {bloc: 'rfc', name: 'Pragmatists', leaders: ['farr'], color: '#e8b84a', ink: '#a07410', lit: '#e8b84a', base: 55,
-      home: {outer: 0.8, midrim: 0.6}, creed: 'a Rim party that still talks to the Caucus'},
+      home: {outer: 0.8, midrim: 0.6}, creed: 'a Rim party that can still do business with the Caucus'},
     rfc_radicals: {bloc: 'rfc', name: 'Radicals', leaders: ['tandeth'], color: '#c27e26', ink: '#8f5a14', lit: '#d99a4c', base: 35,
       home: {outer: 1, midrim: 0.4}, creed: 'the Rim first, and no more bargains'},
     // Palpatine's bloc
     centralists: {bloc: 'pal', name: 'Centralists', leaders: ['amedda', 'pestage'], color: '#b3141b', ink: '#b3141b', lit: '#e0474f', base: 55,
-      home: {core: 0.8, midrim: 0.5}, creed: 'a strong executive, the only way to restore order, clean up the Senate and renew the Republic',
+      home: {core: 0.8, midrim: 0.5}, creed: 'a strong executive, which they see as the only way to restore order and clean up the Senate',
       // the respectable face of his bloc wears thin as the years pass: its extremes grow around it
       grow: function (Q) { return 0.45 - 0.0028 * Math.min(140, Q.date || 0); }},
     new_order: {bloc: 'pal', name: 'New Order', leaders: ['greejatus'], color: '#7a1218', ink: '#5e0a0f', lit: '#c0505a', base: 15,
-      home: {core: 1, colonies: 0.6}, creed: 'a totalitarian, human Republic: the Rim\'s rights undone, and human militias in the streets',
+      home: {core: 1, colonies: 0.6}, creed: 'a human Republic ruled from above, with the Rim\'s rights undone and human militias in the streets',
       // it grows over the years, and fastest while Palpatine is kept from the Chancellery
       grow: function (Q) { return SW.LEADERS.greejatus.rise(Q) + 0.005 * Math.min(140, Q.date || 0) + (Q.pal_chancellor || Q.puppet_chancellor ? 0 : 0.2 * on((Q.date || 0) >= 24)); }},
     cult: {bloc: 'pal', name: 'Personality Cult', leaders: ['dangor'], color: '#e0646e', ink: '#b8404a', lit: '#ee8a92', base: 15,
-      home: {core: 1.2}, creed: 'devotion to Palpatine himself, and to whatever serves him',
+      home: {core: 1.2}, creed: 'whatever Palpatine wants',
       // it grows over the years, and surges while he holds the Chancellery (Dangor's rise)
       grow: function (Q) { return SW.LEADERS.dangor.rise(Q) + 0.002 * Math.min(140, Q.date || 0); }}
   };
@@ -1875,15 +1881,15 @@
     }
     var lead = Q.cg_old_leader, bn = sp(Q, b, 'the ' + Q.cg_bloc_name), Bn = sp(Q, b, 'The ' + Q.cg_bloc_name), pl = SW.blocPlural(Q, b);
     var why = {
-      fallen: b === 'pal' ? 'With Palpatine gone, ' + bn + ' convenes to choose who will lead it now, with its wings vying for control.' :
-        lead + ' can no longer lead ' + bn + '. The bloc\'s congress convenes to choose a successor, with the wings vying for control.',
-      crisis: 'After a bad season for ' + bn + ', its leaders call an emergency congress. The wings are vying for control.',
-      scandal: 'A bribery scandal has shaken ' + bn + ', and its congress convenes amid recriminations. The wings are vying for control.',
-      revolt: Q.cg_revolt_wing ? 'The ' + SW.wingSpan(Q.cg_revolt_wing) + ' have forced an emergency congress. Furious that ' + bn + (pl ? ' have ' : ' has ') + (SW.radClauses(Q, Q.cg_revolt_wing) || 'lost its way') +
-        ', they demand a change of course, or they will go.' : ' ',
-      overtaken: 'The ' + SW.wingSpan(rw) + ' no longer speak for most of ' + bn + '. ' + (pl ? 'Their' : 'Its') + ' congress convenes early, with the ' + SW.wingSpan(ov || rw) + ' demanding a change of course.',
-      regular: Q.cg_pal_free ? Bn + (pl ? ' gather for their congress. Palpatine will lead them' : ' gathers for its congress. Palpatine will lead it') + ' whatever happens, but his wings are vying to set the bloc\'s line.' :
-        Bn + (pl ? ' gather for their congress, as they do' : ' gathers for its congress, as it does') + ' every four years. The wings are vying for control.'
+      fallen: b === 'pal' ? 'With Palpatine gone, ' + bn + ' must choose a new leader. Its delegates meet in congress, and each wing is counting votes.' :
+        lead + ' can no longer lead ' + bn + '. Its delegates meet in congress to choose a successor, and each wing is counting votes.',
+      crisis: 'After a bad season, the leaders of ' + bn + ' call an emergency congress. Each wing blames the others for the losses.',
+      scandal: 'A bribery scandal has shaken ' + bn + '. Its congress meets in a bad temper, with HoloNet crews at the doors of the hall, and each wing blames the others.',
+      revolt: Q.cg_revolt_wing ? 'The ' + SW.wingSpan(Q.cg_revolt_wing) + ' have forced an emergency congress. They say that ' + bn + (pl ? ' have ' : ' has ') + (SW.radClauses(Q, Q.cg_revolt_wing) || 'lost its way') +
+        ', and they want a change of course, or they will leave.' : ' ',
+      overtaken: 'The ' + SW.wingSpan(rw) + ' no longer speak for most of ' + bn + '. ' + (pl ? 'Their' : 'Its') + ' congress meets early, and the ' + SW.wingSpan(ov || rw) + ' are demanding a change of course.',
+      regular: Q.cg_pal_free ? Bn + (pl ? ' meet in congress. Palpatine will lead them' : ' meets in congress. Palpatine will lead it') + ' whatever happens, and his wings are competing to set the bloc\'s line.' :
+        Bn + (pl ? ' meet in congress, as they do' : ' meets in congress, as it does') + ' every four years, to choose a leader and a programme.'
     };
     Q.cg_intro = why[Q.cg_why] || why.regular || ' ';
     var ws = SW.blocWings(Q, b), cands = [];
@@ -1895,9 +1901,15 @@
       Q['cg_c' + (i + 1) + '_cand'] = c ? SW.LEADERS[c].name : '';
       if (c) cands.push(w);
     }
+    // who is standing, and what their wing wants
+    var standing = cands.map(function (w) {
+      var L = SW.LEADERS[SW.wingCandidate(Q, w)];
+      return '<b>' + L.name + '</b> stands for the ' + SW.wingSpan(w) + ', who want ' + SW.WINGS[w].creed + '.';
+    });
+    if (standing.length && Q.cg_intro.trim()) Q.cg_intro = '<p>' + Q.cg_intro + '</p><p>' + standing.join(' ') + '</p>';
     Q.cg_cost = SW.congressCost(Q, b);
     Q.cg_can_pay = (Q.cg_cost <= 0 || Q.capital >= Q.cg_cost) ? 1 : 0;
-    Q.cg_cost_txt = (Q.cg_cost > 0 ? 'Costs ' + Q.cg_cost + ' political capital.' : 'Our warm relations make it cost nothing.') + ' They will remember who helped, and who didn\'t.';
+    Q.cg_cost_txt = (Q.cg_cost > 0 ? '−' + Q.cg_cost + ' political capital.' : 'Our good relations with the bloc make it free.') + ' The winners will remember who helped them, and so will the losers.';
     // an advisor with friends in the bloc works them for the wing nearest the Caucus
     Q.cg_adv = 0; Q.cg_adv_name = ''; Q.cg_adv_wing = ''; Q.cg_adv_wing_name = '';
     var near = '', nd = 99, rcv = {oversight: 0.15, rim: 0.15, regulate: 0.1, powers: -0.15, peace: 0.05};
@@ -1960,11 +1972,11 @@
     Q.cg_analysis = SW.congressAnalysis(Q, b, sh, ideo, cands);
     if (sh[A] > 50 || !B) {
       Q.cg_deadlock = 0;
-      Q.cg_box = '<div class="cg-box ok">' + SW.LEADERS[SW.wingCandidate(Q, A)].name + ' carries the first ballot!</div>';
+      Q.cg_box = '<div class="cg-box ok">' + SW.LEADERS[SW.wingCandidate(Q, A)].name + ' wins on the first ballot.</div>';
     } else {
       // the second round: the two strongest candidates bargain; every other wing, and the non-affiliated, side with the nearer
       Q.cg_deadlock = 1;
-      Q.cg_box = '<div class="cg-box">The congress is deadlocked!</div>';
+      Q.cg_box = '<div class="cg-box">No one wins on the first ballot.</div>';
       var tot = {}, side = {};
       tot[A] = sh[A]; tot[B] = sh[B];
       for (i = 0; i < ws.length; i++) {
@@ -1984,11 +1996,11 @@
       if (allies.length && sh[allies[0]] > sh[winner] && !SW.wingCandidate(Q, allies[0])) terms = allies[0];
       var loser = winner === A ? B : A, wc = SW.wingCandidate(Q, winner), lc = SW.wingCandidate(Q, loser);
       var cmp = allies.length ? SW.ideoCompare(ideo[allies[0]], ideo[winner]) : null;
-      var t2 = '<p>The first round of voting at the congress of ' + sp(Q, b, 'the ' + Q.cg_bloc_name) + ' ended without a clear winner. The wings remain divided, and no candidate has enough support to claim the leadership.</p><hr class="cg-rule">';
-      if (terms) t2 += '<p>Without a candidate of their own, the ' + SW.wingSpan(terms) + ' decided the congress. They carried it for ' + SW.LEADERS[wc].name + ' of the ' + SW.wingSpan(winner) + ', on their own terms.';
-      else if (allies.length) t2 += '<p>The ' + SW.wingSpan(winner) + ' managed to unite the divided congress around ' + SW.LEADERS[wc].name + '. After much debate, enough delegates from the ' + allies.map(function (x) { return SW.wingSpan(x); }).join(' and the ') +
-        ' decided to back ' + SW.shortName(wc) + ', holding that ' + (cmp && cmp.agreeK ? SW.shortName(wc) + '\'s line on ' + SW.VIEW_TOPIC[cmp.agreeK] + ' was closer to their own than ' + SW.shortName(lc) + '\'s.' : 'another ballot would only deepen the split.');
-      else t2 += '<p>The ' + SW.wingSpan(winner) + ' held their nerve. With the non-affiliated delegates behind ' + SW.shortName(wc) + ', ' + SW.LEADERS[wc].name + ' edged out ' + SW.LEADERS[lc].name + ' on the second ballot.';
+      var t2 = '<p>The first ballot at the congress of ' + sp(Q, b, 'the ' + Q.cg_bloc_name) + ' gives no one a majority. The two strongest candidates go into a second ballot, and the other wings spend the night choosing between them.</p><hr class="cg-rule">';
+      if (terms) t2 += '<p>The ' + SW.wingSpan(terms) + ' have no candidate of their own, and they decide the congress. They carry it for ' + SW.LEADERS[wc].name + ' of the ' + SW.wingSpan(winner) + ', and they name their price.';
+      else if (allies.length) t2 += '<p>By morning, enough delegates of the ' + allies.map(function (x) { return SW.wingSpan(x); }).join(' and the ') + ' have come over to ' + SW.LEADERS[wc].name + ' of the ' + SW.wingSpan(winner) +
+        '. ' + (cmp && cmp.agreeK ? 'On ' + SW.VIEW_TOPIC[cmp.agreeK] + ', they say, ' + SW.shortName(wc) + ' is closer to them than ' + SW.shortName(lc) + '.' : 'A third ballot, they say, would only deepen the split.');
+      else t2 += '<p>The ' + SW.wingSpan(winner) + ' hold together. With the non-affiliated delegates behind ' + SW.shortName(wc) + ', ' + SW.LEADERS[wc].name + ' beats ' + SW.LEADERS[lc].name + ' on the second ballot.';
       t2 += (naSide === winner && allies.length ? ' The non-affiliated delegates followed.' : '') + '</p>';
       Q.cg_round2 = t2;
     }
@@ -2055,16 +2067,16 @@
     Q[b + '_congress_hold'] = Q.date + SW.CONGRESS_HOLD;
     Q.congresses = (Q.congresses || 0) + 1;
     var bn = sp(Q, b, 'the ' + Q.cg_bloc_name), wn = SW.wingSpan(winner), t;
-    if (palFree) t = 'Palpatine\'s bloc will follow the line of the ' + wn + ', with ' + Q.cg_winner + ' at his side!';
-    else if (Q.cg_changed) t = '<b>' + Q.cg_winner + '</b> now leads ' + bn + '. ' + sp(Q, b, 'The ' + Q.cg_bloc_name) + ' will follow the programme of the ' + wn + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '!';
-    else t = '<b>' + Q.cg_winner + '</b> holds on to the leadership of ' + bn + ', and the ' + wn + ' keep control' + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '.';
-    if (won) t += ' Our help did not go unnoticed.';
-    if (lost) t += ' Our meddling did not go unnoticed either, and the winners will remember it.';
+    if (palFree) t = 'Palpatine\'s bloc will follow the line of the ' + wn + ', and ' + Q.cg_winner + ' takes the seat at his side.';
+    else if (Q.cg_changed) t = '<b>' + Q.cg_winner + '</b> now leads ' + bn + ', which will follow the programme of the ' + wn + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '.';
+    else t = '<b>' + Q.cg_winner + '</b> keeps the leadership of ' + bn + ', and the ' + wn + ' stay in control' + (terms ? ', on the ' + SW.wingSpan(terms) + '\'s terms' : '') + '.';
+    if (won) t += ' The winners know that we helped them.';
+    if (lost) t += ' The winners also know whose side we took.';
     if (Q.cg_guild_wing && SW.WINGS[Q.cg_guild_wing] && SW.WINGS[Q.cg_guild_wing].bloc === b) {
-      t += ' Trade Federation and Banking Clan credits flowed to the ' + SW.wingSpan(Q.cg_guild_wing) + ' delegates' + (Q.cg_guild_wing === winner ? ', and they paid off.' : ', for nothing.');
+      t += ' Trade Federation and Banking Clan credits paid the travel of the ' + SW.wingSpan(Q.cg_guild_wing) + ' delegates' + (Q.cg_guild_wing === winner ? ', and their side won.' : ', and their side lost.');
       if (Q.cg_guild_wing !== winner) SW.addRad(Q, Q.cg_guild_wing, 10, Q['rad_why_' + Q.cg_guild_wing] || '');
     }
-    if (Q.cg_rigged && SW.WINGS[Q.cg_rigged] && SW.WINGS[Q.cg_rigged].bloc === b) t += ' It is whispered that Palpatine\'s people paid for the votes of the ' + SW.wingSpan(Q.cg_rigged) + ' delegates.';
+    if (Q.cg_rigged && SW.WINGS[Q.cg_rigged] && SW.WINGS[Q.cg_rigged].bloc === b) t += ' Two delegates later tell the HoloNet that Palpatine\'s people paid for the votes of the ' + SW.wingSpan(Q.cg_rigged) + '.';
     Q.cg_guild_wing = ''; Q.cg_rigged = '';
     // a new ruling wing is felt beyond its own bloc
     if (winner !== was) { var rp = SW.applyRipples(Q, winner); if (rp) t += ' ' + rp; }
@@ -2406,8 +2418,8 @@
     hawk: {plus: ['army', 'command'], minus: ['peace']}
   };
   SW.PROGRAMME_TEXT = {
-    inst: 'oversight and the constitution first; the Rim can wait',
-    rimward: 'the Rim first: its relief, its seats, its people',
+    inst: 'oversight and the constitution first, with the Rim to wait its turn',
+    rimward: 'the Rim first, its relief and its seats above everything',
     pacifist: 'peace first, and no more money for the war',
     hawk: 'a Republic able to defend itself, under the Senate'
   };
@@ -2479,12 +2491,22 @@
     for (var cf in SW.caucusShares(Q)) SW.caucusLeaderPick(Q, cf);
     var sh = SW.caucusShares(Q), lead = SW.rcLead(Q), fs = Object.keys(sh), i;
     Q.rcg_why = Q.rc_congress_why || 'election';
+    var rvf = Q.rcg_revolt_f || lead || 'inst', grv = SW.caucusGrievance(Q, rvf);
     Q.rcg_intro = {
-      none: 'The Caucus has no leading faction, and its delegates gather to choose one.',
-      election: 'After the election, the Caucus\'s delegates gather in congress to choose the faction that will lead the party, and whose programme will be ours.',
-      revolt: 'The ' + SW.factionSpan(Q.rcg_revolt_f || lead || 'inst') + ' are on the brink' + (SW.caucusGrievance(Q, Q.rcg_revolt_f || lead || 'inst') ? ', ' + SW.caucusGrievance(Q, Q.rcg_revolt_f || lead || 'inst') : '') + ', and have forced an early congress.',
-      outgrown: 'The ' + SW.factionSpan(lead || 'inst') + ' no longer speak for most of the Caucus, and its delegates call an early congress.'
+      none: 'The Caucus has no leading faction, and its delegates gather in congress to choose one. The faction that carries the congress will take the party\'s chair, and its programme will be ours.',
+      election: 'The election is over, and the Caucus\'s delegates gather in congress, as they do after every Senate election, to choose the faction that will lead the party. Its leader will take the chair, and its programme will be ours until the next congress.',
+      revolt: 'The ' + SW.factionSpan(rvf) + (rvf === 'rimward' ? ' is' : ' are') + ' on the brink' + (grv ? ', ' + grv : '') + ', and ' + (rvf === 'rimward' ? 'has' : 'have') + ' forced an early congress. Their delegates arrive with a list of demands and a draft statement of resignation.',
+      outgrown: 'The ' + SW.factionSpan(lead || 'inst') + ' no longer speak for most of the Caucus, and the delegates have called an early congress to say so.'
     }[Q.rcg_why] || ' ';
+    // who is standing for each faction, and what they ask of the leadership
+    var standing = fs.map(function (f) {
+      var L = SW.LEADERS[Q[f + '_leader_id']] || {}, who = Q[f + '_leader'] || L.name;
+      if (!who) return '';
+      var one = f === 'rimward';
+      return 'The ' + SW.factionSpan(f) + (f === lead ? (one ? ', which leads now,' : ', who lead now,') : '') + (one ? ' puts' : ' put') + ' up <b>' + who + '</b>' +
+        (L.demand ? ' and ' + (one ? 'asks' : 'ask') + ' for ' + L.demand : '') + '.';
+    }).filter(function (x) { return x; });
+    if (standing.length > 1 && Q.rcg_intro.trim()) Q.rcg_intro = '<p>' + Q.rcg_intro + '</p><p>' + standing.join(' ') + '</p>';
     Q.rcg_lead = lead || '';
     for (i = 0; i < 4; i++) {
       var f = fs[i];
@@ -2526,11 +2548,11 @@
     var order = fs.slice().sort(function (x, y) { return sh[y] - sh[x]; }), A = order[0], B = order[1], winner = A, allies = [];
     if (sh[A] > 50 || !B) {
       Q.rcg_deadlock = 0;
-      Q.rcg_box = '<div class="cg-box ok">' + (Q[A + '_leader'] || SW.FACTION_NAMES[A]) + ' carries the first ballot!</div>';
-      Q.rcg_analysis = '<p>The ' + SW.factionSpan(A) + ' hold a majority of the delegates on their own.</p>';
+      Q.rcg_box = '<div class="cg-box ok">' + (Q[A + '_leader'] || SW.FACTION_NAMES[A]) + ' carries the first ballot.</div>';
+      Q.rcg_analysis = '<p>The ' + SW.factionSpan(A) + (A === 'rimward' ? ' holds' : ' hold') + ' a majority of the delegates on ' + (A === 'rimward' ? 'its' : 'their') + ' own, and the count is over before the hall has filled.</p>';
     } else {
       Q.rcg_deadlock = 1;
-      Q.rcg_box = '<div class="cg-box">The congress is deadlocked!</div>';
+      Q.rcg_box = '<div class="cg-box">No faction carries the first ballot.</div>';
       var tA = sh[A], tB = sh[B], side = {};
       // every other wing sides with the nearer of the two; a wing angry with the leadership leans to the challenger
       var lean = function (g, x) { return SW.ideoDistance(SW.FACTION_IDEO[g], SW.FACTION_IDEO[x]) + (x === Q.rc_lead ? 0.3 * SW.clamp(Q['rad_' + g] || 0, 0, 100) / 100 : 0); };
@@ -2544,10 +2566,10 @@
       if (na === A) tA += SW.CAUCUS_NONAFF; else tB += SW.CAUCUS_NONAFF;
       winner = tA >= tB ? A : B;
       for (f in side) if (side[f] === winner) allies.push(f);
-      Q.rcg_analysis = '<p>The ' + SW.factionSpan(A) + ' are the largest faction but far from a majority, and the ' + SW.factionSpan(B) + ' will not serve under them without a fight. No faction can carry the congress on its own.</p>';
-      Q.rcg_round2 = '<p>The first round of voting ended without a clear winner.</p><hr class="cg-rule"><p>' +
+      Q.rcg_analysis = '<p>The ' + SW.factionSpan(A) + (A === 'rimward' ? ' is' : ' are') + ' the largest faction and well short of a majority, and the ' + SW.factionSpan(B) + (A === 'rimward' ? ' will not serve under it' : ' will not serve under them') + ' without a fight. No faction can carry the congress alone, so the delegates go into the side rooms to bargain.</p>';
+      Q.rcg_round2 = '<p>The first ballot ended without a winner, and the second is called for the evening session.</p><hr class="cg-rule"><p>' +
         (allies.length ? 'The ' + SW.factionSpan(winner) + ' won over the ' + allies.map(function (x) { return SW.factionSpan(x); }).join(' and the ') + ', and with them the congress.' :
-          'The ' + SW.factionSpan(winner) + ' held their own delegates and won over the uncommitted.') + '</p>';
+          'The ' + SW.factionSpan(winner) + ' held ' + (winner === 'rimward' ? 'its' : 'their') + ' own delegates and won over the uncommitted.') + '</p>';
     }
     SW.caucusCongressApply(Q, winner, backed);
   };
@@ -2566,11 +2588,12 @@
     Q.rc_congresses = (Q.rc_congresses || 0) + 1;
     Q.rcg_changed = winner !== was ? 1 : 0;
     Q.rcg_far = far ? SW.FACTION_NAMES[far] : '';
-    Q.rcg_result = (Q.rcg_changed ? 'The ' + SW.factionSpan(winner) + ' now lead the Caucus, and ' + Q.rc_chair + ' becomes its chair.' :
-      'The ' + SW.factionSpan(winner) + ' keep the lead of the Caucus, with ' + Q.rc_chair + ' in the chair.') +
-      ' Our programme: ' + SW.PROGRAMME_TEXT[winner] + '.' + (backed && backed !== winner ? ' The faction we backed lost, and will remember it.' : '');
+    var w1 = winner === 'rimward';
+    Q.rcg_result = (Q.rcg_changed ? 'The ' + SW.factionSpan(winner) + (w1 ? ' now leads' : ' now lead') + ' the Caucus, and ' + (Q.rc_chair || 'its leader') + ' takes the party\'s chair.' :
+      'The ' + SW.factionSpan(winner) + (w1 ? ' keeps' : ' keep') + ' the lead of the Caucus, with ' + (Q.rc_chair || 'its leader') + ' in the chair.') +
+      ' Our programme is now ' + SW.PROGRAMME_TEXT[winner] + '.' + (backed && backed !== winner ? ' The faction we backed lost, and will remember that we backed it.' : '');
     if (Q.rcg_changed) { var rp = SW.applyRipples(Q, winner); if (rp) Q.rcg_result += ' ' + rp; }
-    Q.rcg_effect = far ? 'The ' + SW.FACTION_LABEL[far] + ' resent' + (far === 'rimward' ? 's' : '') + ' the result.' : ' ';
+    Q.rcg_effect = far ? 'The ' + SW.FACTION_LABEL[far] + ' resent' + (far === 'rimward' ? 's' : '') + ' the result, and ' + (far === 'rimward' ? 'its' : 'their') + ' delegates leave the hall before the closing speech.' : ' ';
     if (backed && backed !== winner) SW.addCaucusRad(Q, backed, 3, '');
     SW.caucusWalkoutCheck(Q, winner, backed);
   };
@@ -2963,6 +2986,9 @@
     Q.walkout_ready = pick;
     Q.wk_wing = pick; Q.wk_wing_name = SW.wingName(pick); Q.wk_bloc = b; Q.wk_bloc_name = SW.name(Q, b);
     Q.wk_leader = SW.LEADERS[c] ? SW.LEADERS[c].name : SW.wingName(pick); Q.wk_leader_id = c;
+    // what drives the leader who walks out, and what the wing stands for, for the walkout's page
+    Q.wk_motive = (SW.LEADER_MINDS[c] && SW.LEADER_MINDS[c].motive) || (SW.LEADERS[c] && SW.LEADERS[c].blurb) || ' ';
+    Q.wk_creed = SW.WINGS[pick].creed ? 'The ' + Q.wk_wing_name + ' want ' + SW.WINGS[pick].creed + '.' : ' ';
     Q.wk_winner = SW.wingName(winner); Q.wk_winner_leader = SW.LEADERS[SW.wingCandidate(Q, winner)] ? SW.LEADERS[SW.wingCandidate(Q, winner)].name : '';
     Q.wk_found = dest.found || ''; Q.wk_join = dest.join || '';
     Q.wk_join_name = dest.join === 'rc' ? 'the Ruusan Caucus' : (dest.join ? 'the ' + SW.name(Q, dest.join) : '');
@@ -3265,7 +3291,7 @@
     pal_powers: {bloc: 'pal', months: 18, text: 'the Caucus\'s votes for the Chancellor\'s next request for emergency powers',
       base: function (Q) { return Q.rc_powers_votes || 0; },
       met: function (Q, b) { return (Q.rc_powers_votes || 0) > b; }},
-    rfc_abolition: {bloc: 'rfc', months: 18, text: 'a step toward ending slavery',
+    rfc_abolition: {bloc: 'rfc', months: 18, text: 'a step towards ending slavery',
       base: function (Q) { return slaveryLevel(Q); },
       met: function (Q, b) { return slaveryLevel(Q) > b; }}
   };
@@ -4069,7 +4095,7 @@
   // (Reforms whose effects cannot be undone, and those that check the Chancellery's powers, are never repealed.)
   SW.REPEALS = {
     rim_relief_act: {name: 'the Rim Relief Act', line: 'Relief convoys bound for the Outer Rim are recalled at the hyperlane beacons.'},
-    sentience_rights: {name: 'the Rights of Sentience', line: 'Aliens across the Republic lose the protections the Rights of Sentience gave them.'},
+    sentience_rights: {name: 'the Rights of Sentience', line: 'Non-human citizens across the Republic lose the protections the Rights of Sentience gave them.'},
     anti_corruption: {name: 'the Ethics Commission', line: 'The Ethics Commission\'s investigators clear their desks.', after: 'integrity_office'},
     integrity_office: {name: 'the Office of Public Integrity', line: 'The Office of Public Integrity is shut, and its files are sealed.', after: 'senators_expelled'},
     emergency_sunset: {name: 'the Sunset Amendment', line: 'The emergency powers no longer expire.', after: 'powers_review'},
@@ -4107,13 +4133,13 @@
     finance: [
       {id: 'bank_audit', text: 'audited the Banking Clan', reform: 1, vec: {regulate: 0.8, oversight: 0.5}, ok: function (Q) { return !Q.banking_audit; },
         fx: function (Q) { Q.banking_audit = 1; Q.banking_reformed += 0.5; Q.evidence += 0.4; SW.guildPatience(Q, -4, 'an audit of the Banking Clan'); }},
-      {id: 'deregulate', text: 'cut the guilds\' regulations', vec: {regulate: -1},
+      {id: 'deregulate', text: 'relaxed the rules on the guilds', vec: {regulate: -1},
         fx: function (Q) { Q.guild_relation += 2; SW.guildPatience(Q, 5); Q.trade = (Q.trade || 60) + 3; Q.corruption += 1; Q.rim_hardship += 0.5; }},
       {id: 'audit', text: 'audited the guilds', vec: {regulate: 1}, ok: function (Q) { return !Q.tf_broken_up; },
         fx: function (Q) { Q.corruption -= 1; SW.guildPatience(Q, -5, 'a committee audit'); Q.trade = (Q.trade || 60) - 1; }},
-      {id: 'relief', text: 'paid for relief on the Rim', vec: {rim: 1}, ok: function (Q) { return Q.treasury >= 1; },
+      {id: 'relief', text: 'paid for famine relief on the Rim', vec: {rim: 1}, ok: function (Q) { return Q.treasury >= 1; },
         fx: function (Q) { Q.treasury -= 1; Q.rim_hardship -= 1.5; }},
-      {id: 'war', text: 'paid for the war', vec: {army: 1, peace: -0.5}, ok: function (Q) { return Q.war && Q.treasury >= 1; },
+      {id: 'war', text: 'voted more money for the war', vec: {army: 1, peace: -0.5}, ok: function (Q) { return Q.war && Q.treasury >= 1; },
         fx: function (Q) { Q.treasury -= 1; Q.war_balance += 0.4; }},
       {id: 'repeal_anticartel', repeal: 1, text: 'repealed the Anti-Cartel Act', bill: 'the repeal of the Anti-Cartel Act', vec: {regulate: -1}, ok: function (Q) { return SW.repealable(Q, 'anti_cartel'); },
         vote: function (Q) { return SW.repealVoteFor(Q, {mod: 0.45, guild: 0.85, rim: 0.4, sec: 0.45, ind: 0.4, pal: 0.6, cis: 0.6}, '-regulate'); },
@@ -4124,9 +4150,9 @@
       {id: 'ethics', text: 'passed an Ethics Commission', bill: 'the Ethics Commission Act', vec: {regulate: 0.6, oversight: 0.6}, ok: function (Q) { return !Q.anti_corruption; },
         vote: function (Q) { return SW.ministryVote(Q, {mod: 0.55, guild: 0.15, rim: 0.7, sec: 0.45, ind: 0.55, pal: 0.45, cis: 0.3}, ['oversight', 'regulate'], SW.ethicsPush(Q)); },
         fx: function (Q) { Q.anti_corruption = 1; Q.corruption -= 4; Q.faith += 2; }},
-      {id: 'prosecute', text: 'prosecuted corruption', vec: {regulate: 0.5, oversight: 0.5}, fx: function (Q) { Q.corruption -= 2; }},
-      {id: 'look_away', text: 'looked the other way', vec: {regulate: -0.6, oversight: -0.4}, fx: function (Q) { Q.corruption += 1.5; }},
-      {id: 'critics', text: 'investigated the government\'s critics', vec: {powers: 1, oversight: -0.5},
+      {id: 'prosecute', text: 'brought corruption cases to the courts', vec: {regulate: 0.5, oversight: 0.5}, fx: function (Q) { Q.corruption -= 2; }},
+      {id: 'look_away', text: 'dropped its corruption inquiries', vec: {regulate: -0.6, oversight: -0.4}, fx: function (Q) { Q.corruption += 1.5; }},
+      {id: 'critics', text: 'opened files on the government\'s critics', vec: {powers: 1, oversight: -0.5},
         fx: function (Q) { Q.grand_plan += 1; if (!Q.evidence_secured && !Q.compor) Q.evidence = Math.max(0, Q.evidence - 0.3); }},
       {id: 'repeal_ethics', repeal: 1, text: 'repealed the Ethics Commission', bill: 'the repeal of the Ethics Commission', vec: {corruption: -1, regulate: -0.5}, ok: function (Q) { return SW.repealable(Q, 'anti_corruption'); },
         vote: function (Q) { return SW.repealVoteFor(Q, {mod: 0.3, guild: 0.65, rim: 0.45, sec: 0.4, ind: 0.3, pal: 0.45, cis: 0.5}, ['-corruption', '-oversight']); },
@@ -4150,8 +4176,8 @@
         vote: function (Q) { return SW.ministryVote(Q, {mod: 0.5, guild: 0.35, rim: 0.9, sec: 0.35, ind: 0.6, pal: 0.4, cis: 0.7}, 'rim'); },
         fx: function (Q) { Q.rim_relief_act = 1; Q.rim_relief += 1; Q.rim_hardship -= 3; Q.rim_relation += 4; Q.outer_sep -= 2; Q.midrim_sep -= 1; }},
       {id: 'relief', text: 'sent relief to the Rim', vec: {rim: 1}, fx: function (Q) { Q.rim_hardship -= 2; Q.treasury -= 0.5; }},
-      {id: 'hutt', text: 'protected the Hutt trade', vec: {regulate: -0.8, rim: -0.5}, fx: function (Q) { Q.guild_relation += 2; Q.rim_hardship += 1; }},
-      {id: 'crackdown', text: 'cracked down on unrest in the Rim', vec: {army: 0.7, rim: -1}, fx: function (Q) { Q.fear += 1; Q.rim_relation -= 3; Q.outer_sep += 1; }},
+      {id: 'hutt', text: 'protected the Hutts\' trade', vec: {regulate: -0.8, rim: -0.5}, fx: function (Q) { Q.guild_relation += 2; Q.rim_hardship += 1; }},
+      {id: 'crackdown', text: 'cracked down on unrest on the Rim', vec: {army: 0.7, rim: -1}, fx: function (Q) { Q.fear += 1; Q.rim_relation -= 3; Q.outer_sep += 1; }},
       {id: 'repeal_relief', repeal: 1, text: 'repealed the Rim Relief Act', bill: 'the repeal of the Rim Relief Act', vec: {rim: -1}, ok: function (Q) { return SW.repealable(Q, 'rim_relief_act'); },
         vote: function (Q) { return SW.repealVoteFor(Q, {mod: 0.4, guild: 0.6, rim: 0.1, sec: 0.5, ind: 0.35, pal: 0.6, cis: 0.5}, '-rim'); },
         fx: function (Q, b) { SW.reformRepealed(Q, 'rim_relief_act', b, 'rimaffairs'); Q.rim_relief = Math.max(0, (Q.rim_relief || 0) - 1); Q.rim_hardship += 2; Q.rim_relation -= 4; }},
@@ -4164,7 +4190,7 @@
       {id: 'sunset', text: 'passed sunset clauses on the emergency powers', bill: 'the Sunset Amendment', vec: {oversight: 1, powers: -1}, ok: function (Q) { return !Q.emergency_sunset; },
         vote: function (Q) { return SW.vote(Q, SW.stance(Q, {mod: 0.6, guild: 0.55, rim: 0.65, sec: 0.25, ind: 0.6, pal: 0.15 + (Q.emergency_powers < 1 ? 0.25 : 0), cis: 0.6}, true), 0.5, 'oversight') >= 66.7; },
         fx: function (Q) { Q.emergency_sunset = 1; Q.faith += 1; }},
-      {id: 'ease', text: 'eased the emergency powers\' passage', vec: {powers: 1, oversight: -0.5}, fx: function (Q) { Q.grand_plan += 1.5; Q.senate_resolve -= 0.3; }},
+      {id: 'ease', text: 'smoothed the way for new emergency powers', vec: {powers: 1, oversight: -0.5}, fx: function (Q) { Q.grand_plan += 1.5; Q.senate_resolve -= 0.3; }},
       {id: 'defend', text: 'defended the constitution', vec: {oversight: 1, powers: -1}, fx: function (Q) { Q.senate_resolve += 0.3; Q.faith += 0.5; }},
       {id: 'repeal_sunset', repeal: 1, text: 'repealed the Sunset Amendment', bill: 'the repeal of the Sunset Amendment', vec: {powers: 1, oversight: -1}, ok: function (Q) { return SW.repealable(Q, 'emergency_sunset'); },
         vote: function (Q) { return SW.repealVoteFor(Q, {mod: 0.3, guild: 0.4, rim: 0.3, sec: 0.6, ind: 0.3, pal: 0.9, cis: 0.3}, ['powers', '-constitution'], 66.7); },
@@ -4176,8 +4202,8 @@
         fx: function (Q) { Q.jedi_independence = 1; Q.jedi_relation += 5; }},
       {id: 'press', text: 'pressed the Jedi into command', vec: {army: 1, peace: -0.8}, ok: function (Q) { return Q.war && !Q.jedi_service_act && !Q.jedi_generals; },
         fx: function (Q) { Q.jedi_generals = 1; Q.jedi_standing -= 2; Q.war_balance += 0.3; }},
-      {id: 'protect', text: 'protected the Order', vec: {oversight: 0.5, peace: 0.5}, fx: function (Q) { Q.jedi_standing += 2; }},
-      {id: 'scrutinise', text: 'scrutinised the Jedi', vec: {powers: 1, oversight: -0.5}, fx: function (Q) { Q.jedi_standing -= 3; Q.jedi_relation -= 2; }}
+      {id: 'protect', text: 'defended the Jedi Order in committee', vec: {oversight: 0.5, peace: 0.5}, fx: function (Q) { Q.jedi_standing += 2; }},
+      {id: 'scrutinise', text: 'opened an inquiry into the Jedi', vec: {powers: 1, oversight: -0.5}, fx: function (Q) { Q.jedi_standing -= 3; Q.jedi_relation -= 2; }}
     ]
   };
   // the act that best fits the ministry's bloc, or none if nothing fits
@@ -4218,7 +4244,7 @@
     if (!Q.ministry_next) Q.ministry_next = Q.time + 3;
     if (Q.time < Q.ministry_next) return;
     Q.ministry_next = Q.time + 3;
-    var lines = [];
+    var lines = [], byBloc = [];
     for (var i = 0; i < SW.COMMITTEES.length; i++) {
       var c = SW.COMMITTEES[i], b = Q['chair_' + c];
       if (!b || b === 'rc' || b === 'cis') continue;
@@ -4231,8 +4257,20 @@
       Q['ministry_act_' + c] = did; Q['ministry_act_by_' + c] = b;
       Q.ministry_acts_total = (Q.ministry_acts_total || 0) + 1;
       lines.push('<b>' + SW.COMMITTEE_NAMES[c] + '</b> (' + (Q['minister_' + c + '_name'] || SW.name(Q, b)) + ', ' + SW.name(Q, b) + ') ' + did + '.');
+      byBloc.push(b);
     }
-    if (lines.length) { Q.ministry_report = lines.join('<br>'); Q.ministry_report_ready = 1; }
+    if (lines.length) {
+      Q.ministry_report = lines.join('<br>');
+      // the bloc behind most of the season's record, and the wing that sets its line
+      var cnt = {}, top = '', topN = 0;
+      for (var j = 0; j < byBloc.length; j++) { cnt[byBloc[j]] = (cnt[byBloc[j]] || 0) + 1; if (cnt[byBloc[j]] > topN) { top = byBloc[j]; topN = cnt[byBloc[j]]; } }
+      var tw = top && Q[top + '_wing'], TW = tw && SW.WINGS[tw];
+      if (TW && TW.creed && TW.bloc === top) {
+        Q.ministry_report += '</p><p>' + (topN >= 2 ? SW.NUM_WORDS[topN].charAt(0).toUpperCase() + SW.NUM_WORDS[topN].slice(1) + ' of these chairs belong to the ' : 'The record of the ') +
+          SW.name(Q, top) + (topN >= 2 ? ', whose line is set by the bloc\'s leading wing, the ' : ' follows the line of the bloc\'s leading wing, the ') + SW.wingSpan(tw) + ', who want ' + TW.creed + '.';
+      }
+      Q.ministry_report_ready = 1;
+    }
     SW.computeSupport(Q);
   };
 
@@ -4267,7 +4305,7 @@
       gained: function () { return true; },
       checks: [[function (Q) { return Q.independent_speaker; }, 'an independent Speaker']],
       ret: function (Q) { Q.independent_speaker = 1; }},
-    {id: 'guard', name: 'The Senate Guard', what: 'The Guard answers to the Chancellor, not to the Senate.',
+    {id: 'guard', name: 'The Senate Guard', what: 'The Senate Guard takes its orders from the Chancellor\'s office.',
       gained: function () { return true; },
       checks: [[function (Q) { return Q.senate_guard_reformed; }, 'the Guard returned to the Senate']],
       ret: function (Q) { Q.senate_guard_reformed = 1; }},
@@ -4275,12 +4313,12 @@
       gained: function (Q) { return Q.bby <= (Q.bureau_captured === -1 ? 26 : 30); },
       checks: [[function (Q) { return Q.bureau_reformed; }, 'the Civil Service Act']],
       ret: function (Q) { Q.bureau_reviewed = 1; Q.bureau_reformed = 1; }},
-    {id: 'decrees', name: 'Emergency decrees', what: 'The Chancellor can rule by decree, without the Senate.',
+    {id: 'decrees', name: 'Emergency decrees', what: 'The Chancellor can rule by decree, without a vote of the Senate.',
       gained: function (Q) { return Q.emergency_powers >= 1; },
       suspended: [function (Q) { return Q.emergency_sunset; }, 'suspended by the sunset clauses'],
       checks: [[function (Q) { return Q.powers_review; }, 'the Powers Review Act']],
       ret: function (Q) { Q.emergency_sunset = 1; Q.powers_review = 1; }},
-    {id: 'army', name: 'The Grand Army', what: 'The clone army obeys the office.',
+    {id: 'army', name: 'The Grand Army', what: 'The clone army obeys the office of the Chancellor.',
       gained: function (Q) { return Q.clones > 0 && Q.kamino_army; },
       checks: [[function (Q) { return Q.army_oversight; }, 'Senate oversight of the army'], [function (Q) { return Q.senate_command; }, 'the Senate Command Act']],
       ret: function (Q) { Q.army_oversight = 1; }},
@@ -4288,7 +4326,7 @@
       gained: function (Q) { return Q.chan_bureau; },
       checks: [[function (Q) { return Q.intel_oversight; }, 'the Intelligence Oversight Act']],
       ret: function (Q) { Q.intel_oversight = 1; Q.intel_runs = Math.max(Q.intel_runs || 0, 1); }},
-    {id: 'holonet', name: 'The HoloNet', what: 'The Office of Public Information tells the galaxy what to think.',
+    {id: 'holonet', name: 'The HoloNet', what: 'The Office of Public Information decides what the HoloNet reports.',
       gained: function (Q) { return Q.chan_holonet; },
       checks: [[function (Q) { return (Q.free_press || 0) >= 1; }, 'a free press']],
       ret: function (Q) { Q.free_press = Math.max(Q.free_press || 0, 1); Q.holonet_free = 1; }},
@@ -4389,19 +4427,19 @@
   // Another Chancellor rules by decree: one act a season, drawn from the powers the office holds.
   SW.BY_DECREE = [
     {id: 'arrest', need: 'guard', heading: 'A Senator Detained',
-      text: 'Senate Guards in blue robes arrive at a Caucus senator\'s apartment before dawn, on the Chancellor\'s warrant alone. The senator is released a week later without charge. The Caucus\'s other senators notice who is watching.',
+      text: 'Senate Guards in blue robes arrive at a Caucus senator\'s apartment before dawn, with a warrant signed by the Chancellor and by nobody else. The senator is held for a week in the Guard\'s cells beneath the Rotunda and released without charge. Several of our senators ask to be excused from the next vote.',
       fx: function (Q) { Q.capital = Math.max(0, Q.capital - 1); Q.fear += 2; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] *= 0.98; }},
     {id: 'holonet', need: 'holonet', heading: 'The Chancellor\'s Hour',
-      text: 'Every HoloNet channel carries the Chancellor\'s address on the same evening, followed by a week of commentators explaining why the Chancellor is right.',
+      text: 'Every HoloNet channel carries the Chancellor\'s address on the same evening. For the week that follows, the commentators explain why the Chancellor is right, from notes the Office of Public Information sends round each morning.',
       fx: function (Q) { var b = Q.chancellor_bloc; if (b && b !== 'rc') for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_' + b] *= 1.03; Q.faith -= 0.5; }},
     {id: 'governors', need: 'governors', heading: 'Order in the Sectors',
-      text: 'A sector governor breaks up a protest on a Rim world with troops, under a decree from the Chancellery. The protesters\' grievances were real; now so is their anger.',
+      text: 'A sector governor breaks up a protest on one of the Rim worlds with troops, under a decree from the Chancellery. The protesters had come to complain about the price of grain. Those who are not in the governor\'s cells go home and talk about secession instead.',
       fx: function (Q) { Q.rim_hardship += 1; Q.outer_sep += 2; Q.midrim_sep += 1; Q.fear += 1; }},
     {id: 'bureau', need: 'bureau', heading: 'Watched',
-      text: 'An analyst in the Caucus\'s inquiry team is reassigned overnight; a file goes missing; a contact stops answering. The Bureau of Intelligence is watching the Caucus, on the Chancellor\'s orders.',
+      text: 'An analyst on the Caucus\'s inquiry team is reassigned overnight to a Bureau post on the Rim, and a file goes missing from the analyst\'s safe the same week. A contact in the Chancellery stops answering. The Bureau of Intelligence is watching the Caucus, on the Chancellor\'s orders.',
       fx: function (Q) { Q.evidence = Math.max(0, Q.evidence - 0.3); if (!Q.sidious_defeated) SW.raiseAlarm(Q, 0.3); }},
     {id: 'powers', need: '', heading: 'Another Emergency',
-      text: 'A decree from the Chancellery takes one more power "for the duration of the emergency". The Senate is informed afterwards.',
+      text: 'A decree from the Chancellery takes one more power for the office, "for the duration of the emergency". The Senate learns of it from the evening bulletins.',
       fx: function (Q) { Q.emergency_powers += 1; Q.faith -= 1; }}
   ];
   SW.byDecree = function (Q) {
@@ -4494,7 +4532,7 @@
     }
     Q.chan_govt_html = '<table class="chan">' + g + '</table>';
     var rec = [];
-    if (Q.decrees_used > 0) rec.push('Our Chancellors\u2019 decrees have set a precedent of <b>' + Q.decrees_used + '</b>. Each one weighs on faith in the Republic, makes the Restoration harder, and will serve whoever holds the office next.');
+    if (Q.decrees_used > 0) rec.push('Our Chancellors\u2019 decrees have set a precedent of <b>' + Q.decrees_used + '</b>. Each decree weighs on faith in the Republic and makes the Restoration harder, and the next holder of the office may cite every one of them.');
     if (Q.powers_returned_by_us > 0) rec.push('Our Chancellors have returned ' + Q.powers_returned_by_us + ' power' + (Q.powers_returned_by_us === 1 ? '' : 's') + ' to the Senate.');
     if (Q.by_decrees > 0 && !Q.rc_chancellor) rec.push('The office has ruled by decree ' + Q.by_decrees + ' time' + (Q.by_decrees === 1 ? '' : 's') + '.');
     Q.chan_record_html = rec.length ? '<p>' + rec.join(' ') + '</p>' : '';
@@ -4672,15 +4710,15 @@
 
   // The Caucus's possible nominees, and who each appeals to (bonuses with each bloc).
   SW.NOMINEES = {
-    antilles: {name: 'Bail Antilles', appeal: {mod: 6, ind: 3, rim: -6}, note: 'A steady Core statesman: strong with the Moderates and Independents, cool with the Rim.',
+    antilles: {name: 'Bail Antilles', appeal: {mod: 6, ind: 3, rim: -6}, note: 'A steady Core statesman, strong with the Moderates and the Independents and cool with the Rim.',
       ok: function (Q) { return !Q.antilles_gone; }},
-    organa: {name: 'Bail Organa', appeal: {mod: 3, ind: 3, rim: 2, sec: -2}, note: 'Trusted across the aisle, with friends in the Jedi Temple: a broad, modest appeal everywhere.',
+    organa: {name: 'Bail Organa', appeal: {mod: 3, ind: 3, rim: 2, sec: -2}, note: 'Trusted across the floor and in the Jedi Temple, with a modest appeal to every bloc.',
       ok: function (Q) { return Q.antilles_gone; }},
-    mothma: {name: 'Mon Mothma', appeal: {mod: 3, ind: 5, sec: -9, guild: -4}, note: 'The Senate\'s finest speaker: the Core and the peace-minded admire her; the Security Bloc does not.',
+    mothma: {name: 'Mon Mothma', appeal: {mod: 3, ind: 5, sec: -9, guild: -4}, note: 'The Senate\'s finest speaker. The Core and the peace-minded admire her, and the hawks do not.',
       ok: function (Q) { return (Q.mothma_joined || Q.date >= 36) && !(Q.mothma_out_until > Q.date); }},
-    amidala: {name: 'Padmé Amidala', appeal: {rim: 5, ind: 2, guild: -4, sec: -2}, sympathy: 1, note: 'A former Queen of Naboo: popular in the Mid Rim, and she takes the sympathy vote away from Palpatine.',
+    amidala: {name: 'Padmé Amidala', appeal: {rim: 5, ind: 2, guild: -4, sec: -2}, sympathy: 1, note: 'A former Queen of Naboo, popular in the Mid Rim, who can take the sympathy vote away from Palpatine.',
       ok: function (Q) { return Q.padme_senator && Q.padme_alive; }},
-    bel_iblis: {name: 'Garm Bel Iblis', appeal: {sec: 9, mod: 1, guild: -9, ind: -2}, note: 'A Corellian hawk: the Security Bloc respects him; the guilds loathe him.',
+    bel_iblis: {name: 'Garm Bel Iblis', appeal: {sec: 9, mod: 1, guild: -9, ind: -2}, note: 'A Corellian hawk. The Senate\'s hawks respect him, and the guilds loathe him.',
       ok: function (Q) { return Q.date >= 24 && !(Q.bel_iblis_out_until > Q.date); }}
   };
   SW.nomineesOpen = function (Q) {
@@ -4720,19 +4758,19 @@
         if (Q.corruption > 60) {
           Q.el_bought_amt = SW.round1((Q.corruption - 60) / 2.5);
           add('guild', 'pal', Q.el_bought_amt); add('ind', 'pal', Q.el_bought_amt); add('mod', 'pal', Q.el_bought_amt * 0.6);
-          bits.push('quiet money from backers no one can name');
+          bits.push('quiet money from backers nobody can name');
         }
         if (Q.pal_can_run === 0) bits.push('the Chancellery\'s machine');
-        t = bits.length ? bits.join('; ') : 'a reputation for moderation';
+        t = bits.length ? (bits.length > 1 ? bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1] : bits[0]) : 'a reputation for moderation';
       } else if (c === 'mod') {
         if (Q.valorum_scandal && Q.mod_leader === 'Finis Valorum') t = 'the establishment, tarred by the Valorum scandals';
-        else { t = 'the establishment: the Core trusts them'; add('guild', 'mod', 3); }
+        else { t = 'the establishment, and the Core trusts them'; add('guild', 'mod', 3); }
       } else if (c === 'rim') {
-        t = 'a Rim populist: the Outer Rim\'s champion, distrusted in the Core';
+        t = 'the Outer Rim\'s champion, and distrusted in the Core';
         add('mod', 'rim', -5); add('guild', 'rim', -5); add('rfc', 'rim', 6);
       } else if (c === 'sec') {
         var fv = SW.round1((Q.fear - 40) / 4);
-        t = 'law and order: ' + (fv > 0 ? 'the frightened Senate listens' : 'a hard sell in calm times');
+        t = 'law and order, ' + (fv > 0 ? 'which a frightened Senate wants to hear' : 'a hard sell in calm times');
         for (var j = 0; j < Q.parties.length; j++) if (Q.parties[j] !== 'sec') add(Q.parties[j], 'sec', fv);
       } else if (c === 'ind') t = 'a compromise figure';
       Q['el_trait_' + c] = t;
@@ -4743,9 +4781,25 @@
     for (var i = 0; i < Q.el_cands.length; i++) {
       var b = Q.el_cands[i];
       var trait = b === 'rc' ? (Q.el_nominee && SW.NOMINEES[Q.el_nominee] ? SW.NOMINEES[Q.el_nominee].note : '') : (Q['el_trait_' + b] || '');
-      h += SW.span(Q, b, SW.candidateName(Q, b)) + ' (' + SW.name(Q, b) + ', ' + (Q[b + '_r'] || 0).toFixed(1) + '% of the Senate)' + (trait ? ' <i>' + trait + '</i>' : '') + '<br>';
+      // the candidate's own record, from the bloc leader's blurb
+      var L = (b !== 'rc' && b !== 'pal' && b !== 'ind') ? SW.LEADERS[Q[b + '_leader_id']] : null;
+      var blurb = L && L.blurb && L.name === SW.candidateName(Q, b) ? L.blurb : '';
+      h += SW.span(Q, b, SW.candidateName(Q, b)) + ' (' + SW.name(Q, b) + ', ' + (Q[b + '_r'] || 0).toFixed(1) + '% of the Senate)' + (trait ? ' <i>' + trait + '</i>' : '') +
+        (blurb ? '<br><small>' + blurb + '</small>' : '') + '<br>';
     }
     h += '</div>';
+    // who backs whom: the Chancellor's partners in government stand aside for the Chancellor's candidate
+    var inc = Q.chancellor_bloc, cands = Q.el_cands;
+    if (Q.elections_held >= 1 && inc && cands.indexOf(inc) >= 0) {
+      var partners = (Q.govt_blocs || []).filter(function (x) { return x !== inc && cands.indexOf(x) < 0 && Q.parties.indexOf(x) >= 0; });
+      if (partners.length) {
+        var names = partners.map(function (x) { return x === 'rc' ? 'the Caucus' : SW.span(Q, x, 'the ' + SW.name(Q, x)); });
+        var list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+        var pl = partners.length > 1 || (partners[0] !== 'rc' && SW.blocPlural(Q, partners[0]));
+        h += '<p>As partners in the government, ' + list + (pl ? ' put' : ' puts') + ' up no candidate of ' + (pl ? 'their' : 'its') + ' own and ' +
+          (pl ? 'are' : 'is') + ' expected to vote for ' + SW.candidateName(Q, inc) + '. Partners have been known to change their minds between ballots.</p>';
+      }
+    }
     Q.el_text = h;
     return h;
   };
@@ -5094,44 +5148,44 @@
   SW.SCHEMES = {
     poison: {
       weight: function (Q) { return 0.5 + Q.evidence * 0.25 + 0.6 * on2(Q.adv_farr && !Q.farr_dead); },
-      foresee: 'A Jedi Knight has a vision of a poisoned cup at a Senate reception. Someone close to us is in danger.',
+      foresee: 'A Jedi Knight on the Senate detail asks to see our security officer alone. The Knight has had a vision and cannot place it: a reception, a tray of glasses, one glass that is wrong. Someone close to the Caucus is in danger.',
       counter: 'Guard our people',
-      foiled: 'Senate Guard officers seize a tray of drinks at a reception for Caucus staff. The poisoner escapes, but no one dies.',
+      foiled: 'Senate Guard officers take a tray of drinks from a waiter at a reception for Caucus staff, and the laboratory finds enough poison in one glass to kill a Wookiee. The waiter is gone by the time they look round, through a service door that should have been locked.',
       apply: function (Q) {
         if (Q.evidence >= 3 || !SW.countAdvisors(Q)) {
           Q.evidence = Math.max(0, Q.evidence - 1.5); Q.investigators_lost += 1; Q.fear += 1;
-          return 'One of our investigators collapses at a Senate reception and dies before the medics arrive. The files they carried are never found.';
+          return 'One of our investigators collapses at a Senate reception and is dead before the medics arrive. The case files in the investigator\'s satchel are not among the effects returned to the Caucus, and the Senate Guard\'s report gives the cause of death as heart failure.';
         }
         for (var i = 0; i < SW.ADVISOR_TARGETS.length; i++) {
           var a = SW.ADVISOR_TARGETS[i];
           if (Q['adv_' + a]) {
             Q['adv_' + a] = 0; Q['rad_' + SW.ADVISOR_FACTION[a]] += 5; SW.countAdvisors(Q);
-            return SW.ADVISOR_NAMES[a] + ' falls gravely ill after a Senate reception. The healers call it poison; ' + SW.ADVISOR_NAMES[a] +
-              ' survives, but must step back from the Caucus leadership.';
+            return SW.ADVISOR_NAMES[a] + ' falls ill on the way home from a Senate reception and spends a week in the medcentre. The healers find a poison in the blood that none of them can name. ' + SW.ADVISOR_NAMES[a] +
+              ' lives, but is too weak to go on advising the Caucus.';
           }
         }
-        return 'A poisoner moves against the Caucus, but finds no one worth killing.';
+        return 'A poisoner works the receptions of the Senate season, but none of the Caucus\'s leaders is ever near the wrong glass. The Senate Guard finds the empty vial in a cloakroom afterwards.';
       }
     },
     scandal: {
       weight: function (Q) { return 0.5 + Math.max(0, (Q.rc_votes || 0) - 14) * 0.1 + on2(Q.rc_chancellor); },
-      foresee: 'A friendly journalist warns us that someone is shopping a story about the Caucus to every HoloNet bureau on Coruscant.',
+      foresee: 'A reporter at the HoloNet\'s Senate bureau, who owes our press office a favour, calls from a public booth. Someone has been offering a story about the Caucus to every news bureau on Coruscant, with documents, and has not asked to be paid for it.',
       counter: 'Get ahead of the story',
-      foiled: 'The Caucus publishes its own accounts first. The smear story runs, and no one cares.',
+      foiled: 'The Caucus publishes its own accounts the night before the story breaks, every donation and every expense. The story runs on two channels and is dropped by the third, and the documents behind it turn out to have been made on a datapad registered to nobody.',
       apply: function (Q) {
         Q.faith -= 1; Q.rad_inst += 6; Q.mod_relation -= 4; Q.scandal_ours_until = Q.date + 12; SW.momentum(Q, -0.8, 'a smear against the Caucus');
         for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] *= 0.95;
-        return 'The HoloNet runs a story about Caucus senators taking money from shipping cartels. Most of it is false. All of it is repeated.';
+        return 'The HoloNet runs a story about Caucus senators taking money from the shipping cartels, with copies of transfers that look real enough. Most of it is false. The corrections run a week later, by which time the story has been repeated in every committee room in the Senate.';
       }
     },
     bomb_peace: {
       weight: function (Q) { return (Q.peace_talks >= 1 || Q.bonteri_contact) ? 1 + Q.peace_talks * 0.6 : 0; },
-      foresee: 'Intelligence reports a Separatist "peace delegation" whose members nobody in the Confederacy seems to know.',
+      foresee: 'The manifest of the Separatist peace delegation reaches the Caucus a day early. Our friends among the Separatist moderates know most of the names on it, but not the last three, and nobody on Raxus will say who added them.',
       counter: 'Secure the talks',
-      foiled: 'The Judicial Forces search the delegation\'s ship and find a droid packed with explosives. The talks go on.',
+      foiled: 'Judicial Forces officers board the delegation\'s ship on the landing platform and find a protocol droid with its chest cavity packed with baradium. The three delegates nobody knew are taken into custody, and the talks open on time.',
       apply: function (Q) {
         Q.fear += 8; Q.peace_talks = Math.max(0, Q.peace_talks - 1); Q.rad_pacifist += 3;
-        return 'A droid bomber strikes Coruscant on the eve of the peace talks. The Senate, in panic, abandons the peace initiative and votes to deregulate the banks to pay for the war.';
+        return 'A droid bomber destroys the power station that serves the Senate district on the eve of the peace talks, and the lights go out across half of Coruscant. The talks are suspended the next morning. The senators who backed them find that nobody wants to be seen with them for a while.';
       }
     },
     // his agents fan a radical wing's grievances against its own bloc, where its walkout would serve him or Dooku
@@ -5139,90 +5193,90 @@
       weight: function (Q) { var t = SW.stokeTarget(Q); return t ? 0.3 + SW.reformCount(Q) * 0.08 + 0.15 * SW.radTier(Q, t) : 0; },
       foresee: function (Q) {
         Q.stoke_target = SW.stokeTarget(Q);
-        return 'Agitators are working the delegates of the ' + SW.wingName(Q.stoke_target) + ', fanning every grievance they hold against their own bloc.';
+        return 'Our people in the corridors report new faces at the meetings of the ' + SW.wingName(Q.stoke_target) + ', paying for the drinks and remembering every slight the wing has suffered at the hands of its own bloc.';
       },
       counter: 'Expose the agitators',
-      foiled: 'The Caucus exposes the agitators before the delegates take the bait. Nobody admits to having paid them.',
+      foiled: 'The Caucus passes the agitators\' names to the wing\'s own leaders before the delegates take the bait. The agitators leave Coruscant within the week, and nobody admits to having paid them.',
       apply: function (Q) {
         var w = SW.wingActive(Q, Q.stoke_target) ? Q.stoke_target : SW.stokeTarget(Q);
         Q.stoke_target = '';
-        if (!w) return 'Agitators work the corridors of the Senate for a season, but find no one ready to listen.';
+        if (!w) return 'Agitators work the corridors of the Senate for a season, buying drinks for anyone with a grievance, and find nobody ready to act on one.';
         SW.addRad(Q, w, 20, Q['rad_why_' + w] || '');
-        return 'Agitators work the delegates of the ' + SW.wingName(w) + ' for a season, and their grievances against the ' + SW.name(Q, SW.WINGS[w].bloc) +
-          ' grow louder by the week.';
+        return 'Agitators work the delegates of the ' + SW.wingName(w) + ' for a season, buying their drinks and repeating their complaints back to them. By the end of it the wing\'s grievances against the ' + SW.name(Q, SW.WINGS[w].bloc) +
+          ' are aired in the open, and louder every week.';
       }
     },
     buy_leader: {
       weight: function (Q) { return 0.6 + SW.reformCount(Q) * 0.1; },
-      foresee: 'Credits are changing hands among the leaders of another bloc. Someone is buying a leadership fight.',
+      foresee: 'A clerk at the Banking Clan\'s Coruscant branch, who has helped us before, sends over a list of transfers. Large sums are moving into the accounts of delegates in another bloc, from a holding company with an address on Muunilinst. Someone is paying for a leadership fight.',
       counter: 'Warn the bloc',
-      foiled: 'The Caucus warns the bloc\'s elders. The bribes are returned, with apologies.',
+      foiled: 'The Caucus shows the transfers to the bloc\'s elders, privately. The money goes back to Muunilinst within the week, and several delegates discover urgent business on their home worlds.',
       apply: function (Q) {
         Q.contest_rigged = 1;
         var rb = SW.rigTarget(Q);
         Q.contest_rigged_bloc = rb || '';
         if (rb) SW.callCongress(Q, rb, 'crisis');
-        return 'Credits change hands among the leaders of another bloc. A hardliner is being groomed to take over.';
+        return 'Credits change hands among the delegates of another bloc, routed through a holding company on Muunilinst. A hardliner nobody had taken seriously finds that the bloc\'s next leadership fight has been paid for.';
       }
     },
     erase_records: {
       weight: function (Q) { return Q.evidence >= 2 ? 0.4 + Q.evidence * 0.2 : 0; },
-      foresee: 'A Jedi archivist reports someone browsing restricted records late at night, with codes that should not exist.',
+      foresee: 'The night archivist at the Jedi Archives reports a terminal in the restricted stacks that logged in after midnight with an access code nobody has been issued. Whoever it was read the same files the Caucus has been reading.',
       counter: 'Copy the archives',
-      foiled: 'The Caucus copies its files to three secure locations the night before they are wiped. Nothing is lost.',
+      foiled: 'The Caucus copies its files to three secure locations the night before the archives are wiped. In the morning the records are gone from the Senate\'s servers and the Temple\'s, and the copies are in a strongroom under the Caucus offices.',
       apply: function (Q) {
         Q.evidence = Math.max(0, Q.evidence - 2);
-        return 'Records the Caucus relied on are wiped from the Senate and Jedi archives overnight, as cleanly as a planet erased from a star chart.';
+        return 'Records the Caucus relied on are wiped from the Senate and Jedi archives overnight. The clerks find the index entries intact and the files behind them empty, and the access logs for that night have been deleted with them.';
       }
     },
     frame_jedi: {
       weight: function (Q) { return Q.jedi_suspicion >= 3 ? 0.3 + Q.jedi_suspicion * 0.15 : 0; },
-      foresee: 'Our friends in the Temple sense a plot against the Order. They cannot see its shape.',
+      foresee: 'Our friends in the Temple come to the Caucus with a warning they cannot explain. Several Masters on the Council have felt a plot against the Order taking shape in the Senate, and none of them can see who is behind it.',
       counter: 'Warn the Council',
-      foiled: 'Forewarned, the Council exposes the forged evidence before the HoloNet can run it.',
+      foiled: 'When the forged reports reach the HoloNet\'s newsrooms, the Council is ready for them. Its archivists show where each document was altered, and the story is pulled before it airs.',
       apply: function (Q) {
         Q.jedi_standing -= 12; Q.jedi_relation -= 5; Q.jedi_suspicion = Math.max(0, Q.jedi_suspicion - 1.5);
-        return 'Forged reports accuse ' + (Q.jedi_generals ? 'Jedi generals' : 'Jedi peacekeepers') + ' of atrocities. The Order is too busy defending itself to look for anyone else.';
+        return 'Forged reports accuse ' + (Q.jedi_generals ? 'Jedi generals' : 'Jedi peacekeepers') + ' of atrocities, with holorecordings that pass every test the HoloNet runs on them. The Council spends the season answering the charges, and has no time to spare for its own inquiries.';
       }
     },
     guilds: {
       weight: function (Q) { return (Q.trade_tax || Q.tf_broken_up || Q.anti_corruption) ? 0.8 : 0.2; },
-      foresee: 'The guilds\' lobbyists have been invited to a private meeting in the Chancellery district.',
+      foresee: 'A pilot from the Caucus\'s speeder pool reports that the guilds\' chief lobbyists were all collected from their offices on the same evening and flown to the same building in the Chancellery district. Nobody has told us what was said there.',
       counter: 'Reassure the guilds',
-      foiled: 'The Caucus meets the guilds first and promises them a hearing. The meeting in the Chancellery district goes nowhere.',
+      foiled: 'The Caucus asks the guilds\' lobbyists to breakfast before anyone else can talk to them again, and promises them a fair hearing on every bill that touches their members. Whatever they were told in the Chancellery district, they decide to wait and see.',
       apply: function (Q) {
         Q.guild_embargo += 2; Q.guild_relation -= 5;
-        return 'Someone has convinced the guilds that the Caucus means to ruin them. Credit lines to Caucus worlds are quietly frozen.';
+        return 'Someone has convinced the guilds that the Caucus means to ruin them. The Banking Clan freezes the credit lines of the worlds that vote with us, one world at a time and without announcing it, and their governors learn of it from their own treasuries.';
       }
     },
     bury_bill: {
       weight: function (Q) { return (Q.rc_in_govt || Q.rc_chairs > 0) ? 0.6 + SW.reformCount(Q) * 0.15 : 0; },
-      foresee: 'Committee clerks are getting new instructions from the Vice Chair\'s office.',
+      foresee: 'A committee clerk we trust leaves a memorandum on our desk without a covering note. It comes from the Vice Chair\'s office, and it tells the Senate\'s clerks which bills to lose in the filing.',
       counter: 'Work the committee staff',
-      foiled: 'The Caucus reaches the committee clerks first. The new instructions are ignored.',
+      foiled: 'The Caucus talks to the committee clerks first, one by one, and reminds them who will still be in the Senate after the next election. The memorandum from the Vice Chair\'s office goes into a drawer and stays there.',
       apply: function (Q) {
         Q.bureau_relation -= 15;
-        return 'The Senate\'s clerks receive new instructions from the Vice Chair\'s office. The bureaucrats turn against the Caucus.';
+        return 'The Senate\'s clerks receive new instructions from the Vice Chair\'s office. Caucus bills start to lose their place on the order paper, and our amendments go missing somewhere between one committee and the next.';
       }
     },
     fan_separatists: {
       weight: function (Q) { return (!Q.war && Q.date >= 96) ? 0.6 + (Q.outer_sep + Q.midrim_sep) / 200 : 0; },
-      foresee: 'Agents with no known employer are touring Rim worlds, paying for rallies.',
+      foresee: 'Our sector officials on the Rim report the same thing from three different worlds: offworlders in good clothes hiring halls and paying for rallies, with credits drawn on no bank anyone can trace.',
       counter: 'Answer the agitators',
-      foiled: 'Caucus envoys reach the rallies first and listen to the crowds. The agitators leave empty-handed.',
+      foiled: 'Caucus envoys reach the halls first and listen to the crowds before the paid speakers arrive. The agitators find their audiences already spoken for, and move on.',
       apply: function (Q) {
         Q.outer_sep += 6; Q.midrim_sep += 4;
-        return 'Agents with no known employer tour the Rim, paying for rallies and printing pamphlets. Separatism surges.';
+        return 'Agents with no known employer tour the Rim, paying for rallies and printing pamphlets that blame Coruscant for every shortage. Separatist feeling rises on every world they visit.';
       }
     },
     turn_senator: {
       weight: function (Q) { return 0.4 + Math.max(0, (Q.rc_votes || 0) - 15) * 0.08; },
-      foresee: function (Q) { return 'Three Caucus senators have been seen dining with ' + Q.pal_people + '.'; },
+      foresee: function (Q) { return 'Several Caucus senators have been seen dining with ' + Q.pal_people + '.'; },
       counter: 'Keep them on side',
-      foiled: 'The Caucus finds the three senators better committee seats. They stay.',
+      foiled: 'The Caucus finds the senators better committee seats and a little more of the leadership\'s time. They stay, and the dinners stop.',
       apply: function (Q) {
         for (var i = 0; i < SW.REGIONS.length; i++) { var r = SW.REGIONS[i]; var mv = Q[r + '_rc'] * 0.03; Q[r + '_rc'] -= mv; Q[r + '_pal'] += mv; }
-        return 'Three Caucus senators cross the floor to the ' + SW.name(Q, 'pal') + ', citing "the needs of the hour".';
+        return 'Several Caucus senators cross the floor to the ' + SW.name(Q, 'pal') + ', citing "the needs of the hour". None of them will say who has been buying their dinners.';
       }
     }
   };
@@ -5452,7 +5506,7 @@
       share = SW.round1(Math.max(0, share - 2 * obs)); SW._notes.push('\u2212' + SW.round1(2 * obs) + ', the Rim Radicals obstruct');
     }
     var prog = live && rcYes === 1 ? SW.programmeBonus(Q, topics) : 0;
-    if (prog) { share = SW.round1(SW.clamp(share + prog, 0, 100)); SW._notes.push((prog > 0 ? '+' : '\u2212') + Math.abs(prog) + ', the ' + SW.FACTION_NAMES[SW.rcLead(Q)] + '\u2019 programme'); }
+    if (prog) { share = SW.round1(SW.clamp(share + prog, 0, 100)); SW._notes.push((prog > 0 ? '+' : '\u2212') + Math.abs(prog) + ', our programme'); }
     var weight = live ? SW.officeWeight(Q, rcYes, topics) : 0;
     if (weight > 0) { share = SW.round1(Math.min(100, share + weight)); SW._notes.push('+' + weight + ', the Chancellery\u2019s weight'); }
     // a Caucus minority's own bill voted down: its supporters lose patience (the budget has its own price; confidence votes are their own reckoning)
@@ -5489,7 +5543,7 @@
     }
     if (SW._tabled) {
       SW._tabled = 0;
-      return '<div class="vote vote-fail">' + label + ': <b>ruled out of order</b> by the Vice Chair. The bill never reaches the floor. <i>(Mas Amedda can do this once every two years while the Chancellery controls the agenda. Senate resolve of 3 or more, or a reformed Senate Guard, stops him.)</i></div>';
+      return '<div class="vote vote-fail">' + label + ': <b>ruled out of order</b> by the Vice Chair. The bill never reaches the floor. <i>(Mas Amedda can do this once every two years while the Chancellery controls the agenda. A Senate whose resolve is at least alarmed, a reformed Senate Guard or an independent Speaker will stop him.)</i></div>';
     }
     var pass = share >= threshold;
     var notes = SW._notes.length ? ' <span class="vote-note">(' + SW._notes.join('; ') + ')</span>' : '';
@@ -5834,89 +5888,89 @@
   // options: [label, subtitle, apply(Q), result text]; def is what the government does if the Caucus does not prevail
   SW.DILEMMAS = {
     umbara: {title: 'General Krell\'s Orders', when: function (Q) { return Q.date >= 150; },
-      text: 'On Umbara, Jedi Master Pong Krell has ordered his troops into one suicidal assault after another, and finally to fire on their own allies. His officers want him relieved. The Security Bloc says he gets results.',
+      text: 'The reports from Umbara come up through the clone chain of command, and they do not agree with the general\'s. Jedi Master Pong Krell has sent his troopers against the Umbaran guns in one frontal assault after another, and on the last night of the campaign he told two of his own battalions that the other was the enemy in disguise. They fought each other in the dark for an hour before anyone realised.</p><p>His surviving officers want him relieved and questioned. The hawks point out that the capital has nearly fallen, and that the Senate does not usually second-guess a general who is winning.',
       def: 'a', options: {
-        a: ['Back the general.', 'The Mid Rim front gains; the Jedi\'s name suffers, and Anakin grows harder.', function (Q) { SW.pushFront(Q, 'mid', 1.5); Q.jedi_standing -= 5; Q.anakin_fall += 0.5; Q.clone_trust -= 1; Q.krell_backed = 1; },
-          'Umbara falls. So do thousands of troopers who did not need to die. Krell is quietly reassigned, and no one asks why his "mistakes" all helped the enemy.'],
-        b: ['Demand an inquiry.', 'The front slips; the troops trust the Senate more, and the inquiry may find more than incompetence.', function (Q) { SW.pushFront(Q, 'mid', -0.5); Q.jedi_standing += 2; Q.clone_trust += 1; Q.faith += 0.5; Q.evidence += 0.5; },
-          'The inquiry finds that Krell was in contact with Count Dooku. Someone placed a traitor in command, and someone else made sure no one looked.']}},
+        a: ['Back the general.', 'The front gains, at a cost to the Jedi\'s good name.', function (Q) { SW.pushFront(Q, 'mid', 1.5); Q.jedi_standing -= 5; Q.anakin_fall += 0.5; Q.clone_trust -= 1; Q.krell_backed = 1; },
+          'Umbara falls within the week, and the casualty lists on the HoloNet run to several screens. Krell is posted to a quiet sector without a hearing. Nobody in the War Room asks why so many of his mistakes worked to the enemy\'s advantage, and the troopers who served under him stop expecting anyone to.'],
+        b: ['Demand an inquiry.', 'The front slips, and the inquiry may find more than a bad general.', function (Q) { SW.pushFront(Q, 'mid', -0.5); Q.jedi_standing += 2; Q.clone_trust += 1; Q.faith += 0.5; Q.evidence += 0.5; },
+          'The inquiry sits in closed session for three weeks. Its last witness is a clone captain who kept a copy of every order Krell gave. The orders and Krell\'s own comm logs show that he meant to go over to Count Dooku once Umbara was lost, and that his posting there was approved by an office in the Chancellery that nobody on the committee will name.']}},
     ryloth: {title: 'Free Ryloth', when: function (Q) { return Q.date >= 140 && SW.front(Q, 'outer') < 3; },
-      text: 'Twi\'lek freedom fighters under Cham Syndulla offer to fight the droid occupation of Ryloth, in exchange for arms and the promise of self-government. Ryloth\'s senator, Orn Free Taa, wants nothing of the kind.',
+      text: 'Twi\'lek fighters under Cham Syndulla hold the hills outside Lessu, and they have been fighting the droid occupation of Ryloth with whatever weapons they can steal. Syndulla offers to put his people under Republic command for the liberation, in exchange for arms and a promise that Ryloth will govern itself once the droids are gone.</p><p>Ryloth\'s senator, Orn Free Taa, wants nothing of the kind. He calls Syndulla a bandit, and warns the committee that any promise made to him will be held against the Republic for a generation.',
       def: 'b', options: {
-        a: ['Arm Cham Syndulla.', 'The Outer Rim front gains and the Rim is grateful; Orn Free Taa is furious.', function (Q) { SW.pushFront(Q, 'outer', 1.5); Q.rim_relation += 4; Q.outer_sep -= 2; Q.free_ryloth = 1; },
-          'Syndulla\'s fighters and Republic troops liberate Ryloth together. The Twi\'leks remember who armed them, and Orn Free Taa remembers who did not ask him.'],
-        b: ['Leave it to the Republic\'s forces.', 'Slower, and the Twi\'leks resent liberators who never leave.', function (Q) { SW.pushFront(Q, 'outer', 0.5); Q.rim_relation -= 2; Q.outer_sep += 1; },
-          'Ryloth is retaken street by street. The occupation ends; the garrison stays.']}},
+        a: ['Arm Cham Syndulla.', 'The Outer Rim front gains, and the Rim will be grateful.', function (Q) { SW.pushFront(Q, 'outer', 1.5); Q.rim_relation += 4; Q.outer_sep -= 2; Q.free_ryloth = 1; },
+          'Republic gunships carry Syndulla\'s fighters into Lessu, and the city falls after two days of fighting in its streets. Syndulla\'s banner flies beside the Republic\'s over the governor\'s palace. Orn Free Taa learns of the agreement from the HoloNet, and spends the next session of the Senate telling anyone who will listen that he was never consulted.'],
+        b: ['Leave it to the Republic\'s forces.', 'A slower liberation, and the Twi\'leks will resent it.', function (Q) { SW.pushFront(Q, 'outer', 0.5); Q.rim_relation -= 2; Q.outer_sep += 1; },
+          'Clone battalions retake Ryloth street by street over a long season. When the droids are gone the garrison stays, and the fighters in the hills are told to hand in their weapons. Most of them keep them.']}},
     blockade: {title: 'Siege or Corridors', when: function (Q) { return SW.front(Q, 'outer') <= 2; },
-      text: 'The Republic blockade of Separatist-held worlds is working, and the people inside them are starving. Relief agencies ask for humanitarian corridors. The admirals say corridors are how droid armies get resupplied.',
+      text: 'The blockade of the Separatist-held worlds is working. Their foundries are running short of ore, and in their cities the ration queues grow longer every week. Relief agencies on Alderaan ask the Senate for humanitarian corridors through the lines, with truce flags on the freighters and Jedi to inspect the holds.</p><p>The admirals say that corridors are how droid armies get resupplied, and that every freighter let through adds a week to the siege.',
       def: 'a', options: {
-        a: ['Tighten the blockade.', 'The front gains; hunger and resentment grow on the Rim.', function (Q) { SW.pushFront(Q, 'outer', 1); Q.rim_hardship += 3; Q.faith -= 1; Q.outer_sep += 2; Q.bacta += 5; },
-          'The blockade holds, and the sieges grind on. The worlds inside it will remember who starved them.'],
-        b: ['Open humanitarian corridors.', 'The front slips; faith rises, the hunger eases, and the talks gain a little.', function (Q) { SW.pushFront(Q, 'outer', -0.5); Q.faith += 1; Q.rim_hardship -= 2; Q.peace_talks += 0.2; },
-          'Relief convoys roll through the lines under truce flags. Some droids get through too. So do some letters, between people on both sides who want this to end.']}},
+        a: ['Tighten the blockade.', 'The front gains, and the Rim goes hungry.', function (Q) { SW.pushFront(Q, 'outer', 1); Q.rim_hardship += 3; Q.faith -= 1; Q.outer_sep += 2; Q.bacta += 5; },
+          'The Navy closes the last gaps in the line, and the sieges grind on through the season. On the blockaded worlds the Confederacy\'s broadcasts show the empty shelves every night, and name the Republic as the reason for them.'],
+        b: ['Open humanitarian corridors.', 'The front slips, and the hunger eases.', function (Q) { SW.pushFront(Q, 'outer', -0.5); Q.faith += 1; Q.rim_hardship -= 2; Q.peace_talks += 0.2; },
+          'Relief convoys cross the lines under truce flags. Some droid parts get through in the holds despite the inspections. So do letters, from families on both sides of the line, and from officials on the other side who would like the war to end and want someone on Coruscant to know it.']}},
     mandalore: {title: 'Mandalore\'s Neutrality', when: function (Q) { return Q.date >= 146 && !Q.mandalore_pressed; },
-      text: 'Duchess Satine\'s Council of Neutral Systems refuses to let Republic forces through Mandalorian space. The Security Bloc wants bases there, neutrality or not.',
+      text: 'Duchess Satine Kryze has kept Mandalore out of the war, and her Council of Neutral Systems now speaks for some fifteen hundred systems. She refuses to let Republic forces through Mandalorian space, or to let them build bases there.</p><p>The hawks want the bases, neutrality or not. Satine\'s friends in the Senate warn that pressure on Mandalore will hand recruits to Death Watch, the old warrior clans who would like the Duchess gone.',
       def: 'b', options: {
-        a: ['Respect Mandalore\'s neutrality.', 'The Core approaches stay exposed; the neutral worlds and Satine are grateful.', function (Q) { SW.pushFront(Q, 'core', -0.5); Q.ind_relation += 6; Q.satine_friend = 1; Q.peace_talks += 0.1; },
-          'The Republic keeps its word to the neutrals. Satine keeps a channel open to both sides, and to the Caucus.'],
-        b: ['Press Mandalore for bases.', 'The Core front gains; the neutrals are furious, and Death Watch finds recruits.', function (Q) { SW.pushFront(Q, 'core', 1.5); Q.ind_relation -= 8; Q.mandalore_pressed = 1; Q.fear += 1; },
-          'Republic cruisers take station over Mandalore. Satine protests to the Senate; in the cities below, Death Watch tells anyone who will listen that the Duchess has sold them out.']}},
+        a: ['Respect Mandalore\'s neutrality.', 'The neutral worlds will be grateful.', function (Q) { SW.pushFront(Q, 'core', -0.5); Q.ind_relation += 6; Q.satine_friend = 1; Q.peace_talks += 0.1; },
+          'The Republic keeps its word to the neutrals, and its fleets go the long way round. Satine sends her thanks to the Caucus by her own courier. She keeps a channel open to both sides of the war, and now one to us as well.'],
+        b: ['Press Mandalore for bases.', 'The front gains, and the neutral worlds will be furious.', function (Q) { SW.pushFront(Q, 'core', 1.5); Q.ind_relation -= 8; Q.mandalore_pressed = 1; Q.fear += 1; },
+          'Republic cruisers take station over Sundari. Satine protests to the Senate in person, and is heard politely. In the cities below, Death Watch tells anyone who will listen that the Duchess has let the Republic in, and more people are listening than were a year ago.']}},
     levy: {title: 'The Member-World Fleets', when: function (Q) { return !Q.fleet_levy; },
-      text: 'Corellia, Kuat and Mon Calamari could raise fleets of their own for the Republic, if the Senate pays for them and lets them keep their own command.',
+      text: 'Corellia, Kuat and Mon Calamari could each raise a fleet for the Republic from their own yards and their own crews. Their governments will do it if the Senate pays, and if the ships fly their own flags and answer to their own admirals.</p><p>The Chancellery would rather spend the money on the Grand Army, which answers to the Chancellor. The unaligned worlds would rather it were not spent at all.',
       def: 'b', options: {
-        a: ['Levy the member-world fleets.', '−2 treasury. Forces loyal to their worlds and the Senate; the unaligned worlds resent the cost.', function (Q) { Q.treasury -= 2; Q.member_forces += 1.5; Q.navy_loyalty += 5; Q.fleet_levy = 1; Q.war_balance += 0.5; Q.tibanna += 8; },
-          'Corellian and Mon Calamari squadrons join the line under their own flags. They answer to their worlds, and their worlds answer to the Senate.'],
-        b: ['Leave defence to the Grand Army.', 'Cheaper; the Chancellery\'s army grows instead.', function (Q) { Q.sec_relation += 2; Q.grand_plan += 1; if (Q.kamino_army) Q.clones += 0.5; },
-          'The member worlds keep their ships at home. The war belongs to the Grand Army, and the Grand Army belongs to the Chancellor.']}},
+        a: ['Levy the member-world fleets.', 'A heavy cost to the treasury, for fleets loyal to the Senate.', function (Q) { Q.treasury -= 2; Q.member_forces += 1.5; Q.navy_loyalty += 5; Q.fleet_levy = 1; Q.war_balance += 0.5; Q.tibanna += 8; },
+          'Corellian and Mon Calamari squadrons join the line under their own flags, and the Kuat yards work double shifts. The new fleets answer to their worlds, and their worlds answer to the Senate. The Chancellor\'s staff in the War Room note that these are ships the Chancellery cannot send anywhere without asking.'],
+        b: ['Leave defence to the Grand Army.', 'No cost to the treasury, and the Chancellor\'s army grows instead.', function (Q) { Q.sec_relation += 2; Q.grand_plan += 1; if (Q.kamino_army) Q.clones += 0.5; },
+          'The member worlds keep their ships at home to guard their own systems. The war is left to the Grand Army, whose orders come from the Chancellor\'s office and from nowhere else.']}},
     clone_surge: {title: 'A Surge from Kamino', when: function (Q) { return Q.kamino_army && Q.clones > 0; },
-      text: 'The Kaminoans can double clone production, if the Republic pays. The generals want the troops; the Pacifists ask who these soldiers will answer to.',
+      text: 'Lama Su, the Prime Minister of Kamino, writes to the Senate\'s procurement committee. Tipoca City can double its output of clone troopers, if the Republic pays for the new growth chambers in advance.</p><p>The generals want every trooper they can get. Our Pacifists ask the question nobody on the committee will answer, which is who these soldiers obey, and who decided it.',
       def: 'a', options: {
-        a: ['Order the surge.', 'The whole war goes better; the Sith\'s plan advances, and the debt grows.', function (Q) { Q.clones += 1.5; Q.war_balance += 1; Q.grand_plan += 2; Q.treasury -= 1; Q.bacta += 5; },
-          'New legions pour out of Tipoca City. Every one of them carries a chip no one in the Senate has seen.'],
-        b: ['Hold production where it is.', 'The war goes slower; the Pacifists approve.', function (Q) { Q.war_balance -= 0.5; Q.rad_pacifist -= 2; Q.rad_hawk += 2; Q.mil_cuts = (Q.mil_cuts || 0) + 1; },
-          'Kamino\'s new production lines stand idle. The Security Bloc calls it unilateral disarmament.']}},
+        a: ['Order the surge.', 'A cost to the treasury. The war goes better on every front.', function (Q) { Q.clones += 1.5; Q.war_balance += 1; Q.grand_plan += 2; Q.treasury -= 1; Q.bacta += 5; },
+          'New legions march out of Tipoca City every month, faster than the Navy can build transports to carry them. Every one of the new troopers carries an organic chip in the brain, put there in the growth chambers under a clause of the original contract that nobody in the Senate has read.'],
+        b: ['Hold production where it is.', 'The war goes slower, and our Pacifists approve.', function (Q) { Q.war_balance -= 0.5; Q.rad_pacifist -= 2; Q.rad_hawk += 2; Q.mil_cuts = (Q.mil_cuts || 0) + 1; },
+          'Kamino\'s new production lines stand idle, and Lama Su lets the committee know that the Republic\'s order may not be held open for ever. The hawks call it disarmament in wartime, and say so on every channel that will have them.']}},
     refugees: {title: 'Refugees from the Sieges', when: function (Q) { return SW.front(Q, 'outer') < 0; },
-      text: 'Millions are fleeing the Outer Rim sieges toward the Colonies and the Core. The Core Moderates want the hyperlanes closed to them.',
+      text: 'Millions are fleeing the sieges of the Outer Rim in anything that will make the jump to lightspeed, towards the Colonies and the Core. The camps on the Rimward edge of the Colonies are full, and the freighters keep coming.</p><p>The Core Moderates want the hyperlanes closed to them before the camps spread further in. The Rim\'s senators ask the chamber what the Republic is for, if not this.',
       def: 'b', options: {
-        a: ['Open the Core worlds to them.', '−1 treasury. The Rim is grateful; the Core Moderates are not.', function (Q) { Q.treasury -= 1; Q.faith += 1; Q.rim_relation += 5; Q.mod_relation -= 4; Q.rim_hardship -= 2; },
-          'Refugee ships land at Corellia, Chandrila and Alderaan. Bail Organa meets the first of them himself.'],
-        b: ['Turn them back.', 'The Core Moderates approve; the Rim will not forget.', function (Q) { Q.mod_relation += 3; Q.rim_relation -= 6; Q.outer_sep += 3; Q.faith -= 1; },
-          'Patrol cruisers turn the refugee convoys back toward the war. Some of them turn toward the Confederacy instead.']}},
+        a: ['Open the Core worlds to them.', 'A cost to the treasury. The Rim will be grateful.', function (Q) { Q.treasury -= 1; Q.faith += 1; Q.rim_relation += 5; Q.mod_relation -= 4; Q.rim_hardship -= 2; },
+          'Refugee ships land at Corellia, Chandrila and Alderaan, and the Senate votes the money to house them. Bail Organa meets the first ship at the Aldera spaceport himself, with the HoloNet watching. The Core Moderates complain about the cost in committee, and say less about it in public.'],
+        b: ['Turn them back.', 'The Core Moderates approve, and the Rim will remember it.', function (Q) { Q.mod_relation += 3; Q.rim_relation -= 6; Q.outer_sep += 3; Q.faith -= 1; },
+          'Patrol cruisers turn the refugee convoys back at the edge of the Colonies. Most of the ships go back into the war. Some set course for Raxus instead, where the Confederacy has promised to take in anyone the Republic will not.']}},
     zygerria: {title: 'The Zygerrian Slavers', when: function (Q) { return Q.date >= 148; },
-      text: 'The Confederacy\'s Zygerrian allies are enslaving the populations of captured worlds; the whole colony of Kiros has vanished into their markets. A rescue would pull ships off the front.',
+      text: 'The Confederacy\'s Zygerrian allies have emptied the Togruta colony on Kiros. Its people were taken off in slave ships while the Separatist garrison looked on, and the slave markets of Zygerria, closed by the Jedi centuries ago, are open again.</p><p>A rescue would take a Jedi task force and its ships off the front for months. The admirals advise the Senate to stay on strategy.',
       def: 'b', options: {
-        a: ['Mount a rescue.', '−1 treasury. Faith rises, and the case against slavery grows.', function (Q) { Q.treasury -= 1; Q.faith += 1; Q.slavery_campaign += 0.5; Q.jedi_standing += 2; SW.pushFront(Q, 'outer', -0.3); },
-          'A Jedi task force frees the Togruta of Kiros. The HoloNet carries the pictures from Zygerria\'s slave markets for weeks.'],
-        b: ['Stay on strategy.', 'The front is unaffected; the Rimward wing is appalled.', function (Q) { Q.rad_rimward += 4; Q.faith -= 0.5; },
-          'The fleet holds its positions. Somewhere in Zygerrian space, the colonists of Kiros wait for a rescue that does not come.']}},
+        a: ['Mount a rescue.', 'A cost to the treasury. The case against slavery gains.', function (Q) { Q.treasury -= 1; Q.faith += 1; Q.slavery_campaign += 0.5; Q.jedi_standing += 2; SW.pushFront(Q, 'outer', -0.3); },
+          'A Jedi task force reaches Zygerria and frees the people of Kiros from the auction pens, and the colonists come home in Republic transports. The HoloNet carries the pictures from the slave markets for weeks, and the campaign against slavery on the Rim finds senators willing to sign it who had never signed it before.'],
+        b: ['Stay on strategy.', 'Our Rimward wing will be appalled.', function (Q) { Q.rad_rimward += 4; Q.faith -= 0.5; },
+          'The fleet holds its positions. The people of Kiros are sold in lots in the markets of Zygerria, and a Togruta senator reads their names into the record of a chamber that is half empty.']}},
     jedi_stretch: {title: 'The Jedi Are Overstretched', when: function (Q) { return Q.jedi_generals && Q.jedi_strength < 7; },
-      text: 'A tenth of the Jedi Order has died in command. The Council asks to withdraw its Knights from the front lines and return to keeping the peace.',
+      text: 'A tenth of the Jedi Order has died in command since the war began, and the Knights who are left lead armies they were never trained to lead. The Council asks the Senate to let it withdraw its Knights from the front lines and return them to keeping the peace.</p><p>The War Room says the clone officers are not ready to command alone, and that the Separatists will notice the difference within a season.',
       def: 'b', options: {
-        a: ['Let them withdraw.', 'The Order survives; the war goes harder.', function (Q) { Q.jedi_generals = 0; Q.jedi_strength += 0.5; Q.war_balance -= 0.7; Q.jedi_relation += 5; Q.anakin_fall -= 0.3; },
-          'Jedi Masters hand their commands to clone officers. The Order begins, slowly, to remember what it was.'],
-        b: ['Keep them at the front.', 'The war goes better; the Order bleeds, and Anakin grows darker.', function (Q) { Q.war_balance += 0.5; Q.jedi_strength -= 0.5; Q.jedi_standing -= 3; Q.anakin_fall += 0.3; },
-          'The Jedi stay at the front. The war needs them, the Senate says. Fewer come back each season.']}},
+        a: ['Let them withdraw.', 'The Order is spared, and the war goes harder.', function (Q) { Q.jedi_generals = 0; Q.jedi_strength += 0.5; Q.war_balance -= 0.7; Q.jedi_relation += 5; Q.anakin_fall -= 0.3; },
+          'Jedi Masters hand their commands to clone officers and come back to Coruscant a few at a time. In the Temple the Council begins, slowly, to remember what the Order was for before it had armies.'],
+        b: ['Keep them at the front.', 'The war goes better, and the Order bleeds.', function (Q) { Q.war_balance += 0.5; Q.jedi_strength -= 0.5; Q.jedi_standing -= 3; Q.anakin_fall += 0.3; },
+          'The Jedi stay at the front, because the war needs them, the Senate says. Fewer come back each season. The young ones who do come back have learned to command, and some of them have learned to like it.']}},
     citadel: {title: 'The Citadel', when: function (Q) { return Q.date >= 150 && (Q.tarkin_rising > 0 || Q.sec_leader_id === 'tarkin') && !Q.citadel; },
-      text: 'Wilhuff Tarkin proposes the Citadel: an unbreakable prison for Separatist commanders and Jedi "deserters", run by the military, outside the courts.',
+      text: 'Wilhuff Tarkin proposes the Citadel, a fortress prison on Lola Sayu for Separatist commanders and for Jedi the Navy calls deserters. It would be run by the military, and its prisoners would be held beyond the reach of the courts.</p><p>Tarkin\'s friends say the civilian courts are too slow for a war and too open for its secrets. The Senate\'s own legal counsel advises that the proposal has no basis in the Republic\'s constitution.',
       def: 'a', options: {
-        a: ['Approve the Citadel.', 'The Security Bloc and Tarkin rise; faith in the law suffers.', function (Q) { Q.sec_relation += 5; Q.citadel = 1; Q.faith -= 1; Q.tarkin_rising += 1; Q.fear -= 1; },
-          'The Citadel opens on Lola Sayu. Its first inmates never see a judge.'],
-        b: ['Insist on the courts.', 'The Security Bloc is angry; the law holds.', function (Q) { Q.sec_relation -= 5; Q.faith += 1; Q.senate_resolve += 0.3; },
-          'Prisoners of war will be tried, not disappeared. Tarkin calls the Senate "a debating society at war".']}},
+        a: ['Approve the Citadel.', 'Tarkin and the hawks gain, at a cost to faith in the law.', function (Q) { Q.sec_relation += 5; Q.citadel = 1; Q.faith -= 1; Q.tarkin_rising += 1; Q.fear -= 1; },
+          'The Citadel opens on Lola Sayu with a garrison of commandos and a warden chosen by Tarkin. Its first prisoners are brought in under military warrant, and none of them sees a judge.'],
+        b: ['Insist on the courts.', 'The hawks will be angry, and the law holds.', function (Q) { Q.sec_relation -= 5; Q.faith += 1; Q.senate_resolve += 0.3; },
+          'Prisoners of war will be tried in open court, the Senate rules, and held where their lawyers can find them. Tarkin tells a dinner at the Naval Academy that the Republic is a debating society that has found itself at war.']}},
     bacta: {title: 'The Bacta Convoys', when: function (Q) { return (Q.bacta || 0) >= 25; },
-      text: 'Separatist raiders are hitting the bacta convoys from Thyferra. Field hospitals are running short, and the Xucphra and Zaltin cartels are raising their prices.',
+      text: 'Separatist raiders are hitting the bacta convoys from Thyferra. The field hospitals on the Rim are rationing time in the tanks, and the Xucphra and Zaltin cartels, who make the Republic\'s bacta between them, have raised their prices twice since the raids began.</p><p>The Navy can escort the convoys with ships taken from the Outer Rim. The cartels say they would be happy to hire escorts of their own, at the Republic\'s expense.',
       def: 'b', options: {
-        a: ['Escort the convoys.', '−1 treasury. Bacta flows; ships are pulled from the Outer Rim.', function (Q) { Q.treasury -= 1; Q.bacta -= 20; SW.pushFront(Q, 'outer', -0.5); },
-          'Republic frigates shepherd the bacta tankers from Thyferra. The wounded get their tanks; the sieges wait a little longer.'],
-        b: ['Let the cartels pay for escorts.', 'The guilds are pleased; prices rise, and someone profits.', function (Q) { Q.bacta += 10; Q.guild_relation += 2; Q.corruption += 1; },
-          'The cartels hire mercenary escorts and pass the cost on, with a margin.']}},
+        a: ['Escort the convoys.', 'A cost to the treasury. The bacta flows again.', function (Q) { Q.treasury -= 1; Q.bacta -= 20; SW.pushFront(Q, 'outer', -0.5); },
+          'Republic frigates shepherd the tankers out of Thyferra in convoys of twenty, and the wounded get their tanks. On the Outer Rim, the sieges the frigates were taken from wait a little longer.'],
+        b: ['Let the cartels pay for escorts.', 'The guilds are pleased, and the price of bacta rises.', function (Q) { Q.bacta += 10; Q.guild_relation += 2; Q.corruption += 1; },
+          'The cartels hire mercenary escorts and pass the cost on to the Republic, with a margin. The invoices go through the procurement committee without a question asked.']}},
     hydian: {title: 'The Hydian Way Convoys', when: function (Q) { return SW.front(Q, 'mid') < 1 || (Q.trade || 60) < 50; },
-      text: 'Separatist raiders are strangling the Hydian Way, the great trade road from the Core to the Rim. Merchant captains want armed escorts.',
+      text: 'Separatist raiders are strangling the Hydian Way, the trade road that runs the length of the galaxy from the Corporate Sector to the far Rim. Freight rates have tripled, and the merchant captains want armed escorts or compensation.</p><p>The Navy can run convoys, at a price. Or the freight can take the long way round by the Perlemian Trade Route, and the worlds along the Hydian Way can wait.',
       def: 'b', options: {
-        a: ['Run armed convoys.', '−1 treasury. Trade recovers and the Mid Rim front firms up.', function (Q) { Q.treasury -= 1; Q.trade = (Q.trade || 60) + 8; SW.pushFront(Q, 'mid', 0.5); },
-          'Convoys run the Hydian Way under escort. Freight rates fall, and so do the raiders\' profits.'],
-        b: ['Reroute along the Perlemian.', 'Cheaper now; trade suffers and the guilds grumble.', function (Q) { Q.trade = (Q.trade || 60) - 4; Q.guild_relation -= 2; },
-          'Freighters take the long way round. The Mid Rim worlds along the Hydian Way are left to fend for themselves.']}}
+        a: ['Run armed convoys.', 'A cost to the treasury. Trade recovers.', function (Q) { Q.treasury -= 1; Q.trade = (Q.trade || 60) + 8; SW.pushFront(Q, 'mid', 0.5); },
+          'Convoys run the Hydian Way under escort, a hundred freighters at a time, and freight rates fall within the season. The escorts trace two raider bases in the Mid Rim from the raiders\' own transmissions, and destroy them.'],
+        b: ['Reroute along the Perlemian.', 'No cost to the treasury, but trade suffers.', function (Q) { Q.trade = (Q.trade || 60) - 4; Q.guild_relation -= 2; },
+          'Freighters take the long way round by the Perlemian, and the extra weeks show up in every price on Coruscant. The Mid Rim worlds along the Hydian Way are left to make their own arrangements with the raiders.']}}
   };
   SW.pickDilemma = function (Q) {
     Q.wd_id = ''; Q.wd_has = 0; Q.wd_heading = 'The Season\'s Orders';
@@ -5983,22 +6037,22 @@
       apply: function (Q, fat, n) {
         SW.guildPatience(Q, -12 * fat * (Q._owns ? 1 : 0.35), 'tariffs' + times(n));
         Q.guild_relation -= 4; Q.rim_hardship += 1 * fat; Q.trade = (Q.trade || 60) - 3 * fat; Q.patrons_goodwill -= 3;
-        SW.react(Q, 'The guilds\' patience wears thinner: tariffs' + times(n) + '.');
-        SW.react(Q, 'Shippers pass the cost on to the Rim: hardship up, trade down.');
+        SW.react(Q, 'The guilds\' patience wears thinner over the tariffs' + times(n) + '.');
+        SW.react(Q, 'Shippers pass the cost on to the Rim, where hardship rises and trade falls.');
       }},
     levy: {name: 'a levy on the Core worlds', yield: function () { return 3; },
       apply: function (Q, fat, n) {
         Q.patrons_goodwill -= (Q._owns ? 15 : 5) * fat; Q.core_rc *= 1 - (Q._owns ? 0.03 : 0.01) * fat; Q.colonies_rc *= 1 - 0.02 * fat; Q.mod_relation -= 4 * fat; Q.ind_relation -= 2;
-        SW.react(Q, Q._owns ? 'Our own Core patrons pay the levy' + times(n) + ': their goodwill, and their donations to the Caucus, fall.' : 'The Core pays the government\'s levy' + times(n) + '; our patrons mostly blame the Chancellery.');
-        SW.react(Q, 'The Core Moderates resent it; our support in the Core dips.');
+        SW.react(Q, Q._owns ? 'Our own Core patrons pay the levy' + times(n) + ': their goodwill falls, and their donations to the Caucus with it.' : 'The Core pays the government\'s levy' + times(n) + ', and our patrons mostly blame the Chancellery.');
+        SW.react(Q, 'The Core Moderates resent it, and our support in the Core dips.');
       }},
     loan: {name: 'a loan from the Banking Clan', yield: function () { return 3; },
-      apply: function (Q) { Q.debt += 3; SW.guildPatience(Q, 3); SW.react(Q, 'The Banking Clan is delighted to lend: the debt grows by 3.'); }},
+      apply: function (Q) { Q.debt += 3; SW.guildPatience(Q, 3); SW.react(Q, 'The Banking Clan is delighted to lend, and the debt grows by 3.'); }},
     bonds: {name: 'war bonds', yield: function (Q) { var y = 1 + Q.faith / 25; return Q.faith >= 45 ? y : y / 2; },
       apply: function (Q, fat, n) {
-        if (Q.faith < 45) { Q.faith -= 1; SW.react(Q, 'The bond drive is undersubscribed: faith in the Republic is too low. The failure is public.'); }
+        if (Q.faith < 45) { Q.faith -= 1; SW.react(Q, 'Too few citizens have faith in the Republic to buy its bonds. The drive is undersubscribed, and the failure is public.'); }
         else { Q.war_weariness -= 1; SW.react(Q, 'Citizens buy war bonds' + times(n) + '.'); }
-        if (n >= 3) { Q.war_weariness += 1; SW.react(Q, 'Bond fatigue: every year the drives feel more like a tax.'); }
+        if (n >= 3) { Q.war_weariness += 1; SW.react(Q, 'Each year the bond drives feel more like a tax.'); }
       }},
     spice: {name: 'the spice duty', yield: function () { return 2; },
       apply: function (Q, fat) {
@@ -6022,13 +6076,13 @@
     defence: {name: 'defence', cost: function (Q) { return 3 + ((Q.tibanna || 0) >= 55 ? 1 : 0); },
       apply: function (Q) {
         Q.judicial_forces += 0.7; Q.tibanna += 6; if (Q.war) SW.pushFront(Q, SW.weakestFront(Q), 1); Q.sec_relation += 2; Q.rad_pacifist += 2;
-        SW.react(Q, 'The Security Bloc approves; the Pacifists do not. Tibanna gas grows dearer.');
+        SW.react(Q, 'The hawks approve and our Pacifists do not. Tibanna gas grows dearer.');
       }},
     subsidies: {name: 'subsidies for the Core and the guilds', cost: function () { return 2; },
       apply: function (Q) {
         Q.mod_relation += 4; Q.guild_relation += 4; Q.corruption += 0.5; Q.rad_rimward += 2; Q.patrons_goodwill += 6;
         SW.guildPatience(Q, 10);
-        SW.react(Q, 'The guilds and the Core\'s patrons are pleased; the Rimward wing calls it a handout to the rich.');
+        SW.react(Q, 'The guilds and the Core\'s patrons are pleased. Our Rimward wing calls it a handout to the rich.');
       }},
     repay: {name: 'repaying the Banking Clan', cost: function () { return 3; },
       apply: function (Q) { Q.debt -= 3; Q.patrons_goodwill += 3; SW.react(Q, 'The debt shrinks by 3, and the Core\'s bankers approve.'); }},
@@ -6312,7 +6366,7 @@
   SW.WORLD_ELECTIONS = {
     malastare: {name: 'the Malastare sector elections', world: 'Malastare', region: 'midrim', from: 84, to: 104, adv: 'chuchi',
       ours: 'Caucus-backed reformers', theirs: function (Q) { return Q.dooku_movement ? 'Separatist radicals' : 'Ainlee Teem\'s populists'; },
-      stakes: 'The Mid Rim\'s mood, and how loudly it talks of leaving.', ok: function () { return 1; },
+      stakes: 'The mood of the Mid Rim, and how loudly it talks of leaving.', ok: function () { return 1; },
       win: function (Q) { Q.midrim_rc += 1.5; Q.midrim_sep -= 5; }, lose: function (Q) { Q.midrim_sep += 5; Q.midrim_rim = (Q.midrim_rim || 0) + 1; }},
     chandrila: {name: 'Chandrila\'s senatorial mandate', world: 'Chandrila', region: 'core', from: 72, to: 92, adv: 'mothma',
       ours: 'Mon Mothma', theirs: function () { return 'a Core Moderate backed by the shipping lines'; },
@@ -6323,7 +6377,7 @@
       stakes: 'Palpatine\'s home world, and its delegations across the Chommell sector.', ok: function (Q) { return !Q.sidious_defeated && !Q.pal_disgraced; },
       win: function (Q) { Q.midrim_rc += 2; Q.midrim_pal *= 0.9; Q.pal_relation -= 5; }, lose: function (Q) { Q.midrim_pal += 1.5; Q.grand_plan += 1; }},
     corellia: {name: 'the Corellian Diet', world: 'Corellia', region: 'core', from: 100, to: 120, adv: 'bel_iblis',
-      ours: 'Garm Bel Iblis\'s allies', theirs: function () { return 'Security Bloc hardliners'; },
+      ours: 'Garm Bel Iblis\'s allies', theirs: function () { return 'hawks who want the Corellian fleet under the Navy\'s command'; },
       stakes: 'The Corellian fleet, which a friendly Diet would lend to the Republic\'s member forces.', ok: function (Q) { return Q.date >= 24; },
       win: function (Q) { Q.member_forces += 1; Q.core_rc += 1; }, lose: function (Q) { Q.bel_iblis_out_until = Q.date + 12; if (Q.adv_bel_iblis) { Q.adv_bel_iblis = 0; Q.wv_lost_adv = 'Garm Bel Iblis'; } Q.core_sec += 1; }},
     rodia: {name: 'Rodia\'s senatorial election', world: 'Rodia', region: 'midrim', from: 118, to: 140, adv: 'farr',
@@ -6332,7 +6386,7 @@
       win: function (Q) { Q.midrim_rc += 1.5; Q.rim_relation += 4; Q.rad_rimward -= 3; }, lose: function (Q) { Q.midrim_guild = (Q.midrim_guild || 0) + 1; Q.rad_rimward += 4; }},
     kuat: {name: 'the Kuat succession', world: 'Kuat', region: 'core', from: 132, to: 152, adv: '',
       ours: 'the reform-minded heirs of Kuat of Kuat', theirs: function () { return 'an ally of Wilhuff Tarkin'; },
-      stakes: 'The greatest shipyards in the Republic, and who the Security Bloc listens to.', ok: function () { return 1; },
+      stakes: 'The greatest shipyards in the Republic, and whose advice the hawks take.', ok: function () { return 1; },
       win: function (Q) { Q.member_forces += 1; Q.sec_relation += 4; Q.core_rc += 1; }, lose: function (Q) { Q.grand_plan += 2; Q.core_sec += 1.5; }},
     ryloth: {name: 'the Ryloth assembly', world: 'Ryloth', region: 'outer', from: 130, to: 165, adv: 'chuchi',
       ours: 'Cham Syndulla\'s movement', theirs: function () { return 'Senator Orn Free Taa\'s machine'; },
@@ -6527,11 +6581,11 @@
   };
   SW.ENDORSERS = {
     satine: {name: 'Duchess Satine Kryze of Mandalore', ok: function (Q) { return Q.date >= 48 && !Q.satine_dead; },
-      pitch: 'The pacifist ruler of Mandalore will speak for the Caucus as the party of peace.', price: 'The Hawks will grumble at a pacifist\'s blessing.'},
+      pitch: 'The pacifist ruler of Mandalore will speak for the Caucus as the party of peace.', price: 'Our Hawks will grumble at a pacifist\'s blessing.'},
     moncal: {name: 'the Mon Calamari', ok: function (Q) { return Q.parties.indexOf('rim') >= 0 || Q.parties.indexOf('rfc') >= 0; },
-      pitch: 'The shipbuilders of Dac, proud and independent, will back the Caucus if our leaders come to them.', price: '−1 political capital for the visit.'},
+      pitch: 'The shipbuilders of Dac, proud and independent, will back the Caucus if our leaders come to them.', price: '−1 political capital. Our leaders must make the journey to Dac.'},
     kdy: {name: 'Kuat Drive Yards', ok: function (Q) { return Q.date >= 60 || Q.war; },
-      pitch: 'The Republic\'s greatest shipyard will lend its name, and its money, to the Caucus.', price: 'They expect contracts: the Pacifists object, and corruption creeps up.'},
+      pitch: 'The Republic\'s greatest shipyard will lend its name, and its money, to the Caucus.', price: 'The yards will expect contracts in return, and our Pacifists will object.'},
     jedi: {name: 'the Jedi Order', ok: function (Q) { return Q.jedi_relation >= 45 && !Q.order66_seen; },
       pitch: 'Friends in the Temple suggest a word from Master Yoda would carry weight with the Senate.', price: 'The Order does not take sides in elections. Asking would embarrass our friends.'}
   };
@@ -6708,7 +6762,7 @@
     var income = SW.baseIncome(Q) + R.yield(Q);
     var interest = SW.interestDue(Q), cost = P.cost(Q) + SW.upkeep(Q);
     R.apply(Q, fat, n);
-    if (Q.budget_pri === 'relief' && pri !== 'relief') { Q.rim_hardship += 2; Q.rim_relation -= 4; SW.react(Q, 'Relief for the Rim is cut after a year of help: hardship rises and the Rim feels betrayed.'); }
+    if (Q.budget_pri === 'relief' && pri !== 'relief') { Q.rim_hardship += 2; Q.rim_relation -= 4; SW.react(Q, 'Relief for the Rim is cut after a year of help. Hardship rises, and the Rim feels betrayed.'); }
     P.apply(Q);
     var net = SW.round1(income - cost - interest);
     Q.treasury += net;
@@ -6962,7 +7016,7 @@
     Q.cw_divided = cwAngry.length ? cwAngry.map(function (f) {
       var g = SW.caucusGrievance(Q, f), w = Q['rad_' + f] >= 80 ? 'on the brink' : (Q['rad_' + f] >= 65 ? 'furious' : 'restless');
       return 'The ' + SW.factionSpan(f) + (f === 'rimward' ? ' is ' : ' are ') + w + (g ? ' ' + g : '') + '.';
-    }).join(' ') + ' Left alone, the angriest may walk out after our next congress.' : 'The Caucus is at peace with itself, for now.';
+    }).join(' ') + ' Left alone, the angriest may walk out after our next congress.' : 'The Caucus is at peace with itself.';
     Q.chan_peace_ok = SW.chanPeaceOk(Q) ? 1 : 0;
     Q.rc_lead_name = SW.rcLead(Q) ? SW.FACTION_NAMES[SW.rcLead(Q)] : '';
     // a Jedi Order remade around him: Anakin will not fall. Without anything to hold him, the dark side rises under him.
@@ -7103,7 +7157,7 @@
       level: function (Q) { return Q.senate_command ? 2 : (Q.army_oversight ? 1 : 0); }},
     guard: {name: 'The Senate\'s guard', committee: 'security', steps: ['The Senate Guard returned to the Senate', 'The Judicial Forces Charter'],
       level: function (Q) { return Q.judicial_charter ? 2 : (Q.senate_guard_reformed ? 1 : 0); }},
-    syndicates: {name: 'The syndicates', committee: 'security', steps: ['Patrol fleets in the Rim', 'The campaign against the pirate fleets', 'Breaking the syndicates'],
+    syndicates: {name: 'The syndicates', committee: 'security', steps: ['Patrol fleets on the Rim', 'The campaign against the pirate fleets', 'Breaking the syndicates'],
       level: function (Q) { return Q.syndicates_broken ? 3 : (Q.pirates_crushed ? 2 : (Q.patrol_fleets ? 1 : 0)); }},
     rim: {name: 'The Rim', committee: 'rimaffairs', steps: ['The Rim Relief Act', 'Rim enfranchisement', 'The Rim Assembly'],
       level: function (Q) { return Q.rim_assembly ? 3 : (Q.rim_enfranchised ? 2 : (Q.rim_relief_act ? 1 : 0)); }},
@@ -7382,6 +7436,13 @@
       if (T.start(Q)) { Q.threat_warn_ready = 1; Q.threat_warn_id = id; }
     }
   };
+  // display text only: what drives the leader behind a threat, from SW.LEADER_MINDS and SW.LEADERS
+  SW.threatMind = function (Q, T) {
+    var lid = T.kind === 'bloc' ? Q[T.group + '_leader_id'] : Q.rimward_leader_id;
+    var L = SW.LEADERS[lid] || {}, M = SW.LEADER_MINDS[lid] || {};
+    Q.threat_motive = M.motive || L.blurb || ' ';
+    Q.threat_demand = L.demand ? 'What ' + (L.name || 'their leader') + ' asks of the Caucus is ' + L.demand + '.' : ' ';
+  };
   SW.threatBegin = function (Q) {
     var id = Q.threat_warn_id, T = SW.THREATS[id];
     Q.threat_warn_ready = 0;
@@ -7398,6 +7459,7 @@
     Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : (SW.leader(Q, 'rimward').name || '');
     Q[id + '_threat_leader_name'] = Q.threat_leader;
     Q.threats_seen = (Q.threats_seen || 0) + 1;
+    SW.threatMind(Q, T);
   };
   // Called at the deadline. Returns '' if the threat comes to pass, or how it was averted.
   SW.threatAverted = function (Q, id) {
@@ -7418,6 +7480,7 @@
     Q.threat_group_name = T.kind === 'bloc' ? SW.name(Q, T.group) : 'our Rimward wing';
     Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : (SW.leader(Q, 'rimward').name || '');
     Q.threat_old_leader = Q[id + '_threat_leader_name'] || Q.threat_leader;
+    SW.threatMind(Q, T);
     var how = SW.threatAverted(Q, id);
     Q[id + '_threat'] = 0;
     Q.threat_how = how;
@@ -7631,13 +7694,13 @@
   SW.SUSPECT_IDS = ['amedda', 'pestage', 'free_taa', 'dod'];
   SW.SUSPECTS = {
     amedda: {name: 'Mas Amedda', role: 'the Vice Chair of the Senate',
-      finding: 'He rigs the Senate\'s agenda for money, and he takes orders. He gives none.'},
+      finding: 'The Vice Chair has sold places on the Senate\'s agenda for years, through a cousin on Champala who keeps the accounts. But the calendar shows a man who takes his instructions from someone else, by appointment and late in the evening, and never gives any of his own.'},
     pestage: {name: 'Sate Pestage', role: 'a fixer in the Senate\'s back offices',
-      finding: 'He sells appointments to anyone who can pay. His calendar shows meetings with someone he calls only "the client".'},
+      finding: 'Pestage sells appointments in the Senate\'s back offices to anyone who can pay, and keeps a careful ledger of who paid what. One name in the ledger never pays at all. In his calendar it is a standing meeting, twice a week, with someone he calls only "the client".'},
     free_taa: {name: 'Orn Free Taa', role: 'the Senator of Ryloth',
-      finding: 'Spice money and bribes, from the bars of Coruscant to the slave pens of Ryloth, and nothing more.'},
+      finding: 'Orn Free Taa takes money from the spice cartels and the slavers of Ryloth, and spends it in the bars of the Uscru district. The trail is long, and every step of it is ordinary greed. None of it leads anywhere near a Sith.'},
     dod: {name: 'Lott Dod', role: 'the Trade Federation\'s senator',
-      finding: 'The Damask money came to him, not from him. Someone paid the Trade Federation\'s senator for years.'}
+      finding: 'Lott Dod\'s accounts show money from Damask Holdings arriving every quarter for years, in sums that rose with every Trade Federation vote he delivered. He was being paid. Whoever paid him is still at the other end of the transfers.'}
   };
   SW.sithPresence = function (Q) { return !!(Q.sith_presence || Q.sith_told || Q.gunray_testified || Q.gunray_convicted || Q.jedi_suspicion >= 3 || Q.dooku_turned); };
   SW.sithPattern = function (Q) { return !!(Q.damask_seen || Q.gunray_testified || Q.gunray_convicted || Q.tf_probe || Q.banking_audit || Q.ff_exposed); };
@@ -7896,26 +7959,26 @@
     recovery: {wing: 'pacifist', card: 'finance', name: 'the Recovery Plan', act: 'The Recovery Act', topic: 'rim', reform: true,
       stance: {mod: 0.55, guild: 0.35, rim: 0.75, sec: 0.3, ind: 0.55, pal: 0.3, rfc: 0.7, cis: 0.1},
       feed: function (Q, d) { return (Q.war_weariness || 0) / 4 + Math.max(0, (Q.debt || 0) - 8) / 2.5 + Math.max(0, 60 - (Q.faith || 0)) / 4 + (Q.adv_organa ? 2 : 0) + 25 * d.crises; },
-      news: 'The Pacifists have a plan for the peace: rebuild what the crises and the war have broken, pay the Rim\'s worlds to rebuild their own, and let the Republic borrow to do it. They call it the Recovery Plan, and the war-weary are listening.',
-      does: 'Rim hardship and war weariness fall, and faith in the Republic rises; the Republic borrows to pay for it.',
+      news: 'Our Pacifists have a plan for the peace. The Republic would borrow to rebuild what the crises and the war have broken, and pay the worlds of the Rim to rebuild their own. They call it the Recovery Plan, and the war-weary are listening.',
+      does: 'Hardship on the Rim and war weariness fall, and faith in the Republic rises. The Republic borrows to pay for it.',
       apply: function (Q) { Q.rim_hardship -= 8; Q.war_weariness -= 12; Q.debt += 6; Q.faith += 4; }},
     devbank: {wing: 'rimward', card: 'rimaffairs', name: 'the Outer Rim Development Bank', act: 'The Development Bank Act', topic: 'rim', reform: true,
       stance: {mod: 0.45, guild: 0.15, rim: 0.85, sec: 0.35, ind: 0.5, pal: 0.3, rfc: 0.8, cis: 0.2},
       feed: function (Q, d) { return Math.max(0, (Q.rim_hardship || 0) - 20) / 6 + 4 * d.rimActs + (Q.rim_relief_act ? 1.5 : 0) + ((Q.adv_farr || Q.adv_chuchi) ? 1.5 : 0); },
-      news: 'The Rimward wing wants a bank of the Rim\'s own: Republic credit lent to Rim worlds at Core rates, to build what the guilds never would. They call it the Outer Rim Development Bank, and the guilds already hate it.',
-      does: 'For three years, Rim hardship and separatism fall each quarter. The guilds lose patience.',
+      news: 'Our Rimward wing wants a bank for the Rim, lending Republic credit to Rim worlds at Core rates to build the roads and refineries the guilds never would. They call it the Outer Rim Development Bank. The guilds were against it before the first draft was finished.',
+      does: 'For three years, hardship and separatist feeling on the Rim fall every quarter. The guilds lose patience.',
       apply: function (Q) { Q.devbank = 1; Q.devbank_left = 12; SW.guildPatience(Q, -5, 'the Development Bank'); }},
     warboard: {wing: 'hawk', card: 'security', name: 'the War Production Board', act: 'The War Production Act', topic: 'army', reform: false, war: true,
       stance: {mod: 0.5, guild: 0.6, rim: 0.35, sec: 0.85, ind: 0.5, pal: 0.6, rfc: 0.3, cis: 0},
       feed: function (Q, d) { return Math.max(0, (Q.fear || 0) - 20) / 4 + 2 * Math.max(0, -(Q.war_balance || 0)) + 0.8 * Math.min(6, Q.mil_invest || 0) + (Q.adv_bel_iblis ? 2 : 0) + (Q.war ? 2 : 0); },
-      news: 'The Hawks have a plan to win the war without handing it to the Chancellor: a War Production Board answerable to the Senate, to run the shipyards and the foundries. They call it the War Production Board, and the admirals are interested.',
-      does: 'The war goes better and the guilds\' patience grows, at the cost of more debt. Only in wartime.',
+      news: 'Our Hawks have a plan to win the war without handing it to the Chancellor. A War Production Board, answerable to the Senate, would run the shipyards and the foundries and place the contracts the Chancellery now hands out. The admirals are interested, and so are the guilds, who would rather deal with a board than with the Chancellor\'s friends.',
+      does: 'The war goes better and the guilds grow more patient, at the cost of more debt. It can pass only in wartime.',
       apply: function (Q) { Q.war_balance += 1.5; Q.debt += 5; SW.guildPatience(Q, 8, 'the War Production Board'); Q.mil_invest = (Q.mil_invest || 0) + 1; }},
     opensenate: {wing: 'inst', card: 'judiciary', name: 'the Open Senate Act', act: 'The Open Senate Act', topic: 'corruption', reform: true,
       stance: {mod: 0.65, guild: 0.2, rim: 0.65, sec: 0.55, ind: 0.7, pal: 0.2, rfc: 0.7, cis: 0.1},
       feed: function (Q, d) { return Math.max(0, (Q.corruption || 0) - 60) / 10 + 0.25 * Math.min(10, Q.evidence_public || 0) + (Q.senators_expelled ? 2 : 0) + (Q.adv_mothma ? 1.5 : 0) + 8 * d.scandals; },
-      news: 'The Institutionalists want the Senate\'s business done in the open: every vote recorded, every lobbyist named, every credit a delegation takes on the public record. They call it the Open Senate Act, and half the rotunda is suddenly very busy.',
-      does: 'Corruption falls and faith rises, and no delegation can be paid to vote for the Chancellor\'s powers again.',
+      news: 'Our Institutionalists want the Senate\'s business done in the open, with every vote recorded and every credit a delegation takes on the public record. They call it the Open Senate Act, and half the rotunda has found urgent business elsewhere.',
+      does: 'Corruption falls and faith rises. No delegation can be paid again to vote the Chancellor new powers.',
       apply: function (Q) { Q.corruption -= 8; Q.open_senate = 1; Q.faith += 4; }}
   };
   SW.IDEA_IDS = ['recovery', 'devbank', 'warboard', 'opensenate'];
@@ -7970,7 +8033,7 @@
     Q.idea_news_wing = SW.FACTION_NAMES[I.wing];
     Q.idea_news_card = SW.COMMITTEE_NAMES[I.card];
     Q.idea_news_html = '<p>' + I.news + '</p><p class="sb-note">When it is ready, it can be put to the Senate from the ' + SW.COMMITTEE_NAMES[I.card] +
-      ' committee\'s card, while the Caucus holds that chair. If it passes: ' + I.does + '</p>';
+      ' committee\'s card while the Caucus holds that chair, or as a private member\'s bill at a higher cost. If it passes: ' + I.does + '</p>';
     if ((Q['idea_' + id + '_pool'] || 0) >= SW.IDEA_RIPE) Q['idea_' + id + '_stage'] = 2;
   };
   // championing it in the Caucus ripens it faster and pleases its wing
@@ -8048,15 +8111,15 @@
     if (stable && Q.faith >= 55 && (pal < 15 || (Q.govt_blocs || []).indexOf('pal') < 0)) return 'blocs';
     return 'weak';
   };
-  SW.EPILOGUE_TITLES = {dominant: 'A Caucus Republic', blocs: 'A Senate of Blocs', weak: 'A Fragile Republic', unstable: 'The Most Unstable Republic'};
+  SW.EPILOGUE_TITLES = {dominant: 'A Caucus Republic', blocs: 'A Senate of Blocs', weak: 'A Fragile Republic', unstable: 'An Ungovernable Senate'};
   SW.epilogueHtml = function (Q) {
     var sh = SW.epilogueShape(Q);
     if (!sh) return ' ';
     var pal = (Q.parties || []).indexOf('pal') >= 0 ? Math.round(Q.pal_r || 0) : 0, t;
-    if (sh === 'dominant') t = 'The ' + SW.name(Q, 'rc') + ' holds a majority of the Senate on its own, the first party to do so since the Reformation. It governs without partners and without excuses: whatever the Republic becomes now, the Caucus will answer for it. Its opponents warn of a one-party Senate. Its friends answer that a party can be voted out, and a Sith Lord could not.';
-    else if (sh === 'blocs') t = 'No party rules the Senate alone, and none needs to. The ' + (Q.coalition_name || 'governing coalition') + ' governs as a working coalition, faith in the Republic holds, and the Chancellor\'s old bloc ' + (pal < 15 ? 'has shrunk to a rump' : 'sits in opposition, its ' + pal + '% of the seats counting for less every year') + '. Government by bargain is slow and unlovely, but it is government by consent, and the galaxy learns to live with it.';
-    else if (sh === 'unstable') t = 'The Sith Lord is gone, but the Senate he leaves behind is all but ungovernable. The Caucus is one small party among many, the blocs at the edges hold the balance, and hardly anyone believes in the Republic any more. Every vote is a crisis, and every crisis brings talk of secession or a coup. It is a republic still. Nobody knows for how long.';
-    else t = 'The Republic stands, but its Senate is splintered and its governments short-lived: coalitions form and fall within months' + (pal >= 15 ? ', the Chancellor\'s old bloc still holds ' + pal + '% of the seats,' : '') + ' and faith in the Republic is thin. Whether it lasts another thousand years or ten will depend on the next crisis, and the one after that.';
+    if (sh === 'dominant') t = 'The ' + SW.name(Q, 'rc') + ' holds a majority of the Senate on its own, the first party to do so since the Ruusan Reformation. It governs without partners, and whatever the Republic becomes, the Caucus answers for it. Its opponents warn of a one-party Senate. Its friends reply that a party can be voted out, and a Sith Lord cannot.';
+    else if (sh === 'blocs') t = 'No party rules the Senate alone, and none needs to. The ' + (Q.coalition_name || 'governing coalition') + ' governs as a working coalition, faith in the Republic holds, and the Chancellor\'s old bloc ' + (pal < 15 ? 'shrinks to a rump' : 'sits in opposition, its ' + pal + '% of the seats counting for less every year') + '. Laws take years to pass, and most are compromises that please no one entirely. They are passed by consent.';
+    else if (sh === 'unstable') t = 'The Sith Lord is gone, but the Senate he leaves behind is close to ungovernable. The Caucus is one small party among many, the blocs at the edges hold the balance, and few senators still believe in the Republic. Every vote is a crisis, and every crisis brings talk of secession or a coup. The Republic goes on, governed from one emergency session to the next.';
+    else t = 'The Republic stands, but its Senate is splintered and its governments short-lived. Coalitions form and fall within months' + (pal >= 15 ? ', the Chancellor\'s old bloc still holds ' + pal + '% of the seats,' : '') + ' and faith in the Republic is thin. Few on Coruscant expect it to last another century.';
     return '<p><b>' + SW.EPILOGUE_TITLES[sh] + '.</b> ' + t + '</p>';
   };
 
@@ -8085,11 +8148,11 @@
       p.push('<b>The Separatist Crisis.</b> ' + (pal ? 'Supreme Chancellor Palpatine has governed the Republic for ' + years(Q.date - since) +
         (powers > 0 ? ', and holds ' + SW.numWord(powers) + ' emergency power' + (powers === 1 ? '' : 's') : '') + '.' :
         'Supreme Chancellor ' + Q.chancellor + ' governs a Republic that is coming apart.') +
-        ' Count Dooku, once a Jedi Master, has called on the galaxy\'s neglected worlds to leave it, and' +
+        ' Count Dooku, once a Jedi Master, is calling on the worlds the Republic has neglected to leave it, and' +
         ((Q.seceded_total || 0) >= 1 ? ' ' + Math.round(Q.seceded_total) + '% of the Senate\'s delegations have already walked out.' : ' system after system is listening.'));
-      p.push('The Jedi are too few to keep the peace. In the rotunda the old question returns, more bitter every month: should the Republic raise an army of its own? ' +
-        (Q.kamino_known ? 'Your Caucus knows what the rotunda does not: on Kamino, beyond the edge of the charts, an army is already being grown for the Republic, and no one will say who ordered it.' :
-          'Rumours say that somewhere beyond the edge of the charts, someone has already begun to build one.'));
+      p.push('The Jedi are too few to keep the peace, and the Military Creation Act divides the Senate more bitterly every month. ' +
+        (Q.kamino_known ? 'The Ruusan Caucus knows what the rotunda does not. On Kamino, a world missing from the Jedi Archives, an army is already being grown for the Republic, and no one will say who ordered it.' :
+          'There are rumours that beyond the edge of the charts, someone has already begun to build one.'));
     } else {
       var wm = Q.war_began >= 0 ? Q.date - Q.war_began : 18;
       var wb = Q.war_balance || 0;
@@ -8097,17 +8160,17 @@
       p.push('<b>War!</b> The ' + (Q.war_name || 'Clone Wars') + ' have raged for ' + years(wm) + ', and the Republic is ' + ww + '. ' +
         (Q.kamino_army ? 'The clone army grown on Kamino fights on a thousand worlds, led by Jedi generals and answerable to the Chancellor.' : 'The Republic fights with the forces it has.'));
       p.push(pal ? 'Supreme Chancellor Palpatine has held office for ' + years(Q.date - since) + (Q.election_suspended ? ', long past the end of his term,' : '') + ' and holds ' + SW.numWord(powers) + ' emergency powers. ' +
-        'Every crisis leaves the Chancellery a little stronger and the Senate a little weaker.' :
+        'No Chancellor before him has held so many.' :
         'Supreme Chancellor ' + Q.chancellor + ' governs a Republic at war, with ' + SW.numWord(powers) + ' emergency powers.');
     }
     var lead = Q.rc_lead && SW.WINGS[Q.rc_lead] ? SW.WINGS[Q.rc_lead].name : '';
     var blocs = (Q.parties || []).filter(function (b) { return b !== 'rc' && (Q[b + '_r'] || 0) >= 1; })
       .sort(function (a, b) { return (Q[b + '_r'] || 0) - (Q[a + '_r'] || 0); }).slice(0, 3)
       .map(function (b) { return 'the ' + SW.name(Q, b) + ' (' + Math.round(Q[b + '_r']) + '%)'; });
-    p.push('Your Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
+    p.push('The Ruusan Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
       (lead ? ', led by its ' + lead + ' wing' : '') + '.' + (blocs.length ? ' The largest blocs are ' + (blocs.length > 1 ? blocs.slice(0, -1).join(', ') + ' and ' + blocs[blocs.length - 1] : blocs[0]) + '.' : ''));
-    p.push(Q.episode === 2 ? 'And in the shadows, the Sith Lord who arranged all of this waits for the war he has been preparing.' :
-      'Somewhere in the city, the Sith Lord who arranged all of this is preparing his final move. No one in the Senate knows his name.');
+    p.push(Q.episode === 2 ? 'And on Coruscant, the Sith Lord who arranged all of this is waiting for the war he has prepared.' :
+      'In the city below the Senate, the Sith Lord who arranged all of this is preparing his last move. No one in the Senate knows his name.');
     h += p.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>';
     return h;
   };

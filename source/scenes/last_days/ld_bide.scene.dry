@@ -1,5 +1,5 @@
 title: Bide Our Time
-subtitle: Wait, gather strength, and watch.
+subtitle: Wait, and gather our strength.
 is-card: true
 tags: last_days
 card-image: img/card_routine.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Bide Our Time
 
-Sometimes the wisest move is not to move.
+The Caucus can spend a day doing nothing rash. It can hold its senators together, answer no provocation and keep its plans to itself, and come to the next day with more in hand.
 
 - @do: Bide Our Time.
 - @easy_discard
@@ -19,4 +19,4 @@ Sometimes the wisest move is not to move.
 @do
 on-arrival: capital += 1; rad_inst -= 4; rad_rimward -= 4; rad_pacifist -= 4; rad_hawk -= 4
 
-The Caucus waits, and steadies its nerves.
+The Caucus spends the day in its offices. Our whips walk the corridors, the wings stop quarrelling for a while, and nobody in the Caucus makes a speech.

@@ -9,4 +9,6 @@ on-arrival: circle_fall_ready = 0
 
 = Out of Favour
 
-[+ circle_fall_who +] no longer has the Chancellor's trust, and knows it. [+ circle_fall_text +] When he makes his final move, [+ circle_fall_who +] will not be at his side.
+In the Chancellery, [+ circle_fall_who +] has lost the Chancellor's trust, and knows it. [+ circle_fall_text +]
+
+When the Chancellor makes his last move, [+ circle_fall_who +] will not be beside him.

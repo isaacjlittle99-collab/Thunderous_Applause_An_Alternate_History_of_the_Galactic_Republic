@@ -1,5 +1,5 @@
 title: The Committees Report
-subtitle: What the committees we do not chair have been doing.
+subtitle: What the committees we do not chair have done this season.
 tags: event
 view-if: ministry_report_ready = 1 and not finale and not game_ending
 priority: 1
@@ -9,6 +9,6 @@ on-arrival: ministry_report_ready = 0
 
 = The Committees Report
 
-The Caucus's staff go through the season's committee records. The committees the Caucus does not chair have been busy, each on its own bloc's course.
+Each season our staff read through the records of the committees we do not chair. Each committee follows the line of the bloc that holds its chair, and the Caucus has no say in what it does. This season's record:
 
 [+ ministry_report +]

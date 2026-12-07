@@ -1,5 +1,5 @@
 title: The Enhanced Security Act
-subtitle: The Chancellery wants control of the HoloNet and the intelligence services.
+subtitle: The Chancellery wants the HoloNet and the intelligence services.
 tags: event
 view-if: war and date >= 148 and (pal_chancellor or puppet_chancellor) and not security_act_seen and not finale
 max-visits: 1
@@ -9,15 +9,19 @@ on-arrival: security_act_seen = 1
 
 = The Enhanced Security Act
 
-Citing Separatist spies and propaganda, the Chancellery asks for authority over the HoloNet's news services and the Senate Bureau of Intelligence. Broadcasters who "undermine the war effort" could be shut down. Intelligence reports would go to the Chancellor first, and to the Senate only "as appropriate".
+The Chancellery's bill comes with a preface on Separatist spies: a list of agents caught in the Senate district, and a list of HoloNet broadcasts said to have "given comfort to the enemy". The bill itself would place the HoloNet's news services and the Senate Bureau of Intelligence under the Chancellor's authority.
 
-[? if free_press >= 1 : The independent HoloNet foundation the Caucus helped to fund is broadcasting live from the gallery. ?]
+Any broadcaster found to "undermine the war effort" could be taken off the air. The Bureau's reports would go to the Chancellor first, and to the Senate only "as appropriate".
 
-[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting them will break that pledge.** ?]
+[? if security_fast : Since the attack on the Senate Building, the Chancellor's allies have wanted the bill passed before the next recess, and most of the chamber is inclined to let them. ?]
 
-- @oppose: Oppose the Act.
-- @amend: Try to amend it: no censorship, intelligence still shared with the Senate.
-- @support: Support it. Spies are real.
+[? if free_press >= 1 : The independent HoloNet service the Caucus helped to fund is broadcasting the debate live from the press gallery. ?]
+
+[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting the Act will break that pledge.** ?]
+
+- @oppose: Oppose the Act outright.
+- @amend: Amend it, so that the press stays free and the Senate still sees the intelligence.
+- @support: Support it. The spies are real.
 
 @oppose
 on-arrival: {!
@@ -33,12 +37,14 @@ Q.senate_resolve += 0.5;
 
 [+ vote_html +]
 
-[? if security_act : The Act passes. [? if holonet_free : The independent broadcasters keep transmitting from Chandrila, beyond the Act's reach. ?][? if not holonet_free : Within a month, three critical news services go off the air. ?] ?][? if not security_act : The Act fails. The Chancellor's office expresses "disappointment". ?]
+[? if security_act : The Act passes over our votes. [? if holonet_free : Within a month the Chancellery has taken two news services off the air. The independent service we helped to fund moves its transmitters to Chandrila, beyond the Act's reach, and goes on broadcasting the Senate's debates in full. ?][? if not holonet_free : Within a month three news services that criticised the war have gone off the air, and the rest have learnt where the line is. The Bureau's reports to the Senate grow shorter, and then they stop. ?] ?]
+
+[? if not security_act : The Act fails. Enough senators decide that the spies are not worth the HoloNet, and the Chancellery issues a short statement of "disappointment". The Bureau of Intelligence goes on reporting to the Senate's committees, as it always has. ?]
 
 @amend
-subtitle: −1 political capital. A watered-down Act.
+subtitle: −1 political capital. A milder Act in place of this one.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.capital -= 1;
 var st = SW.stance(Q, {pal: 0.4, sec: 0.6, mod: 0.6, guild: 0.5, ind: 0.6, rim: 0.5, rfc: 0.4}, true);
@@ -50,7 +56,9 @@ else { Q.emergency_powers += 1; Q.security_act = 1; Q.holonet_free = Q.free_pres
 
 [+ vote_html +]
 
-[? if sa_amended : The Caucus's amended Act passes in place of the original. Spies will be hunted, and the press and the Senate keep their rights. ?][? if not sa_amended : The amendment fails, and the original Act passes. ?]
+[? if sa_amended : Our amendments pass, and the amended Act replaces the Chancellery's. The Bureau gets new powers to hunt Separatist agents. Its reports still reach the Senate's committees on the same day as the Chancellor, and no broadcaster can be taken off the air without a court's order. The Chancellery calls it "a workable compromise" and does not mention it again. ?]
+
+[? if not sa_amended : Our amendments fail, and the Chancellery's Act passes as it was written. [? if holonet_free : The independent service we helped to fund moves its transmitters to Chandrila, out of the Act's reach, before the first order can be served on it. ?][? if not holonet_free : By the end of the quarter, the news services that criticised the war have either gone off the air or stopped criticising it. ?] ?]
 
 @support
 on-arrival: {!
@@ -63,3 +71,7 @@ Q.rad_pacifist += 6;
 !}
 
 [+ vote_html +]
+
+[? if security_act : The Act passes, with the Caucus's votes among the ayes. Within a month two news services have been taken off the air for "undermining the war effort", and the Bureau's reports to the Senate have begun to arrive late, and shorter. Our Pacifists want to know how many spies the Act has caught. The Chancellery does not say. ?]
+
+[? if not security_act : The Act fails even with our votes. The Chancellery thanks the Caucus for its support in a public statement, and our Pacifists take that harder than the vote itself. ?]

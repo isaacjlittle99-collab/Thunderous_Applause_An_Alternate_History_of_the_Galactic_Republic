@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Platform Convention
 
-Every few years the Caucus gathers to decide what it stands for. The platform shapes which wing of the Caucus leads, and how other blocs see us. [? if platform != "" : Changing platforms will unsettle everyone. ?]
+Every few years the Caucus holds a convention to settle what it stands for. The platform it adopts strengthens one of our wings over the others, and the other blocs will read us by it until the next convention. [? if platform != "" : We have a platform already, and changing it will unsettle every wing. ?]
 
 - @clean: Clean government and the Ruusan constitution.
 - @rim: Justice for the Rim.
@@ -20,25 +20,25 @@ Every few years the Caucus gathers to decide what it stands for. The platform sh
 - @set_aside
 
 @clean
-subtitle: Strengthens the Institutionalists; the Core Moderates approve.
+subtitle: Strengthens our Institutionalists, and the Core Moderates will approve.
 on-arrival: {! if (Q.platform && Q.platform !== 'clean') { Q.rad_inst += 3; Q.rad_rimward += 3; Q.rad_pacifist += 3; Q.rad_hawk += 3; } Q.platform = 'clean'; Q.inst_strength += 8; Q.rad_inst -= 5; Q.mod_relation += 4; Q.corruption -= 1; !}
 
-The convention adopts a platform of honest government and constitutional renewal.
+The convention adopts a platform of honest government and constitutional renewal. The Core's newsfeeds call it sober, and the Core Moderates send a delegation to the closing session.
 
 @rim
-subtitle: Strengthens the Rimward wing; the Rim is grateful; the Institutionalists worry.
+subtitle: Strengthens our Rimward wing and wins the Rim's gratitude. Our Institutionalists will worry.
 on-arrival: {! if (Q.platform && Q.platform !== 'rim') { Q.rad_inst += 3; Q.rad_rimward += 3; Q.rad_pacifist += 3; Q.rad_hawk += 3; } Q.platform = 'rim'; Q.rimward_strength += 8; Q.rad_rimward -= 6; Q.rim_relation += 5; Q.rad_inst += 4; Q.outer_sep -= 2; Q.midrim_sep -= 1; !}
 
-The convention commits the Caucus to full representation, relief and an end to slavery in the Outer Rim.
+The convention commits the Caucus to full representation for the Outer Rim, relief for its worlds and an end to slavery there. The delegates from the Rim stand on their chairs for the vote.
 
 @peace
-subtitle: Strengthens the Pacifists; the Hawks are unhappy.
+subtitle: Strengthens our Pacifists, and our Hawks will be unhappy.
 on-arrival: {! if (Q.platform && Q.platform !== 'peace') { Q.rad_inst += 3; Q.rad_rimward += 3; Q.rad_pacifist += 3; Q.rad_hawk += 3; } Q.platform = 'peace'; Q.pacifist_strength += 8; Q.rad_pacifist -= 6; Q.rad_hawk += 6; Q.fear -= 1; !}
 
-The convention declares that the Republic's strength is its law, not its fleets.
+The convention declares that the Republic's strength lies in its law, and that its fleets exist to serve the law. Our Hawks vote against the platform and say so on their way out of the hall.
 
 @defence
-subtitle: Strengthens the Hawks; the Security Bloc approves; the Pacifists are unhappy.
+subtitle: Strengthens our Hawks, and our Pacifists will be unhappy.
 on-arrival: {! if (Q.platform && Q.platform !== 'defence') { Q.rad_inst += 3; Q.rad_rimward += 3; Q.rad_pacifist += 3; Q.rad_hawk += 3; } Q.platform = 'defence'; Q.hawk_strength += 8; Q.rad_hawk -= 6; Q.sec_relation += 5; Q.rad_pacifist += 6; Q.member_forces += 0.3; !}
 
-The convention declares that the Republic must be able to defend itself, under the Senate's control and nobody else's.
+The convention declares that the Republic must be able to defend itself, under the Senate's control and nobody else's. Our Pacifists abstain as a body.

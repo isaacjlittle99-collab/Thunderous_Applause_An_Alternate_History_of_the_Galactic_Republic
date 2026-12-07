@@ -10,7 +10,9 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Divide His Circle
 
-Four figures stand closest to the Chancellor, each wanting a piece of the order he is building: [+ circle_html +] He keeps them loyal by playing them against each other. We can play them against him.
+Those closest to the Chancellor each expect a share of the order he is building: [+ circle_html +]
+
+He keeps them loyal by keeping them suspicious of one another. A favour goes to one, a slight to the next, and a file reaches the wrong desk at the right moment. The same method can be turned on him.
 
 - @leak: Leak a rival's deals.
 - @court: Court a disaffected figure.
@@ -19,26 +21,32 @@ Four figures stand closest to the Chancellor, each wanting a piece of the order 
 - @set_aside
 
 @leak
-subtitle: −1 political capital. The one he trusts most, [+ circle_leak_name +], loses his trust; their rival gains. Needs some proof (3), or warm bureaucrats.
+subtitle: −1 political capital. [+ circle_leak_name +], the one he trusts most, will lose his trust.
 choose-if: circle_leak_ok and capital >= 1
-unavailable-subtitle: We need proof (3) or the bureaucrats' goodwill, and political capital.
+unavailable-subtitle: Needs suspicions at least, or the bureaucrats' goodwill, and 1 political capital.
 on-arrival: {! SW.circleLeak(Q); !}
 
-Documents reach the HoloNet: [+ cl_target +], the Chancellor's most trusted ally, has been making arrangements of their own. His trust in them is now [+ cl_target_word +].
+A data card left in a booth of the press gallery reaches the evening bulletins. It shows that [+ cl_target +], the ally the Chancellor trusted most, has been making private arrangements.
+
+The Chancellery does not comment. By the end of the week, his trust in [+ cl_target +] is [+ cl_target_word +].
 
 @court
 view-if: circle_court_ok
-subtitle: −1 political capital. [+ circle_court_name +], already out of favour, turns against him, and brings us something for it.
+subtitle: −1 political capital. [+ circle_court_name +] is already out of favour, and will bring us something.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.circleCourt(Q); !}
 
-A quiet meeting, far from the Chancellery. [+ cl_target +] will not stand with him when the time comes.
+We meet in a private dining room on the far side of the Senate district, well away from the Chancellery. [+ cl_target +] listens for an hour, says very little, and leaves a data card on the table.
+
+When the time comes, [+ cl_target +] will not stand with him.
 
 @expose
-subtitle: −2 political capital. Every figure in the circle loses his trust; the public learns a little more. Needs strong proof (6).
+subtitle: −2 political capital. Every member of the circle will lose some of his trust.
 choose-if: evidence >= 6 and capital >= 2
-unavailable-subtitle: We need strong proof (6) and 2 political capital.
+unavailable-subtitle: Needs a strong circumstantial case, and 2 political capital.
 on-arrival: {! SW.circleExpose(Q); !}
 
-We lay the circle's bargain before the Senate: who was promised what, in exchange for what. The Chancellor's allies spend the next weeks suspecting each other.
+Our senator reads the circle's bargain into the record of the Senate: who was promised which office, and in exchange for which vote. The Chancellery calls it fiction.
+
+Within a week the members of the circle are holding their meetings separately, and each has asked for a copy of the others' calendars.

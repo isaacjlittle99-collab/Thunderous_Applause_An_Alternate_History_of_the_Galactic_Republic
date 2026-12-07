@@ -2,6 +2,7 @@ title: Coruscant's Party
 subtitle: The Rim says the Caucus has forgotten it.
 tags: event
 view-if: lead_event_ready = "inst_bad" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_rim.svg
@@ -9,4 +10,6 @@ on-arrival: {! SW.leadEventDone(Q); Q.rim_relation -= 5; Q.rad_rimward += 5; Q.o
 
 = Coruscant's Party
 
-A Rim broadsheet runs a cartoon of the Caucus's leaders as Core aristocrats, sipping wine above a starving Outer Rim. It is unfair. It is also everywhere. Our Rimward senators ask, loudly, whose party this is.
+[? if @rec_lead_inst_bad <= 1 : A Rim broadsheet runs a cartoon of the Caucus's leaders as Core aristocrats, sipping wine on a balcony above a starving Outer Rim. It is unfair. It is also reprinted on every Rim world by the end of the week. Our Rimward senators ask, loudly, whose party this is. ?]
+
+[? if @rec_lead_inst_bad > 1 : The Rim's broadsheets have found the Caucus again. This time the cartoon shows our Institutionalists filling in forms in a committee room while a Rim freighter burns outside the window. Our Rimward senators pin it to the door of the caucus room. ?]

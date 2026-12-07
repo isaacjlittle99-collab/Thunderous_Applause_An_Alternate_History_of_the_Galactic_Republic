@@ -9,8 +9,10 @@ on-arrival: {! Q.shmi_dead = 1; Q.anakin_fall += 2 - (Q.slavery_campaign >= 1 ? 
 
 = A Mother's Death
 
-Anakin Skywalker's nightmares were true. On Tatooine, his mother Shmi was taken by Tusken Raiders. He found her too late, and she died in his arms. What he did next, to the Tuskens' camp, he tells no one but Padmé.
+Anakin Skywalker's nightmares were true. On Tatooine, his mother Shmi was taken from her husband's moisture farm by Tusken Raiders. He found her in their camp a month later, too late. She died in his arms.
 
-The Jedi Council knows only that the young man came back from Tatooine changed. The Chancellor knows more. He always does.
+What he did next, to the camp, he has told no one but Padmé Amidala.
 
-[? if slavery_campaign >= 1 : The Caucus's anti-slavery campaign came too late for Shmi Skywalker. Anakin knows, at least, that someone in the Senate tried. ?]
+The Jedi Council knows only that the young man came back from Tatooine changed: quieter at the Temple, short with his master, and more often at the Chancellor's office than before. [? if pal_chancellor : The Chancellor knows more. He gave Skywalker an hour the evening he returned, and cancelled a committee chair to do it. ?][? if not pal_chancellor : Senator Palpatine knows more. Skywalker went to see him the evening he returned. ?]
+
+[? if slavery_campaign >= 1 : The Caucus's campaign against the slave markets came too late for Shmi Skywalker, who was freed by marriage and not by law. Her son knows, at least, that someone in the Senate tried. ?]

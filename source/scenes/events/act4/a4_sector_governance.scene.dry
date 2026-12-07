@@ -1,5 +1,5 @@
 title: The Sector Governance Decree
-subtitle: Every world will have a governor appointed by the Chancellor.
+subtitle: The Chancellery wants a governor on every world.
 tags: event
 view-if: war and date >= 164 and (pal_chancellor or puppet_chancellor) and emergency_powers >= 3 and not governors and not sector_seen and not finale
 max-visits: 1
@@ -13,4 +13,12 @@ else { Q.governors = 1; Q.emergency_powers += 1; Q.senate_resolve += 1.5; Q.fait
 
 = The Sector Governance Decree
 
-[? if sector_blocked : The Chancellor's lawyers have drafted a decree placing every member world under a governor answerable to the Chancellor. But under the Sunset Amendment, his remaining powers do not stretch that far. The decree is quietly shelved. ?][? if not sector_blocked : By decree, using the emergency powers the Senate gave him, the Chancellor has placed every member world under a **regional governor** answerable to him alone, "to coordinate the war effort". Senators will now share power with Moffs. Many senators feel, for the first time, how much they have surrendered. ?]
+[? if sector_blocked : The Chancellery's lawyers have drafted a decree that would place every member world under a regional governor answerable to the Chancellor alone. A copy reaches our offices a week before it is due to be signed. ?]
+
+[? if sector_blocked : Under the Sunset Amendment, the emergency powers the Chancellor still holds do not reach that far, and the Senate's legal counsel says so in writing. The decree is never signed. Nobody in the Chancellery will admit that it existed, and the draft goes back into a drawer. ?]
+
+[? if not sector_blocked : The decree is signed in the Chancellor's office without a vote, under the emergency powers the Senate has already granted. Every member world is placed under a **regional governor** answerable to the Chancellor alone, "to coordinate the war effort". The governors are to be called Moffs. ?]
+
+[? if not sector_blocked : The first appointments are announced the same week: admirals, Chancellery officials and a handful of senators from [? if parties_has_sec : the Security Bloc?][? if not parties_has_sec : the Chommell Circle?]. On world after world, senators who have spoken for their people for decades find that a governor now has an office in the same building, and the final word. ?]
+
+[? if not sector_blocked : Most of the Senate had not felt the earlier emergency measures at home. They feel this one. Senators who voted for every one of those powers now come to our offices to ask what can be done. ?]

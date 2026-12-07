@@ -9,28 +9,30 @@ on-arrival: {! Q.credits_timer = 12; Q.credit_refusals += 1; Q.outer_sep += 6; Q
 
 = Republic Credits Are No Good Out Here
 
-The Treasury has printed so many credits that they are worth less every month. On the Outer Rim, traders have stopped taking them at all. Tatooine's junk dealers want Hutt peggats or wupiupi; Ryloth's spice dealers want truguts; even Republic garrisons are being paid in goods. Every world that stops using the Republic's money is a world that has started to leave it.
+[? if credit_refusals <= 1 : The Treasury has printed so many credits that they are worth less every month, and on the Outer Rim traders have stopped taking them. The junk dealers of Tatooine want Hutt peggats or wupiupi. The spice merchants of Ryloth want truguts. Even Republic garrisons are being paid in goods. ?][? if credit_refusals > 1 : The credit is falling again, and more of the Rim is refusing it. Worlds that went back to Republic money after the last crisis are going back to barter and Hutt currency. ?]
+
+Every world that stops using the Republic's money is a world that has started to leave the Republic. The Separatists know it, and their agents pay in hard currency.
 
 - @back: Back the credit with the Core's reserves.
 - @float: Let it float.
 - @hutts: Strike currency deals with the Hutt cartels.
 
 @back
-subtitle: −3 treasury. Inflation falls, and the credit regains some trust.
+subtitle: A heavy cost to the treasury. The credit will regain some trust.
 choose-if: treasury >= 3
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: treasury -= 3; inflation -= 20; faith += 0.5
 
-The Treasury buys back credits with Core reserves. Prices steady, slowly.
+The Treasury buys back credits with the Core's reserves, and the Core's bankers complain that their vaults are paying for the Rim. Prices steady, slowly. On Tatooine a few of the junk dealers start taking credits again, at a discount.
 
 @float
-subtitle: Nothing is spent; the Rim keeps drifting away from the Republic's money.
+subtitle: Nothing will be spent, and the Rim will keep drifting away from the Republic's money.
 on-arrival: inflation -= 5; rim_hardship += 1
 
-The Senate lets the credit find its own level. On the Rim, that level is "worthless".
+The Senate lets the credit find its own level. On the Rim that level is close to nothing, and the Separatists' recruiters hand out their pamphlets in the queues outside the exchange offices.
 
 @hutts
-subtitle: Trade on the Rim recovers; the Hutts and corruption gain.
+subtitle: Trade on the Rim will recover, and the Hutts will do well out of it.
 on-arrival: corruption += 2; rim_hardship -= 2; trade += 4
 
-Republic envoys and Hutt clan accountants agree exchange rates. Jabba the Hutt is said to be very pleased.
+Republic envoys and the Hutt clans' accountants sit down on Nal Hutta and agree exchange rates. Trade on the Rim picks up within the month. Jabba the Hutt is said to be very pleased, and the clans' commission is written into the agreement in a clause nobody in the Senate reads.

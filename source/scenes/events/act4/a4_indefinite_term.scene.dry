@@ -1,5 +1,5 @@
 title: For the Duration
-subtitle: The Chancellor's allies want his mandate to last as long as the war.
+subtitle: The Chancellor's allies want the mandate to last as long as the war.
 tags: event
 view-if: war and date >= 138 and (pal_chancellor or puppet_chancellor) and not term_limits_protected and not indefinite_seen and not finale
 max-visits: 1
@@ -9,12 +9,16 @@ on-arrival: indefinite_seen = 1
 
 = For the Duration
 
-A motion is tabled: "That the Supreme Chancellor's mandate and emergency authority shall continue for the duration of the present conflict." No more elections, no more renewals: just the war, and the Chancellor, until the war is over.
+The motion is tabled on a quiet afternoon, by a senator from the Chancellor's own side who rarely speaks: "That the mandate and emergency authority of the Supreme Chancellor shall continue for the duration of the present conflict."
 
-[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting them will break that pledge.** ?]
+It is one sentence long. If it passes, the Chancellor faces no election and no vote of renewal until the war is over, and it is the Chancellor's government that will say when the war is over.
 
-- @oppose: Oppose the motion.
-- @support: Support the motion.
+The Chancellor's allies call it a matter of continuity. No fleet changes its admiral in the middle of a battle, they say, and the Republic is in the middle of a battle. [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] has already promised its votes.
+
+[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting the motion will break that pledge.** ?]
+
+- @oppose: Oppose it. The Senate keeps its right to choose.
+- @support: Support it. This is no time for an election.
 
 @oppose
 on-arrival: {!
@@ -28,7 +32,9 @@ Q.senate_resolve += 0.5;
 
 [+ vote_html +]
 
-[? if election_suspended : The motion passes. There will be no election until the war ends. ?][? if not election_suspended : The motion fails. The Senate insists on its right to choose. ?]
+[? if it_vote >= 50 : The motion passes over our votes. The Chancellor's term now runs as long as the war does, and the election that was due is struck from the Senate's calendar. Our senators voted against it to the last, and the Senate saw them do it. ?]
+
+[? if it_vote < 50 : The motion fails. Enough of the Core Moderates and the Independents vote with us to keep the Senate's right to choose its Chancellor, and the election stays on the calendar. The Chancellor's allies accept the count without comment, and the motion is not heard of again. ?]
 
 @support
 on-arrival: {!
@@ -40,3 +46,7 @@ Q.rad_pacifist += 6; Q.rad_inst += 3;
 !}
 
 [+ vote_html +]
+
+[? if it_vote >= 50 : The motion passes, with the Caucus's votes among the ayes. There will be no election until the war ends. Our Pacifists leave the chamber before the count is read, and the Institutionalists' oldest senators tell anyone who asks that the Caucus was founded to stop exactly this. ?]
+
+[? if it_vote < 50 : The motion fails even with our votes, and the Senate keeps its right to choose. Our Pacifists and Institutionalists will remember which way the Caucus voted, and so will the Chancellor's allies. ?]

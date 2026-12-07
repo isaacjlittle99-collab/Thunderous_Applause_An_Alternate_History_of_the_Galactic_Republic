@@ -9,4 +9,8 @@ on-arrival: {! SW.threatBegin(Q); !}
 
 = Corvane's Envoys
 
-[+ threat_leader +], who leads our Rimward wing, has been receiving Count Dooku's emissaries. They do not come to her with threats. They come with a question: what has the Caucus ever delivered for the Rim? Some of our own senators no longer have an answer.
+[+ threat_leader +], who leads our Rimward wing, has been receiving the Confederacy's emissaries. They do not come to her with threats. They come with a question, the same one every time: what the Caucus has ever delivered for the Rim. Some of our own senators no longer have an answer.
+
+[+ threat_motive +] [+ threat_demand +]
+
+*Within four turns the wing must be calmed: its radicalism brought well down, a step on the Rim, Slavery or Syndicates tracks, or a new leader. Otherwise it defects to the Separatists.*

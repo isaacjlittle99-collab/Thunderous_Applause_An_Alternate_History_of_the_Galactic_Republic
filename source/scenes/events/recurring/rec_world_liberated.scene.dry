@@ -9,4 +9,6 @@ on-arrival: {! SW.worldLiberated(Q); !}
 
 = [+ world_lib_name +] Is Free
 
-Republic forces advancing on [+ world_lib_front_name +] have liberated [+ world_lib_name +]. Its people line the streets for the troops, and its senators fly home to a hero's welcome.
+Republic forces on [+ world_lib_front_name +] have retaken [+ world_lib_name +]. The last droid garrison surrenders at the capital's spaceport, and the people come out into the streets to meet the troops who freed them.
+
+Its senators fly home from Coruscant to a welcome they will talk about for the rest of their careers. The HoloNet carries the pictures to every world in the Republic.

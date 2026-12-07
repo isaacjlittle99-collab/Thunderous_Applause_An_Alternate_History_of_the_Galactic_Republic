@@ -2,6 +2,7 @@ title: The Bureaucrats Strike
 subtitle: The true rulers of the Republic move against the Caucus.
 tags: event
 view-if: (bureau_relation <= 0 or bureau_dossier >= 6) and (rc_in_govt or rc_chairs > 0) and not finale and not game_ending and not bureau_reformed
+count-visits-max: 9
 priority: 6
 new-page: true
 face-image: img/ev_chancellery.svg
@@ -9,12 +10,12 @@ on-arrival: {! SW.bureauPurge(Q); !}
 
 = The Bureaucrats Strike
 
-[? if bp_gov : **The Reorganisation.** Overnight, the Senate's administrative staff announce a "reorganisation of committee responsibilities". The Caucus's chairs are gone. Our people find their offices reassigned and their files transferred. The coalition carries on without us. "Nothing personal," a committee secretary explains. "The Senate must be governable." ?]
+[? if bp_gov and @rec_bureaucrats_purge <= 1 : **The Reorganisation.** Overnight the Senate's administrative staff announce a "reorganisation of committee responsibilities". The Caucus's chairs are gone. Our people find their offices reassigned and their files transferred, and the coalition carries on without us. "Nothing personal," a committee secretary tells our chief of staff. "The Senate must be governable." ?][? if bp_gov and @rec_bureaucrats_purge > 1 : **The Reorganisation.** The clerks have done this to the Caucus before, and this time they do it faster. By the morning our chairs are gone, our files have been moved to other offices, and the coalition carries on without us. ?]
 
 [? if bp_walkout : The [+ walkout_name +] will not take the Caucus back into government for at least a year. ?]
 
-[? if bp_chancellor : **Valorum's fate.** A crisis breaks that the Chancellery seems to have heard about last: a shipping scandal, documents leaked to the HoloNet, a sector governor resigning in protest. Within days, the Senate is debating whether Chancellor [+ chancellor +] can still govern. ?]
+[? if bp_chancellor : **The Chancellor's crisis.** A crisis breaks that the Chancellery seems to hear about last: a shipping scandal, documents leaked to the HoloNet, a sector governor resigning in protest. Within days the Senate is debating whether Chancellor [+ chancellor +] can still govern. ?]
 
-[? if bp_fell : Our coalition partners do not wait to find out. One by one they withdraw their support, and the government of Chancellor [+ chancellor +] falls, exactly as Valorum's did. A new Chancellor will be elected, and the scandal will follow our candidate into the vote. ?][? if bp_saved : The constructive no-confidence rule saves the government: the plotters cannot agree on a successor, and the motion dies. ?]
+[? if bp_fell : Our coalition partners do not wait to find out. One by one they withdraw their support, and the government of Chancellor [+ chancellor +] falls[? if vonc_passed : , as Valorum's did?]. A new Chancellor will be elected, and the scandal will follow our candidate into the vote. ?][? if bp_saved : The constructive no-confidence rule saves the government. The plotters cannot agree on a successor, and the motion dies in committee, which for once is not the clerks' doing. ?]
 
-The bureaucrats are satisfied, for now. *(The Senate bureaucracy is merely **cool** towards us again. [? if not constructive_vonc and rc_chancellor : A constructive no-confidence amendment would protect a Caucus Chancellor from this.?])*
+The bureaucrats are satisfied, for the time being. *(The Senate bureaucracy is merely **cool** towards us again. [? if not constructive_vonc and rc_chancellor : A constructive no-confidence amendment would protect a Caucus Chancellor from this.?])*

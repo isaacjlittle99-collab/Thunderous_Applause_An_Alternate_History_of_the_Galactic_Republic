@@ -9,4 +9,8 @@ on-arrival: {! SW.threatBegin(Q); !}
 
 = The Rim Freedom Caucus Wavers
 
-[+ threat_leader +], who leads the [+ rfc_name +], has been seen at a Separatist reception on Raxus. The senators who left us for the Rim's sake are asking whether the Republic is worth staying in at all.
+[+ threat_leader +], who leads the [+ rfc_name +], has been seen at a Separatist reception on Raxus, shaking hands with the Confederacy's trade minister. The senators who left the Caucus for the Rim's sake are asking one another, openly now, whether the Republic is worth staying in at all.
+
+[+ threat_motive +]
+
+*Within four turns the party needs a reason to stay: warmer relations with us, a step on the Rim, Slavery or Syndicates tracks, or a new leader at its head. Otherwise it goes over to the Separatists.*

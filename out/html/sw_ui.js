@@ -13,12 +13,12 @@
     relation: [[10, '<span class="bad">hostile</span>'], [25, '<span class="warn">cold</span>'], [40, 'cool'], [55, 'cordial'], [70, '<span class="good">warm</span>'], [1e9, '<span class="good">close</span>']],
     evidence: [[0.9, 'nothing'], [2.9, 'rumours'], [4.9, 'suspicions'], [7.9, 'circumstantial'], [9.9, 'compelling'], [1e9, '<b class="good">conclusive</b>']],
     resolve: [[0.9, 'complacent'], [2.9, 'uneasy'], [4.9, 'alarmed'], [6.9, 'determined'], [1e9, '<b class="good">defiant</b>']],
-    powers: [[0, '<span class="good">constitutional</span>'], [2, 'extended mandate'], [4, '<span class="warn">wartime emergency</span>'], [6, '<span class="warn">sweeping</span>'], [8, '<b class="bad">near-absolute</b>'], [1e9, '<b class="bad">absolute</b>']],
-    unease: [[0.99, 'business as usual'], [1.99, 'a vague disquiet'], [2.99, 'unease no one can name'], [3.99, '<span class="warn">a shadow over the Senate</span>'], [4.99, '<b class="bad">darkness clouds every vision</b>'], [1e9, '<b class="bad">the dark side is ascendant</b>']],
+    powers: [[0, '<span class="good">none</span>'], [2, 'limited'], [4, '<span class="warn">wartime</span>'], [6, '<span class="warn">sweeping</span>'], [8, '<b class="bad">near-absolute</b>'], [1e9, '<b class="bad">absolute</b>']],
+    unease: [[0.99, 'business as usual'], [1.99, 'a vague disquiet'], [2.99, 'an unease no one can name'], [3.99, '<span class="warn">a dread the Jedi feel in the Force</span>'], [4.99, '<b class="bad">a darkness clouding every vision</b>'], [1e9, '<b class="bad">the dark side is ascendant</b>']],
     sep: [[20, 'loyal'], [35, 'grumbling'], [50, '<span class="warn">disaffected</span>'], [65, '<b class="bad">seceding</b>'], [1e9, '<b class="bad">in revolt</b>']],
     strength: [[0.5, 'none'], [2, 'token'], [4, 'modest'], [6, 'substantial'], [8, 'strong'], [1e9, 'formidable']],
     ratio: [[0.6, '<b class="bad">hopeless</b>'], [0.9, '<span class="warn">outmatched</span>'], [1.1, 'evenly matched'], [1.6, '<span class="good">favourable</span>'], [1e9, '<b class="good">overwhelming</b>']],
-    war: [[-7, '<b class="bad">catastrophic</b>'], [-3, '<span class="warn">losing ground</span>'], [-1, 'faltering'], [1, 'stalemate'], [4, '<span class="good">gaining ground</span>'], [7, '<span class="good">winning</span>'], [1e9, '<b class="good">nearly won</b>']],
+    war: [[-7, '<b class="bad">catastrophic</b>'], [-3, '<span class="warn">losing ground</span>'], [-1, 'faltering'], [1, 'deadlocked'], [4, '<span class="good">gaining ground</span>'], [7, '<span class="good">winning</span>'], [1e9, '<b class="good">nearly won</b>']],
     dissent: [[5, '<span class="good">united</span>'], [12, 'murmuring'], [22, 'restless'], [35, '<span class="warn">quarrelsome</span>'], [50, '<b class="bad">fractious</b>'], [1e9, '<b class="bad">on the verge of schism</b>']],
     cdissent: [[0.99, 'harmonious'], [1.99, 'grumbling'], [2.99, 'strained'], [3.99, '<span class="warn">fraying</span>'], [1e9, '<b class="bad">collapsing</b>']]
   };
@@ -122,7 +122,7 @@
       if (f === 'rimward' && Q.rim_radical_word && !Q.rimward_split) h += '<div class="sb-note ' + ((Q.rim_radical || 0) >= 2 ? 'bad' : 'warn') + '">' + Q.rim_radical_word + '.</div>';
     }
     if (SW.ideasHTML && SW.ideasHTML(Q)) h += '<div class="sb-note">Ideas: ' + SW.ideasHTML(Q) + '</div>';
-    if (Q.hawks_split) h += '<p class="sb-note">The Hawks have broken away to the Security Bloc.</p>';
+    if (Q.hawks_split) h += '<p class="sb-note">Our Hawks have gone over to the Security Bloc.</p>';
     if (Q.rimward_defected) h += '<p class="sb-note warn">Our Rimward wing has gone over to the Separatists.</p>';
     else if (Q.rimward_split) h += '<p class="sb-note">The Rimward wing has split off' + (Q.rfc_kind === 'rimward' ? ' as the ' + (Q.rfc_name || 'Rim Freedom Caucus') : ' to the Rimward Coalition') + '.</p>';
     if (SW.TRACKS) {
@@ -171,7 +171,7 @@
       if (bb === 'rc') continue;
       h += row(bloc(Q, bb), SW.label('relation', Q[bb + '_relation']));
       var ref = SW.leader ? (SW.leader(Q, bb).refuses || []).filter(function (x) { return Q.parties.indexOf(x) >= 0; }) : [];
-      if (ref.length) h += '<div class="sb-note">' + Q[bb + '_leader'] + ' won\'t govern with the ' + ref.map(function (x) { return SW.name(Q, x); }).join(' or the ') + '.</div>';
+      if (ref.length) h += '<div class="sb-note">' + Q[bb + '_leader'] + ' will not govern with the ' + ref.map(function (x) { return SW.name(Q, x); }).join(' or the ') + '.</div>';
       if ((bb === 'rim' || (bb === 'rfc' && Q.rfc_kind === 'rimward')) && Q.rim_radical_word) h += '<div class="sb-note ' + ((Q.rim_radical || 0) >= 2 ? 'bad' : 'warn') + '">' + Q.rim_radical_word + '.</div>';
     }
     // the Senate's permanent staff, shown like a bloc ("the true rulers of the Republic")
@@ -361,7 +361,7 @@
       h += head('Last budget');
       h += '<div class="sb-note">Raised through ' + Q.bd_rev_name + '; spent on ' + Q.bd_pri_name + '. ' + Q.bd_summary + '.</div>';
     }
-    h += '<div class="sb-note">' + (SW.budgetWriter(Q) ? '<span class="good">The Caucus writes the next budget.</span>' : 'The government writes the next budget; the Caucus can support it, oppose it, or (in government) amend it.') + '</div>';
+    h += '<div class="sb-note">' + (SW.budgetWriter(Q) ? '<span class="good">The Caucus writes the next budget.</span>' : 'The government writes the next budget. The Caucus can support it or oppose it, and can amend it if we are in government.') + '</div>';
     h += head('Markets');
     h += row('Bacta (Thyferra)', SW.marketLabel(Q.bacta || 0)) + bar(Q.bacta || 0, 100, 'bad-fill');
     h += row('Tibanna gas (Bespin)', SW.marketLabel(Q.tibanna || 0)) + bar(Q.tibanna || 0, 100, 'bad-fill');
@@ -483,7 +483,7 @@
     ['chips_removed', 'Free Will', 'Remove every inhibitor chip.'],
     ['federal_compact', 'The Federal Compact', 'End the Clone Wars with a negotiated peace.'],
     ['dooku_turned', 'The Apprentice\'s Betrayal', 'Turn Count Dooku against his master.'],
-    ['delegation', 'The Two Thousand', 'Form the Delegation of 2000.'],
+    ['delegation', 'The Two Thousand', 'Form the Delegation of 2,000.'],
     ['unmasked', 'J\'accuse', 'Unmask Darth Sidious before the Senate.'],
     ['restoration', 'Restoration', 'Repeal every emergency power after the Sith fall.'],
     ['anakin_saved', 'The Chosen One', 'End the game with Anakin Skywalker still a Jedi.'],
@@ -509,16 +509,16 @@
 
   SW.legacyHTML = function (Q) {
     var cards = [
-      [Q.slavery_abolished, 'Slavery abolished', 'The slave markets of Hutt space are closed, and those freed will remember who freed them.'],
+      [Q.slavery_abolished, 'Slavery abolished', 'The slave markets of Hutt space are closed, and the people freed from them remember who did it.'],
       [Q.rim_enfranchised, 'The Rim enfranchised', 'The Outer Rim has the voice in the Senate it was denied for a thousand years.'],
       [Q.tf_broken_up, 'The Trade Federation broken up', 'No single guild will ever again command battleships.'],
       [Q.banking_independent || Q.banking_reformed >= 1, 'The banks reformed', 'The Banking Clan is audited, independent and answerable to the law.'],
       [Q.clone_citizenship, 'Clones as citizens', 'Every clone trooper is a citizen of the Republic, with a name and a future.'],
       [Q.jedi_reformed || Q.jedi_independence, 'The Jedi renewed', 'The Order is independent, and wiser about the hearts of its Knights.'],
-      [Q.anakin_found && !Q.anakin_fallen && Q.anakin_fall < 8, 'Anakin Skywalker, Jedi Knight', 'The Chosen One never became Darth Vader.'],
+      [Q.anakin_found && !Q.anakin_fallen && Q.anakin_fall < 8, 'Anakin Skywalker, Jedi Knight', 'The Chosen One does not become Darth Vader.'],
       [Q.padme_alive, 'Padmé Amidala lives', 'Senator Amidala lives to see what comes next, and helps to build it.'],
       [Q.anti_corruption, 'An honest Senate', 'The Senate Ethics Commission keeps watch.'],
-      [Q.federal_compact, 'The Federal Compact', 'The war ended at the negotiating table, not on a battlefield.']
+      [Q.federal_compact, 'The Federal Compact', 'The war ends at the negotiating table.']
     ];
     var h = '';
     for (var i = 0; i < cards.length; i++) if (cards[i][0]) h += '<div class="legacy"><b>' + cards[i][1] + '.</b> ' + cards[i][2] + '</div>';

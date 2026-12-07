@@ -17,10 +17,16 @@ SW.updateDate(Q);
 
 = Sidious's Last Gambit
 
-[? if gambit_kind = "decree" and peace_achieved : The Federal Compact has ended the war, and with it every excuse for his powers. ?] [? if gambit_kind = "decree" : The war is over, but the Chancellor has not given up his powers. Now Chancellor Palpatine announces that he has uncovered "a Jedi plot to overthrow the Republic". By emergency decree, he dissolves the Jedi Council and places the Senate Guard, the Coruscant Security Force and [? if clones > 0 : the Grand Army ?][? if clones <= 0 : every armed force he can command ?] under his personal authority. ?][? if gambit_kind = "coup" : The Sith Lord has run out of patience. Palpatine, who never quite held the power he needed, strikes with everything he has built over fifteen years. [? if not amedda_arrested and not amedda_removed : Vice Chair Mas Amedda, the Security Bloc's hard men?][? if amedda_arrested or amedda_removed : The Security Bloc's hard men?] and [? if kamino_army and not army_oversight : a secret army of clones nobody controls ?][? if not kamino_army or army_oversight : the Senate Guard and a handful of loyal officers ?] move to seize the Senate, claiming to "save the Republic from Jedi treason". ?]
+[? if gambit_kind = "decree" : [? if war_begins_seen : The war is over. ?][? if peace_achieved : The Federal Compact ended it, and with it every excuse for the Chancellor's powers. ?]At noon Chancellor Palpatine speaks on the HoloNet from his office. He has uncovered, he says, "a Jedi plot to overthrow the Republic". By emergency decree he dissolves the Jedi Council, and places the Senate Guard, the Coruscant Security Force and [? if clones > 0 : the Grand Army?][? if clones <= 0 : every armed force he can command?] under his personal authority. ?]
 
-[? if gambit_kind = "coup" and pal_reach_low : But Palpatine never held the Chancellery long enough to bend its institutions to his will, and he has fewer friends than he thinks. ?]
+[? if gambit_kind = "decree" : The decree took effect an hour before he announced it. By the time he finishes speaking, there are troops outside the Temple. ?]
 
-[? if sidious_known : Thanks to our investigations, the Jedi and much of the Senate already suspect who is really behind it. ?][? if not sidious_known : Few understand who is really behind it. ?]
+[? if gambit_kind = "coup" : The Sith Lord has run out of patience. Palpatine has never held all the power he needed, and before dawn he reaches for it with everything he has built. [? if kamino_army and not army_oversight : A clone army that answers to no one in the Senate lands in the government district.?][? if not kamino_army or army_oversight : The Senate Guard and a handful of officers loyal to him seize the doors of the Senate building.?] [? if not amedda_arrested and not amedda_removed : Vice Chair Mas Amedda lets them in.?] ?]
+
+[? if gambit_kind = "coup" : With them come [? if parties_has_sec : the Security Bloc's hard men?][? if not parties_has_sec : the hard men of the old Security Bloc?]. Their broadcasts say they have come to save the Republic from Jedi treason. ?]
+
+[? if gambit_kind = "coup" and pal_reach_low : He has not held the Chancellery long enough to bend its institutions to his will, and he has fewer friends in them than he thinks. ?]
+
+[? if sidious_known : Because of our investigations, the Jedi and much of the Senate already suspect who is behind it. ?][? if not sidious_known : Few people outside our offices understand who is behind it. ?]
 
 *The game now moves day by day.*

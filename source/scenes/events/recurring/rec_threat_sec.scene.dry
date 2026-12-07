@@ -9,4 +9,8 @@ on-arrival: {! SW.threatBegin(Q); !}
 
 = Tarkin's Terms
 
-Wilhuff Tarkin has been dining with [+ pal_title +]. The Security Bloc's hawks, who have little use for the Caucus, are being offered something better: a place at the right hand of [+ pal_title +], and a war run by people who mean to win it. If nothing changes, the Security Bloc will fold into Palpatine's following.
+Wilhuff Tarkin has been dining with [+ pal_title +], twice a week, in a private room at the Galaxies Opera House. The Security Bloc's hawks have little use for the Caucus, and they are being offered something better: a place at his right hand, and a war run by people who mean to win it.
+
+[+ threat_motive +]
+
+*Within four turns the Bloc needs a reason to stay its own master: cordial relations with us, a step on the Military track, or a new leader in Tarkin's place. Otherwise it folds into Palpatine's following, and the Navy's loyalty to the Senate goes with it.*

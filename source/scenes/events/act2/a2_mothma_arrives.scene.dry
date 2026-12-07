@@ -9,6 +9,8 @@ on-arrival: {! Q.pacifist_strength += 5; SW.countAdvisors(Q); Q.mothma_joined = 
 
 = The Senator from Chandrila
 
-Chandrila sends a new senator to Coruscant: **Mon Mothma**, young, composed and already famous at home for her speeches on civic duty. She joins the Ruusan Caucus on her first day and quickly becomes the voice of its Pacifist wing.
+Chandrila has sent a new senator to Coruscant. **Mon Mothma** is young, composed and already known at home for her speeches on civic duty, which Chandrilan schools have begun to set as reading. She accepts the Caucus's offer of a seat on her first day in the Senate.
 
-[? if mothma_joined : She joins the Caucus's inner circle of advisors. ?][? if not mothma_joined : She is available as an advisor through Shuffle Leadership. ?]
+Within a month she is the clearest voice of our Pacifist wing. She argues that the Republic is held together by its law, and that fleets cannot do the law's work. She argues it so calmly that the Security Bloc's senators find it hard to interrupt her.
+
+[? if mothma_joined : Mothma joins the Caucus's circle of advisors at once. ?][? if not mothma_joined : Our circle of advisors has no room for her yet. *Shuffle Leadership* can bring her in. ?]

@@ -2,6 +2,7 @@ title: Systems Leave the Republic
 subtitle: Another wave of secessions.
 tags: event
 view-if: dooku_movement and seceded_total >= secession_next and not finale
+count-visits-max: 9
 priority: 2
 new-page: true
 face-image: img/ev_separatist.svg
@@ -21,7 +22,7 @@ Q.secession_who = who || ' ';
 
 = Systems Leave the Republic
 
-[+ seceded_total +]% of the Senate's delegations have now left the Republic to join Count Dooku's Confederacy. Their empty repulsorpods hang in the rotunda like missing teeth. The Senate that remains is smaller, more frightened, and more inclined to trust a strong Chancellor.
+[+ seceded_total +]% of the Senate's delegations have now left the Republic to join Count Dooku's Confederacy. Their repulsorpods are docked and dark at the edges of the rotunda, and the clerks no longer call their names in divisions. The Senate that remains is smaller, more frightened, and readier to trust a strong Chancellor.
 
 [+ secession_who +]
 
@@ -29,13 +30,13 @@ Q.secession_who = who || ' ';
 - @condemn: Condemn the secessions as treason.
 
 @appeal
-subtitle: Cools separatism; the Hawks object.
+subtitle: Separatism will cool, and our Hawks will object.
 on-arrival: outer_sep -= 3; midrim_sep -= 2; corporate_sep -= 2; rad_hawk += 3; rad_pacifist -= 2
 
-The Caucus's appeal is broadcast on every Separatist world. A few systems pause.
+The Caucus's appeal is broadcast on every world that has left, on the frequencies the Separatists have not yet jammed. A few systems pause before their votes. Our Hawks say it makes the Caucus look as if it is begging.
 
 @condemn
-subtitle: The Hawks approve; separatists dig in.
+subtitle: Our Hawks will approve, and the separatists will dig in.
 on-arrival: rad_hawk -= 4; outer_sep += 1; sec_relation += 3; cis_relation -= 6
 
-"There is no secession from the Ruusan constitution," Garm Bel Iblis declares.
+[? if adv_bel_iblis and @rec_secession <= 1 : "There is no secession from the Ruusan constitution," Garm Bel Iblis tells the Senate, and the hawks of every bloc rise to applaud him. ?][? if not adv_bel_iblis or @rec_secession > 1 : The Caucus tells the Senate that no world may leave the Republic it swore to, and that those who lead them out will answer for it. The hawks of every bloc applaud. ?] On the worlds that have left, the speech is replayed as proof that the Republic means to bring them back by force.

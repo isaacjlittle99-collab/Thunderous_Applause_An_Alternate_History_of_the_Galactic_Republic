@@ -16,4 +16,16 @@ SW.countAdvisors(Q);
 
 = Death in the Senate
 
-[? if farr_dead : Senator **Onaconda Farr** of Rodia has been found dead in his apartment, poisoned. The killer is his own aide, Lolo Purs, who wanted to stop any separate peace with the Confederacy. The Rim has lost its most beloved voice, and the Caucus has lost a friend. ?][? if farr_foiled : An attempt to poison Onaconda Farr has been foiled. His aide, Lolo Purs, is arrested. Under questioning she admits she was promised a fortune by [? if sith_named : "someone close to [+ pal_office +]" ?][? if not sith_named : "someone very high in the Senate", a man she never saw, ?] if Farr died before he could negotiate. ?]
+[? if farr_dead : Senator **Onaconda Farr** of Rodia gives a small dinner at his residence in the Federal District, for friends from the Caucus and their aides. A little before midnight he raises a glass of Rodian wine to the health of the Republic, drinks, and falls. His guests think at first that it is his heart. ?]
+
+[? if farr_dead : The medical examiner of the Coruscant Security Force finds otherwise. In the dregs of the glass is a poison of Kaminoan make, one that harms only Rodians. Lieutenant **Tan Divo** of the CSF questions every guest in turn, and on the third day he arrests Farr's aide and protégée, the Junior Representative **Lolo Purs**. ?]
+
+[? if farr_dead and farr_compromised : Purs says she acted alone, to stop Farr selling Rodia to the Confederacy. She knows the dates of his calls to Raxus and the name of the Separatist minister at the other end. Farr told her nothing about the calls. Divo asks her twice who did, and she does not answer. ?][? if farr_dead and not farr_compromised : Purs says she acted alone. Rodia was starving, she says, and sooner or later Farr would have taken the Separatists' grain. She will not say where a Junior Representative found a poison that is made only on Kamino, though Divo asks her three times. ?]
+
+[? if farr_dead : The Rimward delegations hang their pods with green cloth for the funeral. The Rim has lost the senator it trusted most, and the Caucus has lost a friend. ?]
+
+[? if farr_foiled : Senator **Onaconda Farr** of Rodia gives a small dinner at his residence in the Federal District. Before the wine is served, his housekeeping droid reports that one of the bottles has been opened and sealed again. ?]
+
+[? if farr_foiled : The laboratory of the Coruscant Security Force finds a poison of Kaminoan make in the bottle, one that harms only Rodians. Lieutenant **Tan Divo** of the CSF questions everyone who was in the residence that day, and on the second evening he arrests Farr's aide and protégée, the Junior Representative **Lolo Purs**. ?]
+
+[? if farr_foiled : Purs breaks on the fourth day. She was promised a fortune, she says, if Farr died before he could make terms with the Confederacy. The promise came through intermediaries, from [? if sith_named : someone close to [+ pal_office +]?][? if not sith_named : someone very high in the Senate, a man she never met?]. Farr spends the night in our offices, reading the transcript of her statement. ?]

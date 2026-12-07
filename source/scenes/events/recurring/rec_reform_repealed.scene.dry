@@ -11,4 +11,4 @@ on-arrival: {! Q.rr_go = 0; !}
 
 [+ rr_minister +], who holds the [+ rr_committee +] chair for the [+ rr_bloc +], has put the repeal of [+ rr_name +] to the Senate, and the Senate has passed it. [+ rr_line +]
 
-The Caucus can put it to the Senate again, but the [+ rr_bloc +] will be waiting.
+The Caucus can bring the reform back to the Senate, but the [+ rr_bloc +] will be ready for it.

@@ -8,17 +8,23 @@ face-image: img/ev_peace.svg
 
 = The Duchess of Mandalore
 
-The warrior world of **Mandalore** has a new ruler: Duchess **Satine Kryze**, leader of the pacifist New Mandalorians. She has begun gathering neutral systems into a loose association that refuses to take sides in the Republic's quarrels.
+The warrior world of **Mandalore** has a new ruler. Duchess **Satine Kryze** leads the New Mandalorians, who have turned their backs on their people's long history of war and rebuilt their cities as places of trade and learning. The old clans call her weak. Her capital, Sundari, is quieter than it has been in centuries.
 
-- @welcome: Welcome her and build ties with the neutral systems.
+She has also begun to gather neutral systems into a loose association, the **Council of Neutral Systems**, whose members promise to take no side in the Republic's quarrels. Several Independent senators have joined it already.
+
+Her envoy is on Coruscant this week, and is calling on every bloc in turn.
+
+- @welcome: Welcome her, and build ties with the neutral systems.
 - @ignore: Mandalore is not our concern.
 
 @welcome
-subtitle: The Independents approve; a future mediator.
+subtitle: The Independents will approve, and she may mediate for us one day.
 on-arrival: ind_relation += 6; satine_friend = 1; rad_pacifist -= 3
 
-Satine and Mon Mothma become friends, as far as two such reserved women can.
+We receive the envoy at the Caucus's offices and accept the Duchess's invitation to Sundari. Our delegation stays a week.
+
+[? if @a2_mothma_arrives : Mon Mothma goes with it. She and the Duchess spend most of an evening on the balcony of the ducal palace, and they become friends, as far as two such reserved women can. ?][? if not @a2_mothma_arrives : Our Pacifist senators come home with a standing invitation and a private comm code for the Duchess's office. ?] The Independents notice, and their senators begin to seek us out.
 
 @ignore
 
-Mandalore goes its own way.
+The envoy leaves Coruscant having met everyone but us. Mandalore goes its own way, and the Council of Neutral Systems grows without the Caucus.

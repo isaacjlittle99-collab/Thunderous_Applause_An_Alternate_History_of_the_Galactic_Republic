@@ -9,26 +9,40 @@ on-arrival: sith_told = 1 if jedi_relation >= 55 or adv_organa = 1; evidence += 
 
 = "There Is Always a Master"
 
-[? if sith_told : Master Yoda receives a small Caucus delegation in a quiet room of the Jedi Temple. He confirms what the rumours say: the warrior on Naboo was a Sith Lord. "Always two there are," he says. "A master and an apprentice. Destroyed, the apprentice was. The master, hidden he remains." ?][? if not sith_told : Rumours leak out of the Jedi Temple: the warrior killed on Naboo was a Sith. The Order neither confirms nor denies anything. Our contacts in the Temple say the Council is badly shaken. ?]
+[? if sith_told : The Temple sends no reply to our request for a meeting. Two days later, after the evening session, a Padawan appears at the Caucus's offices and asks three of our senators to follow her. Master **Yoda** receives them in a small room off the Temple's west gallery, with one window onto the processional way and nothing on the walls. ?]
 
-- @confide: Keep the Jedi's confidence and quietly offer our help.
-- @push: Press the Council to investigate where the Sith might be hiding, including the Senate.
-- @leak: Make it public: the Republic deserves to know.
+[? if sith_told : He does not make them ask. The warrior who died on Naboo was a Sith, he says, trained and armed as the Sith were a thousand years ago. "Always two there are. A master and an apprentice." He looks at each senator in turn. "Destroyed, the apprentice was. Hidden, the master remains." ?]
+
+[? if sith_told : He asks that nothing said in the room leave it. On the walk back, none of the three senators speaks. ?]
+
+[? if not sith_told : The news reaches us the way most Temple news does, through a junior archivist's friend on a Senate committee staff. The warrior who died on Naboo was a Sith. The Council has met three times in two days, and the Masters who left the last meeting did not speak to one another on the steps. ?]
+
+[? if not sith_told : The Order confirms nothing. When our liaison calls, the Temple's spokesman says that the Jedi are "reviewing the events on Naboo", thanks us for our interest and ends the call. ?]
+
+- @confide: Keep the Jedi's confidence, and quietly offer our help.
+- @push: Press the Council to look for the master, in the Senate too.
+- @leak: Make it public. The Republic has a right to know.
 
 @confide
 subtitle: The Jedi will trust us more.
 on-arrival: jedi_relation += 5
 
-The Caucus keeps the secret. The Jedi notice.
+We keep it to ourselves. No briefing note is written, and the senators who know do not tell their staff.
+
+The Temple notices. Our liaison's calls are answered on the first try from now on, and when the Senate next debates the Order's budget, a Jedi Master sits in the Caucus's gallery for the whole session.
 
 @push
-subtitle: The Jedi will investigate, and resent being pushed.
+subtitle: The Jedi will look, and resent being pushed.
 on-arrival: jedi_suspicion += 1; jedi_relation -= 3; senate_resolve += 0.3
 
-The Council agrees, coolly, to "remain vigilant". A small group of Jedi archivists begins quietly reviewing the Senate's records.
+The Council's answer is cool: it will "remain vigilant".
+
+A week later, two Jedi archivists in plain brown robes sign in at the Senate's records office and ask for a year of the Senate Office Building's visitor logs. The clerk on duty asks what they are looking for. They say they will know it when they see it, and they take the logs away in a sealed case.
 
 @leak
-subtitle: Fear will spread. The Jedi will be furious.
+subtitle: Fear will spread, and the Jedi will be furious.
 on-arrival: fear += 5; jedi_relation -= 10; jedi_standing -= 3; pal_relation += 2; core_pal += 1; colonies_pal += 1
 
-The HoloNet runs with "SITH RETURN!" for a week. [+ pal_title +] calls for calm and for "a government strong enough to protect us". Many find this very reassuring.
+The HoloNet runs "SITH RETURN" for a week, over pictures of the palace at Theed. The Temple refuses all comment, and the Jedi's liaison stops taking our calls.
+
+[+ pal_title +] goes before the cameras to call for calm, and for "a government strong enough to protect us". The next week's polls show that many people in the Core find this reassuring.

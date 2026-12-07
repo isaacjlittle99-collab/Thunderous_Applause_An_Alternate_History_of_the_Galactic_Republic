@@ -1,5 +1,5 @@
 title: How to Stop Him
-subtitle: The Jedi are going to move against the Chancellor. How?
+subtitle: The Jedi will move against the Chancellor.
 tags: event
 view-if: finale and not gambit and finale_day >= 5 and sidious_known and not arrest_plan_seen
 max-visits: 1
@@ -10,7 +10,15 @@ on-arrival: arrest_plan_seen = 1
 
 = How to Stop Him
 
-Master Windu and three Jedi Masters intend to arrest the Chancellor today. Windu wants the Senate with him. [? if warrant : The sealed warrant prepared by the Judiciary Committee is ready. ?][? if not warrant : There is no warrant. The Jedi would be acting on their own authority. ?]
+Master Windu comes to our offices before the morning session, alone, in a plain cloak. He has chosen three Masters to go with him, Kit Fisto, Agen Kolar and Saesee Tiin, and they mean to arrest the Chancellor before he learns how much the Jedi know.
+
+Windu wants the Senate with him, and he says so plainly. The Jedi can take one man into custody. Only the Senate can make it lawful.
+
+[? if warrant : The sealed warrant prepared by the Judiciary Committee is in our safe, with the seal of the Supreme Court on it, waiting for a date. ?][? if not warrant : There is no warrant. If the Jedi go now, they go on their own authority, and the Chancellor's allies will call it a coup. ?]
+
+[? if evidence >= 10 : Our case is strong enough to put before the full Senate first, if we are willing to give him that much warning. ?]
+
+Windu waits for our answer.
 
 - @warrant: Arrest him with the Senate's warrant.
 - @expose: Expose him before the full Senate first.
@@ -21,18 +29,19 @@ view-if: warrant
 subtitle: The arrest will be lawful.
 on-arrival: arrest_mode = "warrant"; arrest_planned = 1
 
-The Jedi go to the Chancellor's office with a warrant signed by the Supreme Court and the Senate.
-
+Windu takes the warrant from our safe himself and reads it twice. It carries the seal of the Supreme Court and the signature of the Judiciary Committee's chair. The four Masters will go to the Chancellor's office at the first chance, during a recess, when his staff is thinnest.
 
 @expose
 view-if: evidence >= 10
-subtitle: The whole Senate will know. He will have nowhere to hide, or nothing left to lose.
+subtitle: He will have nowhere to hide, and nothing left to lose.
 on-arrival: arrest_mode = "exposed"; arrest_planned = 1; evidence_public += 4; navy_loyalty += 15; senate_resolve += 2
 
-Before the full Senate, the Caucus reveals everything. The Chancellor's allies flee from him like water from a breaking dam.
+The Caucus asks for a closed session of the full Senate and lays out everything we have. It takes four hours. By the end, senators who have voted with the Chancellor for a decade are leaving the chamber to call their home worlds, and the Navy's liaison officers are on their comms to the fleet.
+
+The Chancellor is not in the chamber. He watches the session from his office, and he does not call anyone.
 
 @jedi
-subtitle: Speed over legitimacy.
+subtitle: Speed, at the cost of the law.
 on-arrival: arrest_mode = "jedi"; arrest_planned = 1
 
-The Jedi go at once, alone.
+Windu does not wait for the Senate. He tells our aides only that the Jedi will go within the day, and asks them to keep the Senate Guard's duty officer busy for an hour. Then he leaves by the service stairs.

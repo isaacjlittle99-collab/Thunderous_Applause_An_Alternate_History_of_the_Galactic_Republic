@@ -9,7 +9,7 @@ on-arrival: {! SW.leaderMomentOpen(Q); !}
 
 = [+ lm_title +]
 
-**[+ lm_leader +]** of the [+ lm_group_name +] is [+ lm_reason +]. *[+ lm_motive +]*
+**[+ lm_leader +]** of the [+ lm_group_name +] is [+ lm_reason +]. [+ lm_creed +] *[+ lm_motive +]*
 
 [? if lm_ultimatum : "[+ lm_ask +]" ?][? if not lm_ultimatum : [+ lm_offer +] [+ lm_leader +] asks what the Caucus needs. ?]
 
@@ -26,32 +26,32 @@ choose-if: treasury >= lm_cost
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: {! SW.leaderMomentResolve(Q, 'accept'); !}
 
-The [+ lm_group_name +] get what they asked for. [+ lm_leader +] makes sure the Senate knows who delivered it.
+The [+ lm_group_name +] get what they asked for. [+ lm_leader +] makes sure that the Senate knows who delivered it, and that the Caucus knows who asked.
 
 @refuse
 view-if: lm_ultimatum
 subtitle: [+ lm_refuse_sub +] [+ lm_leader +] will hold it against us.
 on-arrival: {! SW.leaderMomentResolve(Q, 'refuse'); !}
 
-The Caucus will not be dictated to. [+ lm_leader +] leaves without a word, and the [+ lm_group_name +] close ranks.
+The Caucus will not be dictated to. [+ lm_leader +] leaves our offices without a word, and by the evening the [+ lm_group_name +] have closed ranks behind their leader.
 
 @vote
 view-if: not lm_ultimatum
-subtitle: The [+ lm_group_name +] lean our way on our next reform vote.
+subtitle: The [+ lm_group_name +] will lean our way on our next reform vote.
 on-arrival: {! SW.leaderMomentResolve(Q, 'vote'); !}
 
-[+ lm_leader +] promises the [+ lm_group_name +]'s support when our next reform reaches the floor.
+[+ lm_leader +] promises the [+ lm_group_name +]'s support when our next reform reaches the floor, and shakes on it in front of both delegations' staff, so that nobody can say later that it was never agreed.
 
 @capital
 view-if: not lm_ultimatum
 subtitle: +1 political capital.
 on-arrival: {! SW.leaderMomentResolve(Q, 'capital'); !}
 
-A few doors open, a few favours are called in, and the Caucus finds its work a little easier.
+A few doors open in the Senate's back offices, a few favours are called in on our behalf, and the Caucus finds its work a little easier for a while.
 
 @thank
 view-if: not lm_ultimatum
-subtitle: Better relations, and a little goodwill banked.
+subtitle: Better relations, and some goodwill in the bank.
 on-arrival: {! SW.leaderMomentResolve(Q, 'thank'); !}
 
-The Caucus asks for nothing, and [+ lm_leader +] remembers that too.
+The Caucus asks for nothing. [+ lm_leader +] is surprised, and remembers that too.

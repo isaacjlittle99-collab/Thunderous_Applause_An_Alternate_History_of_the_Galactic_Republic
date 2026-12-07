@@ -9,20 +9,28 @@ on-arrival: bonteri_contact = 1
 
 = A Voice from Raxus
 
-**Mina Bonteri** of Onderon, one of the most respected senators of the separatist movement, sends a private message to the Caucus. She was once Padmé Amidala's mentor. She does not want war. She believes many in the Separatist Parliament feel the same, but that "others, above us, do".
+The message arrives by diplomatic pouch through the Onderon consulate, addressed to the Caucus by hand. It is from Senator **Mina Bonteri** of Onderon, one of the most respected voices of the separatist movement and, years ago, Padmé Amidala's teacher in the ways of the Senate.
+
+She writes plainly. She does not want a war. She believes that most of the senators who sit on Raxus feel the same. "But there are others, above us, who do not," she writes, "and they are better organised than we are."
+
+She proposes nothing except that we keep talking. She gives a comm frequency that will be monitored for a month.
 
 - @answer: Open a quiet channel with her.
 - @report: Report the contact to the Chancellor.
 
 @answer
-subtitle: +1 peace channel.
+subtitle: A quiet channel to the other side, and a way for our views to reach Dooku.
 on-arrival: peace_talks += 1; cis_relation += 5; rad_pacifist -= 3; dooku_contact = 1; dooku_doubt += 1
 
-Bonteri and Caucus envoys begin to meet, quietly, on neutral worlds. Through her, word of what the Caucus stands for reaches Count Dooku himself.
+Our envoys and Bonteri begin to meet on neutral worlds, never twice in the same place. The talks are slow and polite, and they keep a line open that the war would otherwise close.
+
+Through Bonteri, an account of what the Caucus stands for reaches Count Dooku's own desk. She tells our envoys afterwards that he read it twice.
 
 @report
 view-if: not rc_chancellor
 subtitle: The Chancellor's office will be grateful.
 on-arrival: {! Q[Q.chancellor_bloc + '_relation'] += 5; Q.cis_relation -= 8; Q.rad_hawk -= 3; !}
 
-The Chancellor thanks the Caucus for its loyalty. Bonteri never writes again.
+We forward the message to the Chancellery unopened, with a covering note. Chancellor [+ chancellor +] thanks the Caucus for its loyalty, in writing, and the Security Bloc's senators say so on the floor.
+
+The comm frequency goes silent the following week. Bonteri never writes to us again.

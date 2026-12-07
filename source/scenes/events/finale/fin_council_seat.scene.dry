@@ -14,4 +14,10 @@ else { Q.council_blocked = 0; Q.anakin_fall += 1; Q.emergency_powers += 1; if (!
 
 = The Chancellor's Representative
 
-[? if council_blocked : Chancellor Palpatine asks the Jedi Council to accept Anakin Skywalker as his personal representative. Under the Jedi Independence Amendment, the Council can simply refuse, and it does, politely. Anakin is disappointed, but not humiliated. ?][? if not council_blocked : Using his emergency powers, Chancellor Palpatine appoints Anakin Skywalker as his personal representative on the Jedi Council. The Council accepts him, but refuses him the rank of Master, then secretly asks him to spy on the Chancellor. Anakin is furious, humiliated and torn. Palpatine is very kind to him that evening. ?]
+[? if council_blocked : Chancellor Palpatine writes to the Jedi Council, asking it to seat Anakin Skywalker as his personal representative. Under the Jedi Independence Amendment the Council does not have to, and it does not. Master Yoda's reply is two lines long and very polite. ?]
+
+[? if council_blocked : Anakin hears of the request only after it has been refused. He is disappointed, and tells Obi-Wan so. But no one has humiliated him in front of the Council, and the Chancellor has nothing to console him for. ?]
+
+[? if not council_blocked : Using his emergency powers, Chancellor Palpatine appoints Anakin Skywalker his personal representative on the Jedi Council. The Council has no power to refuse him. It gives Anakin a seat, and withholds the rank of Master that every other member holds. ?]
+
+[? if not council_blocked : After the session, in a corridor of the Temple, Masters Windu and Kenobi ask him to report on the Chancellor's dealings. Anakin leaves the Temple furious, humiliated, and caught between the two men who claim him. That evening the Chancellor is very kind to him. ?]

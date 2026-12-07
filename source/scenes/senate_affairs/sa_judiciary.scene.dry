@@ -1,5 +1,5 @@
 title: Judiciary & Intelligence
-subtitle: Courts, investigations and the Senate Bureau of Intelligence.
+subtitle: Run the courts, the Senate's investigations and the Bureau of Intelligence.
 is-card: true
 tags: senate_affairs
 card-image: img/card_law.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Judiciary & Intelligence Committee
 
-The Caucus chairs the Judiciary & Intelligence Committee: the Republic's courts, the Judicial Department and the Senate Bureau of Intelligence answer to it.
+The Caucus chairs the Judiciary & Intelligence Committee. The Republic's courts, the Judicial Department and the Senate Bureau of Intelligence all report to it, and its sessions on intelligence are held behind closed doors. [? if evidence < 1 : Our investigators have nothing yet. ?][? if evidence >= 1 and evidence < 3 : What our investigators have is rumour. ?][? if evidence >= 3 and evidence < 5 : What our investigators have is suspicion, and nothing a court would hear. ?][? if evidence >= 5 and evidence < 8 : Our investigators have a circumstantial case. ?][? if evidence >= 8 and evidence < 10 : Our investigators have a compelling case. ?][? if evidence >= 10 : Our investigators have a conclusive case. ?]
 
 - @prosecute: Prosecute corruption.
 - @ethics: Establish a Senate Ethics Commission.
@@ -38,10 +38,11 @@ The Caucus chairs the Judiciary & Intelligence Committee: the Republic's courts,
 
 @prosecute
 view-if: corruption > 20
-subtitle: −3 corruption; some blocs feel targeted.
+count-visits-max: 9
+subtitle: Free. Less corruption, and the blocs whose senators are charged will resent it.
 on-arrival: corruption -= 3; mod_relation -= 3; guild_relation -= 3; faith += 0.5
 
-Twelve senators and forty officials are indicted for bribery. Several of them were Caucus allies.
+[? if @sa_judiciary.prosecute <= 1 : The committee's prosecutors indict twelve senators and forty officials for bribery. Most of them sit with the Core Moderates or take the guilds' money, and several of them were allies of the Caucus. ?][? if @sa_judiciary.prosecute > 1 : The committee's prosecutors bring another round of bribery charges before the courts. The accused come from every bloc, ours included, and the guilds' lawyers call it a campaign of persecution. ?]
 
 @ethics
 view-if: not anti_corruption
@@ -61,11 +62,11 @@ if (Q.eth_vote >= 50) { Q.anti_corruption = 1; Q.corruption -= 4; Q.faith += 2; 
 
 [+ vote_html +]
 
-[? if anti_corruption : The Senate Ethics Commission is born, with real powers of audit. Corruption will be harder from now on. ?][? if not anti_corruption : Too many senators have too much to hide. The bill fails. ?]
+[? if anti_corruption : The Senate Ethics Commission is founded, with real powers of audit. Buying a senator will cost more from now on, and it will be harder to hide. ?][? if not anti_corruption : The bill fails. The senators with the most to hide vote against it, and enough of their friends follow them. ?]
 
 @intel
 view-if: intel_runs < 3
-subtitle: [? if sith_stage <= 2 : +1 evidence. Whoever is behind them may notice. ?][? if sith_stage = 3 : +1 evidence, and one name off the shortlist. ?][? if sith_stage = 4 : +1 evidence. His people may notice, and so may he. ?]
+subtitle: [? if sith_stage <= 2 : Free. More evidence, and whoever is behind the crises may notice. ?][? if sith_stage = 3 : Free. More evidence, and perhaps one name off the list of suspects. ?][? if sith_stage = 4 : Free. More evidence. His people may notice, and so may he. ?]
 on-arrival: {!
 Q.evidence += 1; Q.intel_runs += 1;
 Q.intel_cleared = '';
@@ -74,11 +75,11 @@ if (Q.sith_stage === 4) SW.riskAlarm(Q, 1, 0.4);
 if (Math.random() < 0.15 + Q.grand_plan / 500) Q.leak_pending = 1;
 !}
 
-[? if sith_stage <= 2 : The Bureau's analysts map everyone who profited from the Republic's crises. A disturbing number of them lead to people who later died, disappeared or became very rich, and the money always seems to end up on Coruscant. ?][? if sith_stage = 3 and intel_cleared : The Bureau's analysts take the Senate's inner circle apart, one office at a time. [+ suspect_last_finding +] [+ intel_cleared +] is not the Sith Lord. ?][? if sith_stage = 3 and not intel_cleared : The Bureau's analysts go over the Senate's inner circle once more. Nothing new. ?][? if sith_stage = 4 : The Bureau's analysts map [+ pal_title +]'s contacts. A disturbing number of them lead to people who later died, disappeared or became very rich. ?]
+[? if sith_stage <= 2 and intel_runs <= 1 : The Bureau's analysts spend a month on a wall in a sealed room on the Bureau's ninth floor, mapping everyone who profited from the Republic's crises. Most of the lines on the wall are ordinary greed. A few lead to people who later died, vanished or grew suddenly rich, and the money from those always comes back to Coruscant. ?][? if sith_stage <= 2 and intel_runs > 1 : The analysts go back to their wall with another year of transfers. More names have joined the column of the dead and the vanished. The money still runs back to Coruscant, where it stops at a holding company that files no accounts. ?][? if sith_stage = 3 and intel_cleared : The Bureau's analysts take the Senate's inner circle apart, one office at a time. [+ suspect_last_finding +] [+ intel_cleared +] is not the Sith Lord. ?][? if sith_stage = 3 and not intel_cleared : The Bureau's analysts go over the Senate's inner circle once more, and find nothing they did not have before. ?][? if sith_stage = 4 : The analysts work at night, from copies, and leave the originals where they found them. [+ pal_title +]'s contacts make a long list, and most of it is what a politician's list should be. Four names are not. Two of them are dead, one vanished from a hotel on Bespin in the year of the Naboo crisis, and one keeps an office on Coruscant with no staff and no visitors that the building's droids can recall. ?]
 
 @expel
 view-if: integrity_office and not senators_expelled
-subtitle: −2 political capital. The Office's files name the worst. The blocs that lose them will not forgive it.
+subtitle: −2 political capital. The Office's files name the worst offenders, and the blocs that lose them will not forgive it.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: {!
@@ -96,13 +97,13 @@ if (Q.ex_vote >= 50) {
 
 [+ vote_html +]
 
-[? if senators_expelled : For the first time since the Ruusan Reformation, the Senate expels its own. Eleven senators are escorted from the rotunda by the Senate Guard, among them two guild delegates and a member of the Chancellor's own bloc. Their worlds will send new senators. Their former colleagues will remember who brought the motion. ?][? if not senators_expelled : The motion fails. The accused senators vote on their own expulsion, and so do their friends. ?]
+[? if senators_expelled : The Senate expels its own members, which it has not done since the Ruusan Reformation. Eleven senators are escorted from the rotunda by the Senate Guard, among them two guild delegates and a member of the [+ pal_name +]. Their worlds will send new senators, and the colleagues they leave behind will remember who brought the motion. ?][? if not senators_expelled : The motion fails. The accused senators vote on their own expulsion, and so do their friends. ?]
 
 @oversight_act
 view-if: intel_runs >= 1 and not intel_oversight
-subtitle: −1 political capital. The Bureau of Intelligence would answer to the Senate's committee, not the Chancellery.
+subtitle: −1 political capital. The Bureau of Intelligence would answer to the Senate's committee instead of the Chancellery.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.capital -= 1; Q.judiciary_timer = 1;
 var st = SW.stance(Q, {mod: 0.6, guild: 0.45, rim: 0.6, sec: 0.3, ind: 0.65, pal: 0.1, cis: 0.5}, true);
@@ -113,11 +114,11 @@ if (Q.io_act_vote >= 50) { Q.intel_oversight = 1; Q.evidence += 0.5; Q.bureau_re
 
 [+ vote_html +]
 
-[? if intel_oversight : The Senate Bureau of Intelligence will report to the Judiciary & Intelligence Committee, and its director will testify to it in closed session every quarter. ?][? if not intel_oversight : The act fails. ?]
+[? if intel_oversight : The Senate Bureau of Intelligence will report to the Judiciary & Intelligence Committee, and its director will testify to it in closed session every quarter. ?][? if not intel_oversight : The Act fails. The Bureau stays the Chancellery's instrument, and its director goes on briefing one office only. ?]
 
 @compor
 view-if: intel_oversight and not compor
-subtitle: −2 political capital. A Senate commission against subversion: schemes foreseen, proof kept safe, investigators protected.
+subtitle: −2 political capital. A Senate commission against subversion, which would keep our proof and our investigators safe.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: {!
@@ -130,32 +131,35 @@ if (Q.cp_vote >= 50) { Q.compor = 1; Q.evidence_secured = 1; Q.senate_resolve +=
 
 [+ vote_html +]
 
-[? if compor : The Commission for the Protection of the Republic opens its offices beside the Bureau's. Its investigators answer to a cross-bench panel of senators, and its first act is to put every witness and analyst of the Senate's inquiries under its protection. ?][? if not compor : The commission is voted down. ?]
+[? if compor : The Commission for the Protection of the Republic opens its offices beside the Bureau's. Its investigators answer to a cross-bench panel of senators, and its first act is to put every witness and analyst of the Senate's inquiries under its protection. ?][? if not compor : The commission is voted down. Its opponents call it a secret police for the Senate, and the name sticks for a week. ?]
 
 @gunray
 view-if: gunray_stage >= 1 and gunray_stage <= 4 and not gunray_convicted
-subtitle: Strengthens the prosecution at the next trial.
+subtitle: Free. A stronger prosecution at the next hearing.
 on-arrival: gunray_bonus += 1
 
-The Judiciary Committee assigns its best prosecutors to the Gunray case and shields the witnesses.
+[? if gunray_bonus <= 1 : The committee assigns its best prosecutors to the Gunray case and moves the witnesses to safe houses that the Judicial Department does not list. ?][? if gunray_bonus > 1 : The prosecutors take more depositions from the Trade Federation's former officers. The committee pays for guards on the two who are most afraid, and one of them remembers a name. ?]
 
 @warrant
 view-if: evidence >= 7 and not warrant
 subtitle: [? if evidence >= 8 : Our evidence can justify a warrant. ?][? if evidence < 8 : We need a little more before a judge will sign. ?]
 choose-if: evidence >= 8
-unavailable-subtitle: Needs compelling evidence (8+).
+unavailable-subtitle: Needs compelling evidence.
 on-arrival: warrant = 1; senate_resolve += 0.5
 
-A sealed warrant is drafted and signed by three justices of the Supreme Court. It names no one yet. It does not need to. If the moment comes, the Jedi will be acting for the Senate, not against it.
+Three justices of the Supreme Court sign the warrant in the eldest one's chambers, after midnight, with the blinds down. It is sealed, and the space for the name is left blank.
+
+If the moment comes, the Jedi who serve it will be acting for the Senate, with a court's seal to show the HoloNet.
 
 @bureau_reform
 view-if: bureau_reform_timer <= 0 and bureau_relation < 70 and not bureau_reformed
-subtitle: −1 political capital. Clears out the guilds' placemen: the bureaucracy warms to us considerably, the guilds less so.
+count-visits-max: 9
+subtitle: −1 political capital. Clears out the guilds' placemen. The bureaucracy will warm to us a good deal, and the guilds will not.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; bureau_relation += 30; bureau_dossier = 0; guild_relation -= 5; rad_inst -= 3; bureau_reform_timer = 6; bureau_reviewed = 1; judiciary_timer = 1
 
-The Committee audits the Senate's payroll. Forty officials on retainer to the Trade Federation are quietly retired; their replacements owe their jobs to the reform. For a while, at least, the Caucus's bills reach the floor on time.
+[? if @sa_judiciary.bureau_reform <= 1 : The committee audits the Senate's payroll. Forty officials on retainer to the Trade Federation are retired early, and their replacements owe their posts to the reform. For a while the Caucus's bills reach the floor on time. ?][? if @sa_judiciary.bureau_reform > 1 : The committee goes through the Senate's payroll again. Fewer of the guilds' placemen are left to find, and the ones who are go quietly, with their pensions. ?]
 
 @civil_service
 view-if: bureau_reviewed and not bureau_reformed
@@ -173,13 +177,13 @@ if (Q.cs_vote >= 50) { Q.bureau_reformed = 1; Q.bureau_relation = Math.max(Q.bur
 
 [+ vote_html +]
 
-[? if bureau_reformed : The Civil Service Act passes. Appointments to the Senate's permanent staff will be made on merit and reviewed in public, and no official may take a fee from a bloc or a guild. The men and women who ran the Republic from its back offices now answer to it. ?][? if not bureau_reformed : The bill dies on the floor. The back offices of the Senate go on as before, and they will remember who tried. ?]
+[? if bureau_reformed : The Civil Service Act passes. Appointments to the Senate's permanent staff will be made on merit and reviewed in public, and no official may take a fee from a bloc or a guild. The men and women who ran the Republic from its back offices now answer to it. ?][? if not bureau_reformed : The bill dies on the floor, and the Senate's back offices go on as before. Their senior clerks know who drafted it. ?]
 
 @amedda
 view-if: bureau_reformed and not amedda_arrested and not amedda_removed and not sidious_defeated and not sidious_fled
 subtitle: −1 political capital. The new civil service has opened the Vice Chair's files.
 choose-if: capital >= 1 and evidence >= 3
-unavailable-subtitle: [? if evidence < 3 : We need more evidence before we can move against him. ?][? if evidence >= 3 : Needs 1 political capital. ?]
+unavailable-subtitle: [? if evidence < 3 : Needs suspicions at least before we can move against him. ?][? if evidence >= 3 : Needs 1 political capital. ?]
 on-arrival: {!
 Q.judiciary_timer = 1;
 Q.capital -= 1; Q.amedda_arrested = 1; Q.vice_chair = 'Ask Aak';
@@ -192,7 +196,11 @@ SW.computeSupport(Q);
 !}
 achievement: amedda
 
-Senate Guards walk into the Vice Chair's office at dawn. The files the reformed civil service found in his archive are laid out on his desk: bills ruled out of order for money, appointments sold, a private line to the Chancellery that no one could explain. Mas Amedda says nothing at all. The Senate elects Ask Aak of Malastare to the gavel, and for the first time in years the Caucus's bills are heard. Somewhere, someone is very angry.
+The Senate Guards come for the Vice Chair at dawn, before his staff arrive. The files the new civil service found in his archive are laid out on his own desk. There are bills ruled out of order for money, appointments sold by the dozen, and a private line to [+ pal_office +] that appears in no directory.
+
+Mas Amedda reads the first page and does not touch the rest. He asks for no lawyer and says nothing at all, and the Guards take him down by the service lift.
+
+By the afternoon the Senate has elected Ask Aak of Malastare to the gavel, and our bills come up in the order they were tabled. In [+ pal_office +], a reception planned for that evening is cancelled without explanation.
 
 @integrity
 view-if: anti_corruption and not integrity_office
@@ -210,7 +218,7 @@ if (Q.io_vote >= 50) { Q.integrity_office = 1; Q.corruption -= 3; Q.faith += 1; 
 
 [+ vote_html +]
 
-[? if integrity_office : The Office of Public Integrity opens on the lowest floor of the Senate Building, with a staff of auditors who cannot be fired by the people they audit. Votes are no longer for sale, or at least no longer cheap. ?][? if not integrity_office : The Office is voted down. Too many senators would have had to explain their accounts. ?]
+[? if integrity_office : The Office of Public Integrity opens on the lowest floor of the Senate Building, with a staff of auditors who cannot be dismissed by the people they audit. They begin with the accounts of the senators who voted for the Office, so that nobody can call it a weapon against the rest. ?][? if not integrity_office : The Office is voted down. Too many senators would have had to explain their accounts. ?]
 
 @hhc_investigate
 view-if: not hhc_investigated
@@ -219,7 +227,7 @@ choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; hhc_investigated = 1; evidence += 0.3; fear -= 1; judiciary_timer = 1
 
-The Bureau of Intelligence follows the credits behind the human-first rallies on Coruscant and Corulag. They lead to shipping magnates, to retired admirals, and to a charity whose board meets at the Chancellery. The report is careful, and damning.
+The Bureau of Intelligence follows the credits behind the human-first rallies on Coruscant and Corulag. They lead to shipping magnates and retired admirals, and to a charity whose board meets in [+ pal_office +]. The report is written with great care, and the committee sends a copy to the Jedi Temple.
 
 @syndicates
 view-if: pirates_crushed and not syndicates_broken and not hutt_deal
@@ -240,53 +248,53 @@ if (Q.syndicates_ok) {
 } else { Q.corruption += 1; SW.momentum(Q, -0.3, 'a failed raid on the syndicates'); }
 !}
 
-[? if syndicates_ok : Judicial task forces, backed by the patrol fleets, raid the counting houses of Nal Hutta and the Black Sun vigos' towers on Coruscant's lower levels in a single night. A hundred senators wake to find their benefactors in custody. The HoloNet calls it the end of an age, and for once the HoloNet is right. ?][? if not syndicates_ok : The raids are betrayed: the vigos are gone hours before the task forces arrive, and the cartels' lawyers are on the HoloNet by morning. We will have to try again. ?]
+[? if syndicates_ok : Judicial task forces, backed by the patrol fleets, raid the counting houses of Nal Hutta and the Black Sun vigos' towers on Coruscant's lower levels in a single night. A hundred senators wake to find their benefactors in custody, and some of them do not come to the chamber that day. ?][? if not syndicates_ok : Someone warns the syndicates. The vigos are gone hours before the task forces arrive, and the cartels' lawyers are on the HoloNet by morning. The committee starts looking for the leak in its own staff. ?]
 
 @patronage_1
 view-if: not senators_expelled and pork_v_judiciary = 1
 subtitle: +1 political capital, and support in the Core Worlds. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'judiciary', 'rc', 1); !}
 
-A dozen vacant judgeships in Coruscant's courts go to lawyers from families that have always voted for the Caucus. They are not the best candidates. Their families are very grateful, and so are the Core Worlds' great houses that recommended them.
+Vacant judgeships in Coruscant's courts go to lawyers from families that have always voted for the Caucus. They are not the best candidates, and their families are grateful, as are the Core Worlds' great houses that recommended them.
 
 @patronage_2
 view-if: not senators_expelled and pork_v_judiciary = 2
 subtitle: +1 political capital, and support in the Colonies and the Inner Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'judiciary', 'rc', 2); !}
 
-The committee's investigators decide that the cases against three senators from the Colonies, all of whom vote with the Caucus, lack sufficient evidence. The files are sealed. Their delegations will remember the favour.
+The committee's investigators decide that the cases against senators from the Colonies who vote with the Caucus lack sufficient evidence. The files are sealed, and the senators' delegations remember the favour.
 
 @patronage_3
 view-if: not senators_expelled and pork_v_judiciary = 3
 subtitle: +1 political capital, and support in the Mid Rim and the Expansion Region. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'judiciary', 'rc', 3); !}
 
-The Republic's intelligence services need listening posts along the Mid Rim, and the committee leases them from worlds whose senators vote with us, at rents nobody else would pay. The posts hear very little. Their landlords hear the Caucus's name with fondness.
+The Republic's intelligence services need listening posts along the Mid Rim, and the committee leases them from worlds whose senators vote with us, at rents nobody else would pay. The posts hear very little, and their landlords speak well of the Caucus.
 
 @patronage_4
 view-if: not senators_expelled and pork_v_judiciary = 4
 subtitle: +1 political capital, and support in the Outer Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'judiciary', 'rc', 4); !}
 
-A dozen vacant sector magistracies on the Outer Rim go to the nominees of friendly governors. The new magistrates know little law, but a great deal about who appointed them. Their sectors' delegations vote accordingly.
+Vacant sector magistracies on the Outer Rim go to the nominees of friendly governors. The new magistrates know little law and a great deal about who appointed them, and their sectors' delegations vote with us.
 
 @patronage_5
 view-if: not senators_expelled and pork_v_judiciary = 5
 subtitle: +1 political capital, and support in the Mid Rim and the Expansion Region. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'judiciary', 'rc', 5); !}
 
-The charges against two shipping magnates of the Hydian Way, for smuggling, bribery and creative bookkeeping, are dropped for want of a witness willing to testify. Their companies employ half the voters of three Mid Rim sectors, and those sectors' senators are very grateful.
+Charges against shipping magnates of the Hydian Way, for smuggling and bribery, are dropped for want of a witness willing to testify. Their companies employ half the voters of their sectors, and those sectors' senators are grateful.
 
 @patronage_6
 view-if: not senators_expelled and pork_v_judiciary = 6
 subtitle: +1 political capital, and support in the Core Worlds. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'judiciary', 'rc', 6); !}
 
-The Bureau of Intelligence's contracts for slicers, analysts and secure couriers go to Coruscant firms owned by families that support the Caucus. The work is middling. The invoices are excellent.
+The Bureau of Intelligence's contracts for slicers, analysts and secure couriers go to Coruscant firms owned by families that support the Caucus. The work is middling and the invoices are large, and the families give generously at the next election.
 
 @idea_opensenate
 view-if: idea_opensenate_ok = 1
-subtitle: −1 political capital. The Institutionalists' plan: corruption down, faith up, and no more bought votes on the Chancellor's powers.
+subtitle: −1 political capital. Our Institutionalists' plan against bought votes and corruption.
 choose-if: capital >= 1
 on-arrival: {! SW.ideaVote(Q, 'opensenate'); !}
 

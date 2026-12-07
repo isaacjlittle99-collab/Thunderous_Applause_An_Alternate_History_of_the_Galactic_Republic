@@ -1,5 +1,5 @@
 title: Patron Contributions
-subtitle: Raise political capital from the Caucus's patrons.
+subtitle: Raise political capital from the people who fund the Caucus.
 is-card: true
 tags: caucus_affairs
 card-image: img/card_credits.svg
@@ -10,37 +10,38 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Patron Contributions
 
-Politics in the Galactic Senate runs on favours and credits. The Caucus has friends who can provide both, at a price.
+Senate politics runs on credits as much as on votes. The Caucus pays its staff and its campaigns out of donations, and our treasurer keeps a list of people who could give more. Each of them will expect to be remembered.
 
-- @core: Appeal to wealthy Core patrons.
+- @core: Ask the old money of the Core.
 - @grassroots: Appeal to the member worlds directly.
-- @guilds: Accept a generous offer from guild-linked donors.
-- @break: Break with the guilds and return their money.
+- @guilds: Accept a generous offer from donors close to the guilds.
+- @break: Return the guilds' money, publicly.
 - @easy_discard
 - @set_aside
 
 @core
-subtitle: +2 political capital. The Rimward wing dislikes it.
+count-visits-max: 9
+subtitle: +2 political capital. The Rimward wing will not like it.
 on-arrival: capital += 2; rad_rimward += 7; rad_pacifist += 2
 
-Alderaanian nobles and Chandrilan bankers write generous cheques. The Rimward wing grumbles about "the Caucus of the comfortable".
+The money comes from the great houses of Alderaan and the banks of Chandrila, in cheques large enough to pay for a season's work. [? if @ca_contributions.core <= 1 : At the next meeting of the Rimward wing, one senator calls us "the Caucus of the comfortable". By the end of the week the phrase is in the HoloNet's political columns.?][? if @ca_contributions.core > 1 : The Rimward wing no longer bothers to object in the meeting. Its senators brief the HoloNet instead, and "the Caucus of the comfortable" is back in the political columns by the end of the week.?]
 
 @grassroots
-subtitle: +1 political capital, a little more faith in the Republic and broader support.
+subtitle: +1 political capital. Small sums, from every region of the galaxy.
 on-arrival: capital += 1; faith += 0.5; core_rc += 0.5; colonies_rc += 0.5; midrim_rc += 0.5; outer_rc += 0.5
 
-Small donations pour in from a hundred worlds. It is not much money, but it is a great deal of goodwill.
+Our appeal goes out over the HoloNet and through the member worlds' own assemblies. Most of the donations are under fifty credits, from dock workers on Corellia and grain farmers on Dantooine. The total is modest. The list of names is long, and our organisers will be using it for years.
 
 @guilds
 view-if: difficulty < 1 and not integrity_office
-subtitle: +3 political capital. The guilds will expect something; the Caucus will not like it.
+subtitle: +3 political capital. The guilds will expect favours, and our own wings will object.
 on-arrival: capital += 3; guild_relation += 4; corruption += 1.5; rad_rimward += 12; rad_pacifist += 4; rad_inst += 3; guild_money += 1; guild_hold += 1
 
-The money arrives through three intermediaries and a charitable foundation on Muunilinst. Nobody asks too many questions. That is rather the point.
+[? if guild_money <= 1 : The money arrives through three intermediaries and a charitable foundation registered on Muunilinst, which lists the gift as support for "civic education". Our treasurer files the receipt.?][? if guild_money > 1 : The foundation on Muunilinst sends the money by the usual route, and lists it, as before, as support for "civic education". Our treasurer no longer needs to ask whom to thank.?] A month later a Trade Federation lobbyist asks for an hour with our committee staff, and gets it.
 
 @break
 view-if: guild_hold > 0
-subtitle: −2 political capital. Our hands are free again; the guilds will not forgive it.
+subtitle: −2 political capital. Our hands are free again, and the guilds will not forgive it.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: {!
@@ -51,5 +52,5 @@ Q.guild_leak = Math.random() < 0.35 ? 1 : 0;
 if (Q.guild_leak) { Q.faith -= 0.5; Q.scandal_ours_until = Q.date + 12; SW.momentum(Q, -0.8, 'the guilds leaking our donations'); }
 !}
 
-The Caucus returns every credit the guild foundations gave it, with a public letter. [? if guild_leak : The guilds answer within the hour: every past donation, every intermediary and every thank-you note is on the HoloNet by evening. The Caucus is free, and embarrassed. ?][? if not guild_leak : The guilds say nothing in public. In private, they are already counting what it will cost us. ?]
+[? if guild_breaks <= 1 : We return every credit the guild foundations ever gave us, with a public letter signed by the Caucus's leaders.?][? if guild_breaks > 1 : We return the guilds' money again, every credit since the last letter, and the Caucus's leaders sign another. The guilds' lobbyists have kept the first one.?] [? if guild_leak : The guilds answer within the hour. By evening the HoloNet has the whole record: every donation, every intermediary on Muunilinst, and a note of thanks from one of our own senators. Our opponents read the note aloud in the rotunda the next morning. ?][? if not guild_leak : The guilds say nothing in public. Their lobbyists stop returning our staff's calls, and the Trade Federation's delegation walks out of a committee hearing when our senator rises to speak. ?]
 

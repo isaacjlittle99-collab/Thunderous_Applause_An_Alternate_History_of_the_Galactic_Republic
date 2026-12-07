@@ -10,9 +10,11 @@ on-arrival: term_crisis_seen = 1
 
 = The Term Limit
 
-Chancellor Palpatine has served the two terms the constitution allows. But with the Separatist crisis growing, his allies have tabled an amendment to extend his term "until the present emergency has passed". Palpatine says he will "reluctantly accept whatever the Senate decides".
+Chancellor Palpatine has served the two terms the Ruusan constitution allows, and his second ends with the next election. With the Separatist crisis growing, his allies have tabled an amendment to extend his term "until the present emergency has passed". It names no date.
 
-[? if term_limits_protected : Thanks to the Term Limits Amendment, the extension is unconstitutional. It cannot even be put to a vote. ?]
+Palpatine has said only that he will "reluctantly accept whatever the Senate decides". His staff have been calling every undecided senator in the building since the amendment was tabled.
+
+[? if term_limits_protected : Under the Term Limits Amendment the Caucus passed, the extension is unconstitutional. It cannot even be put to a vote. ?][? if not term_limits_protected : The Core Moderates are divided, and so are the Independents. The vote will be close, and ours may decide it. ?]
 
 [? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting them will break that pledge.** ?]
 
@@ -25,7 +27,9 @@ view-if: term_limits_protected
 on-arrival: pal_can_run = 0; election_due = 1; senate_resolve += 1; faith += 2
 achievement: term_limit_held
 
-The extension motion is ruled out of order. Palpatine bows graciously and announces he will not stand again. His bloc nominates [+ pal_standin_title +] in his place. For the first time, the man behind the curtain will have to work through someone else.
+The Vice Chair rules the extension motion out of order under the Term Limits Amendment, and nobody challenges the ruling. Palpatine rises in his pod, bows to the chamber, and announces that he will not stand again.
+
+His bloc nominates [+ pal_standin_title +] in his place. Whatever Palpatine wants from the next term, he will now have to get it through someone else.
 
 @oppose
 view-if: not term_limits_protected
@@ -54,4 +58,6 @@ go-to: term_result
 
 [+ vote_html +]
 
-[? if term_extended : The amendment passes. Chancellor Palpatine will remain in office "for the duration of the crisis", an end date that nobody can name. ?][? if not term_extended : The amendment fails. Palpatine must step down at the end of his term, and his bloc will run Vice Chair Mas Amedda in his place. ?]
+[? if term_extended : The amendment passes. Chancellor Palpatine will remain in office "for the duration of the crisis", and nobody in the chamber can say when that will be. He thanks the Senate for its trust, briefly, and goes back to work. ?][? if not term_extended : The amendment fails. Palpatine must step down at the end of his term. He thanks the Senate for its years of confidence in him, and his bloc nominates [+ pal_standin_title +] to run in his place. ?]
+
+[? if term_extended : Our Pacifists and Institutionalists meet that night. The constitution has a hole in it now, they say, and the Chancellor has walked through it. ?][? if not term_extended : For the first time in years, the Chancellery will change hands. The Chommell Circle's senators look less sure of themselves in the corridors. ?]

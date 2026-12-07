@@ -11,4 +11,4 @@ on-arrival: terms_report_ready = 0
 
 [+ terms_news +]
 
-[? if terms_open > 0 : Still to deliver: [+ terms_html +] A partner kept waiting can be asked for more time on the Coalition Affairs card. ?]
+[? if terms_open > 0 : Still to deliver: [+ terms_html +] If a partner is kept waiting, the Coalition Affairs card can ask it for more time. ?]

@@ -9,6 +9,8 @@ on-arrival: {! Q.padme_senator = 1; Q.midrim_rc += 2; Q.inst_strength += 3; SW.c
 
 = Senator Amidala
 
-Her terms as Queen of Naboo complete, **Padmé Amidala** has accepted Naboo's seat in the Senate. [? if pal_chancellor : She was Chancellor Palpatine's protégé, and he greets her warmly. But she chooses to sit with the Ruusan Caucus. ?][? if not pal_chancellor : She sits with the Ruusan Caucus from her first day. ?] She is barely twenty, and already one of the most admired figures in the Republic.
+Her terms as Queen complete, **Padmé Amidala** has taken Naboo's seat in the Senate. [? if pal_chancellor : She was once Chancellor Palpatine's protégé, and he greets her warmly at the door of the chamber. She thanks him, and takes her seat with the Ruusan Caucus. ?][? if not pal_chancellor : She takes her seat with the Ruusan Caucus on her first day. ?] She is barely twenty, and already one of the most admired people in the Republic.
 
-[? if padme_joined : She joins the Caucus's inner circle of advisors. ?][? if not padme_joined : She is available as an advisor through Shuffle Leadership. ?]
+She has not forgotten what the Senate's procedures cost Naboo. Her first speech asks why the Commerce Committee's inquiry into the invasion has still not reported, and the committee's chair, who has no answer, promises one by the end of the session.
+
+[? if padme_joined : Amidala takes a place among the Caucus's advisors the same week. ?][? if not padme_joined : There is no place for her among our advisors yet, unless *Shuffle Leadership* makes one. ?]

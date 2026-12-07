@@ -1,5 +1,5 @@
 title: The Battle of Coruscant
-subtitle: The Separatists have struck at the heart of the Republic.
+subtitle: The Separatists strike at the capital.
 tags: event
 view-if: date >= finale_date and war and pal_chancellor and not finale and not sidious_defeated and not game_ending
 max-visits: 1
@@ -15,8 +15,10 @@ SW.updateDate(Q);
 
 = The Battle of Coruscant
 
-General Grievous has raided Coruscant itself and kidnapped Supreme Chancellor Palpatine. In a desperate rescue above the capital, Anakin Skywalker and Obi-Wan Kenobi free him. [? if dooku_dead : Count Dooku is dead, struck down by Anakin, unarmed, at the Chancellor's urging. ?][? if dooku_turned : Count Dooku, in hiding since he betrayed his master, was not aboard. ?]
+At dawn a Separatist fleet comes out of hyperspace in the space above Coruscant. While the Home Fleet engages it, General **Grievous** lands a strike force in the Senate district and carries off Supreme Chancellor Palpatine.
 
-The Chancellor returns to the Senate a hero. The war seems nearly won. In the Senate's shadowed offices, the Delegation knows that the next few days will decide what kind of Republic survives it.
+Anakin Skywalker and Obi-Wan Kenobi race back from the Outer Rim and board Grievous's flagship, the *Invisible Hand*, in the middle of the battle. [? if dooku_dead : They find the Chancellor bound to a chair on the observation deck, with Count Dooku waiting for them. Dooku dies in the duel that follows, disarmed and on his knees: Anakin cuts him down when the Chancellor tells him to. ?][? if dooku_turned : They find the Chancellor bound to a chair on the observation deck. Count Dooku, in hiding since he turned against his master, is not aboard. ?] The ship breaks up as it falls, and Anakin brings what is left of it down on a landing strip in the industrial district.
+
+The Chancellor returns to the Senate a hero, and the HoloNet says the war is nearly won. In [? if delegation_formed : the Delegation's offices?][? if not delegation_formed : the Caucus's offices?], nobody believes the danger is over. The next few days will decide what kind of Republic is left at the end of it.
 
 *The game now moves day by day. You have at most twelve days.*

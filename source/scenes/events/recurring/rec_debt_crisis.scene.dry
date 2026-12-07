@@ -2,6 +2,7 @@ title: The Republic Cannot Pay
 subtitle: The debt has grown beyond what the treasury can carry.
 tags: event
 view-if: debt >= 32 and debt_crisis_timer <= 0 and not finale and not game_ending
+count-visits-max: 9
 priority: 3
 new-page: true
 face-image: img/ev_trade.svg
@@ -9,19 +10,19 @@ on-arrival: debt_crisis_timer = 8
 
 = The Republic Cannot Pay
 
-The Republic owes [+ debt_txt +], and this year's interest alone would empty the treasury. The Banking Clan offers to roll the debt over, on terms. The Core Moderates want cuts instead.
+The Republic owes [+ debt_txt +], and this year's interest alone would empty the treasury. [? if @rec_debt_crisis > 1 : The last settlement bought time and nothing else. ?]The InterGalactic Banking Clan offers to roll the debt over, on terms its negotiators will discuss only in private. The Core Moderates want cuts instead, and they want them in budgets other than the Core's.
 
 - @austerity: Cut spending across the Republic.
 - @bailout: Accept the Banking Clan's terms.
 
 @austerity
-subtitle: The debt shrinks; the Rim and faith in the Republic pay for it.
+subtitle: The Rim will pay for it.
 on-arrival: debt -= 6; rim_hardship += 5; faith -= 3; mod_relation += 4; rad_rimward += 6
 
-Relief convoys are cancelled, patrols grounded, pensions frozen. The books balance. The Rim goes hungry.
+Relief convoys are cancelled, patrols grounded and pensions frozen. The books balance by the end of the year. On the Rim the cuts arrive before the explanation does, and our Rimward wing asks who exactly the Caucus thinks it is governing for.
 
 @bailout
-subtitle: The debt is rolled over; the banks gain the whip hand, and someone in the shadows profits.
+subtitle: The banks will have a hold on the Republic.
 on-arrival: debt -= 4; banking_dereg = 1; grand_plan += 3; guild_relation += 5; corruption += 2
 
-The Banking Clan restructures the Republic's debts. Months later, Caucus investigators find that the new bonds were underwritten by a shell company last seen in the accounts of Damask Holdings.
+The Banking Clan restructures the Republic's debts, and the guilds' shares rise on the news. [? if damask_seen and @rec_debt_crisis <= 1 : Months later our investigators find that the new bonds were underwritten by a shell company last seen in the accounts of Damask Holdings. ?][? if not damask_seen or @rec_debt_crisis > 1 : The underwriters of the new bonds are registered on Muunilinst, and nobody at the Banking Clan will tell our investigators who owns them. ?]

@@ -96,7 +96,7 @@ async function shot(page, name) {
   await openEditor(page, 'ca_relations');
   await page.evaluate(function () {
     var ta = document.querySelector('#pane textarea.prose');
-    ta.value = ta.value.replace('Which relationship', 'Which friendship');
+    ta.value = ta.value.replace('No bloc in the Senate can govern alone', 'No friendship in the Senate can govern alone');
     ta.dispatchEvent(new Event('input', {bubbles: true}));
     // the Core Moderates choice costs 2 capital instead of 1
     var first = document.querySelectorAll('#pane .choice')[0];
@@ -153,7 +153,7 @@ async function shot(page, name) {
   // 3. playtest it
   await playtest(page);
   var txt = await gameText(page);
-  check(/Which friendship/.test(txt), 'the playtest shows the edited text');
+  check(/No friendship in the Senate/.test(txt), 'the playtest shows the edited text');
   check(await page.evaluate(function () { return /_playtest$/.test(window.dendryUI.save_prefix) && /Playtest/.test(document.getElementById('mod-banner').textContent); }),
     'a playtest saves to its own slots and says so');
   check(/Raise a toast/.test(txt) && !/friendly word/.test(txt), 'the playtest shows the added choice and not the removed one');

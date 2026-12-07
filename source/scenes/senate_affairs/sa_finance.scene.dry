@@ -1,5 +1,5 @@
 title: Finance & Commerce
-subtitle: Trade policy, the guilds, the Banking Clan and the treasury.
+subtitle: Write the Republic's trade laws, and its budget.
 is-card: true
 tags: senate_affairs
 card-image: img/card_credits.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Finance & Commerce Committee
 
-The Caucus chairs the Finance & Commerce Committee. The treasury holds [+ treasury_txt +]; the Republic owes the Banking Clan [+ debt_txt +] ([+ debt_label +]). Trade along the hyperlanes is [+ trade_label +]. As chair, the Caucus also writes the yearly budget.
+The Caucus chairs the Finance & Commerce Committee, which regulates the guilds and the banks and writes the Republic's yearly budget. The treasury holds [+ treasury_txt +]. The Republic owes the InterGalactic Banking Clan [+ debt_txt +] ([+ debt_label +]). Trade along the hyperlanes is [+ trade_label +].
 
 - @regulate: Regulate the trade guilds.
 - @anticartel: Pass Anti-Cartel Legislation.
@@ -35,18 +35,18 @@ The Caucus chairs the Finance & Commerce Committee. The treasury holds [+ treasu
 
 @regulate
 view-if: corruption > 25 and guild_relation > 5
-subtitle: Less corruption; the guilds retaliate.
+subtitle: Free. Less corruption, and the guilds will retaliate.
 choose-if: guild_hold = 0
 unavailable-subtitle: The guilds whose money we took will not allow it.
 on-arrival: {! Q.guild_relation -= 8; Q.corruption -= 1.5; Q.guild_embargo += 1; Q.corporate_sep += 2; Q.rim_hardship -= 1; Q.guild_regulations += 1; SW.guildPatience(Q, -8, 'guild regulation'); !}
 
-New disclosure rules for guild lobbying pass in committee. The guilds call it persecution.
+[? if guild_regulations <= 1 : New disclosure rules for guild lobbying pass in committee. Every lobbyist must now register the senators they dine with, and the Commerce Guild's spokesman calls it persecution on the evening bulletins. ?][? if guild_regulations > 1 : The committee adds another set of rules for the guilds, this time on their political funds, which must now be audited and published. The guilds' senators walk out of the committee room before the vote is taken. ?]
 
 @anticartel
 view-if: guild_regulations >= 1 and not anti_cartel
 subtitle: −1 political capital. No guild may control more than a share of any trade lane.
 choose-if: capital >= 1 and guild_hold = 0
-unavailable-subtitle: [? if guild_hold > 0 : The guilds whose money we took will not allow it. ?][? if guild_hold = 0 : Not enough political capital. ?]
+unavailable-subtitle: [? if guild_hold > 0 : The guilds whose money we took will not allow it. ?][? if guild_hold = 0 : Needs 1 political capital. ?]
 on-arrival: {!
 Q.capital -= 1;
 var st = SW.stance(Q, {mod: 0.55, guild: 0.05, rim: 0.75, sec: 0.45, ind: 0.55, pal: 0.35, cis: 0.1}, true);
@@ -58,11 +58,11 @@ else { Q.guild_relation -= 3; }
 
 [+ vote_html +]
 
-[? if anti_cartel : The Anti-Cartel Act passes. The guilds must sell off their stakes in any trade lane they dominate, and independent haulers start bidding for routes the Trade Federation has held for a century. ?][? if not anti_cartel : The guilds' friends close ranks, and the act fails. ?]
+[? if anti_cartel : The Anti-Cartel Act passes. The guilds must sell their stakes in any trade lane they dominate, and independent haulers start bidding for routes the Trade Federation has held for a century. ?][? if not anti_cartel : The Act fails. [+ guild_leader +] and the guilds' lobbyists work the corridors for a week before the vote, and enough of the Mid Rim's senators decide that their sectors cannot afford a quarrel with the Trade Federation. ?]
 
 @breakup
 view-if: not tf_broken_up and anti_cartel and (gunray_convicted or evidence >= 4 or naboo_free)
-subtitle: −2 political capital. A historic blow to the guilds: their bloc weakened, and their threats ended for good.
+subtitle: −2 political capital. The guilds' bloc would be weakened, and its threats ended for good.
 choose-if: capital >= 2 and rc_in_govt and guild_hold = 0
 unavailable-subtitle: [? if guild_hold > 0 : The guilds whose money we took will not allow it. ?][? if guild_hold = 0 : Needs 2 political capital and a seat in government. ?]
 on-arrival: {!
@@ -82,26 +82,28 @@ else { Q.guild_relation -= 6; }
 
 [+ vote_html +]
 
-[? if tf_broken_up : The Trade Federation is to be broken into a dozen competing shipping concerns. The Neimoidians are apoplectic, but there is no one left to carry out their threats: the cartel that could blockade a world or strike the Republic's credit is gone, and the guilds' senators are suddenly very quiet. ?][? if not tf_broken_up : The guilds' friends close ranks. The bill dies on the floor. ?]
+[? if tf_broken_up : The Trade Federation is to be broken into a dozen competing shipping concerns. The Neimoidian directors protest to every office in the Senate, and nobody is left to carry out their threats. The cartel that could blockade a world or strike at the Republic's credit no longer exists, and the guilds' senators say very little in the weeks that follow. ?][? if not tf_broken_up : The bill dies on the floor. The Trade Federation's senators call in every debt they are owed, and the vote falls short by the margin of their friends. ?]
 
 @deregulate
-subtitle: −1 from the treasury. The guilds rejoice; the Rim does not.
+subtitle: A cost to the treasury. The guilds will be pleased, and the Rim will not.
 on-arrival: {! SW.cutRegulation(Q); !}
 
-The committee strikes out a year's worth of inspections, disclosure rules and lane quotas. Trade picks up at once. In the Outer and Mid Rim, where the inspections were all that stood between small haulers and the guilds, it is remembered differently.
+The committee strikes out a year's worth of inspections, disclosure rules and lane quotas, and trade picks up at once. In the Mid and Outer Rim the inspections were all that kept the small haulers from being squeezed off the lanes by the guilds, and the haulers' unions say so in an open letter to the Caucus.
 
 @audit
 view-if: not banking_audit
-subtitle: A chance to find where the Republic's dark money flows.
+subtitle: Free. A chance to find out where the money buying the Senate comes from.
 on-arrival: {! Q.banking_audit = 1; Q.evidence += 0.8; Q.guild_relation -= 4; Q.banking_reformed += 0.5; SW.guildPatience(Q, -6, 'the audit of the Banking Clan'); !}
 
-The audit of the Banking Clan's Coruscant branch turns up loans to the Trade Federation guaranteed by Damask Holdings. Its founder, a Muun named Hego Damask, died in 32 BBY. His holding company kept spending money for years afterwards.
+Our auditors spend six weeks in the Banking Clan's Coruscant branch, in a windowless room the Muuns lend them with every sign of goodwill. Most of the files are in order.
+
+One series is not. It is a run of loans to the Trade Federation, renewed every quarter, each one guaranteed by a firm called **Damask Holdings**. The auditors look the firm up in the register. Its founder, the Muun financier **Hego Damask**, is dead, and the guarantees signed since his death carry his seal.
 
 @independent
 view-if: not banking_independent and date >= 120
-subtitle: Blocks the Chancellery from seizing control of the banks in wartime.
+subtitle: −1 political capital. The Chancellery could not take control of the banks in wartime.
 choose-if: capital >= 1 and guild_hold = 0
-unavailable-subtitle: [? if guild_hold > 0 : The guilds whose money we took will not allow it. ?][? if guild_hold = 0 : Not enough political capital. ?]
+unavailable-subtitle: [? if guild_hold > 0 : The guilds whose money we took will not allow it. ?][? if guild_hold = 0 : Needs 1 political capital. ?]
 on-arrival: {!
 Q.capital -= 1;
 var st = SW.stance(Q, {mod: 0.6, guild: 0.75, rim: 0.5, sec: 0.35, ind: 0.55, pal: 0.15, cis: 0.6}, true);
@@ -112,13 +114,13 @@ if (Q.bi_vote >= 50) { Q.banking_independent = 1; Q.guild_relation += 4; }
 
 [+ vote_html +]
 
-[? if banking_independent : The Banking Clan's charter now forbids any transfer of control to the executive. Nobody in [+ pal_office +] admits to ever wanting any such thing. ?][? if not banking_independent and not rc_chancellor : The bill fails. The Chancellor's allies say it "ties the Republic's hands in wartime". ?][? if not banking_independent and rc_chancellor : The bill fails. The guilds and the Security Bloc say it "ties the Republic's hands in wartime". ?]
+[? if banking_independent : The Banking Clan's charter now forbids any transfer of its control to the executive. Nobody in [+ pal_office +] admits to having wanted any such thing. ?][? if not banking_independent and not rc_chancellor : The bill fails. The Chancellor's allies say it "ties the Republic's hands in wartime". ?][? if not banking_independent and rc_chancellor : The bill fails. The guilds and the hawks say it "ties the Republic's hands in wartime", and some of our own Hawks agree with them. ?]
 
 @bonds
 view-if: banking_independent and not republic_bonds
-subtitle: −1 political capital. The Republic borrows from its citizens, not the Banking Clan.
+subtitle: −1 political capital. The Republic would borrow from its own citizens instead of the Banking Clan.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.capital -= 1;
 var st = SW.stance(Q, {mod: 0.6, guild: 0.3, rim: 0.6, sec: 0.5, ind: 0.6, pal: 0.3, cis: 0.4}, true);
@@ -129,32 +131,32 @@ if (Q.rb_vote >= 50) { Q.republic_bonds = 1; Q.faith += 1; Q.guild_relation -= 3
 
 [+ vote_html +]
 
-[? if republic_bonds : Republic bonds go on sale across the Core and the Colonies, and sell out in a week. The Republic's creditors are its own citizens now, at a lower rate, and the Banking Clan no longer holds the Republic's purse strings. ?][? if not republic_bonds : The bill fails. ?]
+[? if republic_bonds : Republic bonds go on sale across the Core and the Colonies, and sell out in a week. The Republic's creditors are now its own citizens, at a lower rate of interest, and the Banking Clan no longer holds the Republic's purse strings. ?][? if not republic_bonds : The bill fails. The Banking Clan's friends in the Senate call it a gamble with the Republic's credit, and enough senators believe them. ?]
 
 @books
 view-if: treasury < 6
-subtitle: +2 treasury; the Rim feels the cuts.
+subtitle: Free. Money for the treasury, and the Rim will feel the cuts.
 on-arrival: treasury += 2; rim_hardship += 1.5; mod_relation += 2; rad_rimward += 3
 
-Spending is trimmed across the board. The Rim, as always, feels it first.
+The committee trims spending in every department. Relief for the Rim is cut first, as it usually is, and our Rimward wing complains about it at the next meeting of the Caucus.
 
 @patrols
 view-if: trade < 70
-subtitle: −1 treasury. Trade recovers; piracy and hardship ease on the Rim.
+subtitle: A cost to the treasury. Trade recovers, and piracy and hardship ease on the Rim.
 choose-if: treasury >= 1
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: treasury -= 1; trade += 8; rim_hardship -= 1; sec_relation += 2
 
-Judicial cruisers ride the Hydian Way and the Corellian Run. Freight rates fall, and the pirates move further out.
+Judicial cruisers patrol the Hydian Way and the Corellian Run, and the insurers of the Core cut their premiums on freight bound for the Rim. Freight rates fall within the quarter.
 
 @stockpile
 view-if: bacta >= 30
-subtitle: −1 treasury. Bacta pressure eases before it becomes a crisis.
+subtitle: A cost to the treasury. The pressure on bacta eases before it becomes a shortage.
 choose-if: treasury >= 1
 unavailable-subtitle: The treasury cannot afford it.
 on-arrival: treasury -= 1; bacta -= 25; guild_relation -= 2
 
-The committee buys bacta from Thyferra ahead of need. The Xucphra and Zaltin cartels grumble about lost margins.
+The committee buys bacta from Thyferra ahead of need and stores it in the Republic's depots. The Xucphra and Zaltin cartels, who prefer to sell in a shortage, complain to their friends in the Commerce Guild.
 
 @refinance
 view-if: debt >= 12 and not debt_refinanced
@@ -163,53 +165,53 @@ choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; debt_refinanced = 1; debt -= 2; guild_relation += 3; corruption += 0.5
 
-The committee rolls the Republic's loans into long, cheap bonds, sold to Core banks that are not the Banking Clan. The Muuns take note.
+The committee rolls the Republic's loans into long, cheap bonds, sold to Core banks outside the Banking Clan. The Muun directors on Muunilinst lose a share of the Republic's business, and their envoy asks to see the committee's chair.
 
 @patronage_1
 view-if: not senators_expelled and pork_v_finance = 1
 subtitle: +1 political capital, and support in the Mid Rim and the Expansion Region. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'finance', 'rc', 1); !}
 
-Subsidies flow to the shipping lines of the Hydian Way and the Perlemian Trade Route, by way of the sectors whose senators vote with us. The Caucus's friends on the Mid Rim discover new reasons to stay friends. The HoloNet calls it business as usual, which is the problem.
+Subsidies flow to the shipping lines of the Hydian Way and the Perlemian Trade Route, by way of the sectors whose senators vote with us. Our friends on the Mid Rim find new reasons to stay friends, and the HoloNet calls it business as usual.
 
 @patronage_2
 view-if: not senators_expelled and pork_v_finance = 2
 subtitle: +1 political capital, and support in the Core Worlds. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'finance', 'rc', 2); !}
 
-The Republic's next bond issue goes to a syndicate of Core Worlds banking houses whose senators sit with the Caucus. The fees are generous, and so is the gratitude. Nobody asks why the Republic paid half a point more than it needed to.
+The Republic's next bond issue goes to a syndicate of Core Worlds banking houses whose senators sit with the Caucus. The fees are generous, and the Republic pays half a point more in interest than it needed to. The banking houses' senators are grateful.
 
 @patronage_3
 view-if: not senators_expelled and pork_v_finance = 3
 subtitle: +1 political capital, and support in the Colonies and the Inner Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'finance', 'rc', 3); !}
 
-The customs posts along the Corellian Run pass to sector governments that vote with us, and with them a share of every duty collected. Freighter captains notice the new inspection fees. The Colonies' delegations notice who arranged them.
+The customs posts along the Corellian Run pass to sector governments that vote with us, and with them a share of every duty collected. Freighter captains pay new inspection fees at every post, and the Colonies' delegations know whom to thank for the revenue.
 
 @patronage_4
 view-if: not senators_expelled and pork_v_finance = 4
 subtitle: +1 political capital, and support in the Mid Rim and the Expansion Region. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'finance', 'rc', 4); !}
 
-The committee discovers that the grain of a dozen Expansion Region agriworlds is worth a third more than the market says, and the Republic pays the difference. Their senators are delighted. The agriworlds that voted the other way are left to the market.
+The committee decides that the grain of friendly agriworlds in the Expansion Region is worth a third more than the market says, and the Republic pays the difference. Their senators are delighted. The agriworlds whose senators voted the other way sell at the market price.
 
 @patronage_5
 view-if: not senators_expelled and pork_v_finance = 5
 subtitle: +1 political capital, and support in the Outer Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'finance', 'rc', 5); !}
 
-Reconstruction credits flow to Outer Rim spaceports, provided their worlds' senators vote with the Caucus. Some of the money even reaches the landing pads. The worlds that voted the other way are still landing on dirt.
+Reconstruction credits flow to Outer Rim spaceports whose worlds' senators vote with the Caucus. Some of the money reaches the landing pads, and the rest reaches the contractors. The worlds that voted the other way go on landing their freighters on bare ground.
 
 @patronage_6
 view-if: not senators_expelled and pork_v_finance = 6
 subtitle: +1 political capital, and support in the Colonies and the Inner Rim. Corruption rises and faith in the Republic falls.
 on-arrival: {! SW.porkBarrel(Q, 'finance', 'rc', 6); !}
 
-The Republic's freight and courier contracts, from medical supplies to Senate dispatches, go to shipping lines based on friendly worlds in the Colonies. Their rates are higher than their rivals'. Their senators' votes are more reliable.
+The Republic's freight and courier contracts, from medical supplies to Senate dispatches, go to shipping lines based on friendly worlds in the Colonies. Their rates are higher than their rivals', and their senators vote with us.
 
 @idea_recovery
 view-if: idea_recovery_ok = 1
-subtitle: −1 political capital. The Pacifists' plan: Rim hardship and war weariness down, faith up, more debt.
+subtitle: −1 political capital. Our Pacifists' plan for the Rim and the war-weary, paid for with debt.
 choose-if: capital >= 1
 on-arrival: {! SW.ideaVote(Q, 'recovery'); !}
 

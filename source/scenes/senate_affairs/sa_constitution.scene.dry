@@ -10,7 +10,9 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Constitutional Reform
 
-Constitutional amendments need **two-thirds** of the Senate (three-fifths if faith in the Republic is 60 or more, because the member worlds can be asked to ratify them), and delegations on Palpatine's payroll vote against anything that limits the Chancellor's power. Each attempt costs 1 political capital, whether it passes or not. Senate resolve ([+ senate_resolve : resolve +]) and faith in the Republic ([+ faith : faith +]) make reform easier.
+Constitutional amendments need **two thirds** of the Senate, or **three fifths** when faith in the Republic is high enough for the member worlds to be asked to ratify them. [? if faith >= 60 : Faith is high enough now. ?][? if faith < 60 : Faith is not high enough yet. ?] [? if not sidious_defeated : The delegations on Palpatine's payroll vote against anything that limits the Chancellor's power. ?]
+
+Each attempt costs 1 political capital, whether it passes or not. The Senate's resolve, now [+ senate_resolve : resolve +], and faith in the Republic, now [+ faith : faith +], make reform easier.
 
 - @sunset: Sunset clauses on all emergency powers.
 - @terms: Entrench the Chancellor's term limit.
@@ -24,9 +26,9 @@ Constitutional amendments need **two-thirds** of the Senate (three-fifths if fai
 
 @sunset
 view-if: not emergency_sunset
-subtitle: Emergency powers will lapse unless the Senate renews them every year.
+subtitle: −1 political capital. Emergency powers would lapse unless the Senate renewed them every year.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.constitution_timer = 1;
 Q.capital -= 1;
@@ -38,13 +40,13 @@ if (Q.cr_vote >= Q.amend_threshold) { Q.emergency_sunset = 1; Q.faith += 1; this
 
 [+ vote_html +]
 
-[? if emergency_sunset : From now on, every emergency power granted to the Chancellor expires after a year unless the Senate votes to renew it. ?][? if not emergency_sunset : The amendment fails. ?]
+[? if emergency_sunset : From now on, every emergency power granted to the Chancellor expires after a year unless the Senate votes to renew it. ?][? if not emergency_sunset : The amendment fails, short of the margin it needed. ?]
 
 @terms
 view-if: not term_limits_protected
-subtitle: No Chancellor's term could ever be extended, emergency or not.
+subtitle: −1 political capital. No Chancellor's term could be extended, emergency or not.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.capital -= 1;
 var st = SW.stance(Q, {mod: 0.65, guild: 0.5, rim: 0.65, sec: 0.35, ind: 0.6, pal: (Q.pal_chancellor ? 0.05 : 0.4), cis: 0.6}, true);
@@ -55,13 +57,13 @@ if (Q.cr_vote >= Q.amend_threshold) { Q.term_limits_protected = 1; Q.faith += 1;
 
 [+ vote_html +]
 
-[? if term_limits_protected : The Chancellor's two-term limit is now beyond the reach of any emergency. ?][? if not term_limits_protected : The amendment fails. ?]
+[? if term_limits_protected : The Chancellor's two-term limit is now beyond the reach of any emergency. ?][? if not term_limits_protected : The amendment fails, short of the margin it needed. ?]
 
 @vonc
 view-if: not constructive_vonc
-subtitle: A government can only be brought down if the Senate agrees on its replacement. More stable coalitions.
+subtitle: −1 political capital. A government could fall only when the Senate agreed on its replacement, so coalitions would last.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.capital -= 1;
 var st = SW.stance(Q, {mod: 0.7, guild: 0.45, rim: 0.45, sec: 0.5, ind: 0.55, pal: 0.3, cis: 0.3}, true);
@@ -72,13 +74,13 @@ if (Q.cr_vote >= Q.amend_threshold) { Q.constructive_vonc = 1; Q.coalition_disse
 
 [+ vote_html +]
 
-[? if constructive_vonc : Governments will no longer fall to paralysis and procedural ambush. Nobody can do to a future Chancellor what was done to Valorum. ?][? if not constructive_vonc : The amendment fails. ?]
+[? if constructive_vonc : Governments will no longer fall to paralysis and procedural ambush. [? if vonc_passed : Nobody can do to a future Chancellor what was done to Valorum. ?] ?][? if not constructive_vonc : The amendment fails, short of the margin it needed. ?]
 
 @rim
 view-if: not rim_enfranchised and rim_relief_act
-subtitle: Permanent constitutional seats for the Outer Rim.
+subtitle: −1 political capital. Permanent seats for the Outer Rim, written into the constitution.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.constitution_timer = 1;
 Q.capital -= 1;
@@ -90,14 +92,14 @@ if (Q.cr_vote >= Q.amend_threshold) { Q.rim_enfranchised = 1; Q.outer_sep -= 10;
 
 [+ vote_html +]
 
-[? if rim_enfranchised : The Outer Rim gains permanent seats and a constitutional voice. ?][? if not rim_enfranchised : The amendment fails. ?]
+[? if rim_enfranchised : The Outer Rim gains permanent seats in the Senate and a voice in the constitution. The Rim's delegates in the gallery stand for the result. ?][? if not rim_enfranchised : The amendment fails, short of the margin it needed. ?]
 
 
 @powers_review
 view-if: emergency_sunset and not powers_review
 subtitle: −1 political capital. The Senate reviews the emergency powers every year, and takes them back.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.constitution_timer = 1;
 Q.capital -= 1;
@@ -109,13 +111,13 @@ if (Q.pr_vote >= Q.amend_threshold) { Q.powers_review = 1; Q.faith += 1; Q.senat
 
 [+ vote_html +]
 
-[? if powers_review : The amendment passes. Every year a joint committee of the Senate will review each emergency power the Chancellery holds, and the Senate will vote to take one back. The war powers will no longer simply accumulate. ?][? if not powers_review : The amendment falls short. The Chancellery's powers will outlast the emergencies that justified them. ?]
+[? if powers_review : The amendment passes. Every year a joint committee of the Senate will review each emergency power the Chancellery holds, and the Senate will vote to take one back. The war powers will no longer simply accumulate. ?][? if not powers_review : The amendment falls short, and the Chancellery's powers will outlast the emergencies that justified them. ?]
 
 @speaker
 view-if: constructive_vonc and not independent_speaker
 subtitle: −1 political capital. The Chancellor would no longer preside over the Senate, or decide what it debates.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {!
 Q.constitution_timer = 1;
 Q.capital -= 1;
@@ -127,10 +129,10 @@ if (Q.sp_vote >= Q.amend_threshold) { Q.independent_speaker = 1; Q.senate_resolv
 
 [+ vote_html +]
 
-[? if independent_speaker : For a thousand years the Supreme Chancellor has presided over the Senate from the podium at its centre, deciding who speaks and what is debated. From now on the Senate elects its own Speaker for that, and the Chancellor sits among the senators to answer them. The Vice Chair's gavel is a ceremonial thing at last. ?][? if not independent_speaker : The amendment fails. The podium stays where it is. ?]
+[? if independent_speaker : For a thousand years the Supreme Chancellor has presided over the Senate from the podium at its centre, deciding who speaks and what is debated. From now on the Senate elects its own Speaker for that, and the Chancellor sits among the senators to answer them. The Vice Chair's gavel is a ceremonial thing at last. ?][? if not independent_speaker : The amendment fails, and the podium stays where it is. ?]
 
 @groundwork
 subtitle: Free. Makes future constitutional votes a little easier.
 on-arrival: new_ruusan += 1; senate_resolve += 0.3
 
-The Caucus circulates draft amendments and gathers co-sponsors.
+The Caucus circulates draft amendments to every office in the Senate, and our whips collect co-sponsors one signature at a time.

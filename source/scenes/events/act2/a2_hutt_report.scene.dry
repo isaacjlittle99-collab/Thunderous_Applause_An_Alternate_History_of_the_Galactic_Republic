@@ -9,19 +9,27 @@ on-arrival: slavery_campaign += 0.5
 
 = The Slave Markets of the Rim
 
-A Judicial Department report leaks to the HoloNet. It documents the slave markets of Hutt space in clinical detail: millions bought and sold, many with explosive chips implanted to stop them escaping. The Republic has always looked away, because the Hutts are useful and the Rim is far away.
+A Judicial Department report has leaked to the HoloNet. It documents the slave markets of Hutt space in clinical detail: the auctions on Nal Hutta and Tatooine, the prices, the routes through Republic hyperlanes. It estimates that millions are bought and sold each year, many with explosive chips implanted to stop them running.
 
-- @publicise: Make it the Caucus's cause.
+The Republic has always looked away. The Hutts are useful, the Rim is far from Coruscant, and several Core shipping firms carry the Hutts' cargo without asking what it is.
+
+Our Rimward senators have tried to raise the markets in the Senate for years. Now they have a document that no one can call hearsay.
+
+- @publicise: Make the slave markets the Caucus's cause.
 - @quiet: Pursue it through quiet diplomacy.
 
 @publicise
-subtitle: Faith rises, the Rim notices; the Hutts retaliate.
+subtitle: The Rim will notice, and the Hutts will retaliate.
 on-arrival: faith += 1; rim_relation += 4; slavery_campaign += 0.5; rim_hardship += 1; rad_rimward -= 4
 
-The Caucus reads the report into the Senate record, every page of it. It takes three days.
+We read the report into the Senate's record, every page of it. It takes three days, and the HoloNet carries all of them. By the third day, ships' captains on the Rim are sending us manifests of their own.
+
+The Hutt Clans answer in their own way. Freight through their space slows to a crawl, and the Rim worlds that depend on it pay the price.
 
 @quiet
-subtitle: Avoids trouble; changes little.
+subtitle: It avoids trouble, and changes little.
 on-arrival: guild_relation += 2; rad_rimward += 3
 
-Quiet diplomacy secures the release of a few hundred slaves. The markets carry on.
+Our envoys negotiate with the Grand Hutt Council through a Toydarian intermediary. The Hutts release a few hundred slaves as a gesture, and the HoloNet runs a picture of them coming ashore on Corellia.
+
+The markets carry on. Our Rimward senators say that we have bought a photograph.

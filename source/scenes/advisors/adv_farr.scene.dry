@@ -8,7 +8,7 @@ new-page: true
 
 = Senator Onaconda Farr of Rodia
 
-Rodia’s genial, wily senator has spent decades speaking for worlds the Core forgets. He is beloved in the Rim and is a mentor to a generation of young senators.
+Rodia’s genial and wily senator has spoken for the Rim in the Senate for decades. The Rim's delegations love him, and a generation of young senators learned the trade in his office.
 
 [? if advisor_action_timer = 1 : Our advisors can act again next turn. ?][? if advisor_action_timer > 1 : Our advisors can act again in [+ advisor_action_timer +] turns. ?]
 
@@ -18,25 +18,25 @@ Rodia’s genial, wily senator has spent decades speaking for worlds the Core fo
 - @go_back: Back.
 
 @farr_solidarity
-subtitle: +8 relations with the Rimward Coalition, more support in the Outer Rim.
+subtitle: Warmer relations with the Rimward Coalition, and more support in the Outer Rim.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: rim_relation += 8; outer_rc += 1.5; advisor_action_timer = 5
 
-Farr calls in favours with every Rim delegation that ever owed Rodia a kindness. It is a long list.
+Farr calls in favours from every Rim delegation that has ever owed Rodia a kindness, and there are a great many of them.
 
 @farr_relief
-subtitle: −3 Outer Rim hardship; costs 1 political capital.
+subtitle: −1 political capital. Less hardship in the Outer Rim.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: capital -= 1; rim_hardship -= 3; outer_sep -= 1.5; advisor_action_timer = 5
 
-Rodian freighters, Caucus money and a great deal of goodwill: the convoy will not fix the Rim, but it reminds the Rim that someone cares.
+Farr fills a convoy of Rodian freighters with grain and medicines bought with Caucus money. It will not cure the Rim's hardship, and the worlds it reaches will remember who sent it.
 
 @farr_bargain
-subtitle: +1 political capital; calms the Rimward wing.
+subtitle: +1 political capital, and a calmer Rimward wing.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: capital += 1; rad_rimward -= 5; advisor_action_timer = 5
 
-Farr trades a vote nobody cares about for a favour everybody will. He has done this before.
+Farr trades a vote that nobody cares about for a favour that everybody will, and our Rimward wing is pleased to see one of its own doing the bargaining.

@@ -1,5 +1,5 @@
 title: The Restoration Vote
-subtitle: The Sith Lord is gone. Will the Senate take back its powers?
+subtitle: The Sith Lord is gone, and his powers are still there.
 tags: event
 view-if: finale and sidious_defeated and not jedi_coup and not restoration_seen and not game_ending and (not contingency or civil_war_seen) and (not civil_war_pending or civil_war_seen)
 max-visits: 1
@@ -23,15 +23,19 @@ Q.rest_stance = st;
 
 = The Restoration Vote
 
-[? if trial_held : The trial's first weeks expose the Sith Lord's payroll: senators, committee clerks and guild officials he bought over a decade resign, flee or are indicted. ?] [? if trial_held : Darth Sidious, once [? if pal_was_chancellor : Supreme Chancellor ?][? if not pal_was_chancellor : Senator ?]Palpatine, will stand trial before the Supreme Court in full view of the galaxy. The evidence the Caucus gathered over fifteen years will be read into the record. ?][? if not trial_held : Darth Sidious is dead. The evidence of his crimes is being made public, piece by piece. ?]
+[? if trial_held : Darth Sidious, once [? if pal_was_chancellor : Supreme Chancellor ?][? if not pal_was_chancellor : Senator ?]Palpatine, goes on trial before the Supreme Court in the Judicial Arcology, in full view of the galaxy. The evidence the Caucus has gathered over the years is read into the record a page at a time. ?]
 
-The Chancellor's office still holds [+ emergency_powers : powers +] emergency powers. [? if rc_chancellor : The Chancellor is now one of ours, [+ chancellor +], and the decision is ours too. ?][? if not rc_chancellor : The Caucus has tabled a **Restoration Act**: every emergency power to be repealed, the Senate's authority restored. ?]
+[? if trial_held : The first weeks expose his payroll. Senators, committee clerks and guild officials he bought over a decade resign, flee or are indicted, a few of them every day. ?]
+
+[? if not trial_held : Darth Sidious is dead, and there will be no trial. The evidence of his crimes is made public instead, piece by piece, and every week brings another senator or official whose name was in his accounts. ?]
+
+The Chancellor's office still holds [+ emergency_powers : powers +] emergency powers. [? if rc_chancellor : The Chancellor is one of ours now, [+ chancellor +], and the decision is ours as well. ?][? if not rc_chancellor : The Caucus has tabled a **Restoration Act**: every emergency power repealed, and the Senate's authority restored. ?]
 
 - @restore: Repeal all emergency powers.
 - @keep: Keep the powers for now, to rebuild.
 
 @restore
-subtitle: [? if emergency_powers <= 0 : There is nothing left to repeal. ?][? if emergency_powers > 0 : The Senate must vote. ?]
+subtitle: [? if emergency_powers <= 0 : There is nothing left to repeal. ?][? if emergency_powers > 0 : The Senate will vote on it. ?]
 on-arrival: {!
 if (Q.emergency_powers <= 0) { Q.rest_vote = 100; }
 else { Q.rest_vote = SW.vote(Q, Q.rest_stance, 1, ['oversight', '-powers', 'constitution']); }
@@ -42,11 +46,17 @@ Q.game_ending = 1;
 
 [+ vote_html +]
 
-[? if restoration_passed : The Senate votes to take back everything it gave away. The emergency powers end at midnight. In the rotunda, there is no thunderous applause, just a long, exhausted silence, and then, from the Caucus benches, someone begins to laugh with relief. ?][? if not restoration_passed : The Senate is too frightened to let go. The emergency powers remain, now in other hands. ?]
+[? if restoration_passed and rest_vote < 100 : The Senate votes to take back everything it gave away. The emergency powers end at midnight. ?][? if restoration_passed and rest_vote >= 100 : There is nothing left to repeal, and the Senate says so in a resolution passed without a vote against it. ?]
+
+[? if restoration_passed : In the rotunda there is no thunderous applause. There is a long, tired silence, and then, from the Caucus's pods, someone begins to laugh with relief, and the laughter spreads. ?]
+
+[? if not restoration_passed : The Senate is still too frightened to let go. The Restoration Act fails, and the emergency powers stay with the Chancellery, in other hands now. Our senators go home that night without saying much. ?]
 
 @keep
 view-if: rc_chancellor
-subtitle: Our Chancellor would hold the powers. Only for a while, of course.
+subtitle: Our Chancellor keeps the powers, for a while.
 on-arrival: hollow_crown = 1; game_ending = 1
 
-Chancellor [+ chancellor +] announces that the emergency powers will be "returned to the Senate as soon as order is fully restored". Nobody asks when that will be. Everyone remembers the last time they heard those words.
+Chancellor [+ chancellor +] announces that the emergency powers will be "returned to the Senate as soon as order is fully restored". It is the form of words Palpatine used, and the HoloNet prints the two statements side by side.
+
+Nobody in the Chancellery gives a date. The Caucus's own Pacifists ask for one in the next caucus meeting, and are told that it would be irresponsible to set one.

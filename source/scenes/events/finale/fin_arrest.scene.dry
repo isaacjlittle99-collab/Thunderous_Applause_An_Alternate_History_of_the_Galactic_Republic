@@ -44,12 +44,22 @@ if (s >= 3.5) {
 
 = The Arrest
 
-Master Windu, with Masters Kit Fisto, Agen Kolar and Saesee Tiin, enters the Chancellor's office. [? if warrant : He carries a warrant from the Supreme Court and the Senate. ?][? if arrest_mode = "exposed" : Behind him, the whole Senate is watching. ?] "In the name of the Galactic Senate of the Republic," he says, "you are under arrest, Chancellor."
+It is late afternoon, and the Senate is in recess. Master Windu, with Masters Kit Fisto, Agen Kolar and Saesee Tiin, walks into the Chancellor's office past guards who do not try to stop them. [? if warrant : Windu carries the warrant in his hand. ?][? if arrest_mode = "exposed" : Every senator in the building knows why they have come. ?]
 
-Palpatine draws a red lightsaber.
+"In the name of the Galactic Senate of the Republic," Windu says, "you are under arrest, Chancellor."
 
-[? if arrest_result = "success" and anakin_helped : The duel is brief and terrible. Three Masters fall. Then Anakin Skywalker arrives, and he does not hesitate. He stands with Windu. Together they disarm the Sith Lord. "He must stand trial," Anakin says. Windu, after a long moment, agrees. ?][? if arrest_result = "success" and not anakin_helped and sidious_method = "trial" : The duel is brief and terrible. Three Masters fall, but Windu holds, and the Senate Guard [? if senate_guard_reformed : under the Senate's command ?] stands aside. Darth Sidious is taken alive, in binders, to face the Senate's justice. ?][? if arrest_result = "success" and sidious_method = "killed" : The duel is brief and terrible. Three Masters fall. Windu, alone, disarms the Sith Lord, and then decides he is too dangerous to be left alive. Darth Sidious dies on the floor of his office. There was no warrant, no trial, and no witness but the Jedi. ?][? if arrest_result = "failure" and anakin_fallen : Windu has the Sith Lord at his mercy when Anakin Skywalker arrives. "He must stand trial!" Anakin cries, then strikes Windu down. Kneeling before Darth Sidious, Anakin becomes **Darth Vader**. ?][? if arrest_result = "failure" and not anakin_fallen : The Jedi are not enough. One by one the Masters fall, and Windu is hurled from the window into the void. The Chancellor emerges scarred and furious, crying treason. ?]
+The Chancellor rises from his desk. A lightsaber drops from his sleeve into his hand, and its blade is red.
+
+[? if arrest_result = "success" and anakin_helped : Three of the Masters are dead within the minute. Windu drives the Sith Lord back to the window and holds him there until Anakin Skywalker comes through the door. Anakin does not hesitate. He stands beside Windu, and between them they take the lightsaber from the Sith Lord's hand. "He must stand trial," Anakin says. Windu looks at him for a long moment, and then he agrees. ?]
+
+[? if arrest_result = "success" and not anakin_helped and sidious_method = "trial" : Three of the Masters are dead within the minute, but Windu holds. [? if senate_guard_reformed : The Senate Guard at the door answer to the Senate now, and they stand aside.?][? if not senate_guard_reformed : The guards at the door hesitate a moment too long.?] Darth Sidious leaves his office in binders, alive, to face the Senate's justice. ?]
+
+[? if arrest_result = "success" and sidious_method = "killed" : Three of the Masters are dead within the minute. Windu, alone, takes the lightsaber from the Sith Lord's hand, and then decides that he is too dangerous to be left alive. Darth Sidious dies on the floor of his own office. [? if warrant : The warrant in Windu's belt was for an arrest. There is no trial, and no witness but the Jedi.?][? if not warrant : There is no warrant, no trial, and no witness but the Jedi.?] ?]
+
+[? if arrest_result = "failure" and anakin_fallen : The other Masters are dead within the minute. Windu has the Sith Lord down against the window, his own lightning turned back into his face, when Anakin Skywalker comes through the door. "He must stand trial," Anakin says. Windu raises his blade, and Anakin cuts off his hand. The Chancellor does the rest. Then Anakin kneels on the floor of the office and takes the name his new master gives him: **Darth Vader**. ?]
+
+[? if arrest_result = "failure" and not anakin_fallen : The Jedi are not enough. The Masters die one after another, and Windu, the last of them, goes through the window and falls into the traffic lanes far below. An hour later the Chancellor comes out of his office, his face scarred by his own lightning, and calls it treason. ?]
 
 [? if arrest_result = "failure" : [+ arrest_missing +] ?]
 
-[? if contingency : But Darth Sidious has planned for even this. In the hour of his arrest, a coded transmission goes out from the Chancellery to every clone commander in the galaxy. ?]
+[? if contingency : He had planned for this too. In the hour of his arrest, a coded transmission goes out from a relay in the Chancellery to every clone commander in the galaxy. No one in the building sent it. ?]

@@ -11,16 +11,20 @@ achievement: kamino_early
 
 = The Missing Planet
 
-The missing world is **Kamino**, a planet of endless ocean and of cloners. The Kaminoans greet our envoys as expected guests. Their client, a Jedi Master named Sifo-Dyas, ordered an army of clone soldiers for the Republic ten years ago, they explain. It is nearly ready: hundreds of thousands of troopers, cloned from a bounty hunter named Jango Fett, with millions more to come.
+The missing world is **Kamino**, beyond the Rishi Maze: a planet of endless ocean and storms, with its cities standing on stilts above the waves. Our envoys land in the rain. At the pad a Kaminoan administrator greets them as if they were late.
 
-No one in the Senate authorised it. No one in the Jedi Order admits to knowing. Somebody has been paying for it all this time.
+The Prime Minister, **Lama Su**, receives them graciously. The army is coming along well, he says. Thousands of units are trained, and many more are growing. The order was placed years ago by a Jedi Master, **Sifo-Dyas**, on behalf of the Republic. The template is a bounty hunter named **Jango Fett**, who lives on the planet with a boy who is his exact copy.
 
-- @oversight: Bring it before the Senate and place the army under Senate oversight.
-- @decommission: Demand that the army be decommissioned.
-- @secret: Keep it secret and keep investigating.
+Our envoys ask who has paid since Sifo-Dyas died. Lama Su is surprised by the question. The payments, he says, have never been late.
+
+No one in the Senate authorised this army. No one in the Jedi Order admits to knowing of it.
+
+- @oversight: Bring it before the Senate, and place the army under Senate oversight.
+- @decommission: Demand that the army be disbanded.
+- @secret: Keep it secret, and keep digging.
 
 @oversight
-subtitle: A secret army, made answerable to the Senate. Needs a majority.
+subtitle: Needs a majority. A secret army would answer to the Senate.
 on-arrival: {!
 var st = SW.stance(Q, {mod: 0.65, guild: 0.4, rim: 0.55, sec: 0.5, ind: 0.6, pal: 0.3, cis: 0.4}, true);
 Q.ko_vote = SW.vote(Q, st, 1, 'oversight');
@@ -32,10 +36,14 @@ Q.grand_plan -= 4;
 
 [+ vote_html +]
 
-[? if army_oversight : The Senate takes formal custody of the clone army, which will stay on Kamino under a Senate committee's supervision. [? if chips_found : Our inspectors find something the Kaminoans did not want found: an organic chip in every clone's brain. ?] Somewhere, a Sith Lord's careful plan has just become much harder. ?][? if not army_oversight : The revelation causes uproar, but no majority agrees what to do. The army stays on Kamino, in limbo, answerable in practice to whoever pays the Kaminoans. ?]
+[? if army_oversight : The Senate takes formal custody of the clone army. It will stay on Kamino under a Senate committee, with inspectors on the platforms and its payments audited. [? if chips_found : The inspectors find something the Kaminoans did not mean them to find: an organic chip in the brain of every clone, placed at the earliest stage of growth. ?] ?]
+
+[? if army_oversight : That evening, in an apartment at 500 Republica, a week of appointments is cancelled without explanation. ?]
+
+[? if not army_oversight : The revelation causes uproar, but no majority can agree on what to do. The army stays on Kamino, in limbo, answerable in practice to whoever pays the Kaminoans. ?]
 
 @decommission
-subtitle: Removes the army entirely. The Republic would face any future war without it.
+subtitle: Disbands the army. The Republic would face any future war without it.
 on-arrival: {!
 var st = SW.stance(Q, {mod: 0.45, guild: 0.55, rim: 0.6, sec: 0.1, ind: 0.55, pal: 0.2, cis: 0.6}, true);
 Q.kd_vote = SW.vote(Q, st, 1, '-army');
@@ -46,10 +54,12 @@ Q.evidence_public += 1; Q.fear += 3;
 
 [+ vote_html +]
 
-[? if not kamino_army : The Senate orders the army disbanded. The Kaminoans are paid off and the clones are given new lives as settlers on a dozen frontier worlds. If war comes, the Republic will have to fight it some other way. ?][? if kamino_army : The Senate refuses to throw away "the Republic's only army". It stays on Kamino, waiting. ?]
+[? if not kamino_army : The Senate orders the army disbanded. The Kaminoans are paid for their work, and the clones are given new lives as settlers on frontier worlds in the Expansion Region. If war comes, the Republic will have to fight it some other way. ?][? if kamino_army : The Senate will not throw away what the Security Bloc calls "the Republic's only army". It stays on Kamino, waiting for someone to call for it. ?]
 
 @secret
-subtitle: +1.5 evidence and a chance to learn more; the risk is that whoever paid for it notices.
+subtitle: A chance to learn more, if whoever paid for it does not notice.
 on-arrival: {! Q.evidence += 1.5; Q.grand_plan -= 2; Q.kamino_traced = 1; if (Math.random() < 0.3) Q.chips_found = 1; if (Math.random() < 0.3) Q.leak_pending = 1; !}
 
-The Caucus says nothing publicly. Our agents trace the payments: through the Banking Clan, through Damask Holdings, and into accounts controlled by [? if sith_named : someone close to [+ pal_office +]?][? if not sith_named : someone in the Senate's inner circle on Coruscant?]. [? if chips_found : One Kaminoan technician, bribed, admits that every clone carries a "behavioural modification chip". ?]
+We say nothing in public. Our agents follow the payments instead: from Kamino's treasury back through the InterGalactic Banking Clan on Muunilinst, through **Damask Holdings**, and on into accounts controlled by [? if sith_named : someone close to [+ pal_office +]?][? if not sith_named : someone in the Senate's inner circle on Coruscant?].
+
+[? if chips_found : A Kaminoan technician, paid well enough, tells us that every clone carries a "behavioural modification chip". He does not know what it is for, and he says the question has never come up. ?]

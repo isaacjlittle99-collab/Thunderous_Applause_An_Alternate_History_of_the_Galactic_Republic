@@ -1,5 +1,5 @@
 title: Emergency Measures
-subtitle: As Chancellor, we could take emergency powers. Should we?
+subtitle: Ask the Senate for emergency powers, or give some back.
 is-card: true
 tags: senate_affairs
 card-image: img/card_confront.svg
@@ -10,32 +10,37 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Emergency Measures
 
-The Chancellor currently holds [+ emergency_powers : powers +] emergency powers. Our advisors are divided: some say only a strong executive can win this crisis, others that this is exactly how republics die.
+**Emergency powers:** [+ emergency_powers : powers +].
 
-[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Supporting them will break that pledge.** ?]
+As Chancellor, we can ask the Senate for more authority, or return some of what the office holds. The Hawks want the power to move fleets and requisition shipyards without waiting for a committee vote. The Pacifists answer that a power granted in an emergency is hard to take back, and the Senate's own records bear them out. Our advisors are divided, and the decision is ours.
+
+[? if pl_no_powers : **We pledged the [+ pledge_no_powers_name +] no new emergency powers. Taking them will break that pledge.** ?]
 
 - @request: Ask the Senate for emergency powers.
-- @return: Return emergency powers to the Senate.
-- @martial: Impose martial law in seceding sectors.
+- @return: Return some of the office's emergency powers to the Senate.
+- @martial: Impose martial law in the sectors that talk of secession.
 - @easy_discard
 - @set_aside
 
 @request
-subtitle: +2 emergency powers. The war goes better; the Pacifists are horrified.
+subtitle: A large grant of new powers. The Pacifists will be furious.
 on-arrival: emergency_powers += 2; war_balance += 1 if war; fear -= 4; rad_pacifist += 10; rc_emergency_taken += 2; faith -= 1
 
-The Senate grants our Chancellor sweeping emergency powers, with thunderous applause.
+The motion passes by a wide margin, with thunderous applause. Senators who would vote against any other Chancellor vote for ours, and several of them say so on the HoloNet. That evening, at the Pacifist wing's meeting, three senators ask for their objection to be entered in the Senate's record.
 
 @return
 view-if: emergency_powers > 0
-subtitle: −2 emergency powers. Faith rises; the Hawks worry.
+count-visits-max: 9
+subtitle: The Hawks will call it weakness, but faith in the Republic will rise.
 on-arrival: emergency_powers -= 2; faith += 2; fear += 2; rad_hawk += 4; rc_emergency_taken -= 2; senate_resolve += 0.5
 
-The Chancellor returns powers to the Senate. Some call it weakness. History may call it something else.
+Our Chancellor goes before the Senate and hands back powers the office could have kept. [? if @sa_emergency.return <= 1 and powers_returned_by_us < 1 : No Chancellor in living memory has given one up unasked, and for a moment the chamber is quiet while the senators work out what they have heard.?][? if @sa_emergency.return > 1 or powers_returned_by_us >= 1 : The Caucus has done this before, and the chamber is readier for it now. The applause comes sooner, and from more of the benches.?]
+
+The Hawks call it weakness in their own meeting that night. [? if parties_has_sec : On the floor, the Security Bloc's senators stay seated while the rest of the chamber stands.?][? if not parties_has_sec : On the floor, the senators who once sat with the Security Bloc stay seated while the rest of the chamber stands.?]
 
 @martial
 view-if: dooku_movement or war
-subtitle: +1 emergency powers. Secession slows; faith falls.
+subtitle: A new emergency power. Secession will slow, and the Rim will resent it.
 on-arrival: emergency_powers += 1; outer_sep -= 5; midrim_sep -= 4; faith -= 3; rim_relation -= 8; rc_emergency_taken += 1
 
-Republic marshals take control of a dozen wavering sectors. Secession slows. So does the Rim's trust.
+The order goes out to every sector where an assembly has a vote on secession on its calendar: the vote is suspended, and the assembly with it. Republic marshals carry the order in person. Most assemblies go quietly. Where one does not, Judicial troopers clear the chamber, and the holo of senators being led out of their own parliament plays across the Rim for a week.

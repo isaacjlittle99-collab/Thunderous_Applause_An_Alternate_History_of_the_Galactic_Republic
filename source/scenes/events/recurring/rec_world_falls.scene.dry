@@ -9,6 +9,8 @@ on-arrival: {! SW.worldFalls(Q); !}
 
 = [+ world_fall_name +] Falls
 
-The droid armies have broken through on [+ world_fall_front_name +]. [+ world_fall_name +], loyal to the Republic for a thousand years, is under Separatist occupation, and its senators have fled to Coruscant. The HoloNet shows the refugee ships, and asks where the Jedi were.
+The droid armies have broken through on [+ world_fall_front_name +]. [+ world_fall_name +] is under Separatist occupation, and its senators have fled to Coruscant with whatever staff they could bring out.
+
+The HoloNet shows the refugee ships queuing for landing clearance over the capital, and asks where the Jedi were.
 
 [? if coruscant_falls : With Alderaan lost, nothing stands between the Confederacy's fleets and Coruscant. ?]

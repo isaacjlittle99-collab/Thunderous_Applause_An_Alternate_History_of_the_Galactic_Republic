@@ -9,7 +9,9 @@ on-arrival: anakin_fall += 1
 
 = Palpatine's Protégé
 
-Anakin Skywalker, now a teenage Padawan, has become a frequent guest of [? if pal_chancellor : the Supreme Chancellor?][? if not pal_chancellor : Senator Palpatine?]. Palpatine praises his gifts, sympathises with his frustrations at the Jedi's rules, and tells him he will one day be the most powerful Jedi of all. The boy adores him.
+Anakin Skywalker, now a Padawan in his teens, has become a regular guest at [? if pal_chancellor : the Chancellor's office?][? if not pal_chancellor : Senator Palpatine's apartments?]. They meet once a week or more, usually in the evening, and nobody at the Temple seems to know what they talk about.
+
+Our people hear the rest from the boy himself, who talks freely at Senate receptions. Palpatine praises his gifts, listens to his complaints about the Jedi's rules, and tells him that he will be the most powerful Jedi of them all. Anakin repeats this without embarrassment. He admires the man more than anyone he knows.
 
 - @warn: Quietly warn the Jedi that this friendship is unhealthy.
 - @encourage: It is touching. Encourage it.
@@ -19,14 +21,14 @@ Anakin Skywalker, now a teenage Padawan, has become a frequent guest of [? if pa
 subtitle: [? if jedi_relation >= 55 : The Jedi trust us enough to listen. ?][? if jedi_relation < 55 : The Jedi may not listen. ?]
 on-arrival: jedi_relation += 2; anakin_fall -= 0.8 if jedi_relation >= 55; anakin_warned = 1 if jedi_relation >= 55; jedi_suspicion += 0.3
 
-[? if jedi_relation >= 55 : Obi-Wan Kenobi thanks us, and makes sure his apprentice spends more time at the Temple. ?][? if jedi_relation < 55 : The Council thanks us politely, and does nothing. ?]
+[? if jedi_relation >= 55 : Obi-Wan Kenobi hears us out in a corridor of the Temple and thanks us. Over the following months his apprentice spends more evenings at the Temple and fewer with Palpatine. Anakin does not know why, and he resents it. ?][? if jedi_relation < 55 : The Council thanks us politely for our concern. Nothing changes, and the visits continue. ?]
 
 @encourage
-subtitle: Palpatine's allies appreciate it.
+subtitle: Palpatine's allies will appreciate it.
 on-arrival: pal_relation += 4; anakin_fall += 0.5
 
-The Caucus thinks no more about it.
+We think no more about it. At the next reception, one of our senators tells Palpatine how fond the boy is of him. Palpatine smiles and says the feeling is mutual.
 
 @nothing
 
-The visits continue.
+The visits continue. By the end of the year they are twice a week.

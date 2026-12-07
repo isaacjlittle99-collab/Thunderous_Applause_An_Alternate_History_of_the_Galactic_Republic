@@ -16,29 +16,35 @@ Q.corporate_sep += 2;
 
 = The Invasion of Naboo
 
-Negotiations have failed. Trade Federation droid armies have landed on Naboo, its cities are occupied, and all communications have been cut. There are reports that Queen Amidala escaped with the help of the Jedi.
+The talks have failed. The Trade Federation's droid army has landed on Naboo, its cities are occupied, and every channel off the planet has gone silent. Unconfirmed reports say that the Queen escaped with the help of the Jedi and is on her way to Coruscant.
 
-Across the Senate, delegates who had never heard of Naboo are suddenly very interested in its gentle, grieving senator.
+In the rotunda, delegations that could not have found Naboo on a chart a month ago are suddenly interested in its senator. **Palpatine** gives interviews from his office, grave and composed, and says that the Senate's procedures have failed his people. His bloc gains friends across the Senate by the day.
+
+The Commerce Committee has scheduled a hearing for next month.
 
 - @sanctions: Demand immediate sanctions on the Trade Federation.
-- @refugees: Fund relief for Naboo's refugees.
+- @refugees: Pay for relief for Naboo's refugees.
 - @wait: Wait for the Queen to reach Coruscant.
 
 @sanctions
-subtitle: The guilds will hate us; the public will cheer.
+subtitle: The public will cheer, and the guilds will hate us for it.
 on-arrival: guild_relation -= 8; faith += 1; rc_momentum += 1
 
-The sanctions motion is tabled pending "further review by the Commerce Committee". It is the first of many such motions.
+The sanctions motion is tabled pending "further review by the Commerce Committee", on a procedural vote the guilds win by a handful of votes.
+
+The HoloNet carries our speeches in full, and the polls move our way. The guilds' lobbyists cancel their meetings with our staff for the rest of the session.
 
 @refugees
-subtitle: −1 political capital. More support in the Mid Rim.
+subtitle: −1 political capital. The Mid Rim will remember it.
 choose-if: capital >= 1
 unavailable-subtitle: Not enough political capital.
 on-arrival: capital -= 1; midrim_rc += 2; faith += 1; naboo_aid = 1
 
-Caucus worlds open their ports to Naboo's refugees. Naboo will remember this.
+Caucus worlds open their ports to the ships that slipped the blockade before the landings. Alderaan sends a medical frigate, and Chandrila takes two thousand children from Theed into its schools.
+
+The refugees' names are recorded, and so is ours. Across the Mid Rim, support for the Caucus rises.
 
 @wait
-subtitle: Patience.
+subtitle: We keep our hand until we have heard Naboo's case.
 
-The Caucus waits. So does Senator Palpatine, with a patience that a more suspicious observer might find unsettling.
+We wait. So does Senator Palpatine. He cancels nothing on his calendar, sees his usual visitors and is in his pod for every vote, as calm as a man whose world is not occupied.

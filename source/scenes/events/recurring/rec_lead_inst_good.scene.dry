@@ -2,6 +2,7 @@ title: The Committee Men
 subtitle: The Institutionalists know how the Senate works.
 tags: event
 view-if: lead_event_ready = "inst_good" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_senate.svg
@@ -9,4 +10,8 @@ on-arrival: {! SW.leadEventDone(Q); Q.bureau_relation += 6; Q.committee_smooth =
 
 = The Committee Men
 
-The Institutionalists have spent their careers in the Senate's committee rooms, and it shows. Senior clerks who would once have buried a Caucus bill now ask, politely, how they can help it along. Our next reform will not be lost in committee.
+[? if @rec_lead_inst_good <= 1 : The Institutionalists have spent their careers in the Senate's committee rooms, and it shows. Senior clerks who would once have buried a Caucus bill now ask, politely, how they can help it along. ?]
+
+[? if @rec_lead_inst_good > 1 : The clerks' goodwill holds. The Institutionalists still know every committee secretary by name, and a Caucus bill that would once have waited a year for a hearing gets one within the month. ?]
+
+Our next reform will not be lost in committee.

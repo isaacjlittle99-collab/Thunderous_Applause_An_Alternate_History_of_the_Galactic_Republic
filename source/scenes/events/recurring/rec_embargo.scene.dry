@@ -2,6 +2,7 @@ title: The Guilds Strike Back
 subtitle: The trade guilds are squeezing the Republic.
 tags: event
 view-if: guild_embargo >= 5 and embargo_timer <= 0 and not finale
+count-visits-max: 9
 new-page: true
 face-image: img/ev_trade.svg
 on-arrival: {!
@@ -15,28 +16,30 @@ for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] -= Q.embarg
 
 = The Guilds Strike Back
 
-[? if embargo_severe : The Commerce Guild, the Trade Federation and the Banking Clan have declared a **credit strike**: loans are called in, shipping is halted and prices soar across the Rim. ?][? if not embargo_severe : The guilds are slowing shipments and tightening credit to the Rim. It is a warning. ?] Everyone knows who they blame.
+[? if embargo_severe : The Commerce Guild, the Trade Federation and the Banking Clan have declared a **credit strike**. Loans to the Rim are called in, shipping is halted at the guilds' own ports, and prices soar across the Rim within a week. ?][? if not embargo_severe : The guilds are slowing their shipments and tightening credit to the Rim. Their lobbyists call it caution. It is a warning. ?][? if @rec_embargo > 1 : They have done this before, and each time the Republic has come back to the table a little sooner. ?]
+
+The guilds' statements do not name the Caucus. They do not need to.
 
 - @stand: Stand firm against the guilds.
 - @negotiate: Negotiate a truce.
 - @expose: Expose the guilds' coordination as illegal.
 
 @stand
-subtitle: The Rimward wing approves; the pain continues.
+subtitle: Our Rimward wing will approve, and the strike will go on.
 on-arrival: rad_rimward -= 4; rad_inst += 3; guild_embargo -= 1
 
-The Caucus refuses to bend. The strike drags on.
+The Caucus refuses to bend. The strike drags on, and the guilds begin to lose money on it too. Our Rimward senators are proud of the leadership. Our Institutionalists, whose worlds are paying for it, are less proud.
 
 @negotiate
-subtitle: −1 political capital. The embargo eases; the Rimward wing is unhappy.
+subtitle: −1 political capital. The embargo will ease, and our Rimward wing will not like it.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; guild_embargo -= 3; guild_relation += 6; rad_rimward += 5; guild_patience += 8
 
-A quiet compromise ends the strike. Some call it a surrender.
+A quiet compromise, agreed in a guild hall on the Commerce District's upper levels, ends the strike. The ships sail again. Our Rimward wing calls it a surrender, and the guilds' newsfeeds call it common sense.
 
 @expose
-subtitle: [? if chair_judiciary = "rc" : With the Judiciary chair, we can prosecute. ?][? if chair_judiciary != "rc" : Without the Judiciary chair, it is just noise. ?]
+subtitle: [? if chair_judiciary = "rc" : With the Judiciary chair, we can prosecute. ?][? if chair_judiciary != "rc" : Without the Judiciary chair, it will only make noise. ?]
 on-arrival: guild_embargo -= 2 if chair_judiciary = "rc"; corruption -= 1 if chair_judiciary = "rc"; guild_relation -= 6; faith += 0.5
 
-The guilds' cartel agreements are made public. [? if chair_judiciary = "rc" : The Judiciary Committee opens proceedings, and the strike quietly collapses. ?]
+The guilds' cartel agreements are made public, signatures and all. [? if chair_judiciary = "rc" : The Judiciary Committee opens proceedings, and the strike quietly collapses as the guilds' lawyers advise their clients to stop talking to each other. ?][? if chair_judiciary != "rc" : The committee that could prosecute is not ours, and it does not. The guilds deny everything and carry on. ?]

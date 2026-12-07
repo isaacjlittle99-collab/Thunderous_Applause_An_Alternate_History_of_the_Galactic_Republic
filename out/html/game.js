@@ -604,7 +604,7 @@ window.disableGrayMode = function() {
     if (window.dendryUI.gray_mode) {
         document.body.classList.add('gray-mode');
     }
-    window.pinnedCardsDescription = "Advisors - one shared action every few turns.";
+    window.pinnedCardsDescription = "Advisors: one shared action every few turns.";
     window.statusTab = "status";
     window.updateSidebar();
     window.statusTabRight = "status_right";

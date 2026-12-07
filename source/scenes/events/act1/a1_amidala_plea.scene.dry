@@ -1,5 +1,5 @@
 title: The Queen of Naboo Addresses the Senate
-subtitle: Queen Amidala demands action. Palpatine urges a vote of no confidence.
+subtitle: Naboo moves a vote of no confidence.
 tags: event
 view-if: naboo_crisis and date >= 17
 max-visits: 1
@@ -9,29 +9,31 @@ face-image: img/ev_senate.svg
 
 = The Queen of Naboo Addresses the Senate
 
-Queen Amidala has reached Coruscant and pleads with the Senate for help. The Trade Federation's delegate denies everything and demands a commission to "investigate the accusations". Chancellor Valorum, bound by procedure, allows the motion.
+Queen **Padmé Amidala** of Naboo has run the blockade and reached Coruscant, and she speaks to the Senate from her own world's pod. The Trade Federation's droid army holds every city on Naboo, she says. Her people are in camps, and they are dying while the Senate debates.
 
-Senator Palpatine leans close to his Queen. "Enough is enough," he murmurs. "The Senate needs a strong Chancellor." Moments later, Amidala moves a **vote of no confidence** in Valorum.
+Senator **Lott Dod** of the Trade Federation is on his feet before she has finished. He denies that there is any invasion and moves that a commission go to Naboo to establish the facts. Vice Chair **Mas Amedda** advises the Chancellor that the motion is in order, and Chancellor **Finis Valorum** allows it. A commission will take months.
 
-The Caucus must decide in the next few minutes.
+In the Naboo pod, Senator **Palpatine** leans close to his Queen and speaks to her for a few seconds. She rises again. Naboo moves a **vote of no confidence** in the Chancellor.
 
-- @yes: Support the vote of no confidence.
-- @no: Stand by Valorum and propose an emergency relief fleet for Naboo.
+The vote will be called within the hour, and our senators are waiting for a line.
+
+- @yes: Valorum cannot act. Support the vote of no confidence.
+- @no: Stand by Valorum, and move an emergency relief fleet for Naboo.
 - @abstain: Abstain.
 
 @yes
-subtitle: Valorum is paralysed. Perhaps someone better can lead.
+subtitle: The Core Moderates will not forgive it.
 on-arrival: {! Q.vonc_rc = 1; Q.mod_relation -= 6; Q.pal_relation += 6; Q.rc_momentum += 0.5; SW.wingShift(Q, 'ruusan', -6); !}
 go-to: a1_vonc
 
 @no
-subtitle: −1 political capital. A real answer to Naboo might save Valorum.
+subtitle: −1 political capital. A real answer for Naboo may save Valorum.
 choose-if: capital >= 1
 unavailable-subtitle: Not enough political capital.
 on-arrival: vonc_rc = 0; capital -= 1; relief_fleet = 1; mod_relation += 8; pal_relation -= 4; judicial_forces += 0.3
 go-to: a1_vonc
 
 @abstain
-subtitle: Let others decide Valorum's fate.
+subtitle: Neither side will thank us.
 on-arrival: {! Q.vonc_rc = 0.5; SW.wingShift(Q, 'ruusan', -2); !}
 go-to: a1_vonc

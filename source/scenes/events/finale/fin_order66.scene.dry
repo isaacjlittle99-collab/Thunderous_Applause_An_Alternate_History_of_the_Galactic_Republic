@@ -21,6 +21,16 @@ if (Q.contingency) Q.civil_war_pending = 1;
 
 "Execute Order Sixty-Six."
 
-[? if order66 : Across the galaxy, clone troopers turn their weapons on the Jedi [? if jedi_generals : generals they have served beside for three years?][? if not jedi_generals : they have guarded and worked beside, as scouts and peacekeepers, for three years?]. On Kashyyyk, on Felucia, on Mygeeto and on a hundred other worlds, the Jedi die. [? if not anakin_fallen : Some escape: Kenobi, Yoda, a few others. ?][? if anakin_fallen : At the Jedi Temple, Darth Vader leads the 501st Legion through the halls. ?] [? if army_oversight : The Senate's oversight committee raises the alarm within minutes, and some commanders hesitate long enough for their Jedi to flee. ?] ?][? if order66_failed and chips_removed : The order goes out, and nothing happens. Without their inhibitor chips, the clone troopers hear an order to murder their generals, and refuse. Commander Cody calls General Kenobi to ask what in the galaxy is going on. ?][? if order66_failed and not chips_removed : The order goes out, but there are too few clone troopers to carry it out. ?]
+[? if order66 : The order reaches every clone commander in the galaxy in the same minute. ?]
 
-[? if contingency : The Sith Lord is in custody, but his order is loose in the galaxy. The Republic's own army is now at war with itself. ?]
+[? if order66 : On Kashyyyk, on Felucia, on Mygeeto and on a hundred other worlds, clone troopers turn their weapons on the Jedi [? if jedi_generals : generals they have served beside since the war began?][? if not jedi_generals : they have guarded and worked beside, as scouts and peacekeepers, since the war began?]. Most of the Jedi are shot from behind. ?]
+
+[? if order66 and anakin_fallen : On Coruscant, Darth Vader leads the 501st Legion up the steps of the Jedi Temple. The Temple burns through the night. ?][? if order66 and not anakin_fallen : A few escape: Obi-Wan Kenobi, Master Yoda and a handful of others, who go to ground and wait. ?]
+
+[? if order66 and army_oversight : The Senate's oversight committee sees the first reports come in and raises the alarm within minutes. On some worlds the commanders hesitate, and their Jedi have time to run. ?]
+
+[? if order66_failed and chips_removed : The order goes out, and nothing happens. The clone troopers no longer carry the chips. They hear an order to kill the Jedi they serve with, and they do not obey it. Commander **Cody** calls General Kenobi on an open channel to ask whether he knows what is going on. ?]
+
+[? if order66_failed and not chips_removed : The order goes out to the few clone units the Republic still has. On one or two worlds Jedi die. Everywhere else it reaches garrisons with no clones in them, and nobody carries it out. ?]
+
+[? if contingency : The Sith Lord is in a cell, but his order is loose in the galaxy and cannot be recalled. By nightfall the Republic's own army is at war with itself. ?]

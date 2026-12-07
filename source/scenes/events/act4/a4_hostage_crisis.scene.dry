@@ -1,5 +1,5 @@
 title: Hostages in the Senate
-subtitle: A bounty hunter seizes the Senate building.
+subtitle: Bounty hunters take the Senate Building.
 tags: event
 view-if: war and date >= 144 and (pal_chancellor or puppet_chancellor) and not hostage_seen and not security_act_seen and not finale and not game_ending
 max-visits: 1
@@ -9,23 +9,29 @@ on-arrival: hostage_seen = 1; fear += 8
 
 = Hostages in the Senate
 
-The bounty hunter Cad Bane and his gang seize the Senate building and take a group of senators hostage, Caucus members among them. Their price is the release of Ziro the Hutt. After a tense day the Chancellor agrees, the hostages walk free, and the bounty hunters vanish.
+The bounty hunter **Cad Bane** and his gang take the Senate Building during a recess, when half the chamber has gone home. They come in through the maintenance levels, close the blast doors behind them and hold a dozen senators in the central hall, members of the Caucus among them. Before nightfall Bane has shot two of the hostages to show that he means it.
 
-How a gang of mercenaries walked into the most guarded building in the galaxy is a question nobody in the Chancellery seems keen to ask. Instead, the Chancellor's allies demand sweeping new security powers.
+His price is the release of **Ziro the Hutt**, who is awaiting trial in the Coruscant judicial complex. The Chancellor pays it. Ziro walks free, the hostages are let go, and Bane's ship leaves the planet without anyone managing to follow it.
 
-- @measured: Demand an inquiry, not new powers.
-- @crackdown: Back an immediate security crackdown.
+How a gang of mercenaries walked into the most closely guarded building in the galaxy is not something the Chancellery seems keen to look into. Its allies in the Senate ask for new security powers instead.
+
+- @measured: Demand an inquiry before any new powers.
+- @crackdown: Back the crackdown they are asking for.
 
 @measured
-subtitle: −1 political capital. Calms the panic; the Security Act will face a fairer fight.
+subtitle: −1 political capital. The Security Act will face a fairer fight.
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; fear -= 4; senate_resolve += 0.5; evidence += 0.3
 
-The Caucus demands an inquiry into the Senate Guard's failure. It finds that three security codes were changed the night before, on authority nobody can trace.
+The Caucus refuses to discuss new powers until the Senate knows how Bane got in, and enough senators agree to make the Chancellery wait. The fear in the corridors eases a little.
+
+The inquiry sits for six weeks. It finds that three access codes for the maintenance levels were changed the night before the attack, on an authority nobody can trace, and that the Senate Guard's duty roster for that evening was rewritten twice. The report goes to the Chancellery, which thanks the committee for its work.
 
 @crackdown
-subtitle: The Hawks approve; the Security Act will be fast-tracked.
+subtitle: Our Hawks approve, and the Security Act will be rushed through.
 on-arrival: security_fast = 1; rad_hawk -= 3; rad_pacifist += 3
 
-The Senate votes for "whatever it takes". The Chancellor's office has a bill ready.
+The Senate votes by acclamation for "whatever measures are necessary" to keep its members safe. Our Hawks vote with the majority and say so in the corridors afterwards. Our Pacifists sit through the vote without a word.
+
+The Chancellery has a bill ready by the end of the week. It runs to two hundred pages, and its title has already been chosen: the Enhanced Security Act.

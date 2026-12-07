@@ -1,5 +1,5 @@
 title: A New Voice for Alderaan
-subtitle: The Caucus's leadership changes.
+subtitle: Alderaan sends a new senator to Coruscant.
 tags: event
 view-if: elections_held >= 1 and not antilles_gone and date >= 17
 max-visits: 1
@@ -18,6 +18,8 @@ SW.countAdvisors(Q);
 
 = A New Voice for Alderaan
 
-[? if antilles_chancellor : With Bail Antilles now sitting in the Chancellor's chair, Alderaan sends a new senator to Coruscant: the young Viceroy **Bail Organa**. He quickly becomes one of the Caucus's most trusted voices. ?][? if not antilles_chancellor : Bail Antilles' defeat ends his time in the Senate. He returns to Alderaan, and the young Viceroy **Bail Organa** takes his seat and his place at the head of the Caucus. Organa is warmer than Antilles and more flexible, and he has friends in surprising places, the Jedi Temple among them. ?]
+[? if antilles_chancellor : Bail Antilles cannot sit in the Chancellor's chair and in Alderaan's pod at once. Queen Breha's government chooses his successor within the month, and its choice is her husband, **Bail Organa**, Viceroy of Alderaan and a relative of Antilles by marriage. ?][? if not antilles_chancellor : After his defeat in the Chancellor's election, Bail Antilles resigns his seat and goes home to Alderaan. Queen Breha's government sends her husband, **Bail Organa**, Viceroy of Alderaan and a relative of Antilles by marriage, to take his place, and the Caucus chooses Organa to lead it. ?]
 
-[? if adv_organa : Organa joins the Caucus's inner circle of advisors. ?][? if not adv_organa : Organa is available as an advisor if we make room through Shuffle Leadership. ?]
+Organa is a different kind of politician. Antilles fought the guilds from the chair of the Internal Activities Committee and made enemies on purpose. Organa listens first and keeps his temper, and he has friends where Antilles had none, the Rim delegations and the Jedi Temple among them. He admired Chancellor Valorum's reforms, and he believes they failed for want of allies.
+
+[? if adv_organa : Organa joins the Caucus's circle of advisors at once. ?][? if not adv_organa : Our circle of advisors is full. Organa can join it if we make room with *Shuffle Leadership*. ?]

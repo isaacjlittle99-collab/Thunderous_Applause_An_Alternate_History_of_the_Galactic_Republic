@@ -1,4 +1,5 @@
 title: No Confidence in the Chancellor
+count-visits-max: 9
 new-page: true
 face-image: img/ev_senate.svg
 on-arrival: {!
@@ -16,4 +17,4 @@ else { Q.vc_passed = 0; Q.senate_resolve -= 1.5; Q.pal_relation -= 15; Q.grand_p
 
 [+ vote_html +]
 
-[? if vc_passed : The Senate has withdrawn its confidence in Chancellor [+ chancellor +]. A new election will follow. It is the first time in a generation that the Senate has dared to do such a thing to a popular Chancellor. ?][? if not vc_passed : The motion fails. The Chancellor graciously "forgives" the Caucus for its "understandable anxieties". His allies are less forgiving, and our support drains away. ?]
+[? if vc_passed and @rec_vonc_chancellor <= 1 : The Senate has withdrawn its confidence in Chancellor [+ chancellor +]. The Chancellor's staff begin packing the office that afternoon, and a new election will follow. Most of the senators who voted for the motion had never voted against a sitting Chancellor before, and several of them look as if they would like to sit down. ?][? if vc_passed and @rec_vonc_chancellor > 1 : The Senate has withdrawn its confidence in Chancellor [+ chancellor +], and a new election will follow. The Senate has done this before in recent memory, and it does it more quickly this time. ?][? if not vc_passed : The motion fails. The Chancellor graciously "forgives" the Caucus for its "understandable anxieties" in a statement to the press gallery. The Chancellor's allies are less forgiving. Their whips spend the next week visiting every senator who voted with us, and our support drains away. ?]

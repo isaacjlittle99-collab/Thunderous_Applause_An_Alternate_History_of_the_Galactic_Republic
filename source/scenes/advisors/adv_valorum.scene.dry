@@ -8,7 +8,7 @@ new-page: true
 
 = Former Supreme Chancellor Finis Valorum
 
-Brought down by the Naboo crisis, Valorum has had time to think about who arranged his fall. He is disgraced, but not a fool.
+Valorum fell over the Naboo crisis, and he has had time to think about who arranged his fall. He is disgraced, and he is nobody's fool.
 
 [? if advisor_action_timer = 1 : Our advisors can act again next turn. ?][? if advisor_action_timer > 1 : Our advisors can act again in [+ advisor_action_timer +] turns. ?]
 
@@ -18,25 +18,25 @@ Brought down by the Naboo crisis, Valorum has had time to think about who arrang
 - @go_back: Back.
 
 @valorum_networks
-subtitle: +1 evidence (less each time).
+subtitle: More evidence, though less each time.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: evidence += 1 / (1 + valorum_leads); valorum_leads += 1; advisor_action_timer = 5; valorum_networks_used = 1
 
-Valorum still has friends in the Chancellery’s offices. [? if sith_named : They remember which visitors came to the Naboo delegation late at night. ?][? if not sith_named : They remember who came and went late at night, and which doors on the Senate's upper floors were always locked. ?]
+[? if valorum_leads <= 1 : Valorum still has friends in the Chancellery’s offices: an archivist, and the woman who kept his diary for nine years. [? if sith_named : They remember which visitors came to the Naboo delegation late at night. ?][? if not sith_named : They remember who came and went late at night, and which doors on the Senate's upper floors were always locked. ?] ?][? if valorum_leads > 1 : Valorum goes back to his old staff for more. What they remember now comes in smaller pieces, such as a name in a visitors' log, or a shuttle that landed at the Chancellery's private pad without a flight plan. ?]
 
 @valorum_elder
-subtitle: +6 relations with the Core Moderates.
+subtitle: Warmer relations with the Core Moderates.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: mod_relation += 6; advisor_action_timer = 5
 
-The Core Moderates still remember Valorum’s better days. He reminds them that the Caucus kept faith with him.
+The Core Moderates still remember Valorum’s better days. He reminds them that the Caucus kept faith with him when they did not.
 
 @valorum_bureaucracy
-subtitle: Warms the Senate bureaucracy towards us considerably; −1 corruption.
+subtitle: The Senate bureaucracy warms to us a good deal, and corruption falls a little.
 choose-if: advisor_action_timer <= 0
-unavailable-subtitle: Our advisors have already acted recently.
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
 on-arrival: bureau_relation += 15; bureau_dossier -= 1; corruption -= 1; advisor_action_timer = 5
 
-Valorum ran the Senate's machinery for years. He knows which clerks owe him favours, which committee secretaries he promoted, and which audits were never finished. He calls the favours in.
+Valorum ran the Senate's machinery for years. He knows which clerks owe him favours and which audits were never finished, and he calls the favours in.

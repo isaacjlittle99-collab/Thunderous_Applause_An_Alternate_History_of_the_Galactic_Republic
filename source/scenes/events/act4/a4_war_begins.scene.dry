@@ -1,5 +1,5 @@
 title: Generals of the Republic
-subtitle: Should the Jedi lead the Republic's armies?
+subtitle: The Jedi are asked to lead the Republic's armies.
 tags: event
 view-if: war and geonosis_seen and not war_begins_seen
 max-visits: 1
@@ -10,30 +10,36 @@ on-arrival: war_begins_seen = 1
 
 = Generals of the Republic
 
-[? if clones > 0 : The Grand Army needs commanders, and the clones were bred to follow Jedi. ?][? if clones <= 0 : The Republic's patchwork forces need commanders. ?] [? if not jedi_service_act : [? if rc_chancellor : The Security Bloc proposes?][? if not rc_chancellor : The Chancellor proposes?] that Jedi Knights be commissioned as generals. Many Jedi are uneasy: they are keepers of the peace, not soldiers. ?][? if jedi_service_act : But the Jedi Service Act forbids it: the Jedi may never hold military command. [? if rc_chancellor : The Security Bloc moves?][? if not rc_chancellor : The Chancellor moves?] that the Senate suspend the Act for the duration of the war, so that Jedi Knights can be commissioned as generals. Many Jedi quietly hope the motion fails. ?]
+[? if clones > 0 : The Grand Army of the Republic has its soldiers, grown and trained on Kamino to follow Jedi officers. It does not yet have its generals. ?][? if clones <= 0 : The Republic's forces are a patchwork of sector fleets, planetary militias and the Judicial Forces, none of them used to taking orders from the others. They need commanders the whole Republic will accept. ?]
 
-- @generals: Accept Jedi as generals.
-- @advisors: Insist that the Jedi serve as advisors and peacekeepers, not commanders.
+[? if not jedi_service_act : [? if rc_chancellor : [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] proposes?][? if not rc_chancellor : The Chancellor proposes?] that Jedi Knights be commissioned as generals, and Jedi Masters as high generals. Many in the Temple are uneasy. The Jedi are keepers of the peace, they say, and the Order has not gone to war since Ruusan, a thousand years ago. ?][? if jedi_service_act : The Jedi Service Act forbids it: no Jedi may hold military command. [? if rc_chancellor : [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] moves?][? if not rc_chancellor : The Chancellor moves?] that the Senate suspend the Act for the duration of the war, so that Jedi Knights can be commissioned as generals. Many in the Temple quietly hope the motion fails. ?]
+
+- @generals: Accept the Jedi as generals.
+- @advisors: Insist that the Jedi serve as advisors and peacekeepers, outside the chain of command.
 - @defend: Defend the Jedi Service Act.
 - @suspend: Let the Act be suspended.
 
 @generals
 view-if: not jedi_service_act
-subtitle: The war will go better. The Order will pay a heavy price.
+subtitle: A better-run war, at a heavy cost to the Order.
 on-arrival: jedi_generals = 1; war_balance += 1
 
-The Jedi become generals. Within a year, a tenth of the Order has died in battle, and the public begins to see the Jedi as soldiers.
+The Senate commissions the Jedi Knights as generals and the Masters as high generals. The first of them are at the front within the month.
+
+Within a year a tenth of the Order has died in battle. The HoloNet's war reports speak of "General Kenobi" and "General Skywalker", and the public begins to think of the Jedi as soldiers.
 
 @advisors
 view-if: not jedi_service_act
-subtitle: The Order stays itself. The war will be harder.
+subtitle: A harder war, with the Order kept as it is.
 on-arrival: jedi_generals = 0; war_balance -= 1; jedi_relation += 8; jedi_standing += 3; rad_hawk += 4
 
-The Senate keeps the Jedi out of the chain of command. They serve as negotiators, scouts and protectors of civilians. The Order is grateful. The Security Bloc is not.
+The Senate keeps the Jedi out of the chain of command. They go to the war as negotiators, scouts and protectors of civilians, and the fighting is left to the Republic's own officers.
+
+Master Yoda sends the Caucus a letter of thanks, written by hand. [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] says the war will be longer for this, and our Hawks agree with it.
 
 @defend
 view-if: jedi_service_act
-subtitle: The Caucus votes against the motion. If the Act holds, the Order stays itself and the war is harder.
+subtitle: If the Act holds, the war is harder and the Order is kept as it is.
 on-arrival: {!
 // blocs friendly to the Caucus side with it in keeping the Act; the vote is on suspending it
 var keep = SW.stance(Q, {pal: 0.05, sec: 0.1, guild: 0.4, mod: 0.55 - Q.fear / 300, ind: 0.65, rim: 0.65, rfc: 0.7, cis: 1}, true);
@@ -47,11 +53,15 @@ else { Q.ws_held = 1; Q.jedi_generals = 0; Q.war_balance -= 1; Q.jedi_relation +
 
 [+ vote_html +]
 
-[? if ws_held : The Act holds. The Jedi stay out of the chain of command, and serve as negotiators, scouts and protectors of civilians. The Order is grateful. The Security Bloc is not. ?][? if not ws_held : The Act is suspended for the duration of the war. The Jedi become generals. Within a year, a tenth of the Order has died in battle, and the public begins to see the Jedi as soldiers. ?]
+[? if ws_held : The motion fails, and the Act holds. The Jedi go to the war as negotiators, scouts and protectors of civilians, and the commands go to the Republic's own officers. The Council sends the Caucus its thanks. [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] says the war will be longer for this, and some of our Hawks say the same in the corridors. ?]
+
+[? if not ws_held : The motion passes over our votes, and the Act is suspended for the duration of the war. The Jedi Knights are commissioned as generals. Within a year a tenth of the Order is dead, and to most of the Republic the Jedi have become soldiers like any others. ?]
 
 @suspend
 view-if: jedi_service_act
-subtitle: The war will go better. The Order will pay a heavy price, and it will remember who let it happen.
+subtitle: A better-run war. The Order will pay for it, and remember who let it happen.
 on-arrival: {! SW.suspendServiceAct(Q); Q.jedi_relation -= 6; Q.rad_hawk -= 2; !}
 
-The Caucus lets the motion pass without a fight. The Act is suspended for the duration of the war, and the Jedi become generals. The Council does not say anything in public. In private, Master Windu says a great deal.
+We let the motion pass without a fight. The Act is suspended for the duration of the war, and the Jedi Knights are commissioned as generals. Our Hawks are pleased.
+
+The Council says nothing in public. In private, Master **Mace Windu** says a great deal, most of it to our liaison at the Temple.

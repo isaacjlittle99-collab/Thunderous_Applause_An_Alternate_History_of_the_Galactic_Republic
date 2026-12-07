@@ -19,15 +19,15 @@ on-display: {! SW.cardStuck(Q, this); !}
 - @set_aside
 
 @discipline
-subtitle: −1 political capital. Everyone calms down a little.
+subtitle: −1 political capital. Every wing calms down a little.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; rad_inst -= 8; rad_rimward -= 8; rad_pacifist -= 8; rad_hawk -= 8
 
-The whips are out. The Caucus falls into line, grudgingly.
+The whips go from office to office with the voting lists and the leadership's displeasure. The Caucus falls into line, and nobody pretends to enjoy it.
 
 @concede
-subtitle: The angriest wing calms down a great deal; the others resent it.
+subtitle: The angriest wing calms down a great deal, and the others resent it.
 on-arrival: {!
 var worst = 'inst', v = -1;
 for (var i = 0; i < SW.FACTIONS.length; i++) { var f = SW.FACTIONS[i]; if (SW.factionActive(Q, f) && Q['rad_' + f] > v) { v = Q['rad_' + f]; worst = f; } }
@@ -36,12 +36,12 @@ Q[worst + '_strength'] += 3;
 Q.conceded_to = SW.FACTION_NAMES[worst];
 !}
 
-The Caucus gives the [+ conceded_to +] what they have been demanding. They are mollified. Everyone else takes note.
+The leadership gives the [+ conceded_to +] what they have been demanding, in a statement read out at the morning caucus meeting. They are mollified, and the other wings take careful note of what it took.
 
 @convention
-subtitle: −2 political capital. Broad relief, and a little more faith.
+subtitle: −2 political capital. Calms every wing, and the public likes to see it.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; rad_inst -= 11; rad_rimward -= 11; rad_pacifist -= 11; rad_hawk -= 11; faith += 0.5
 
-A long, open convention airs every grievance. It is exhausting, and it works.
+The convention sits for two days in an open hall, and every grievance is aired on the floor and on the HoloNet. The delegates go home exhausted and, for the most part, satisfied.

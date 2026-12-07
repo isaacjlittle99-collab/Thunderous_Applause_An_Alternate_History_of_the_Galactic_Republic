@@ -11,8 +11,8 @@ new-page: true
 
 **Libraries:** jQuery, d3.js v7, and d3-parliament by Geoffrey Brossard.
 
-**Sources.** Canon first: the six films, *The Clone Wars* series (Senate arcs, the banking crisis, Onaconda Farr, Mina Bonteri, Fives and the inhibitor chips), *Queen's Shadow* and *Tales of the Jedi*. Where canon is thin, the game borrows from Legends: *Cloak of Deception* (the Eriadu summit and the Nebula Front), *Darth Plagueis* (Hego Damask), the Yinchorri Uprising, Gunray's four trials, the Sector Governance Decree and the Delegation of 2000. Bloc names such as the Ruusan Caucus, and figures such as Davan Quill, Orvos Hask and Tamsar Vell, are inventions of this game.
+**Sources.** Canon first: the six films, *The Clone Wars* (its Senate arcs, the banking crisis, Onaconda Farr, Mina Bonteri, Fives and the inhibitor chips), *Queen's Shadow* and *Tales of the Jedi*. Where canon is thin, the game borrows from Legends: *Cloak of Deception* (the Eriadu summit and the Nebula Front), *Darth Plagueis* (Hego Damask), the Yinchorri Uprising, Gunray's four trials, the Sector Governance Decree and the Delegation of 2,000. The bloc names, the Ruusan Caucus among them, and figures such as Davan Quill, Orvos Hask and Tamsar Vell are the game's own inventions. The game's text follows a style guide and a lore sheet, `docs/STYLE.md` and `docs/LORE.md`.
 
-**Music.** The game ships without music. To add your own tracks, put them in `out/html/music/` and add an `audio:` line to a scene (see the README).
+**Music.** The game comes without music. To add your own tracks, put them in `out/html/music/` and add an `audio:` line to a scene (the README explains how).
 
 - @root.start_menu: Back

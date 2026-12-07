@@ -8,30 +8,32 @@ face-image: img/ev_rim.svg
 
 = Recalled
 
-Member worlds across the [+ recall_region_name +] are recalling their Caucus senators, furious at [+ recall_why +]. The worlds' new delegations will sit with other blocs.
+Member worlds across the [+ recall_region_name +] are recalling their Caucus senators, furious at [+ recall_why +]. The recall petitions are signed in the planetary assemblies and carried to Coruscant by courier, and the new delegations they name will sit with other blocs.
+
+Our senators from the [+ recall_region_name +] are packing their offices while they wait to hear whether their own worlds will be next.
 
 - @apologise: Apologise, and promise to make it right.
 - @campaign: Fight to hold the seats.
 - @accept: Accept the losses.
 
 @apologise
-subtitle: −1 political capital. Fewer seats lost, and the grievance is cleared. The Institutionalists wince.
+subtitle: −1 political capital. We will lose fewer seats, and the grievance will be cleared.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.recallResolve(Q, 'apologise'); Q.rad_inst += 2; !}
 
-The Caucus's leaders tour the [+ recall_region_name +], listening more than talking. Some worlds keep their Caucus senators. We still lose about [+ recall_lost +] points of support there.
+The Caucus's leaders tour the [+ recall_region_name +], listening more than they talk. Some worlds keep their Caucus senators after all. We still lose about [+ recall_lost +] points of support there, and our Institutionalists do not enjoy watching the leadership apologise.
 
 @campaign
-subtitle: −1 political capital. Fewer seats lost, and local allies remember the fight.
+subtitle: −1 political capital. We will lose fewer seats, and our local allies will remember the fight.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.recallResolve(Q, 'campaign'); !}
 
-The Caucus fights recall by recall. We lose about [+ recall_lost +] points of support in the [+ recall_region_name +], less than we feared.
+The Caucus fights the recalls one world at a time, with volunteers in every assembly and a lawyer at every vote. We lose about [+ recall_lost +] points of support in the [+ recall_region_name +], less than we feared, and the people who fought for us there will not forget it.
 
 @accept
 subtitle: No cost now, and the heaviest losses.
 on-arrival: {! SW.recallResolve(Q, 'accept'); !}
 
-The recalls go through. The Caucus loses about [+ recall_lost +] points of support in the [+ recall_region_name +].
+The recalls go through. The Caucus loses about [+ recall_lost +] points of support in the [+ recall_region_name +], and the empty offices are let to the new delegations within the week.

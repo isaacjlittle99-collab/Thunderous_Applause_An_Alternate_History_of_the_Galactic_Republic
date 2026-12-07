@@ -29,11 +29,11 @@ go-to: legacy
 
 = The Republic Reborn
 
-The trial of Darth Sidious lasts a year. The galaxy watches every day of it. When it ends, the Senate does something it has not done in a generation: it reforms itself. The emergency powers are gone and the Chancellery shrinks to its old size. Committee by committee, the Senate takes back the authority it gave away.
+The trial of Darth Sidious lasts a year, and the HoloNet carries every day of it. When it is over, the Senate does what it has not done since Ruusan and reforms itself. The emergency powers are repealed and the Chancellery cut back to its old size. Committee by committee, the Senate takes back the authority it gave away.
 
-[? if sub_reborn = "ruusan" : **A New Ruusan.** A constitutional convention meets on Coruscant, a thousand years after the last one. Its charter binds every future Chancellor: term limits no emergency can break, powers that expire unless renewed, an army that answers to the Senate. Schoolchildren on a million worlds will learn its preamble by heart: "Never again shall the Republic vote away its freedom." ?][? if sub_reborn = "rim" : **The Rim Enfranchised.** For the first time in its history, the Republic belongs to the Outer Rim as much as to the Core. Rim senators chair committees. The slave markets are gone. Worlds that once cheered Dooku's speeches send delegations to Coruscant, and many seceded systems vote, one by one, to come home. ?][? if sub_reborn = "order" : **The Order Renewed.** The Jedi Order, shaken to its foundations, chooses to change. It becomes once more a guardian of peace, not an army. It accepts that its Knights may love, as long as they do not hide it. Anakin Skywalker, Jedi Master, is among those who rewrite its Code. ?]
+[? if sub_reborn = "ruusan" : **A New Ruusan.** A constitutional convention meets on Coruscant, a thousand years after the last. Its charter binds every future Chancellor to term limits that no emergency can suspend, and to powers that lapse unless the Senate renews them. The army answers to the Senate's committees. Schools on a million worlds will teach the charter's preamble: "Never again shall the Republic vote away its freedom." ?][? if sub_reborn = "rim" : **The Rim Enfranchised.** For the first time in its history, the Republic belongs to the Outer Rim as much as to the Core. Rim senators chair committees, and the slave markets are closed. Worlds that cheered Dooku's speeches send delegations to Coruscant, and one by one, many of the seceded systems vote to come home. ?][? if sub_reborn = "order" : **The Order Renewed.** The Jedi Order, which came close to destruction, chooses to change. It gives up the command of armies and goes back to keeping the peace, and its Knights may marry, so long as they do it openly. Anakin Skywalker, Jedi Master, is among those who rewrite its Code. ?]
 
-It is not a perfect Republic. It is still slow, quarrelsome and sometimes corrupt. But it is free, and it knows now how close it came to losing that.
+The reborn Republic is as slow and quarrelsome as the old one, and corruption never quite leaves its Senate. Its elections are held on time, and its Chancellors leave office when their terms run out.
 
 [+ epilogue_html +]
 
@@ -42,9 +42,9 @@ go-to: legacy
 
 = The Republic Endures
 
-[? if shadow_remains : Chancellor Palpatine leaves office at the end of his term, his powers stripped and his name tarnished by everything the Caucus put on the record. He is never charged. He retires to Naboo, and the Jedi never learn what he was. Somewhere, a shadow remains, and it is patient. ?][? if not shadow_remains : The Sith Lord is gone, but much of what he built remains. ?] [? if emergency_powers >= 3 : The Chancellery keeps many of the powers he took, though it uses them more gently now. ?][? if corruption >= 60 : The Senate is as corrupt as ever, and the guilds as greedy. ?][? if faith < 50 : Faith in the Republic is shaken, perhaps for good. ?]
+[? if shadow_remains : Chancellor Palpatine leaves office at the end of his term, stripped of his powers, his name stained by everything the Caucus put on the record. He is never charged. He retires to Naboo, to a house by a lake and a steady stream of visitors, and the Jedi never learn what he is. ?][? if not shadow_remains : The Sith Lord is gone, but much of what he built is still standing. ?] [? if emergency_powers >= 3 : The Chancellery keeps many of the powers he took, and uses them with more restraint. ?][? if corruption >= 60 : The Senate is as corrupt as it ever was, and the guilds as hungry. ?][? if faith < 50 : Faith in the Republic is shaken, and may not recover in this generation. ?]
 
-Still, the Republic endures. Its Senate still meets. Its senators still argue. And somewhere in the Caucus offices on Coruscant, a new generation of reformers is already planning the next fight, knowing now how close the last one came.
+The Republic endures all the same. The Senate sits, its senators argue, and its elections come round on time. In the Caucus offices on Coruscant, younger senators read the record of these years and draft the bills that never passed, because they know how close the Republic came.
 
 [+ epilogue_html +]
 
@@ -53,101 +53,101 @@ go-to: legacy
 
 = Victory in Blood
 
-The War for the Republic ends with Darth Sidious in chains and the Free Republic's banners over Coruscant. It cost millions of lives, the Jedi Order, and a generation's innocence.
+The War for the Republic ends with Darth Sidious in chains and the Free Republic's banners over Coruscant. It has cost millions of lives, most of the Jedi Order, and the Republic's belief that it could never come to this.
 
-[? if blood_liberty : **Liberty Restored.** The victors keep their promises. The emergency powers are repealed, the Senate restored, and the generals sent home. The Republic that rises from the ashes is poorer and scarred, but it is a republic. ?][? if not blood_liberty : **The Admirals' Shadow.** The generals who won the war are in no hurry to give it back. The Republic survives in name, guarded by the very men and women who saved it, and it is not yet clear whether they will ever leave. ?]
+[? if blood_liberty : **Liberty Restored.** The victors keep their word. The emergency powers are repealed, the Senate sits again in its own chamber, and the generals go home. The Republic that comes out of the war is poorer and scarred, and it is still a republic. ?][? if not blood_liberty : **The Victors' Terms.** The generals who won the war are in no hurry to hand it back. The Republic survives in name, guarded by the officers who saved it, and no one in the Senate can say when they will leave. ?]
 
 @ep_divided
 go-to: legacy
 
 = The Galaxy Divided
 
-[? if empire_declared or sidious_free : The Galactic Empire rules the Core from Coruscant. ?][? if not empire_declared and not sidious_free : The Sith Lord's regime holds Coruscant and the Core. ?] Against it stands the **Free Republic**: Alderaan, Chandrila, Corellia, Mon Cala and much of the Rim, governed by the senators who walked out of the rotunda rather than applaud.
+[? if empire_declared or sidious_free : The Galactic Empire rules the Core from Coruscant. ?][? if not empire_declared and not sidious_free : The Sith Lord's regime holds Coruscant and the Core. ?] Against it stands the **Free Republic**: Alderaan, Chandrila, Corellia, Mon Cala and much of the Rim, governed by the senators who walked out of the chamber rather than applaud.
 
-The war will last for years, perhaps decades. But the Republic was not voted out of existence. It lives on wherever people still choose to govern themselves, and as long as it lives, the Empire has not won.
+The war between them will run for years, perhaps for decades. The Republic was not voted out of existence. It goes on wherever worlds still elect their senators and send them to sit, and while it goes on, the Empire has not won.
 
 @ep_protectorate
 go-to: legacy
 
 = The Jedi Protectorate
 
-The Sith are gone, destroyed by the Jedi. So, in all but name, is the Senate. The Jedi Council governs "temporarily" through a Senate that meets only to ratify its decisions. Its Knights are wise, mostly. They are also unelected and answerable to no one but themselves.
+The Sith are gone, destroyed by the Jedi, and in all but name the Senate has gone with them. The Jedi Council governs, temporarily, it says, through a Senate that meets to ratify what the Council has already decided. Its Knights are mostly wise, and none of them has been elected.
 
-Mace Windu promises that power will be returned "when the danger has passed". The Caucus has heard those words before. In a cantina on Corellia, an old senator named Bel Iblis is already drafting the first manifesto of a new resistance.
+The Council promises to return its power "when the danger has passed". The Caucus has heard those words before, from another Chancellor. In a back room in Coronet City, a group of Corellian senators is drafting the first manifesto of a new opposition.
 
 @ep_admirals
 go-to: legacy
 
 = The Admirals' Republic
 
-[? if admirals_strike : The Sith Lord fell, but the admirals did not. They seized the Republic in the weeks after his arrest, with the emergency powers he left behind and the human-first officers he promoted. ?][? if admirals_coup and not admirals_strike : Wilhuff Tarkin's Council of Admirals rules "until victory", and victory never quite comes. The Senate is suspended, then recalled as an advisory chamber. Somewhere in the Chancellery district, a retired senator from Naboo offers the admirals his counsel, and they are wise enough to take it. ?][? if not admirals_coup : Darth Sidious is gone, but the machine he built runs on without him. The emergency powers, the regional governors and the security services pass to the men who served him: [? if not amedda_arrested and not amedda_removed : Vice Chair Mas Amedda, ?]Governor Tarkin, the admirals of the Grand Army. They speak of order, stability and the dangers of the Jedi. ?]
+[? if admirals_strike : The Sith Lord has fallen, and the admirals have not. In the weeks after his arrest they take the Republic, with the emergency powers he left behind and the human-first officers he promoted. ?][? if admirals_coup and not admirals_strike : Wilhuff Tarkin's Council of Admirals rules "until victory", and victory keeps receding. The Senate is suspended, then recalled as an advisory chamber. In the Chancellery district, a retired senator from Naboo offers the admirals his advice, and they have the sense to take it. ?][? if not admirals_coup : Darth Sidious is gone, but the machine he built runs on without him. The emergency powers, the sector governors and the security services pass to the men who served him: [? if not amedda_arrested and not amedda_removed : Vice Chair Mas Amedda, ?]Governor Tarkin, and the admirals of the Grand Army. They talk of order, of stability, and of the danger the Jedi pose. ?]
 
-The Republic survives in name. The Senate still meets, when it is allowed to. It is not the Empire. But it is not the Republic the Caucus fought for, either.
+The Republic survives in name. The Senate meets when it is permitted to. It is not the Empire, and it is not the Republic the Caucus fought for.
 
 @ep_hollow
 go-to: legacy
 
 = The Hollow Crown
 
-[? if not hc_decrees : Our Chancellor keeps the emergency powers "for now", to rebuild, to keep order, to make sure the Sith never return. ?][? if hc_decrees : Our Chancellor ruled by decree, a little more each year: a reform the Senate was too slow to pass, an arrest that could not wait, a speech nobody was allowed to answer. The office ends the struggle holding powers no Chancellor before Palpatine dreamed of, and nobody in the Caucus can say when that happened. ?] The Caucus tells itself that this is different, because we are the good ones.
+[? if not hc_decrees : Our Chancellor keeps the emergency powers "for the present": to rebuild, to keep order, and to make certain the Sith never return. ?][? if hc_decrees : Our Chancellor has ruled by decree, a little more each year: a reform the Senate was too slow to pass, an arrest that could not wait, a speech no one was permitted to answer. The office ends these years with powers no Chancellor before Palpatine held, and no one in the Caucus can say when that happened. ?] The Caucus tells itself that this is different, because its intentions are good.
 
-A year passes, then five. The powers are never returned. The Caucus's own reformers become the Chancellery's loyalists, and the next generation of reformers learns to fear us. In the end the Sith did not need to win. We did it for them.
+A year passes, then five, and the powers are never returned. The Caucus's reformers become the Chancellery's loyalists. The young senators who once joined the Caucus to fight the Chancellery now join the opposition to fight the Caucus, and the Chancellery's guards keep a file on each of them.
 
 @ep_confederacy
 go-to: legacy
 
 = Confederacy Triumphant
 
-[? if cis_negotiated : The war never ends on a battlefield. The front collapses one system at a time, until the Senate, exhausted and afraid, votes to negotiate. ?] The Republic sues for peace. The Treaty of Raxus hands the Rim, the Mid Rim and the trade lanes to the Confederacy of Independent Systems, and leaves a shrunken, humiliated Republic clinging to the Core.
+[? if cis_negotiated : The war is not lost on a battlefield. The front gives way one system at a time, until the Senate, exhausted and afraid, votes to negotiate. ?] The Republic sues for peace. The Treaty of Raxus gives the Rim, the Mid Rim and the trade routes to the Confederacy of Independent Systems, and leaves a smaller, humiliated Republic holding the Core.
 
-The Confederacy is not the free federation Dooku promised. It is ruled by the guilds, the Banking Clan and the Techno Union, and its parliament is a facade. Behind them all, a hooded figure is satisfied. He has a galaxy at war with itself, and both halves in his debt.
+The Confederacy is not the free federation Dooku promised. The guilds, the Banking Clan and the Techno Union run it, and its parliament on Raxus approves what they decide. [? if not sidious_defeated : The man who armed both sides has what he wanted: a galaxy divided, and both halves in debt to him. ?][? if sidious_defeated : The Sith Lord did not live to see it, and the guilds have no need of him. ?]
 
 @ep_sith_confederacy
 go-to: legacy
 
 = The Sith Confederacy
 
-The Republic falls to an enemy it once seated in its own Senate. The man the galaxy knew as Palpatine rules from Raxus now, openly, as Darth Sidious, master of the Confederacy he built. Its parliament is gone. Its droid armies answer to him alone, and the worlds that left the Republic for freedom find they have traded one master for a worse one.
+The Republic falls to an enemy it once seated in its own Senate. The man the galaxy knew as Palpatine rules from Raxus, openly, as Darth Sidious, master of the Confederacy he built. Its parliament has been dissolved, its droid armies answer to him alone, and the worlds that left the Republic for their freedom have exchanged one master for a worse one.
 
-What remains of the Republic clings to the Core. Its Senate still meets, smaller every year, and its people know exactly what is coming for them. The Jedi who survived are hunted from Kashyyyk to Ilum. Somewhere a few of them are teaching children to hide.
+What remains of the Republic holds the Core. Its Senate still meets, smaller each year, and its people know what is coming. The Jedi who survived are hunted from Kashyyyk to Ilum. On a few quiet worlds, the last of them are teaching children to hide.
 
 @ep_republic_falls
 go-to: legacy
 
 = The Fall of the Republic
 
-[? if sidious_defeated : The Republic beat the Sith and lost the war. The Sith Lord is gone, but the war he began outlived him, and the armies he built on both sides went on fighting without him. ?][? if not sidious_defeated and not fell_divided : The droid armies come to Coruscant at last. ?][? if fell_divided : While the Republic and the Sith Lord's Empire fought each other block by block across Coruscant, no one was left to hold the Rim. The droid armies came for what remained of both. ?] Alderaan, Corellia and Kuat have fallen. The Confederacy's fleets fill the sky over the capital, and the Senate surrenders before the bombardment can begin.
+[? if sidious_defeated : The Republic has beaten the Sith and lost the war. The Sith Lord is gone, but the war he began went on without him, fought by the armies he built on both sides. ?][? if not sidious_defeated and not fell_divided : The droid armies reach Coruscant at last. ?][? if fell_divided : While the Republic and the Sith Lord's Empire fought each other block by block across Coruscant, no one was left to hold the Rim, and the droid armies came for what remained of both. ?] Alderaan, Corellia and Kuat have fallen. The Confederacy's fleets fill the sky over the capital, and the Senate surrenders before the bombardment can begin.
 
-The Confederacy that takes the Republic's place is not a free federation. It is a commonwealth of guilds and banks and trade cartels, governed by the shareholders of the Techno Union and the Banking Clan. The Senate's rotunda becomes a trading floor. The galaxy did not fall to a Sith Lord. It was bought.
+The Confederacy that takes the Republic's place is no free federation. It is a commonwealth of guilds, banks and trade cartels, governed by the shareholders of the Techno Union and the Banking Clan. The Senate chamber becomes a trading floor, and the delegations that once sat in its pods now bid there for contracts.
 
 @ep_dissolved
 go-to: legacy
 
 = A Republic Dissolved
 
-[? if recognized_cis : The Treaty of Separation ends the [+ war_name +]. ?][? if not recognized_cis : The Republic does not go to war. It simply comes apart. ?] The Separatist worlds go their own way, and the Republic that remains is smaller, poorer and humbled. It has lost half the galaxy and a thousand years of pride.
+[? if recognized_cis : The Treaty of Separation ends the [+ war_name +]. ?][? if not recognized_cis : The Republic does not go to war. It comes apart. ?] The Separatist worlds go their own way, and the Republic that remains is smaller, poorer and humbled. It has lost half the galaxy, and a thousand years of pride.
 
-But it is still a republic. Its Senate still meets, and its Chancellor still answers to it. Without his war, the Sith Lord's grand design has no foundation. Perhaps, one day, the worlds that left will want to come home to something better.
+It is still a republic. Its Senate meets, and its Chancellor answers to it. With no war to feed it, the Sith Lord's design has nothing left to stand on. Some in the Caucus hope that the worlds that left will one day want to come back, to a better Republic than the one they left.
 
 @ep_endless
 go-to: legacy
 
 = The Endless War
 
-The [+ war_name +] [? if kamino_army : do ?][? if not kamino_army : does ?]not end. Neither side can win, and neither will yield. Year after year the front moves a few systems one way, then back again. [? if kamino_army : The clones age twice as fast as the men who ordered them, and the factories on Kamino never stop. ?][? if not kamino_army : Conscription reaches world after world, and the shipyards of Kuat and Corellia never stop. ?]
+The [+ war_name +] [? if kamino_army : do ?][? if not kamino_army : does ?]not end. Neither side can win, and neither will yield. Year after year the front moves a few systems one way, then back again. [? if kamino_army : The clones age twice as fast as the men who ordered them, and the cloning halls on Kamino never close. ?][? if not kamino_army : Conscription reaches one world after another, and the shipyards of Kuat and Corellia work through every night. ?]
 
-[? if sidious_defeated : The Sith Lord is gone, but the war he started has outlived him. The guilds that profit from it on both sides have no reason to let it stop. ?][? if not sidious_defeated : In the Chancellery, the man who started it waits. Every year of war makes the Senate more afraid, and every frightened Senate gives him a little more. He has time. ?]
+[? if sidious_defeated : The Sith Lord is gone, but his war has outlived him, and the guilds that profit from it on both sides have no reason to end it. ?][? if not sidious_defeated : In the Chancellery, the man who started it waits. Each year of war makes the Senate more afraid, and each frightened Senate gives him a little more. ?]
 
-The Republic survives as a war state: rationing on the Rim, recruiting posters on Coruscant, and a Senate that meets mostly to renew the emergency. Children are born who have never known peace. The Caucus fights on, for budgets and for ceasefires that never hold.
+The Republic survives as a state at war: rationing on the Rim, recruiting posters on Coruscant, and a Senate that meets mostly to renew the emergency. A generation grows up that has never known peace. The Caucus fights on, for budgets and for ceasefires that do not hold.
 
 @ep_second_reformation
 go-to: legacy
 
 = The Second Reformation
 
-Darth Sidious fell against a Republic that had already taken his tools away. The Second Ruusan Charter, ratified world by world, had put a clock on every emergency power and made any Chancellor who reached beyond it an outlaw in his own office. When he moved, the guards and governors he had counted on looked at the Charter and stood aside.
+Darth Sidious has fallen against a Republic that had already taken his tools away. The Second Ruusan Charter, ratified world by world, put a time limit on every emergency power and made any Chancellor who reached past it an outlaw in his own office. When he moved, the guards and governors he had counted on read the Charter and stood aside.
 
-The Institutionalists' Convention did not catch the Sith Lord. It made him unnecessary to catch. The Chancellery that remains is small, slow and accountable, and the next ambitious Chancellor will find nothing in it worth seizing.
+The Institutionalists' Convention never set out to catch a Sith Lord. It set out to make the Chancellery too small to be worth seizing. The office that remains is slow and answerable to the Senate, and the next ambitious Chancellor will find little in it worth taking.
 
 [+ epilogue_html +]
 
@@ -156,9 +156,9 @@ go-to: legacy
 
 = The Republic Whole
 
-The Sith Lord fell in a Republic that had brought its lost worlds home. The Rim Charter wrote the Rim's rights into the Republic's law, and one by one the worlds that had followed Dooku came back[? if rim_home_peace : , and the war Dooku promised never came?][? if not rim_home_peace : , bringing their harbours and their fleets home with them?].
+The Sith Lord has fallen in a Republic that brought its lost worlds home. The Rim Charter wrote the Rim's rights into the Republic's law, and one by one the worlds that had followed Dooku came back[? if rim_home_peace : , and the war Dooku promised never came?][? if not rim_home_peace : , bringing their harbours and their fleets with them?].
 
-The Rimward wing never trusted the Core to save the Republic. They saved it by making it worth belonging to. The Senate that meets now has more Rim senators than ever, and Coruscant has had to learn to listen.
+The Rimward wing never trusted the Core to save the Republic, so it set out to make the Republic worth belonging to. The Senate that meets now has more Rim senators than at any time in its history, and Coruscant is learning to listen to them.
 
 [+ epilogue_html +]
 
@@ -167,9 +167,9 @@ go-to: legacy
 
 = The Long Peace
 
-The Sith Lord fell in a Republic that had sent its armies home. The Disarmament Accord stood the clone legions down and broke up the droid armies under neutral inspectors, and when he reached for an army bred to obey him, there was almost none left to answer.
+The Sith Lord has fallen in a Republic that sent its armies home. The Disarmament Accord stood the clone legions down and broke up the droid armies under neutral inspectors, and when he reached for an army bred to obey him, almost none was left to answer.
 
-The Pacifists are mocked in the Senate's bars for having trusted the Confederacy. They answer that they trusted no one: they simply took the weapons away. The galaxy is quieter than it has been in a generation, and the Republic's next crisis will have to be settled by argument.
+In the Senate's bars the Pacifists are mocked for trusting the Confederacy. They answer that they trusted no one, and took the weapons away. The galaxy is quieter than it has been in a generation, and the Republic's next crisis will have to be settled by argument.
 
 [+ epilogue_html +]
 
@@ -178,9 +178,9 @@ go-to: legacy
 
 = The Senate's Sword
 
-The Sith Lord fell to the Senate's own forces, sworn to the Senate and sent by its senators. [? if sidious_method = "trial" : His trial is the longest in the Republic's history, and the evidence is overwhelming. ?][? if sidious_method = "held" : He was held for months before a case could be brought, and the Senate's critics have not let it forget that it arrested a Chancellor without one. ?]
+The Sith Lord has fallen to the Senate's own forces, sworn to the Senate and sent by its senators. [? if sidious_method = "trial" : His trial is the longest in the Republic's history, and the evidence is overwhelming. ?][? if sidious_method = "held" : He was held for months before a case could be brought, and the Senate's critics have not let it forget that it arrested a Chancellor without one. ?]
 
-The Republic endures, and it has learned that it can defend itself. It has also learned that it has an army that will obey the Senate against a Chancellor. The Hawks say that is the point. Some of their colleagues lie awake wondering who will command that army next.
+The Republic endures, and it knows now that it can defend itself. It also knows that it has an army that will obey the Senate against a Chancellor. The Hawks say that was the purpose. Some of their colleagues lie awake wondering who will command that army next.
 
 [+ epilogue_html +]
 
@@ -191,11 +191,11 @@ go-to: legacy
 
 [? if padme_alive : “So this is how liberty dies,” Padmé Amidala said. “With thunderous applause.” ?][? if not padme_alive : “So this is how liberty dies,” Bail Organa said quietly. “With thunderous applause.” ?]
 
-The Republic is gone. In its place stands the Galactic Empire of Emperor Palpatine. [? if order66 : The Jedi have been exterminated, all but a handful of exiles. ?] [? if anakin_fallen : At the Emperor's side stands a figure in black armour, Darth Vader, who was once Anakin Skywalker. ?] [? if not padme_alive : Padmé Amidala is dead. ?] The Senate survives for a while, as a ceremony.
+The Republic is gone. In its place stands the Galactic Empire of Emperor Palpatine. [? if order66 : The Jedi have been wiped out, all but a handful of exiles. ?] [? if anakin_fallen : At the Emperor's side stands a figure in black armour, Darth Vader, who was once Anakin Skywalker. ?] [? if not padme_alive : Padmé Amidala is dead. ?] The Senate survives for a while, as a ceremony.
 
-[? if pal_wing = "centralists" : **An Empire of order.** The Empire runs on time. Its ministries are efficient, its governors are competent, and its anti-corruption courts are busy, mostly with the Emperor's critics. The Senate still meets to approve what it is given. Many in the Core call it the renewal the Republic needed. ?][? if pal_wing = "new_order" : **The Human Empire.** Within a year, the Rim's seats are abolished and every non-human senator has lost their office. The militias become the Empire's youth, and alien worlds are governed by human prefects. On Ryloth, Mon Cala and Rodia, the Republic's old flags are hidden in cellars. ?][? if pal_wing = "cult" : **The cult of the Emperor.** His portrait hangs in every classroom and every barracks. Children swear oaths to him by name, and the Senate rises to applaud him whenever he enters, for as long as he cares to stay. ?]
+[? if pal_wing = "centralists" : **An Empire of order.** The Empire runs on time. Its ministries are efficient, its governors competent, and its anti-corruption courts busy, mostly with the Emperor's critics. The Senate meets to approve what it is given. Many in the Core call it the renewal the Republic needed. ?][? if pal_wing = "new_order" : **The Human Empire.** Within a year the Rim's seats are abolished, and every senator who is not human has lost office. The militias become the Empire's youth movement, and human prefects govern the alien worlds. On Ryloth, Mon Cala and Rodia, the Republic's old flags are hidden in cellars. ?][? if pal_wing = "cult" : **The cult of the Emperor.** His portrait hangs in every classroom and every barracks. Children swear oaths to him by name, and the Senate rises to applaud whenever he enters, for as long as he cares to stay. ?]
 
-[? if seeds : **Seeds of Rebellion.** But the Caucus has not been destroyed, only scattered. Bail Organa returns to Alderaan, Mon Mothma to Chandrila. In secret, the senators who stood against the New Order begin to talk again: of alliances, of hidden fleets, of a rebellion. The Republic is gone, but not forgotten. ?][? if not seeds : Of the Caucus, little remains: a few senators who keep their heads down, and a few who are never heard from again. ?]
+[? if seeds : **Seeds of Rebellion.** The Caucus has been scattered, and it survives. Bail Organa goes home to Alderaan, and Mon Mothma to Chandrila. In private, the senators who stood against the New Order begin to talk again: of alliances, of hidden fleets, of a rebellion. ?][? if not seeds : Of the Caucus, little is left: a few senators who keep their heads down, and a few who are never heard from again. ?]
 
 @legacy
 game-over: true

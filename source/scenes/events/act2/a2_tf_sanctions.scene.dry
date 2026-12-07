@@ -8,26 +8,34 @@ face-image: img/ev_trade.svg
 
 = Lifting the Sanctions
 
-The sanctions imposed after Naboo are hurting the Trade Federation, and the Federation has been generous to many senators. A motion to lift them is before the Senate, [? if pal_chancellor : with the Chancellor's quiet blessing?][? if not pal_chancellor : with the support of the Commerce Guilds?].
+The sanctions imposed after Naboo are hurting the Trade Federation. Its freighters wait at customs stations for weeks, and its shares on the Muunilinst exchange have lost a third of their value. The Federation has also been generous to many senators, and a motion to lift the sanctions is before the Senate, [? if pal_chancellor : with the Chancellor's quiet blessing?][? if not pal_chancellor : with the Commerce Guilds behind it?].
+
+On Naboo, the reparations agreed after the invasion are still unpaid. Theed's shipyards are being rebuilt with Naboo's own money.
 
 - @oppose: Oppose lifting the sanctions.
-- @accept: Accept it in the interest of galactic commerce.
+- @accept: Accept it, in the interest of galactic commerce.
 - @reparations: Demand full reparations to Naboo first.
 
 @oppose
-subtitle: The guilds will retaliate; the corporate worlds grow restless.
+subtitle: The guilds will retaliate, and the corporate worlds will grow restless.
 on-arrival: guild_relation -= 8; corporate_sep += 2; faith += 0.5
 
-The Caucus fights the motion. The sanctions are softened, not lifted.
+We fight the motion on the floor and in committee. It fails, and the sanctions are softened instead of lifted.
+
+The guilds answer within days. Their lobbyists close their doors to our staff, and on the corporate worlds of the Federation's members, governors begin to ask what the Republic is for.
 
 @accept
-subtitle: The guilds are grateful; it looks like a sell-out.
+subtitle: The guilds will be grateful, and it will look like a sell-out.
 on-arrival: guild_relation += 6; corruption += 1; guild_embargo -= 1; rad_rimward += 4; sanctions_lifted = 1; guild_patience += 10
 
-The sanctions end. Within months, the Federation's battleships are back on the trade lanes.
+The sanctions end on a comfortable majority, with our votes in it. Within months the Federation's battleships are back on the trade lanes, escorting freighters past Naboo.
+
+Our Rimward wing is furious, and the HoloNet's commentators ask what the guilds gave us in return. The guilds themselves say nothing, and pay their dues to the Senate's committees on time.
 
 @reparations
-subtitle: Naboo is grateful; the guilds grudgingly pay.
+subtitle: Naboo will be grateful, and the guilds will pay with poor grace.
 on-arrival: guild_relation -= 4; midrim_rc += 1.5; faith += 0.5
 
-The sanctions are lifted only after reparations to Naboo are paid in full.
+Our amendment holds the sanctions in place until the reparations are paid in full, and it carries. The Federation pays within the month, in a single transfer, without comment.
+
+On Naboo the money goes to rebuilding Theed. Across the Mid Rim, the Caucus is credited with getting it.

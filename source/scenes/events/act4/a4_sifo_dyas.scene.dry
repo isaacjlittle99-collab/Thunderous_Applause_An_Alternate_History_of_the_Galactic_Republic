@@ -1,5 +1,5 @@
 title: The Lost One
-subtitle: The Jedi investigate the death of Sifo-Dyas.
+subtitle: The Jedi go looking for the man who ordered the army.
 tags: event
 view-if: war and date >= 160 and kamino_known and jedi_suspicion >= 3 and not sifo_seen
 max-visits: 1
@@ -9,6 +9,12 @@ on-arrival: sifo_seen = 1; evidence += 1.5; jedi_suspicion += 1
 
 = The Lost One
 
-The Jedi have finally investigated the death of Sifo-Dyas. He did order the clone army, but he was murdered soon afterwards, and the army's funding was taken over by someone called **Darth Tyranus**: Count Dooku. Records show that the Kamino contract was also overseen by an office in the Republic's own bureaucracy, one that the Senate never authorised.
+More than a decade after his death, the Jedi Council sends **Obi-Wan Kenobi** and **Plo Koon** to learn how Master **Sifo-Dyas** died. They start with the wreck of his shuttle, which still lies where it came down on Felucia. His lightsaber is not in it. The hull is scored with cannon fire.
 
-The leader of the Separatists helped create the Republic's army. Someone is playing both sides of this war.
+The trail goes on to Oba Diah, the moon of the Pyke Syndicate. In a cell under the Pykes' palace the Jedi find the shuttle's only survivor, a Chancellery aide named **Silman**, kept there for ten years on someone's orders.
+
+The Pykes, once they are persuaded, play the Jedi the recording of their contract. The man who paid them calls himself **Tyranus**. The voice is **Count Dooku**'s.
+
+Our investigators add the last piece, from the Kamino contract. After Sifo-Dyas died, its oversight passed to an office in the Republic's own bureaucracy that no act of the Senate ever created. The office's records stop that month. The payments do not.
+
+The man who leads the Separatists paid for the army that is fighting them, and someone inside the Republic's government signed for it.

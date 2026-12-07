@@ -23,12 +23,16 @@ if (Q.tax_passed) {
 
 [+ vote_html +]
 
-[? if tax_passed : The bill passes. The free-trade zones are no more. Chancellor Valorum calls it a victory for the whole Republic. The Trade Federation calls it theft, and its delegation walks out of the chamber. There are rumours that the Federation is moving battleships toward the Mid Rim. ?][? if tax_passed and tax_stance = 2 : Thanks to the Caucus's amendment, the first patrol frigates are already being commissioned for the Rim. ?]
+[? if tax_passed : The bill passes, and the free-trade zones are gone. Chancellor Valorum calls it a victory for the whole Republic. The Trade Federation calls it theft, and its delegation leaves the chamber before the result is read into the record. ?][? if tax_passed and tax_stance = 2 : Under the Caucus's amendment, the first patrol frigates for the Rim are ordered from the Corellian yards the same week. ?]
 
-[? if not tax_passed : The bill fails. The guilds have bought enough votes to bury it, and Valorum's authority takes a heavy blow. The Senate HoloNet channels replay the moment the Chancellor sat down, defeated, again and again. ?]
+[? if tax_passed : Within days, freighter captains on the Perlemian report Federation battleships moving towards the Mid Rim. ?]
+
+[? if not tax_passed : The bill fails. The guilds have found enough votes to bury it, and Valorum's authority takes a heavy blow. The HoloNet's Senate channel replays the moment the Chancellor sits down, again and again. ?]
+
+[? if not tax_passed : In the Core Moderates' offices, senators begin to ask one another, quietly, how long he can last. ?]
 
 - @ok: The Senate moves on to other business.
 
 @ok
 
-Somewhere far from the rotunda, a hooded figure is pleased. Either outcome serves him.
+In an apartment high in 500 Republica, a man watches the vote on a muted screen. When the result is read, he switches it off and turns back to the correspondence on his desk. He had drafted replies for either result.

@@ -2,35 +2,36 @@ title: Pirates on the Trade Lanes
 subtitle: Raiders are preying on the Republic's trade.
 tags: event
 view-if: pirates_ready = 1 and not patrol_fleets and not finale and not game_ending
+count-visits-max: 9
 new-page: true
 face-image: img/ev_rim.svg
 on-arrival: {! SW.pirateRaid(Q); Q.outer_sep += 1; !}
 
 = Pirates on the Trade Lanes
 
-[+ pirate_gang +] have sacked a convoy on [+ pirate_route +], killing hundreds. Shipping insurers are raising their rates, and the HoloNet asks why Chancellor [+ chancellor +]'s government cannot protect the Republic's own citizens. Frightened voters are listening to the Security Bloc.
+[+ pirate_gang +] have sacked a convoy on [+ pirate_route +], and hundreds of crew and passengers are dead. [? if @rec_piracy > 1 : It is not the first raid on the lanes this year, and the convoys are still sailing without escorts. ?]Shipping insurers are raising their rates, and the HoloNet wants to know why Chancellor [+ chancellor +]'s government cannot protect the Republic's own citizens. [? if parties_has_sec : Frightened voters are listening to the Security Bloc, which has an answer ready. ?][? if not parties_has_sec : Frightened voters are listening to anyone who promises more warships. ?]
 
 - @judicials: Demand that the Judicial Forces respond.
 - @relief: Fund relief for the victims.
 - @blame: Blame the Chancellery's neglect.
 
 @judicials
-subtitle: The Security Bloc approves; Rim hardship eases a little.
+subtitle: The Rim will breathe easier.
 on-arrival: judicial_forces += 0.2; rim_hardship -= 2; sec_relation += 3; trade += 4
 
-Judicial cruisers hunt down the raiders, eventually.
+The Senate votes the Judicial Forces the money, and a squadron of Judicial cruisers is sent to hunt the raiders. It takes them two months to find the base, on a moon that appears on no chart. The convoys on [+ pirate_route +] sail with escorts in the meantime, and the insurers lower their rates again.
 
 @relief
-subtitle: −1 political capital. The Rim notices.
+subtitle: −1 political capital. The Rim will notice.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; rim_hardship -= 2; outer_rc += 1.5; outer_sep -= 1.5
 
-Caucus relief reaches the survivors within days.
+Caucus relief reaches the survivors within days: medical frigates, money for the families, and a senator at every funeral the Caucus can reach. The Rim's own newsfeeds carry the pictures. The Separatists' do not.
 
 @blame
 view-if: not rc_chancellor and not rc_in_govt
-subtitle: Hurts the government, helps us, and fuels Rim anger.
+subtitle: The government will suffer, and so will the Rim's patience.
 on-arrival: rc_momentum += 0.6; outer_sep += 1; faith -= 0.5
 
-[? if not farr_dead : "While the Chancellery debates procedure, the Rim bleeds," declares Onaconda Farr. ?][? if farr_dead : "While the Chancellery debates procedure, the Rim bleeds," declares [+ rim_leader +] of the Rimward Coalition. ?]
+[? if not farr_dead and @rec_piracy <= 1 : "While the Chancellery debates procedure, the Rim bleeds," Onaconda Farr tells the Senate. ?][? if not farr_dead and @rec_piracy > 1 : "The Chancellery has a committee for everything except the Rim," Onaconda Farr tells the Senate. ?][? if farr_dead and @rec_piracy <= 1 : "While the Chancellery debates procedure, the Rim bleeds," [+ rim_leader +] of the Rimward Coalition tells the Senate. ?][? if farr_dead and @rec_piracy > 1 : "The Chancellery has a committee for everything except the Rim," [+ rim_leader +] of the Rimward Coalition tells the Senate. ?] The line is on every channel by evening. On the Rim it is taken as one more proof that the Republic does not care, and the Separatists' broadcasts quote it too.

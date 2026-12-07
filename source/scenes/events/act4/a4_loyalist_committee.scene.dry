@@ -9,21 +9,25 @@ on-arrival: loyalist_seen = 1
 
 = The Loyalist Committee
 
-Chancellor Palpatine forms a **Loyalist Committee** of senators to advise him on the conduct of the war, and he wants Caucus senators on it. Bail Organa, Mon Mothma and Padmé Amidala are named in the invitation.
+Chancellor Palpatine announces a **Loyalist Committee**: a small group of senators from every side of the chamber, to meet in his office once a week and advise him on the conduct of the war. He wants the Caucus on it. The invitation, on Chancellery paper, names [? if padme_alive : Bail Organa, Mon Mothma and Padmé Amidala?][? if not padme_alive : Bail Organa and Mon Mothma?].
 
-A seat at that table means briefings, documents and the Chancellor's own words, which is the closest anyone has come to watching him work. It also means our names on every decision the Committee rubber-stamps.
+A seat at that table would mean the briefings, the documents and the Chancellor's own words, as close as anyone outside his staff can come to watching him work. It would also put our senators' names to every decision the Committee approves, and the Chancellor has chosen its other members himself.
 
 - @join: Accept the seats.
 - @refuse: Decline. The Caucus will not lend its name to the war cabinet.
 
 @join
-subtitle: Access to the Chancellery's papers every year, at the price of our reputation and the Pacifists' patience.
+subtitle: A yearly look at the Chancellery's papers, which our Pacifists will resent.
 on-arrival: loyalist_member = 1; evidence += 0.8; faith -= 1; rad_pacifist += 5; pal_relation += 6
 
-The Caucus takes its seats. The briefings are long, polished and carefully incomplete, but now and then a document crosses the table that was never meant to.
+Our senators take their seats at the next meeting, at the far end of the table from the Chancellor. The briefings are long and polished, and they leave a great deal out. Now and then a document crosses the table that was not meant to, and our aides copy it before it goes back.
+
+On the HoloNet, our senators appear in the Committee's photographs, standing behind the Chancellor. Our Pacifists ask at every caucus meeting what the seats have bought us, and they are not satisfied with the answers.
 
 @refuse
-subtitle: The Senate notes our independence; the Hawks call it disloyal.
+subtitle: Our Hawks will call it disloyal.
 on-arrival: pal_relation -= 8; senate_resolve += 0.5; rad_hawk += 3
 
-The Caucus declines with thanks. The Chancellor accepts with regret. His allies call the Caucus "fair-weather patriots".
+We decline, with thanks, in a letter our senators sign together. The Chancellor replies the same day, with regret, and fills the seats from [? if parties_has_sec : the Security Bloc?][? if not parties_has_sec : his own Chommell Circle?].
+
+His allies call the Caucus "fair-weather patriots" on the HoloNet, and some of our Hawks agree with them in private. Elsewhere in the Senate the refusal is noticed, and one or two senators who accepted their own invitations begin to find reasons to miss the meetings.

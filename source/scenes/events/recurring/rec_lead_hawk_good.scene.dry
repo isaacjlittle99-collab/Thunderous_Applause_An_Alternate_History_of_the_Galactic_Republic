@@ -2,6 +2,7 @@ title: The Officers' Confidence
 subtitle: The Navy trusts a Caucus led by its Hawks.
 tags: event
 view-if: lead_event_ready = "hawk_good" and not finale and not game_ending
+count-visits-max: 9
 priority: 1
 new-page: true
 face-image: img/ev_war.svg
@@ -9,4 +10,8 @@ on-arrival: {! SW.leadEventDone(Q); Q.navy_loyalty = Math.min(100, Q.navy_loyalt
 
 = The Officers' Confidence
 
-Senior officers start taking the Caucus's calls. A Caucus led by its Hawks, they say, understands what the Navy needs and what it is for. Some of them say quietly that they would rather answer to the Senate than to the Chancellery.
+[? if @rec_lead_hawk_good <= 1 : Senior officers have started taking the Caucus's calls. A Caucus led by its Hawks, they say over lunch in the Admiralty's dining room, understands what the Navy needs and what it is for. Two of them say, more quietly, that in a crisis they would rather answer to the Senate than to the Chancellery. ?]
+
+[? if @rec_lead_hawk_good > 1 : The officers' confidence in the Caucus has grown. Fleet commanders now send our Hawks their reports before they send them to the Chancellery, and a few of them ask our advice on promotions. ?]
+
+[? if parties_has_sec : The Security Bloc has noticed, and its senators are friendlier for it. ?]

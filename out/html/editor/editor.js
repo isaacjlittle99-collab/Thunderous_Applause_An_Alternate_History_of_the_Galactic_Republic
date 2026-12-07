@@ -851,7 +851,7 @@
     var wrap = el('div', {class: 'passage'});
     var grid = el('div', {class: 'grid'});
     grid.appendChild(el('label', {text: 'Line under the choice'}));
-    grid.appendChild(el('input', {type: 'text', value: M.getProp(s, 'subtitle') || '', placeholder: 'e.g. −1 political capital. +1 evidence.',
+    grid.appendChild(el('input', {type: 'text', value: M.getProp(s, 'subtitle') || '', placeholder: 'e.g. −1 political capital. The guilds will not forget it.',
       oninput: function (e) { M.setProp(s, 'subtitle', e.target.value); markUnsaved(); }}));
     wrap.appendChild(grid);
 
@@ -869,7 +869,7 @@
         holder.appendChild(condEditor(s, o[0], o[2]));
         if (o[0] === 'choose-if') {
           holder.appendChild(el('div', {class: 'grid'}, el('label', {text: 'Shown when it can\'t be chosen'}),
-            el('input', {type: 'text', value: M.getProp(s, 'unavailable-subtitle') || '', placeholder: 'e.g. Not enough political capital.',
+            el('input', {type: 'text', value: M.getProp(s, 'unavailable-subtitle') || '', placeholder: 'e.g. Needs 1 political capital.',
               oninput: function (e) { M.setProp(s, 'unavailable-subtitle', e.target.value); markUnsaved(); }})));
         }
       }
@@ -1002,7 +1002,7 @@
         '@first',
         'subtitle: −1 political capital.',
         'choose-if: capital >= 1',
-        'unavailable-subtitle: Not enough political capital.',
+        'unavailable-subtitle: Needs 1 political capital.',
         'on-arrival: capital -= 1', '',
         'What happens after the first choice.', '',
         '@second', '',
