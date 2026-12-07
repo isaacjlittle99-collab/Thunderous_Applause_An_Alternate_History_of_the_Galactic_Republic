@@ -10,7 +10,8 @@
 //   - the text of each band of a qdisplay.
 // Everything else must be identical: passage ids and their order, every other property (conditions, effects,
 // code, tags, images, go-to), the choices' targets and order, the code ({! ... !}) inside text, and the bands'
-// ranges. One property may be added: count-visits-max (a positive whole number), which makes Dendry count visits
+// ranges. Inside code, a quoted string with a space in it is prose shown to the player, and may change; the code
+// around it may not. One property may be added: count-visits-max (a positive whole number), which makes Dendry count visits
 // to a passage and changes no rule, so that text can read differently on a second visit. Inside text that changed:
 //   - every [+ quality +] and every [? if condition : ... ?] may use only qualities the game already has, and
 //     visit counts (@scene or @scene.passage) only of passages that count their visits (max-visits or
@@ -110,6 +111,8 @@ function checkText(where, text, out) {
 }
 const codeIn = (t) => (String(t).match(/\{![\s\S]*?!\}/g) || []).join('\n');
 const norm = (v) => String(v === undefined ? '' : v).replace(/\s+/g, ' ').trim();
+// code with its prose masked: quoted strings that contain a space are text the player reads
+const prose = (v) => norm(v).replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, (q) => (/ /.test(q) ? '\'…\'' : q));
 
 // ---------------------------------------------------------------- one file
 function compareScene(rel, base, now, out) {
@@ -131,14 +134,17 @@ function compareScene(rel, base, now, out) {
       if (TEXT_PROPS[n]) {
         if (norm(pa.value) !== norm(pb.value)) { changed = true; checkText(where + ' ' + pa.name, pb.value, out); }
         if (codeIn(pa.value) !== codeIn(pb.value)) out.push(where + ' ' + pa.name + ': code inside the text changed');
-      } else if (norm(pa.value) !== norm(pb.value)) out.push(where + ': ' + pa.name + ' changed: "' + norm(pa.value).slice(0, 80) + '" -> "' + norm(pb.value).slice(0, 80) + '"');
+      } else if (norm(pa.value) !== norm(pb.value)) {
+        if (prose(pa.value) === prose(pb.value)) changed = true;
+        else out.push(where + ': ' + pa.name + ' changed: "' + norm(pa.value).slice(0, 80) + '" -> "' + norm(pb.value).slice(0, 80) + '"');
+      }
     });
     const ta = M.bodyText(sa), tb = M.bodyText(sb);
     if (norm(ta) !== norm(tb)) {
       changed = true;
       checkText(where + ' text', tb, out);
       M.bodyProblems(tb).forEach((p) => out.push(where + ' text: ' + p));
-      if (codeIn(ta) !== codeIn(tb)) out.push(where + ' text: code inside the text changed');
+      if (prose(codeIn(ta)) !== prose(codeIn(tb))) out.push(where + ' text: code inside the text changed');
     }
     const on = (s) => s.options.map((o) => o.target + (o.props || []).map((p) => '|' + p.name + '=' + norm(p.value)).join('')).join(',');
     if (on(sa) !== on(sb)) out.push(where + ': choices differ: ' + on(sa) + ' -> ' + on(sb));

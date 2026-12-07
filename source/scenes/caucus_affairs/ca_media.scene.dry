@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = HoloNet Media
 
-The HoloNet reaches every corner of the Republic. What story should the Caucus tell?
+The HoloNet reaches every corner of the Republic, and every bloc in the Senate is trying to tell it a story. The Caucus has friends in a few newsrooms and a press office that works late.
 
 - @corruption: Expose corruption in the Senate.
 - @republic: Champion the Republic and its laws.
@@ -21,34 +21,36 @@ The HoloNet reaches every corner of the Republic. What story should the Caucus t
 
 @corruption
 view-if: corruption > 20
-subtitle: −1 political capital. Less corruption, more faith; the guilds will be angry.
+count-visits-max: 9
+subtitle: −1 political capital. Less corruption and more faith, and the guilds will be angry.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; corruption -= 1.5; faith += 1; guild_relation -= 3; rc_momentum += 0.5
 
-A Caucus-backed investigation into "the Senate's thousand hands in the till" leads every HoloNet bulletin for a week.
+[? if @ca_media.corruption <= 1 : An investigation backed by the Caucus into "the Senate's thousand hands in the till" leads every HoloNet bulletin for a week. ?][? if @ca_media.corruption > 1 : Another investigation backed by the Caucus reaches the bulletins, this time into one committee's contracts. The audiences are smaller than they were for the first, and the resignations are just as real. ?]
 
 @republic
 view-if: faith < 85
+count-visits-max: 9
 subtitle: −1 political capital. More faith in the Republic.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; faith += 2; fear -= 1
 
-The Caucus sponsors a series on the Ruusan Reformation: a thousand years of peace, built by people who refused to give up on the Senate.
+[? if @ca_media.republic <= 1 : The Caucus sponsors a series on the Ruusan Reformation, and on the thousand years of peace built by people who refused to give up on the Senate. ?][? if @ca_media.republic > 1 : The Caucus sponsors another series for the civic channels, this time on the senators of earlier centuries who stood up to their own Chancellors and won. ?]
 
 @overreach
 view-if: not rc_chancellor and not rc_in_govt and senate_resolve < 10
-subtitle: [? if emergency_powers >= 1 or evidence >= 3 : Credible: the threat is visible. ?][? if emergency_powers < 1 and evidence < 3 : Nobody sees the threat yet. This may look like alarmism. ?]
+subtitle: [? if emergency_powers >= 1 or evidence >= 3 : Credible, because the threat is plain to see. ?][? if emergency_powers < 1 and evidence < 3 : Nobody sees the threat yet, and this may look like alarmism. ?]
 on-arrival: senate_resolve += 0.7 if emergency_powers >= 1 or evidence >= 3; faith -= 1 if emergency_powers < 1 and evidence < 3; pal_relation -= 3
 
-[? if emergency_powers >= 1 or evidence >= 3 : The Caucus's warnings strike a nerve. Senators who voted for the emergency measures begin to ask how they will ever be undone. ?][? if emergency_powers < 1 and evidence < 3 : The HoloNet pundits laugh at "the Caucus's phantom tyrant". A gentle, wounded denial arrives from [+ pal_office +]. ?]
+[? if emergency_powers >= 1 or evidence >= 3 : The Caucus's warnings strike a nerve. Senators who voted for the emergency measures begin to ask, in committee and on the HoloNet, how those measures will ever be undone. ?][? if emergency_powers < 1 and evidence < 3 : The HoloNet's commentators laugh at "the Caucus's phantom tyrant", and a gentle, wounded denial arrives from [+ pal_office +]. ?]
 
 @counter
 view-if: pal_chancellor and grand_plan >= 35 and not rc_in_govt
 subtitle: −1 political capital. Weakens the Chancellor's bloc a little.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! Q.capital -= 1; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_pal'] -= 0.8; Q.faith += 0.5; !}
 
-The Caucus picks apart the Chancellery's latest HoloNet campaign, fact by fact. It is slow work. The Chancellery produces three new campaigns for every one the Caucus debunks.
+Our press office takes apart the Chancellery's latest HoloNet campaign claim by claim, and sends the corrections to every newsroom that ran it. It is slow work, and the Chancellery produces three new campaigns for each one we answer.

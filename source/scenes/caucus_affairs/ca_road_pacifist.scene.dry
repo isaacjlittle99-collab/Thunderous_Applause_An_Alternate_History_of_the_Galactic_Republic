@@ -1,5 +1,5 @@
 title: Stand Down the Armies
-subtitle: The Pacifists' road: take away the army a tyrant would need.
+subtitle: Our Pacifists' road: take away the army a tyrant would need.
 is-card: true
 tags: caucus_affairs
 card-image: img/card_peace.svg
@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Stand Down the Armies
 
-The Pacifists have watched the Republic acquire an army it never voted for, grown in vats and loyal to no one knows whom. Ending the war is not enough for them. They mean to send the armies home, both of them.
+[? if clones > 0 : Our Pacifists have watched the Republic acquire an army it never voted for, grown in vats on Kamino and loyal to nobody can say whom. ?][? if clones <= 0 : Our Pacifists have watched the Republic arm itself by stages, a squadron here and a levy there, with talk in the corridors of a grand army to come. ?] Ending a war is not enough for them. They mean to send the armies home, the Republic's and the guilds' droid armies alike.
 
 - @movement: Campaign for disarmament.
 - @mediation: Ask the neutral worlds to mediate.
@@ -20,29 +20,29 @@ The Pacifists have watched the Republic acquire an army it never voted for, grow
 
 @movement
 view-if: road_pacifist = 0
-subtitle: −1 political capital. Faith +2, momentum, and a channel for peace talks.
+subtitle: −1 political capital. More faith and momentum, and a channel for peace talks.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: {! SW.roadStep(Q, 'pacifist', 1); !}
 
-Mon Mothma's speech on the Senate steps, "an army without a vote is a weapon without a hand", is replayed on every HoloNet channel for a week.
+[+ rc_chair +] speaks from the Senate steps to a crowd that fills the plaza: "An army without a vote is a weapon without a hand." The line is replayed on every HoloNet channel for a week, and the disarmament leagues sign up members faster than they can print the cards.
 
 @mediation
 view-if: road_pacifist = 1
-subtitle: Needs Duchess Satine's friendship or the neutral systems organised. Another channel for talks; neutral worlds step back from both sides.
+subtitle: Another channel for talks, and the neutral worlds step back from both sides.
 choose-if: road_satine_ok
-unavailable-subtitle: The neutral worlds have no voice yet that both sides would trust.
+unavailable-subtitle: Needs Duchess Satine's friendship, or the neutral systems organised.
 on-arrival: {! SW.roadStep(Q, 'pacifist', 2); !}
 
-The neutral systems agree to carry messages that neither side will admit to sending, and dozens of their worlds withdraw their volunteers from both armies.
+The neutral systems agree to carry messages that neither side will admit to sending. [? if war : Dozens of their worlds withdraw their volunteers from both armies. ?][? if not war : Dozens of their worlds close their shipyards to warship contracts from either side. ?]
 
 @accord
 view-if: road_pacifist = 2
-subtitle: −2 political capital. Needs the war over or a ceasefire. Half the clone army stood down at once, all of it within a year.
+subtitle: −2 political capital. If it passes, the armies stand down within a year.
 choose-if: capital >= 2 and road_accord_ok and date >= road_wait_pacifist
-unavailable-subtitle: [? if not road_accord_ok : No one will disarm while the war is still being fought. ?][? if road_accord_ok : [? if date < road_wait_pacifist : The Senate has just voted it down. ?][? if date >= road_wait_pacifist : Needs 2 political capital. ?] ?]
+unavailable-subtitle: [? if not road_accord_ok : Needs the war over, or a ceasefire. ?][? if road_accord_ok : [? if date < road_wait_pacifist : The Senate voted it down too recently. ?][? if date >= road_wait_pacifist : Needs 2 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'pacifist', 3); !}
 
 [+ vote_html +]
 
-[? if road_ok : The Disarmament Accord passes. Half the clone legions are stood down this year, the rest by the next, and the droid armies are broken up under neutral inspectors. Whoever rules the Republic now will have to do it without an army bred to obey. ?][? if not road_ok : The Accord fails. The armies stay. ?]
+[? if road_ok : The Disarmament Accord passes. Half the clone legions stand down this year and the rest by the next, and the droid armies are broken up under neutral inspectors. Whoever governs the Republic from now on will have to do it without an army bred to obey. ?][? if not road_ok : The Accord fails, by fewer votes than our Pacifists feared. The armies stay where they are, and the Senate will not take the Accord up again for some months. ?]

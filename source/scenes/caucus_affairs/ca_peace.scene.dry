@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Peace Movement
 
-[? if war : Every month of war costs a million lives and a little more of the Republic's soul. ?][? if not war : The Separatist crisis grows. Is it too late for dialogue? ?] Our channels to the Separatists are [+ peace_talks +]/3 established.
+[? if war : Every month of the war costs a million lives, and the casualty lists are read into the record before each session of the Senate. ?][? if not war : The Separatist crisis grows, and the time for talking is running short. ?] [? if peace_talks < 1 : We have no channel to the Separatists yet. ?][? if peace_talks >= 1 and peace_talks < 2 : We have one channel to the Separatists open, of the three a negotiation would need. ?][? if peace_talks >= 2 and peace_talks < 3 : We have two channels to the Separatists open, of the three a negotiation would need. ?][? if peace_talks >= 3 : All three of our channels to the Separatists are open, and a negotiation is possible. ?]
 
 - @rallies: Organise peace rallies across the Core.
 - @channel: Open a channel to Separatist moderates.
@@ -20,36 +20,37 @@ on-display: {! SW.cardStuck(Q, this); !}
 - @set_aside
 
 @rallies
-subtitle: Calms fear and the Pacifists; the Hawks are irritated.
+count-visits-max: 9
+subtitle: Calms fear and our Pacifists, and irritates our Hawks.
 on-arrival: rad_pacifist -= 6; faith += 1; fear -= 2; rad_hawk += 3; war_weariness -= 1
 
-Millions march on Coruscant. [? if rc_chancellor : The Security Bloc calls them "well-meaning but naive". ?][? if not rc_chancellor : The Chancellery calls them "well-meaning but naive". ?]
+[? if @ca_peace.rallies <= 1 : Millions march on Coruscant for peace, from the Senate plaza to the steps of the Jedi Temple. [? if rc_chancellor : The hawks in the Senate call them "well-meaning but naive". ?][? if not rc_chancellor : The Chancellery calls them "well-meaning but naive". ?] ?][? if @ca_peace.rallies > 1 : The peace marches return, on Coruscant and on a dozen Core worlds at once. The crowds are smaller than the first time, and better organised. ?]
 
 @channel
 view-if: peace_talks < 3
-subtitle: −1 political capital. Builds the path to a negotiated peace.
+subtitle: −1 political capital. One step towards a negotiated peace.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; peace_talks += 1; cis_relation += 5; sec_relation -= 4; rad_hawk += 3
 
-Through neutral Mandalorian intermediaries, a message reaches the Separatist Parliament on Raxus. Someone answers.
+[? if peace_talks < 2 : Through neutral Mandalorian intermediaries, a message reaches the Separatist Parliament on Raxus. Eleven days later an answer comes back, unsigned. ?][? if peace_talks >= 2 and peace_talks < 3 : A second channel opens, through a Separatist senator's aide who studied law on Chandrila with one of ours. The two of them meet in a café on a neutral world and talk for six hours. ?][? if peace_talks >= 3 : The third channel is the one that matters. A member of the Separatist Parliament's own foreign committee agrees to meet our envoy in person, and a negotiation is now possible. ?]
 
 @corridors
 view-if: war
-subtitle: −1 political capital. Less hardship and war-weariness.
+subtitle: −1 political capital. Eases the Rim's hardship and the war-weariness.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; rim_hardship -= 2; war_weariness -= 3; faith += 0.5
 
-Medical frigates under neutral flags begin to reach the worst-hit worlds.
+Medical frigates under neutral flags reach the worlds worst hit by the fighting, through corridors both navies have agreed to leave open for a month.
 
 @compact
 view-if: peace_talks >= 3 and not rc_in_govt
-subtitle: −2 political capital. From the opposition benches, the Caucus proposes a reformed Republic in which the seceded worlds could live. Needs a Senate majority.
+subtitle: −2 political capital. A reformed Republic that the seceded worlds could return to, if the Senate passes it.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: {! Q.capital -= 2; SW.federalCompact(Q); if (Q.federal_compact) this.achieve('federal_compact'); !}
 
 [+ vote_html +]
 
-[? if federal_compact : The Senate approves the Federal Compact. Seceded worlds may return with guarantees of autonomy, fair representation and an end to guild monopolies. Within weeks, system after system lowers the Confederate flag. The guns fall silent. ?][? if fc_sabotaged : The Senate approves the Compact, but on the night it is to be signed, a bomb destroys the Separatist delegation's ship. Each side blames the other. The war resumes, more bitter than before. Someone did not want peace. ?][? if not fc_passed and not vote_tabled : The Compact fails on the floor. The Chancellor's allies call it "surrender with a ribbon on it". ?]
+[? if federal_compact : The Senate approves the Federal Compact. The seceded worlds may return with guarantees of autonomy, fair representation and an end to the guilds' monopolies. Within weeks, system after system lowers the Confederate flag, and the front lines go quiet one sector at a time. ?][? if fc_sabotaged : The Senate approves the Compact. On the night it is to be signed, a bomb destroys the Separatist delegation's ship in its docking cradle. Each side blames the other, and the war resumes, more bitter than before. Whoever placed the bomb knew the delegation's schedule to the minute. ?][? if not fc_passed and not vote_tabled : The Compact fails on the floor. The Chancellor's allies call it "surrender with a ribbon on it". ?]

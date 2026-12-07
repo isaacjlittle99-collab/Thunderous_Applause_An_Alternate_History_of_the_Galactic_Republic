@@ -10,9 +10,9 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Confronting the Chancellery
 
-[? if pal_chancellor : Chancellor Palpatine is popular, patient and always reasonable. ?][? if not pal_chancellor : Chancellor [+ chancellor +] leads the government, but power keeps flowing to the Chancellor's office. ?] Each new crisis seems to leave a little more authority in the Chancellor's hands, and a little less in the Senate's. Senate resolve is currently **[+ senate_resolve : resolve +]**.
+[? if pal_chancellor : Chancellor Palpatine is popular and patient, and in public he is always reasonable. ?][? if not pal_chancellor : Chancellor [+ chancellor +] leads the government, and power keeps flowing to the Chancellor's office whoever sits in it. ?] Each crisis leaves a little more authority with the Chancellor and a little less with the Senate, and few senators remember voting for most of it. The Senate's resolve is **[+ senate_resolve : resolve +]**.
 
-[? if senate_resolve >= 3 and not pact_formed : With resolve this high, member worlds would now consider a mutual Defence Pact (Caucus Affairs). ?]
+[? if senate_resolve >= 3 and not pact_formed : With resolve this high, member worlds would now consider a mutual Defence Pact. It is among our Caucus Affairs. ?]
 
 - @alarm: Raise the alarm within the Caucus.
 - @crossbloc: Build a cross-bloc group of senators to defend the constitution.
@@ -22,29 +22,31 @@ on-display: {! SW.cardStuck(Q, this); !}
 - @set_aside
 
 @alarm
-subtitle: +1 Senate resolve. Some will think we are overreacting.
+count-visits-max: 9
+subtitle: More resolve in the Senate, and some will think we are overreacting.
 on-arrival: senate_resolve += 1; faith -= 0.5 if evidence < 2 and emergency_powers < 1; rad_inst += 2; rad_hawk -= 2; rad_pacifist -= 2
 
-The Caucus leadership circulates a sober memorandum: the Republic's constitution is being hollowed out one emergency at a time.
+[? if @ca_confront.alarm <= 1 : The Caucus leadership circulates a sober memorandum to every office in the Caucus. Its argument is that the Republic's constitution is being hollowed out one emergency at a time. ?][? if @ca_confront.alarm > 1 : The leadership's memorandum goes out again, longer than the last, with a new appendix listing every power the Chancellery has acquired since it was first sent. ?]
 
 @crossbloc
+count-visits-max: 9
 subtitle: −2 political capital. More resolve, if the Core Moderates trust us.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; senate_resolve += 1.5 if mod_relation >= 45; senate_resolve += 0.6 if mod_relation < 45; mod_relation += 2; ind_relation += 2
 
-Senators from four blocs begin meeting quietly in Bail Organa's office. They call themselves nothing at all. It is safer that way.
+[? if @ca_confront.crossbloc <= 1 : Senators from four blocs begin meeting in an office on one of the Senate building's upper levels. They give the group no name, because a group with a name can be investigated. ?][? if @ca_confront.crossbloc > 1 : The group on the upper levels grows by a few more senators, each brought in by someone already there. It still has no name, and its members still arrive by different turbolifts. ?]
 
 @vonc
 view-if: senate_resolve >= 3 and not rc_chancellor
-subtitle: [? if evidence >= 6 : We may have enough to bring the Chancellor down. ?][? if evidence < 6 : A long shot. If it fails, the Chancellor will be stronger than ever. ?]
+subtitle: −2 political capital. [? if evidence >= 6 : We may have enough to bring the Chancellor down. ?][? if evidence < 6 : A long shot, and if it fails the Chancellor will come out stronger. ?]
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2
 go-to: rec_vonc_chancellor
 
 @downplay
-subtitle: Calms the Institutionalists; resolve falls.
+subtitle: Calms our Institutionalists, and the Senate's resolve weakens.
 on-arrival: senate_resolve -= 0.5; rad_inst -= 4; rad_pacifist += 2
 
-The Caucus decides to wait for clearer evidence. Waiting is always the easiest choice.
+The Caucus decides to wait for clearer evidence, and our senators decline to comment on the Chancellery's latest request. In the cloakrooms, the senators who were ready to act stop raising the subject.

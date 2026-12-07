@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Campaign
 
-Senators answer to their home worlds, and home worlds can be persuaded. Where should the Caucus spend its effort? [? if election_season : It is election season, so the Caucus can campaign again next turn. ?]
+Senators answer to their home worlds, and home worlds can be persuaded. The Caucus can send its speakers and its money to one region at a time. [? if election_season : It is election season, so the Caucus can campaign again next turn. ?]
 
 - @core: The Core Worlds.
 - @colonies: The Colonies and Inner Rim.
@@ -24,48 +24,48 @@ Senators answer to their home worlds, and home worlds can be persuaded. Where sh
 @core
 subtitle: −1 political capital.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; cm_region = "core"
 go-to: message
 
 @colonies
 subtitle: −1 political capital.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; cm_region = "colonies"
 go-to: message
 
 @midrim
 subtitle: −1 political capital.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; cm_region = "midrim"
 go-to: message
 
 @outer
 subtitle: −1 political capital.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; cm_region = "outer"
 go-to: message
 
 @corporate
 subtitle: −1 political capital.
 choose-if: capital >= 1
-unavailable-subtitle: Not enough political capital.
+unavailable-subtitle: Needs 1 political capital.
 on-arrival: capital -= 1; cm_region = "corporate"
 go-to: message
 
 @shoestring
-subtitle: Free. A small boost in a random region.
+subtitle: Free. A small boost in one region, wherever our volunteers can get to.
 on-arrival: {! SW.shoestring(Q); !}
 
-Volunteers and borrowed shuttles carry the Caucus's message to the [+ shoestring_region +].
+Volunteers in borrowed shuttles carry the Caucus's message to the [+ shoestring_region +], and sleep in the meeting halls where they speak.
 
 @message
 on-arrival: {! SW.campaignPreview(Q); !}
 
-What will the Caucus campaign on?
+The campaign needs one message, and our speakers will repeat it on every platform in the region.
 
 - @msg_clean: Clean government.
 - @msg_relief: Relief for the Rim.
@@ -84,12 +84,12 @@ on-arrival: {! SW.campaignStart(Q, 'relief'); !}
 go-to: result if not cm_disrupted; disrupted if cm_disrupted
 
 @msg_security
-subtitle: Expected: [+ cm_word_security +]. The Pacifists dislike it.
+subtitle: Expected: [+ cm_word_security +]. Our Pacifists will dislike it.
 on-arrival: {! SW.campaignStart(Q, 'security'); !}
 go-to: result if not cm_disrupted; disrupted if cm_disrupted
 
 @msg_peace
-subtitle: Expected: [+ cm_word_peace +]. The Hawks dislike it.
+subtitle: Expected: [+ cm_word_peace +]. Our Hawks will dislike it.
 on-arrival: {! SW.campaignStart(Q, 'peace'); !}
 go-to: result if not cm_disrupted; disrupted if cm_disrupted
 
@@ -100,9 +100,9 @@ go-to: result if not cm_disrupted; disrupted if cm_disrupted
 
 @disrupted
 
-The Caucus's rally in the [+ cm_region_name +] is stormed by [+ cm_disruptor +]. Speakers are shouted down, delegates are threatened, and the HoloNet cameras are rolling. How will the Caucus protect its people?
+Halfway through the Caucus's rally in the [+ cm_region_name +], [+ cm_disruptor +] force their way into the hall. They shout the speakers down and corner our delegates in the aisles, and the HoloNet's cameras keep filming. The Caucus has to decide who will protect its people.
 
-*Their strength is about [+ cm_threat +]. The Judicial Forces bring about [+ jf_txt +]; local security, where we are popular, about [+ cm_local +][? if senate_guard_reformed : ; the reformed Senate Guard, 5?].*
+*Their strength is about [+ cm_threat +]. Against it the Judicial Forces can bring about [+ jf_txt +], and local security about [+ cm_local +] where we are popular[? if senate_guard_reformed : , and the reformed Senate Guard 5?].*
 
 - @protect_judicials: Call in the Judicial Forces.
 - @protect_guard: Ask the Senate Guard to protect us.
@@ -110,7 +110,7 @@ The Caucus's rally in the [+ cm_region_name +] is stormed by [+ cm_disruptor +].
 - @cancel: Cancel the rally.
 
 @protect_judicials
-subtitle: The Pacifists dislike the Caucus relying on armed force.
+subtitle: Our Pacifists dislike seeing the Caucus rely on armed force.
 on-arrival: {! SW.campaignProtect(Q, 'judicials'); !}
 go-to: protected
 
@@ -128,14 +128,14 @@ go-to: protected
 subtitle: No harm done, except to our pride.
 on-arrival: {! SW.momentum(Q, -0.2, 'a cancelled rally'); !}
 
-The Caucus calls off the rally. The HoloNet calls it a retreat.
+The Caucus calls off the rally and sends its people home by the back entrances. The HoloNet calls it a retreat.
 
 @protected
 
-[? if cm_protect_won : The rally is protected and goes ahead. Order kept, and seen to be kept, wins the Caucus a little respect. ?][? if not cm_protect_won : The protection fails. The rally breaks up in chaos, and the [+ cm_disruptor +] claim a victory. ?][? if cm_force_note : The Pacifists warn that the Caucus is starting to look like a party with a private army. ?]
+[? if cm_protect_won : The hall is cleared, and the rally goes ahead an hour late. Order kept, and seen to be kept, wins the Caucus a little respect. ?][? if not cm_protect_won : The protection fails. The rally breaks up in chaos, and the [+ cm_disruptor +] claim a victory on the evening bulletins. ?][? if cm_force_note : Our Pacifists warn that the Caucus is starting to look like a party with a private army. ?]
 
-[? if cm_protect_won : Our campaign on [+ cm_msg_name +] in the [+ cm_region_name +] was [+ cm_word +]. ?]
+[? if cm_protect_won : The response to our campaign on [+ cm_msg_name +] in the [+ cm_region_name +] is [+ cm_word +]. ?]
 
 @result
 
-[? if cm_backfired : The Caucus campaigns on [+ cm_msg_name +] in the [+ cm_region_name +], and it backfires: frightened voters hear weakness. ?][? if not cm_backfired : The Caucus campaigns on [+ cm_msg_name +] in the [+ cm_region_name +]. The message lands [+ cm_word +]. ?]
+[? if cm_backfired : The Caucus campaigns on [+ cm_msg_name +] in the [+ cm_region_name +], and it backfires. Frightened voters hear weakness in it, and our opponents make sure they do. ?][? if not cm_backfired : The Caucus campaigns on [+ cm_msg_name +] in the [+ cm_region_name +], and the response is [+ cm_word +]. ?]

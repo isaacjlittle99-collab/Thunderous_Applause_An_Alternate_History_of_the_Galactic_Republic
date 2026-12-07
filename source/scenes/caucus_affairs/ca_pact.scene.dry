@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Free Worlds Defence Pact
 
-[? if not pact_formed : The Republic has had no army for a thousand years. But Alderaan, Corellia, Chandrila and others still keep their own security forces. A mutual Defence Pact, answerable to their own elected governments and to no Chancellor, would mean the Senate is never defenceless. ?][? if pact_formed : The Free Worlds Defence Pact stands. Its member-world forces are currently [+ member_forces : strength +]. ?]
+[? if not pact_formed : The Republic has had no standing army since the Ruusan Reformation, a thousand years ago. Its member worlds still keep their own forces: the Corellian Security Force, Alderaan's guard and Chandrila's home squadrons. A mutual Defence Pact among them, answerable to their own elected governments and to no Chancellor, would mean the Senate is never left without defenders. ?][? if pact_formed : The Free Worlds Defence Pact stands, and its member-world forces are [+ member_forces : strength +]. Each new squadron gives the Pact's critics another reason to call it a private army. ?]
 
 - @form: Found the Pact.
 - @train: Train and equip member-world forces.
@@ -28,34 +28,36 @@ unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; pact_formed = 1; member_forces += 1.5; hawk_strength += 4; rad_hawk -= 6; rad_pacifist += 5; sec_relation += 4; core_pal += 0.5; colonies_pal += 0.5
 achievement: defence_pact
 
-In a modest ceremony on Chandrila, eleven member worlds sign the Free Worlds Defence Pact. [? if pal_chancellor : The Chancellor's office expresses "concern at the creation of private armies within the Republic". ?]
+Eleven member worlds sign the Free Worlds Defence Pact in a modest ceremony on Chandrila. Their defence ministers sign in alphabetical order, so that no world can claim to lead the others. [? if pal_chancellor : The Chancellor's office expresses "concern at the creation of private armies within the Republic". ?]
 
 @train
 view-if: pact_formed and member_forces < 8
-subtitle: −2 political capital. +1 member-world forces.
+subtitle: −2 political capital. Stronger member-world forces.
 choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; member_forces += 1; rad_hawk -= 3; rad_pacifist += 2; fear += 0.5; mil_invest += 1
 
-CorSec instructors and Alderaanian quartermasters work through the night.
+Instructors from CorSec drill the Pact's new recruits, and quartermasters on Alderaan fill its stores. The training camps run in shifts through the night.
 
 @exercise
 view-if: pact_formed and member_forces < 8
-subtitle: +0.5 member-world forces; the Hawks are pleased.
+count-visits-max: 9
+subtitle: Slightly stronger member-world forces, and our Hawks will be pleased.
 on-arrival: member_forces += 0.5; rad_hawk -= 4; sec_relation += 2; mil_invest += 1
 
-Pact squadrons fly joint exercises above Corellia. The HoloNet loves the footage.
+[? if @ca_pact.exercise <= 1 : Pact squadrons fly joint exercises above Corellia, and the HoloNet runs the footage on every bulletin. ?][? if @ca_pact.exercise > 1 : The Pact's squadrons exercise together again over one of the member worlds. The pilots have begun to fly as one wing, and the HoloNet has stopped sending crews to watch. ?]
 
 @defensive
 view-if: pact_formed
-subtitle: Reassures the Senate and the Pacifists.
+subtitle: Reassures the Senate and our Pacifists.
 on-arrival: rad_pacifist -= 5; faith += 0.5; ind_relation += 3
 
-The Pact publishes its rules of engagement in full: it will act only in defence of member worlds and of the Senate itself.
+The Pact's council restates its rules of engagement in public: it will act only in defence of its member worlds and of the Senate itself. Every order its commanders have given is published alongside them.
 
 @talks
 view-if: not pact_formed
-subtitle: Free. Lays the groundwork.
+count-visits-max: 9
+subtitle: Free. Lays the groundwork for a Pact.
 on-arrival: member_forces += 0.2; rad_hawk -= 2
 
-Defence ministers from a dozen worlds meet quietly on Corellia.
+[? if @ca_pact.talks <= 1 : Defence ministers from a dozen worlds meet quietly on Corellia, in a hotel booked under the name of a trade delegation. ?][? if @ca_pact.talks > 1 : The defence ministers meet again, on a different world and under a different name. Each meeting settles a few more of the questions a treaty would have to answer. ?]
