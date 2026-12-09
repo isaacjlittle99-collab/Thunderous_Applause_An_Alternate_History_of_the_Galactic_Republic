@@ -18,7 +18,7 @@ SW.countAdvisors(Q);
 
 = The Caucus Splits
 
-The congress has given the lead to the [+ cw_winner +], and the losers will not accept it. [? if cw_grievance != " " : They are furious [+ cw_grievance +]. ?]
+[? if not cw_revolt : The congress has given the lead to the [+ cw_winner +], and the losers will not accept it. ?][? if cw_revolt : The Chancellor never answered their letter, and the rebels will not wait any longer. ?] [? if cw_grievance != " " : They are furious [+ cw_grievance +]. ?]
 
 [? if split_kind = "hawk" : The Hawks have had enough of what they call the Caucus's "endless talk while the Republic burns". Garm Bel Iblis stays with the Caucus, and gives up his place among our advisors in protest at how they were treated. ?][? if split_kind = "rimward" : The Rimward wing walks out. They have waited too long for the Core to keep its promises, and they no longer believe that the Caucus will make it. ?][? if split_kind = "pacifist" : The Pacifists will not follow the Caucus any further down the road to war. They leave the hall singing, which the Hawks take as a provocation. ?][? if split_kind = "inst" : The Institutionalists, the Caucus's backbone since Ruusan, have lost faith in its leadership. They leave quietly, and take the membership lists with them. ?]
 

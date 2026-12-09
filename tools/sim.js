@@ -193,8 +193,7 @@ function smartWeight(id, Q) {
     [/^ca_campaign\.msg_\w+$/, ({strong: 6, solid: 4, weak: 1.5, poor: 0.5, 'may backfire': 0.05})[Q['cm_word_' + id.split('_').pop()]] || 1],
     [/\.protect_judicials$/, (Q.judicial_forces || 0) * 0.9 >= Q.cm_threat ? 6 : 1], [/\.protect_guard$/, 4.5 >= Q.cm_threat ? 7 : 1],
     [/\.protect_local$/, Q.cm_local * 0.9 >= Q.cm_threat ? 5 : 1], [/\.(protect_cancel|cancel)$/, 1.5],
-    // the Chancellor race: the nominee who appeals to the biggest blocs; pledges we can keep; expose the money; deal with the non-Palpatine finalist
-    [/^rec_chancellor_election\.nom_\w+$/, nomineeWeight(id.replace(/^.*\.nom_/, ''), Q)],
+    // the Chancellor race: pledges we can keep; expose the money; deal with the non-Palpatine finalist
     [/^rec_chancellor_election\.el_pledge$/, 3], [/\.pl_no_powers$/, 5], [/\.pl_no_tariffs$/, (Q.guild_r || 0) >= 8 ? 3 : 1], [/\.pl_no_levy$/, 3],
     [/\.pl_rim_relief$/, Q.rim_hardship > 40 ? 3 : 1], [/\.pl_defence$/, Q.war ? 3 : 0.5], [/\.el_expose$/, 9],
     [/\.eb_court$/, Q.capital >= 1 ? 5 : 0.5], [/\.eb_pledge$/, 4], [/\.eb_deal_a$/, Q.eb_a === 'pal' ? 0.2 : 6], [/\.eb_deal_b$/, Q.eb_b === 'pal' ? 0.2 : 6], [/\.eb_firm$/, 1],
@@ -225,14 +224,6 @@ function smartWeight(id, Q) {
     return w;
   }
   return null;
-}
-// a nominee's appeal, weighted by the size of each bloc
-function nomineeWeight(nid, Q) {
-  const N = SW.NOMINEES[nid];
-  if (!N) return 1;
-  let score = 0;
-  for (const b in N.appeal) score += N.appeal[b] * (Q[b + '_r'] || 0);
-  return Math.max(0.3, 2 + score / 25);
 }
 function weightFor(id) {
   if (POLICY === 'smart' && curEngine) {
@@ -777,7 +768,7 @@ function playOne(gameIndex) {
       const rf = audit.routeFlags; if (Q.premature_accusations >= 1 || Q.gambit_kind === 'exposed') rf.charges++; if (Q.gambit_kind === 'exposed') rf.chargesOk++;
       if (Q.fc_vote) rf.compact++; if (Q.peace_achieved) rf.peace++; if (Q.dooku_turned) rf.dooku++; if (!Q.pal_was_chancellor || (Q.pal_office_months || 0) < 24) rf.palOut++;
       audit.el = audit.el || {noms: {}, second: 0, deals: 0, pledges: 0, broken: 0, wins: 0, losses: 0, refWon: 0, refLost: 0, disrupt: 0, protWon: 0, protLost: 0, recalls: 0, mandWon: 0, mandLost: 0, campaigns: 0, debates: 0, endorse: 0, momEnd: []};
-      for (const n in SW.NOMINEES) if (Q['nominated_' + n]) audit.el.noms[n] = (audit.el.noms[n] || 0) + Q['nominated_' + n];
+      for (const n of SW.CAUCUS_IDS) if (Q['stood_' + n]) audit.el.noms[n] = (audit.el.noms[n] || 0) + Q['stood_' + n];
       audit.el.second += Q.second_ballots || 0; audit.el.deals += Q.kingmaker_deals || 0; audit.el.pledges += Q.pledges_made || 0; audit.el.broken += Q.pledges_broken || 0;
       audit.el.wins += Q.world_wins || 0; audit.el.losses += Q.world_losses || 0; audit.el.refWon += Q.referendums_won || 0; audit.el.refLost += Q.referendums_lost || 0;
       audit.el.disrupt += Q.disruptions || 0; audit.el.protWon += Q.protects_won || 0; audit.el.protLost += Q.protects_lost || 0; audit.el.recalls += Q.recalls || 0;
@@ -849,7 +840,7 @@ function playOne(gameIndex) {
     origLog('audit: guild pressure steps reached ' + JSON.stringify(e.gsteps || {}) + ' (1 lobbying, 2 slowdown, 3 credit strike, 4 blockade, 5 defection); our budgets defeated ' + (e.bdef || 0) + ', governments brought down by budgets ' + (e.bfall || 0) + '; Core revolts ' + (e.revolts || 0) + '; credits refused ' + (e.credits || 0));
     origLog('audit: leaders ultimatums met ' + e.met + ' refused ' + e.refused + '; war aims ' + JSON.stringify(e.aims) + ', war dilemmas decided ' + e.dilemmas + ', front breakpoints ' + e.collapses); }
   if (audit.el) { const e = audit.el;
-    origLog('audit: elections nominees ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
+    origLog('audit: elections candidates ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
     origLog('audit: campaigns run ' + e.campaigns + ', debates won ' + e.debates + ', endorsements ' + e.endorse + ', rallies disrupted ' + e.disrupt + ' (protected ' + e.protWon + ', broken up ' + e.protLost + '); world elections won ' + e.wins + ' lost ' + e.losses + '; referendums stayed ' + e.refWon + ' left ' + e.refLost + '; recalls ' + e.recalls + '; momentum at end avg ' + avg(e.momEnd)); }
   if (audit.routes) {
     const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '-';

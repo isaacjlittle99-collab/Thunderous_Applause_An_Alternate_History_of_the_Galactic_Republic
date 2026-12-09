@@ -10,15 +10,16 @@ on-arrival: {!
 Q.antilles_gone = 1;
 Q.antilles_chancellor = (Q.chancellor === 'Bail Antilles') ? 1 : 0;
 Q.adv_antilles = 0;
-if (!Q.antilles_chancellor) Q.rc_leader = 'Bail Organa';
+if (!Q.antilles_chancellor) SW.setLeader(Q, 'inst', 'organa');
 SW.countAdvisors(Q);
 if (Q.n_advisors < 3) { Q.adv_organa = 1; Q.inst_strength += 3; }
 SW.countAdvisors(Q);
+SW.syncChair(Q);
 !}
 
 = A New Voice for Alderaan
 
-[? if antilles_chancellor : Bail Antilles cannot sit in the Chancellor's chair and in Alderaan's pod at once. Queen Breha's government chooses his successor within the month, and its choice is her husband, **Bail Organa**, Viceroy of Alderaan and a relative of Antilles by marriage. ?][? if not antilles_chancellor : After his defeat in the Chancellor's election, Bail Antilles resigns his seat and goes home to Alderaan. Queen Breha's government sends her husband, **Bail Organa**, Viceroy of Alderaan and a relative of Antilles by marriage, to take his place, and the Caucus chooses Organa to lead it. ?]
+[? if antilles_chancellor : Bail Antilles cannot sit in the Chancellor's chair and in Alderaan's pod at once. Queen Breha's government chooses his successor within the month, and its choice is her husband, **Bail Organa**, Viceroy of Alderaan and a relative of Antilles by marriage. ?][? if not antilles_chancellor : After his defeat in the Chancellor's election, Bail Antilles resigns his seat and goes home to Alderaan. Queen Breha's government sends her husband, **Bail Organa**, Viceroy of Alderaan and a relative of Antilles by marriage, to take his place. [? if rc_lead = "inst" : The Caucus chooses Organa to lead it. ?][? if not rc_lead = "inst" : Our Institutionalists choose Organa to lead them. ?] ?]
 
 Organa is a different kind of politician. Antilles fought the guilds from the chair of the Internal Activities Committee and made enemies on purpose. Organa listens first and keeps his temper, and he has friends where Antilles had none, the Rim delegations and the Jedi Temple among them. He admired Chancellor Valorum's reforms, and he believes they failed for want of allies.
 

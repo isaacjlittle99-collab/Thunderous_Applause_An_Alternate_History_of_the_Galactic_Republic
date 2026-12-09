@@ -1,0 +1,38 @@
+title: A Wing in Revolt
+subtitle: One of our wings has lost patience with our own Chancellor.
+tags: event
+view-if: chair_revolt_ready = 1 and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.chairRevoltOpen(Q); !}
+
+= A Wing in Revolt
+
+[? if chair_revolts = 0 : The [+ crv_name +] [+ crv_have +] run out of patience with Chancellor [+ chancellor +][+ crv_grv +]. While our Chancellor sits, the Caucus holds no congress to change its leader, so their delegates come to the Chancellery instead. The Chancellor's staff clear the anteroom for them and order caf, which nobody drinks. ?][? if chair_revolts > 0 : The [+ crv_name +] [+ crv_have +] turned on Chancellor [+ chancellor +] again[+ crv_grv +]. Their delegates know the way to the Chancellery by now, and this time they bring more of them. ?]
+
+They bring a list of demands and a letter calling on the Chancellor to give up the party's chair. [? if crv_own : The letter comes from the Chancellor's own wing, and most of its senators have signed it. ?][? if not crv_own : [+ crv_leader +] has not signed it yet, and says the list can still be negotiated. ?] A copy reaches the press gallery before noon.
+
+- @concede: Accept most of their demands.
+- @vote: Put the Chancellor's leadership to a vote of the delegates.
+- @ride: Leave the letter unanswered.
+
+@concede
+subtitle: −2 political capital. Their radicalism falls sharply, and our other wings take note.
+choose-if: capital >= 2
+unavailable-subtitle: Needs 2 political capital.
+on-arrival: {! SW.chairRevoltResolve(Q, 'concede'); !}
+
+The Chancellor receives the delegates in person and goes through their list line by line, giving way on most of it. They take the letter back unsigned. [? if crv_own : The rest of the Caucus notices how quickly the Chancellor gave way to old friends. ?][? if not crv_own : Our other wings notice how much a letter can buy, and some of their senators start drafting one of their own. ?]
+
+@vote
+subtitle: [+ crv_odds +]
+on-arrival: {! SW.chairRevoltResolve(Q, 'vote'); !}
+
+[? if crv_won : The delegates meet in the east hall of the Senate Rotunda and back the Chancellor by [+ crv_for +] per cent to [+ crv_against +]. The rebels accept the count for now, and the letter goes into a drawer unsigned. The Chancellor thanks the hall and leaves before the questions start. ?][? if not crv_won : The delegates meet in the east hall of the Senate Rotunda and vote against the Chancellor by [+ crv_against +] per cent to [+ crv_for +]. Chancellor [+ chancellor +] resigns the same evening, and the government falls. The Senate will choose a new Chancellor, and the rebels mean to have their say in who stands for us. ?]
+
+@ride
+subtitle: [? if crv_own : The wing will stay, and stay angry. ?][? if not crv_own : The [+ crv_label +] may walk out of the Caucus. ?]
+on-arrival: {! SW.chairRevoltResolve(Q, 'ride'); !}
+
+The Chancellor does not answer the letter. [? if crv_walk : Its signatories meet again that night in a committee room off the Rotunda, and this time they talk about leaving the Caucus altogether. ?][? if not crv_walk : The delegates go home angrier than they came, but they go home, and the Chancellery's staff carry the chairs back out of the anteroom. ?]
