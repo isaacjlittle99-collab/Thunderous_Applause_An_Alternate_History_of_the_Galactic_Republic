@@ -1234,12 +1234,11 @@
     }
     SW.syncChair(Q);
   };
-  // the candidate's appeal to each bloc, for this election
+  // a candidate who can take the sympathy vote away from Palpatine
   SW.applyCandidateAppeal = function (Q) {
     var C = SW.LEADERS[Q.el_cand_id];
     if (!C || Q.el_appeal_done) return;
     Q.el_appeal_done = 1;
-    for (var b in C.appeal || {}) Q['bonus_' + b + '_for_rc'] = (Q['bonus_' + b + '_for_rc'] || 0) + C.appeal[b];
     if (C.sympathy && Q.naboo_sympathy) for (var i = 0; i < Q.parties.length; i++) Q['bonus_' + Q.parties[i] + '_for_pal'] = (Q['bonus_' + Q.parties[i] + '_for_pal'] || 0) - 8;
   };
   SW.setLeader = function (Q, group, id) {
@@ -1324,7 +1323,21 @@
   };
   SW.relWord = function (v) { return v < 10 ? 'hostile' : (v < 25 ? 'cold' : (v < 40 ? 'cool' : (v < 55 ? 'cordial' : (v < 70 ? 'warm' : 'close')))); };
   SW.joinWord = function (Q, b) { var m = SW.joinMin(Q, b); return m >= 40 ? 'cordial' : (m >= 25 ? 'cool' : 'cold'); };
-  SW.relOk = function (Q, a, b) { return SW.rel(Q, a, b) >= Math.max(SW.joinMin(Q, a), SW.joinMin(Q, b)); };
+  SW.relOk = function (Q, a, b) {
+    // half of our leader's appeal counts when a bloc weighs governing with us
+    var ap = a === 'rc' ? SW.chairAppeal(Q, b) / 2 : (b === 'rc' ? SW.chairAppeal(Q, a) / 2 : 0);
+    return SW.rel(Q, a, b) + ap >= Math.max(SW.joinMin(Q, a), SW.joinMin(Q, b));
+  };
+  // how a bloc takes to our leading figure: the candidate in an election, otherwise our Chancellor or the chair.
+  // A storyline can shift it for good (apx_<leader>_<bloc>).
+  SW.chairAppeal = function (Q, b) {
+    if (!Q || b === 'rc') return 0;
+    var id = (Q.el_active && Q.el_cand_id) ? Q.el_cand_id : (Q.rc_acting_id || SW.rcFigure(Q)), L = SW.LEADERS[id];
+    if (!L || !L.appeal) return 0;
+    var v = L.appeal[b] || 0;
+    if (b === 'rfc' && L.appeal.rfc === undefined && Q.rfc_kind && Q.rfc_kind !== 'rimward') v = L.appeal[SW.RFC_PROXY[Q.rfc_kind]] || 0;
+    return v + (Q['apx_' + id + '_' + b] || 0);
+  };
   SW.coalitionMin = function (Q, b) { return SW.joinMin(Q, b); };
   // the first pair in a set of blocs that will not sit together, or null
   SW.coldPair = function (Q, blocs) {
@@ -4014,7 +4027,7 @@
       var pa = a === 'rfc' ? SW.RFC_PROXY[Q.rfc_kind] : a, pb = b === 'rfc' ? SW.RFC_PROXY[Q.rfc_kind] : b;
       base = (a === 'rc' || b === 'rc') ? 55 : ((SW.AFFINITY[pa] && SW.AFFINITY[pa][pb] !== undefined) ? SW.AFFINITY[pa][pb] : 20);
     }
-    if (b === 'rc' && a !== 'rc') base += ((Q[a + '_relation'] || 30) - 40) * 0.8;
+    if (b === 'rc' && a !== 'rc') base += ((Q[a + '_relation'] || 30) - 40) * 0.8 + SW.chairAppeal(Q, a);
     if (a === 'rc' && b !== 'rc') base += ((Q[b + '_relation'] || 30) - 40) * 0.5;
     if (b === 'pal' && a !== 'pal') {
       base += (Q.corruption - 55) * 0.4 + (Q.fear - 30) * 0.4 + Q.grand_plan * 0.15 - Q.evidence_public * 6;
@@ -4102,7 +4115,7 @@
       var bl = combos[i].filter(function (b) { return Q.parties.indexOf(b) >= 0; });
       if (bl.length < 2) continue;
       var minRel = 100;
-      for (var j = 1; j < bl.length; j++) minRel = Math.min(minRel, Q[bl[j] + '_relation'] || 0);
+      for (var j = 1; j < bl.length; j++) minRel = Math.min(minRel, (Q[bl[j] + '_relation'] || 0) + SW.chairAppeal(Q, bl[j]) / 2);
       var cp = SW.coldPair(Q, bl);
       out.push({name: SW.coalitionName(Q, bl), blocs: bl, seats: SW.seats(Q, bl), minRel: minRel, cold: cp ? SW.coldPairText(Q, cp) : '', coldPair: cp, block: SW.coalitionBlock(Q, bl)});
     }
@@ -5230,7 +5243,7 @@
   // Partners ask for committee chairs, never for promises: the only promises that bind the Caucus are the
   // ones it makes itself in the Chancellor race. A firm leader insists on the chair; a flexible one settles for less.
   SW.partnerPrice = function (Q, b) {
-    var f = SW.firm(Q, b), chair = SW.PRICE_CHAIR[b] || '';
+    var f = SW.firm(Q, b) - SW.chairAppeal(Q, b) / 40, chair = SW.PRICE_CHAIR[b] || '';
     return {chair: f >= 0.45 ? chair : '', pledge: ''};
   };
   SW.coalitionPrices = function (Q, blocs) {
