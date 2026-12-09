@@ -173,7 +173,7 @@
       vice_chair: 'Mas Amedda', puppet_chancellor: 0,
       rc_leader: 'Bail Antilles', mod_leader: 'Finis Valorum', pal_leader: 'Palpatine',
       guild_leader: 'Lott Dod', rim_leader: 'Orn Free Taa', sec_leader: 'Orvos Hask',
-      ind_leader: 'Tamsar Vell', cis_leader: 'Count Dooku', rfc_leader: 'Onaconda Farr',
+      ind_leader: 'Tamsar Vell', cis_leader: 'Count Dooku', rfc_leader: 'Mira Tandeth',
       pal_name: 'Chommell Circle',
       cis_formed: 0, rfc_formed: 0,
       govt_blocs: ['mod', 'guild', 'sec', 'ind'], coalition_name: 'Commerce Coalition',
@@ -264,6 +264,9 @@
       'hutt_terms_seen', 'petition_lost', 'hawks_called', 'militia_events'];
     for (var wbn = 0; wbn < WBN.length; wbn++) D[WBN[wbn]] = 0;
     D.radicals_steps0 = -1; D.hutt_rep_kind = ''; D.hutt_turned_why = ''; D.rc_lead = '';
+    // the Caucus's leaders
+    D.rc_chair_id = ''; D.rc_chancellor_id = ''; D.rfc_founder = ''; D.corvane_sway = 0;
+    for (var cli = 0; cli < SW.CAUCUS_IDS.length; cli++) { D['left_' + SW.CAUCUS_IDS[cli]] = 0; D['terms_' + SW.CAUCUS_IDS[cli]] = 0; }
     // walkouts
     var WDS = ['walkout_ready', 'wk_wing', 'wk_wing_name', 'wk_bloc', 'wk_bloc_name', 'wk_leader', 'wk_leader_id', 'wk_winner', 'wk_winner_leader', 'wk_found', 'wk_join', 'wk_join_name', 'wk_grievance'];
     for (var wds = 0; wds < WDS.length; wds++) D[WDS[wds]] = '';
@@ -535,6 +538,19 @@
         for (var lid in SW.LEADERS) if (SW.LEADERS[lid].group === lg && SW.LEADERS[lid].name === Q[lg + '_leader']) Q[lg + '_leader_id'] = lid;
       }
     }
+    // the wings' old leaders have retired: an old save's wing leader who is no longer one of that wing's leaders gives way
+    for (var cwi = 0; cwi < SW.FACTIONS.length; cwi++) {
+      var cwf = SW.FACTIONS[cwi], cwl = Q[cwf + '_leader_id'];
+      if (cwl && (!SW.LEADERS[cwl] || SW.LEADERS[cwl].group !== cwf)) {
+        if (cwl === 'corvane') Q.corvane_sway = 1;
+        Q[cwf + '_leader_id'] = ''; Q[cwf + '_leader'] = '';
+      }
+    }
+    if (Q.rfc_leader_id && !SW.LEADERS[Q.rfc_leader_id]) {
+      var rfx = {hawk: 'bel_iblis', pacifist: 'mothma', inst: 'organa', rimward: 'farr'}[Q.rfc_kind] || 'tandeth';
+      Q.rfc_leader_id = rfx; Q.rfc_leader = SW.LEADERS[rfx].name; if (Q.rfc_formed && rfx !== 'tandeth') Q.rfc_founder = rfx;
+    }
+    if (!Q.rfc_formed && Q.rfc_leader_id === 'farr') { Q.rfc_leader_id = 'tandeth'; Q.rfc_leader = 'Mira Tandeth'; }
     if (Q.timers && Q.timers.length !== undefined) {
       for (var ti = 0; ti < SW.TIMERS.length; ti++) if (Q.timers.indexOf(SW.TIMERS[ti]) < 0) Q.timers.push(SW.TIMERS[ti]);
     }
@@ -763,11 +779,11 @@
       blurb: 'He wants Coruscant\'s hands off his worlds. He backs seats and rights for the Rim, and opposes every new tax and every new power for the Republic.',
       rise: function (Q) { return 0.15 + 0.1 * on(Q.treasury < 2) + 0.1 * on(Q.rim_hardship > 45) + 0.1 * on(Q.war_weariness > 40); }},
     // Rim Freedom Caucus (only if the Rimward wing splits away)
-    farr: {group: 'rfc', name: 'Onaconda Farr', tag: 'pragmatist', firm: 0.35, relBase: 45,
-      views: {rim: 0.05}, likes: {rc: 8},
-      blurb: 'Rodia\'s senator. He left the Caucus, and he still talks to it.',
-      available: function (Q) { return !Q.farr_dead; },
-      rise: function (Q) { return 0.4; }},
+    corvane: {group: 'rfc', name: 'Jessa Corvane', tag: 'radical', firm: 0.8, relBase: 30,
+      views: {rim: 0.15, regulate: 0.1, peace: 0.05}, likes: {guild: -15, mod: -8, cis: 6}, refuses: ['guild'],
+      rimGriev: 0.1, rimSep: 0.15,
+      blurb: 'A firebrand from Dantooine who thinks the Caucus has made too many excuses to the Rim.',
+      rise: function (Q) { return 0.05 + Math.max(0, (Q.rim_hardship || 0) - 42) / 30 + 0.3 * on((Q.rim_radical || 0) >= 2); }},
     tandeth: {group: 'rfc', name: 'Mira Tandeth', tag: 'radical', firm: 0.8, relBase: 28,
       views: {rim: 0.15, regulate: 0.15, army: -0.1, peace: 0.1}, likes: {mod: -10, guild: -15, cis: 10}, refuses: ['guild'],
       rimGriev: 0.1, rimSep: 0.15,
@@ -806,84 +822,82 @@
         return 0.1 + Math.min(0.25, (Q.pal_office_months || 0) / 200) + 0.6 * on(Q.pal_chancellor) + (Q.pal_chancellor ? 0.1 * Math.min(6, Q.emergency_powers || 0) : 0);
       }},
 
-    // Caucus factions. agenda(Q) is true when the faction's demands are not being met.
-    ryder: {group: 'inst', name: 'Horox Ryder', tag: 'mainstream', firm: 0.5,
-      demand: 'an honest Senate, by an Ethics Commission or by less corruption',
-      blurb: 'A veteran Core senator, steady and procedural, and tired of scandals.',
-      agenda: function (Q) { return Q.corruption > 62 && !Q.anti_corruption; },
-      rise: function (Q) { return 0.35; }},
-    papanoida: {group: 'inst', name: 'Chi Eekway Papanoida', tag: 'proceduralist', firm: 0.7,
-      demand: 'an Ethics Commission now, and sunset clauses on any emergency powers',
-      blurb: 'Pantora\'s senator. For her the constitution is not negotiable.',
-      agenda: function (Q) { return (Q.corruption > 58 && !Q.anti_corruption) || (Q.emergency_powers >= 3 && !Q.emergency_sunset && !Q.rc_chancellor); },
-      rise: function (Q) { return 0.05 + Math.max(0, Q.corruption - 64) / 30 + 0.1 * on(Q.emergency_powers >= 3 && !Q.emergency_sunset) + Math.max(0, Q.rad_inst - 40) / 60; }},
-    taneel: {group: 'inst', name: 'Terr Taneel', tag: 'dealmaker', firm: 0.25,
-      demand: 'a seat at the table, and corruption kept within bounds',
-      blurb: 'An Emberlene veteran of a hundred committee deals, who prefers results to purity.',
-      agenda: function (Q) { return Q.corruption > 70 && !Q.anti_corruption; },
-      rise: function (Q) { return 0.15 + 0.2 * on(Q.rc_in_govt) + Math.max(0, 25 - Q.rad_inst) / 60; }},
+    // The Caucus's own leaders: senators of each wing. The leader of the leading wing chairs the Caucus and is its only
+    // candidate for Chancellor. ok(Q): in the Senate and free to lead. appeal: how each bloc takes to them as our
+    // candidate. rivals: the first of these still in the Caucus is their rival in another wing (unifiers have none).
+    // pledge and ability: their congress pledge and their power as Chancellor. founds: a wing that walks out under them
+    // forms its own party. orator: wins debates more often. gap and start: months between and before their storyline's steps.
+    antilles: {group: 'inst', name: 'Bail Antilles', world: 'Alderaan', tag: 'Core statesman', firm: 0.5,
+      demand: 'an honest Senate, free of the guilds\' money',
+      blurb: 'Alderaan\'s senator and a prince of its royal house, who has spent his career working against the guilds\' money in the Senate.',
+      ok: function (Q) { return !Q.antilles_gone; },
+      appeal: {mod: 6, ind: 3, rim: -6}, rivals: ['farr', 'tills'], pledge: 'no_loan', ability: 'antilles', gap: 6, start: 3,
+      rise: function (Q) { return 0.4 + 0.1 * on(Q.corruption > 62); }},
+    organa: {group: 'inst', name: 'Bail Organa', world: 'Alderaan', tag: 'conciliator', firm: 0.4, founds: 1, orator: 1, unifier: 1,
+      demand: 'clean government, and trust between the Senate and the Jedi',
+      blurb: 'Alderaan\'s senator after Antilles. The other blocs and the Jedi Temple both trust him, and he would rather build a majority than win an argument.',
+      ok: function (Q) { return Q.antilles_gone; },
+      appeal: {mod: 3, ind: 3, rim: 2, sec: -2}, pledge: 'relief', ability: 'organa',
+      rise: function (Q) { return 0.35 + 0.1 * on((Q.jedi_relation || 0) >= 58) + 0.1 * on((Q.evidence || 0) >= 2); }},
+    breemu: {group: 'inst', name: 'Bana Breemu', world: 'Humbarine', tag: 'dealmaker', firm: 0.25,
+      demand: 'a seat at the table, and budgets that add up',
+      blurb: 'Humbarine\'s senator, from a Core world of foundries. She knows the committees better than anyone in the Caucus, and prefers a passed bill to a good speech.',
+      appeal: {mod: 5, guild: 2, rim: -4, rfc: -3}, rivals: ['farr', 'chuchi', 'tills'], pledge: 'no_levy', ability: 'breemu',
+      rise: function (Q) { return 0.15 + 0.2 * on(Q.rc_in_govt) + Math.max(0, 25 - (Q.rad_inst || 0)) / 60; }},
 
-    tills: {group: 'rimward', name: 'Meena Tills', tag: 'mainstream', firm: 0.5,
+    bendon: {group: 'pacifist', name: 'Tendau Bendon', world: 'Ithor', tag: 'peacemaker', firm: 0.75,
+      demand: 'talks before arms, and no standing army for the Republic',
+      blurb: 'Ithor\'s senator, from a people who settle their quarrels by talking. He wants the Republic to keep no army it does not need.',
+      appeal: {ind: 5, rim: 2, sec: -7, guild: -2}, rivals: ['darsana', 'bel_iblis'], pledge: 'no_defence', ability: 'bendon',
+      rise: function (Q) { return 0.3 + (Q.war_weariness || 0) / 150 + 0.1 * on((Q.peace_talks || 0) >= 1); }},
+    papanoida: {group: 'pacifist', name: 'Chi Eekway Papanoida', world: 'Pantora', tag: 'constitutionalist', firm: 0.7,
+      demand: 'no emergency powers without a sunset, and no army above the law',
+      blurb: 'A Pantoran senator for whom the constitution is not negotiable. She opposes every war power the Chancellery asks for, whoever holds it.',
+      appeal: {ind: 4, mod: 2, sec: -4, pal: -3}, rivals: ['chuchi', 'tills'], pledge: 'no_print', ability: 'papanoida',
+      rise: function (Q) { return 0.1 + 0.15 * on((Q.emergency_powers || 0) >= 3 && !Q.emergency_sunset) + Math.max(0, (Q.rad_pacifist || 0) - 40) / 60; }},
+    mothma: {group: 'pacifist', name: 'Mon Mothma', world: 'Chandrila', tag: 'orator', firm: 0.6, founds: 1, orator: 1,
+      demand: 'fewer emergency powers, and every one of them used in the open',
+      blurb: 'Chandrila\'s senator and the best speaker in the chamber. She believes the Republic\'s strength is in its laws, and distrusts every army raised in a hurry.',
+      ok: function (Q) { return (Q.mothma_joined || Q.date >= 36) && !(Q.mothma_out_until > Q.date); },
+      appeal: {mod: 3, ind: 5, sec: -9, guild: -4}, rivals: ['bel_iblis', 'darsana'], pledge: 'no_powers', ability: 'mothma', home: 'chandrila',
+      rise: function (Q) { return 0.35 + 0.1 * on((Q.emergency_powers || 0) >= 2); }},
+    amidala: {group: 'pacifist', name: 'Padmé Amidala', world: 'Naboo', tag: 'reformer', firm: 0.5, orator: 1,
+      demand: 'a peace the Senate makes itself, and no army raised without a vote',
+      blurb: 'Naboo\'s senator and its former Queen. She saw her world occupied while the Senate argued, and holds that an army is the last thing the Republic should reach for.',
+      ok: function (Q) { return Q.padme_senator && Q.padme_alive; },
+      appeal: {rim: 5, ind: 2, guild: -4, sec: -2}, sympathy: 1, rivals: ['bel_iblis', 'darsana'], pledge: 'no_bonds', ability: 'amidala',
+      rise: function (Q) { return 0.3 + 0.1 * on(Q.naboo_sympathy) + 0.1 * on(Q.war); }},
+
+    bel_iblis: {group: 'hawk', name: 'Garm Bel Iblis', world: 'Corellia', tag: 'independent hawk', firm: 0.75, founds: 1,
+      demand: 'a strong defence, with the Senate in command of it',
+      blurb: 'Corellia\'s senator. He wants the Republic able to defend itself, and trusts no Chancellor with the command.',
+      ok: function (Q) { return !(Q.bel_iblis_out_until > Q.date); },
+      appeal: {sec: 9, mod: 1, guild: -9, ind: -2}, rivals: ['mothma', 'bendon'], pledge: 'defence', ability: 'bel_iblis', home: 'corellia',
+      rise: function (Q) { return 0.35 + Math.max(0, (Q.fear || 0) - 35) / 60; }},
+    darsana: {group: 'hawk', name: 'Darsana', world: 'Glee Anselm', tag: 'Mid Rim hawk', firm: 0.6,
+      demand: 'protection for the Mid Rim, and a fleet that can give it',
+      blurb: 'Glee Anselm\'s senator, a Nautolan. Raiders reach his world sooner than the Judicial Forces do, and he wants that changed.',
+      appeal: {sec: 6, rim: 2, mod: -2, ind: -4}, rivals: ['bendon', 'mothma'], pledge: 'no_cuts', ability: 'darsana',
+      rise: function (Q) { return 0.2 + 0.15 * on((Q.midrim_sep || 0) >= 12) + 0.1 * on(Q.war && Q.war_balance < 0); }},
+
+    farr: {group: 'rimward', name: 'Onaconda Farr', world: 'Rodia', tag: 'pragmatist', firm: 0.35, founds: 1, relBase: 45,
+      views: {rim: 0.05}, likes: {rc: 8},
+      demand: 'food and relief for the Rim before anything else',
+      blurb: 'Rodia\'s senator and one of the oldest hands in the chamber. His world eats what the Trade Federation chooses to ship it.',
+      ok: function (Q) { return !Q.farr_dead && !Q.farr_relation_broken; }, available: function (Q) { return !Q.farr_dead; },
+      appeal: {rim: 8, rfc: 6, mod: -5, guild: -3}, rivals: ['breemu', 'antilles'], pledge: 'no_tariffs', ability: 'farr', home: 'rodia',
+      rise: function (Q) { return 0.35 + 0.1 * on((Q.rim_hardship || 0) > 40); }},
+    tills: {group: 'rimward', name: 'Meena Tills', world: 'Mon Cala', tag: 'mainstream', firm: 0.5,
       demand: 'relief for the Rim, an end to slavery and Rim seats in the Senate',
-      blurb: 'Mon Calamari\'s senator. She wants the Rim treated as part of the Republic.',
-      agenda: function (Q) { return (Q.rim_hardship > 40 && !Q.rim_enfranchised) || (Q.date >= 60 && !Q.slavery_abolished && Q.slavery_campaign < 1); },
-      rise: function (Q) { return 0.35; }},
-    corvane: {group: 'rimward', name: 'Jessa Corvane', tag: 'radical', firm: 0.8,
-      demand: 'enfranchisement and abolition now, and no deals with the guilds',
-      blurb: 'A firebrand from Dantooine who thinks the Caucus has made too many excuses.',
-      agenda: function (Q) {
-        return (Q.rim_hardship > 36 && !Q.rim_enfranchised) || (Q.date >= 60 && !Q.slavery_abolished && Q.slavery_campaign < 2) ||
-          (Q.rc_in_govt && (Q.govt_blocs || []).indexOf('guild') >= 0);
-      },
-      rise: function (Q) { return 0.05 + Math.max(0, Q.rim_hardship - 42) / 30 + Math.max(0, Q.rad_rimward - 40) / 60 + 0.1 * on(Q.rim_sep_high) + 0.3 * on((Q.rim_radical || 0) >= 2); }},
-    rusk: {group: 'rimward', name: 'Hollin Rusk', tag: 'gradualist', firm: 0.25,
-      demand: 'steady relief for the Rim, and a start on abolition',
-      blurb: 'A pragmatist from Bakura, who will take half a loaf now over the whole loaf never.',
-      agenda: function (Q) { return (Q.rim_hardship > 50 && Q.rim_relief < 1 && !Q.rim_enfranchised) || (Q.date >= 84 && !Q.slavery_abolished && Q.slavery_campaign < 1); },
-      rise: function (Q) { return 0.15 + 0.15 * on(Q.rim_relief >= 1) + 0.15 * on(Q.rim_enfranchised) + Math.max(0, 25 - Q.rad_rimward) / 60; }},
-
-    venn: {group: 'pacifist', name: 'Aya Venn', tag: 'mainstream', firm: 0.5,
-      demand: 'talks with the Separatists and fewer emergency powers',
-      blurb: 'A Chandrilan lawyer who puts law before arms, and is no fool about either.',
-      agenda: function (Q) {
-        return (Q.war && Q.peace_talks < 2) || (!Q.rc_chancellor && Q.emergency_powers >= 4) || (Q.dooku_movement && !Q.war && Q.peace_talks < 1);
-      },
-      rise: function (Q) { return 0.35; }},
-    shen: {group: 'pacifist', name: 'Tamra Shen', tag: 'absolutist', firm: 0.8,
-      demand: 'peace talks above all, no emergency powers, and no Caucus militias',
-      blurb: 'An Alderaanian absolutist, for whom every weapon built makes a war more likely.',
-      agenda: function (Q) {
-        return (Q.war && Q.peace_talks < 3) || (!Q.rc_chancellor && Q.emergency_powers >= 2) ||
-          (Q.dooku_movement && !Q.war && Q.peace_talks < 1) || (Q.pact_formed && !Q.war);
-      },
-      rise: function (Q) { return 0.05 + Q.war_weariness / 150 + 0.1 * on(Q.emergency_powers >= 3) + Math.max(0, Q.rad_pacifist - 40) / 60; }},
-    dask: {group: 'pacifist', name: 'Orrin Dask', tag: 'pragmatist', firm: 0.25,
-      demand: 'a channel for peace, and a limit on the Chancellor\'s powers',
-      blurb: 'A Corellian who accepts that a Republic may need to defend itself.',
-      agenda: function (Q) { return (Q.war && Q.peace_talks < 1) || (!Q.rc_chancellor && Q.emergency_powers >= 6); },
-      rise: function (Q) { return 0.15 + 0.15 * on(Q.peace_talks >= 1) + 0.1 * on(Q.fear > 40) + Math.max(0, 25 - Q.rad_pacifist) / 60; }},
-
-    kelt: {group: 'hawk', name: 'Varo Kelt', tag: 'mainstream', firm: 0.5,
-      demand: 'a Defence Pact and a firm line against the Separatists',
-      blurb: 'A Corellian veteran of the Judicial Forces, who wants the Republic able to defend itself.',
-      agenda: function (Q) { return (Q.dooku_movement && !Q.pact_formed && Q.member_forces < 3) || (Q.war && Q.war_balance < 0); },
-      rise: function (Q) { return 0.35; }},
-    voss: {group: 'hawk', name: 'Darra Voss', tag: 'militarist', firm: 0.8,
-      demand: 'a Defence Pact, more forces, and victory without compromise',
-      blurb: 'A hawk from Anaxes, who wants the Republic armed before it talks to anyone.',
-      agenda: function (Q) {
-        return (Q.dooku_movement && !Q.pact_formed) || (Q.war && Q.war_balance < 2) ||
-          (Q.date >= 96 && Q.member_forces < 2 && Q.judicial_forces < 5) || (Q.war && Q.peace_talks >= 2);
-      },
-      rise: function (Q) { return 0.05 + Math.max(0, Q.fear - 35) / 45 + 0.15 * on(Q.war && Q.war_balance < 0) + Math.max(0, Q.rad_hawk - 40) / 60; }},
-    morn: {group: 'hawk', name: 'Talia Morn', tag: 'constitutional hawk', firm: 0.3,
-      demand: 'an army under the Senate\'s command, and a Defence Pact',
-      blurb: 'A Chandrilan admiral\'s daughter, who wants a Republic strong enough to fight and bound by its own laws.',
-      agenda: function (Q) {
-        return (Q.dooku_movement && !Q.pact_formed && Q.member_forces < 3 && Q.judicial_forces < 5) ||
-          (Q.clones > 0 && !Q.army_oversight) || (Q.war && Q.war_balance < -3);
-      },
-      rise: function (Q) { return 0.15 + 0.15 * on(Q.clones > 0 && !Q.army_oversight) + 0.1 * on(Q.senate_resolve >= 3) + Math.max(0, 25 - Q.rad_hawk) / 60; }}
+      blurb: 'Mon Cala\'s senator. She wants the Rim treated as part of the Republic, and its shipyards given Republic work.',
+      appeal: {rim: 5, sec: 3, mod: -3, guild: -2}, rivals: ['bel_iblis', 'darsana'], pledge: 'no_spice', ability: 'tills',
+      rise: function (Q) { return 0.3 + 0.1 * on((Q.rim_relief || 0) >= 1); }},
+    chuchi: {group: 'rimward', name: 'Riyo Chuchi', world: 'Pantora', tag: 'conciliator', firm: 0.45, unifier: 1,
+      demand: 'fair treatment for the Rim\'s smaller peoples',
+      blurb: 'Pantora\'s youngest senator. She is new to the chamber, and the one Rimward leader the other wings trust.',
+      ok: function (Q) { return Q.date >= 132; },
+      appeal: {rim: 4, ind: 4, rfc: 3, mod: -2, guild: -3}, pledge: 'no_subsidies', ability: 'chuchi',
+      rise: function (Q) { return 0.25 + 0.15 * on(Q.war) + 0.1 * on(Q.rim_enfranchised); }}
   };
   // ------------------------------------------------------------------ what leaders want
   // Each leader has a motive (why they hold or bend) and things they care about. What they care
@@ -946,7 +960,7 @@
     shale: {motive: 'Corwin Shale\'s worlds pay their dues and ask for nothing. He will vote to give the Rim its seats and its rights, but against anything that makes Coruscant stronger, and he treats every levy as a betrayal.',
       cares: [mc(tariffsOn, -2, 'Coruscant\'s taxes'), mc(function (Q) { return Q.budget_rev === 'levy'; }, -2, 'the Core levy'),
         mc(function (Q) { return Q.war; }, -1, 'the war'), mc(function (Q) { return Q.fleet_levy; }, -2, 'the fleet levy')]},
-    farr: {motive: 'Onaconda Farr left the Caucus over the Rim, but he still believes it can be persuaded. He bargains warmly and remembers betrayal for ever.',
+    farr: {motive: 'Onaconda Farr has kept Rodia fed through hard years by bargaining with whoever had the ships. He bargains warmly, and remembers betrayal for ever.',
       cares: [mc(function (Q) { return Q.rim_relief >= 1; }, 2, 'relief for the Rim'), mc(function (Q) { return Q.farr_relation_broken; }, -3, 'the Caucus\'s betrayal'),
         mc(function (Q) { return Q.rim_hardship > 45; }, -2, 'hunger on Rodia')]},
     tandeth: {motive: 'Mira Tandeth thinks the Caucus sold the Rim for committee seats. She sets the price of her votes high, and in public.',
@@ -968,40 +982,43 @@
         mc(function (Q) { return Q.fear > 45; }, 2, 'the fear in the streets')]},
     dangor: {motive: 'Ars Dangor believes in Palpatine, not in the Republic. Whatever serves the Chancellor is right.',
       cares: [mc(function (Q) { return Q.pal_chancellor; }, 3, 'the Chancellor in his rightful place'), mc(function (Q) { return Q.anti_corruption; }, -2, 'the ethics law')]},
-    // Caucus factions
-    ryder: {motive: 'Horox Ryder has sat through forty years of scandals. He is patient with the Caucus as long as it is visibly cleaner than the Senate around it.',
-      cares: [mc(function (Q) { return Q.corruption > 62; }, -2, 'the corruption scandals'), mc(function (Q) { return Q.anti_corruption; }, 2, 'the Ethics Commission'),
-        mc(function (Q) { return Q.rc_in_govt; }, 1, 'a seat in government')]},
-    papanoida: {motive: 'Chi Eekway Papanoida believes a constitution bent once will break. She will not trade procedure for advantage, even her own side\'s.',
-      cares: [mc(function (Q) { return Q.emergency_powers >= 3 && !Q.emergency_sunset; }, -2, 'emergency powers without a sunset'), mc(function (Q) { return Q.anti_corruption; }, 2, 'the Ethics Commission'),
-        mc(function (Q) { return Q.corruption > 58; }, -1, 'the Senate\'s corruption')]},
-    taneel: {motive: 'Terr Taneel has made a hundred committee deals and regrets few of them. Power matters more to him than purity, so he forgives almost anything except being left out.',
-      cares: [mc(function (Q) { return Q.rc_in_govt; }, 2, 'being in government'), mc(function (Q) { return Q.rc_chancellor; }, 1, 'our Chancellor'),
+    // the Caucus's leaders
+    antilles: {motive: 'Bail Antilles came to the Senate to break the guilds\' hold on it. He works with anyone who will vote against them, and forgives little in those who take their money.',
+      cares: [mc(function (Q) { return Q.corruption > 62; }, -2, 'the guilds\' money in the Senate'), mc(function (Q) { return Q.anti_corruption; }, 2, 'the Ethics Commission'),
+        mc(function (Q) { return Q.rc_in_govt && inGovt(Q, 'guild'); }, -2, 'governing beside the guilds')]},
+    organa: {motive: 'Bail Organa believes the Republic is held together by trust, between the Senate and the Jedi as much as between the blocs. He keeps every door open, and notices who closes one.',
+      cares: [mc(function (Q) { return (Q.jedi_relation || 0) >= 60; }, 1, 'trust between the Senate and the Jedi'), mc(function (Q) { return Q.corruption > 65; }, -1, 'the Senate\'s corruption'),
+        mc(function (Q) { return (Q.emergency_powers || 0) >= 4; }, -2, 'the Chancellery\'s powers')]},
+    breemu: {motive: 'Bana Breemu has sat on the Appropriations committee for twenty years. She wants the Caucus in government, where its votes buy something.',
+      cares: [mc(function (Q) { return Q.rc_in_govt; }, 2, 'being in government'), mc(function (Q) { return (Q.debt || 0) >= 25; }, -1, 'the Republic\'s debt'),
         mc(function (Q) { return Q.corruption > 70; }, -1, 'runaway corruption')]},
+    bendon: {motive: 'Tendau Bendon speaks for a people who have kept no army for generations. He will accept almost any compromise that stops the Republic building one.',
+      cares: [mc(function (Q) { return Q.war; }, -2, 'the war'), mc(function (Q) { return (Q.peace_talks || 0) >= 1; }, 2, 'the peace talks'),
+        mc(function (Q) { return (Q.clones || 0) > 0; }, -1, 'the clone army')]},
+    papanoida: {motive: 'Chi Eekway Papanoida believes a constitution bent for one war will break for the next. She will not trade procedure for advantage, even her own side\'s.',
+      cares: [mc(function (Q) { return Q.emergency_powers >= 3 && !Q.emergency_sunset; }, -2, 'emergency powers without a sunset'), mc(function (Q) { return Q.emergency_sunset; }, 2, 'the sunset clause'),
+        mc(function (Q) { return Q.war && (Q.peace_talks || 0) < 1; }, -1, 'a war without talks')]},
+    mothma: {motive: 'Mon Mothma believes every emergency ends except the powers granted for it. She will work with anyone who will vote those powers down.',
+      cares: [mc(function (Q) { return (Q.emergency_powers || 0) >= 3; }, -2, 'the emergency powers'), mc(function (Q) { return (Q.peace_talks || 0) >= 1; }, 1, 'the peace talks'),
+        mc(function (Q) { return (Q.faith || 0) >= 55; }, 1, 'a Senate the public still trusts')]},
+    amidala: {motive: 'Padmé Amidala watched Naboo occupied while the Senate debated procedure. She wants a Senate that acts, and a peace it makes itself.',
+      cares: [mc(function (Q) { return Q.war && (Q.peace_talks || 0) < 1; }, -2, 'a war without talks'), mc(function (Q) { return (Q.rim_relief || 0) >= 1; }, 1, 'Rim relief'),
+        mc(function (Q) { return (Q.clones || 0) > 0 && !Q.army_oversight; }, -1, 'an army answerable to no one')]},
+    bel_iblis: {motive: 'Garm Bel Iblis wants a Republic that can defend itself and a Senate that commands its defence. He bends on money and never on who holds command.',
+      cares: [mc(function (Q) { return Q.pact_formed; }, 2, 'the Defence Pact'), mc(function (Q) { return (Q.clones || 0) > 0 && !Q.army_oversight; }, -2, 'an army answerable to no one'),
+        mc(function (Q) { return (Q.emergency_powers || 0) >= 5; }, -1, 'the Chancellor\'s powers')]},
+    darsana: {motive: 'Darsana counts the raids on Glee Anselm\'s shipping lanes every quarter, and judges the Republic by whether the number falls.',
+      cares: [mc(function (Q) { return (Q.midrim_sep || 0) >= 12; }, -1, 'unrest in the Mid Rim'), mc(function (Q) { return Q.pact_formed || (Q.member_forces || 0) >= 3; }, 2, 'ships to guard the Mid Rim'),
+        mc(function (Q) { return Q.war && Q.war_balance < 0; }, -2, 'defeats at the front')]},
     tills: {motive: 'Meena Tills wants the Rim treated as part of the Republic. She is patient while it improves and hard to calm when it does not.',
       cares: [mc(function (Q) { return Q.rim_hardship > 40; }, -2, 'hardship on the Rim'), mc(function (Q) { return Q.rim_relief >= 1; }, 1, 'Rim relief'),
         mc(function (Q) { return Q.rim_enfranchised; }, 2, 'Rim representation'), mc(function (Q) { return Q.slavery_abolished; }, 1, 'abolition')]},
+    chuchi: {motive: 'Riyo Chuchi is new enough to the Senate to believe what she is told, and quick to learn when she should not. She wants the Rim\'s smaller peoples counted.',
+      cares: [mc(function (Q) { return Q.rim_enfranchised; }, 2, 'Rim representation'), mc(function (Q) { return Q.sentience_rights; }, 1, 'the Rights of Sentience'),
+        mc(function (Q) { return (Q.rim_hardship || 0) > 45; }, -1, 'hardship on the Rim')]},
     corvane: {motive: 'Jessa Corvane grew up on Dantooine hearing that help was coming. She has stopped believing it, and wants the Caucus to stop promising it.',
       cares: [mc(function (Q) { return Q.rim_enfranchised; }, 2, 'enfranchisement'), mc(function (Q) { return Q.rc_in_govt && inGovt(Q, 'guild'); }, -3, 'governing with the guilds'),
-        mc(function (Q) { return Q.rim_hardship > 36; }, -2, 'the Rim\'s hunger'), mc(function (Q) { return Q.slavery_abolished; }, 2, 'abolition')]},
-    rusk: {motive: 'Hollin Rusk thinks half a loaf now beats a whole one never. He is the easiest of the Rimward leaders to satisfy, and the slowest to anger.',
-      cares: [mc(function (Q) { return Q.rim_relief >= 1; }, 2, 'steady relief'), mc(function (Q) { return Q.rim_hardship > 50; }, -2, 'famine on the Rim')]},
-    venn: {motive: 'Aya Venn trusts law over arms. She accepts defence when it is lawful, and turns hard against powers that answer to no one.',
-      cares: [mc(function (Q) { return Q.peace_talks >= 1; }, 1, 'the peace talks'), mc(function (Q) { return Q.emergency_powers >= 4 && !Q.rc_chancellor; }, -2, 'the emergency powers'),
-        mc(function (Q) { return Q.war && Q.peace_talks < 2; }, -1, 'a war without talks')]},
-    shen: {motive: 'Tamra Shen believes every weapon built makes a war likelier. She will not compromise with the war, and barely with the Caucus.',
-      cares: [mc(function (Q) { return Q.war; }, -2, 'the war'), mc(function (Q) { return Q.peace_talks >= 2; }, 2, 'real peace talks'),
-        mc(function (Q) { return Q.pact_formed; }, -1, 'Caucus militias'), mc(function (Q) { return Q.krell_backed; }, -2, 'what was done on Umbara')]},
-    dask: {motive: 'Orrin Dask accepts that a Republic may need to defend itself, so long as someone is still trying to end the war.',
-      cares: [mc(function (Q) { return Q.peace_talks >= 1; }, 2, 'a channel for peace'), mc(function (Q) { return Q.emergency_powers >= 6; }, -2, 'the Chancellor\'s powers')]},
-    kelt: {motive: 'Varo Kelt served in the Judicial Forces and buried friends after Yinchorri. He wants the Republic able to defend itself, and grows impatient when it cannot.',
-      cares: [mc(function (Q) { return Q.pact_formed; }, 2, 'the Defence Pact'), mc(function (Q) { return Q.war && Q.war_balance < 0; }, -2, 'defeats at the front')]},
-    voss: {motive: 'Darra Voss grew up under Anaxes\'s shipyards and believes talks are for after victory. Every setback makes her harder.',
-      cares: [mc(function (Q) { return Q.war && Q.peace_talks >= 2; }, -2, 'talk of compromise'), mc(function (Q) { return Q.war && Q.war_balance > 2; }, 2, 'victories'),
-        mc(function (Q) { return Q.pact_formed; }, 1, 'the Defence Pact'), mc(function (Q) { return Q.war_aim === 'peace'; }, -2, 'a war aimed at talks')]},
-    morn: {motive: 'Talia Morn wants a strong Republic and a lawful one. She bends on money and digs in on command.',
-      cares: [mc(function (Q) { return Q.army_oversight || !Q.kamino_army; }, 2, 'Senate command of the army'), mc(function (Q) { return Q.clones > 0 && !Q.army_oversight; }, -2, 'an army answerable to no one'),
-        mc(function (Q) { return Q.pact_formed; }, 1, 'the Defence Pact')]}
+        mc(function (Q) { return Q.rim_hardship > 36; }, -2, 'the Rim\'s hunger'), mc(function (Q) { return Q.slavery_abolished; }, 2, 'abolition')]}
   };
 
   // A leader's mood: what they care about, plus what they remember of the Caucus.
@@ -1107,8 +1124,8 @@
   };
 
   SW.LEADER_START = {
-    rim: 'orn_free_taa', guild: 'dod', mod: 'valorum', sec: 'hask', ind: 'vell', rfc: 'farr',
-    inst: 'ryder', rimward: 'tills', pacifist: 'venn', hawk: 'kelt'
+    rim: 'orn_free_taa', guild: 'dod', mod: 'valorum', sec: 'hask', ind: 'vell', rfc: 'tandeth',
+    inst: 'antilles', rimward: 'farr', pacifist: 'bendon', hawk: 'bel_iblis'
   };
   SW.CONTEST_BLOCS = ['mod', 'guild', 'rim', 'sec', 'ind', 'rfc'];
   SW.NEUTRAL_LEADER = {firm: 0.5, views: {}, likes: {}, refuses: [], tag: '', blurb: ''};
@@ -1118,12 +1135,37 @@
     return (id && SW.LEADERS[id]) || SW.NEUTRAL_LEADER;
   };
   SW.leaderPool = function (Q, group) {
-    var out = [];
+    var out = [], caucus = SW.FACTIONS.indexOf(group) >= 0;
     for (var id in SW.LEADERS) {
       var L = SW.LEADERS[id];
-      if (L.group === group && (!L.available || L.available(Q))) out.push(id);
+      if (L.group !== group) continue;
+      if (caucus ? SW.caucusLeaderOk(Q, id) : (!L.available || L.available(Q))) out.push(id);
     }
+    var fd = Q && Q.rfc_founder;
+    if (group === 'rfc' && fd && SW.LEADERS[fd] && out.indexOf(fd) < 0 && !(fd === 'farr' && Q.farr_dead)) out.push(fd);
     return out;
+  };
+  // ------------------------------------------------------------------ the Caucus's leaders
+  SW.CAUCUS_IDS = ['antilles', 'organa', 'breemu', 'bendon', 'papanoida', 'mothma', 'amidala', 'bel_iblis', 'darsana', 'farr', 'tills', 'chuchi'];
+  // in the Senate, free to lead, and not leading another bloc (a sitting Chancellor of ours always counts)
+  SW.caucusLeaderOk = function (Q, id) {
+    var L = SW.LEADERS[id];
+    if (!Q || !L || SW.FACTIONS.indexOf(L.group) < 0 || !SW.factionActive(Q, L.group) || Q['left_' + id]) return false;
+    if (Q.rc_chancellor && Q.rc_chancellor_id === id) return true;
+    for (var i = 0; i < SW.CONTEST_BLOCS.length; i++) if (Q[SW.CONTEST_BLOCS[i] + '_leader_id'] === id && (Q.parties || []).indexOf(SW.CONTEST_BLOCS[i]) >= 0) return false;
+    try { return !L.ok || !!L.ok(Q); } catch (e) { return false; }
+  };
+  // every wing keeps a leader who can lead; the chair is the leading wing's leader
+  SW.syncChair = function (Q) {
+    if (!Q || !Q.started) return;
+    for (var i = 0; i < SW.FACTIONS.length; i++) {
+      var f = SW.FACTIONS[i], id = Q[f + '_leader_id'];
+      if (!SW.factionActive(Q, f)) continue;
+      if (!id || !SW.caucusLeaderOk(Q, id)) SW.caucusLeaderPick(Q, f);
+    }
+    var lead = SW.rcLead(Q), cid = lead ? (Q[lead + '_leader_id'] || '') : '';
+    Q.rc_chair_id = cid && SW.LEADERS[cid] ? cid : '';
+    if (Q.rc_chair_id) Q.rc_chair = SW.LEADERS[cid].name;
   };
   SW.setLeader = function (Q, group, id) {
     var L = SW.LEADERS[id];
@@ -2687,7 +2729,7 @@
   };
   // each wing puts up its strongest figure (its sitting leader keeps an edge)
   SW.caucusLeaderPick = function (Q, f) {
-    var pool = SW.leaderPool(Q, f), best = Q[f + '_leader_id'], bs = -99;
+    var pool = SW.leaderPool(Q, f), best = pool.indexOf(Q[f + '_leader_id']) >= 0 ? Q[f + '_leader_id'] : (pool[0] || ''), bs = -99;
     for (var i = 0; i < pool.length; i++) {
       var L = SW.LEADERS[pool[i]], r = 0.3;
       try { r = L.rise ? L.rise(Q) : 0.3; } catch (e) { r = 0.3; }
@@ -3948,11 +3990,14 @@
   SW.MINISTERS = {
     // the Caucus's own
     organa: {name: 'Bail Organa', world: 'Alderaan', bloc: 'rc', faction: 'inst'},
-    amidala: {name: 'Padmé Amidala', world: 'Naboo', bloc: 'rc', faction: 'inst'},
     breemu: {name: 'Bana Breemu', world: 'Humbarine', bloc: 'rc', faction: 'inst'},
     mothma: {name: 'Mon Mothma', world: 'Chandrila', bloc: 'rc', faction: 'pacifist'},
-    darsana: {name: 'Darsana', world: 'Glee Anselm', bloc: 'rc', faction: 'pacifist'},
+    amidala: {name: 'Padmé Amidala', world: 'Naboo', bloc: 'rc', faction: 'pacifist'},
+    bendon: {name: 'Tendau Bendon', world: 'Ithor', bloc: 'rc', faction: 'pacifist'},
+    papanoida: {name: 'Chi Eekway Papanoida', world: 'Pantora', bloc: 'rc', faction: 'pacifist'},
+    darsana: {name: 'Darsana', world: 'Glee Anselm', bloc: 'rc', faction: 'hawk'},
     chuchi: {name: 'Riyo Chuchi', world: 'Pantora', bloc: 'rc', faction: 'rimward'},
+    tills: {name: 'Meena Tills', world: 'Mon Cala', bloc: 'rc', faction: 'rimward'},
     ashe: {name: 'Jorin Ashe', world: 'Christophsis', bloc: 'rc', faction: 'rimward'},
     bel_iblis: {name: 'Garm Bel Iblis', world: 'Corellia', bloc: 'rc', faction: 'hawk'},
     holt: {name: 'Aren Holt', world: 'Commenor', bloc: 'rc', faction: 'hawk'},
@@ -6999,6 +7044,7 @@
     SW.grievances(Q);
     SW.leaderPressure(Q);
     SW.congressCheck(Q);
+    SW.syncChair(Q);
     SW.caucusCongressCheck(Q);
     SW.wingState(Q);
     // a Republic made whole gives no cause for more than two emergency powers without a war; a disarmed Republic keeps no clone army
@@ -7382,7 +7428,9 @@
     Q.split_share_total = (Q.split_share_total || 0) + share;
     Q.rimward_split = 1; Q.rimward_defected = 1;
     Q.rimward_strength *= 0.25; Q.rad_rimward = 20;
-    Q.adv_farr = 0; Q.adv_chuchi = 0;
+    Q.adv_farr = 0; Q.adv_chuchi = 0; Q.corvane_sway = 0;
+    // the wing's leaders go with it
+    for (var wl = 0; wl < SW.CAUCUS_IDS.length; wl++) if (SW.LEADERS[SW.CAUCUS_IDS[wl]].group === 'rimward') Q['left_' + SW.CAUCUS_IDS[wl]] = 1;
     SW.countAdvisors(Q);
     SW.normCaucus(Q);
     SW.senateSession(Q);
@@ -7406,9 +7454,10 @@
         return Q.parties.indexOf('rfc') >= 0 && Q.rfc_kind === 'rimward' && Q.dooku_movement && !Q.rfc_defected &&
           ['tandeth', 'corvane'].indexOf(Q.rfc_leader_id) >= 0 && (SW.maxRimSep(Q) >= 45 || (Q.rim_radical || 0) >= 3);
       }},
-    rimward: {group: 'rimward', kind: 'faction', into: 'cis', tracks: ['rim', 'slavery', 'syndicates'], hard: ['corvane'],
+    // Jessa Corvane does not lead the wing: she speaks for its radicals, and the Separatists' envoys come to her
+    rimward: {group: 'rimward', kind: 'faction', into: 'cis', tracks: ['rim', 'slavery', 'syndicates'], hard: [],
       start: function (Q) {
-        return !Q.rimward_split && Q.dooku_movement && Q.rimward_leader_id === 'corvane' &&
+        return !Q.rimward_split && Q.dooku_movement && Q.corvane_sway &&
           ((Q.rim_radical || 0) >= 3 || (Q.rad_rimward >= 35 && SW.maxRimSep(Q) >= 50));
       }},
     sec: {group: 'sec', kind: 'bloc', into: 'pal', tracks: ['military'], hard: ['tarkin'],
@@ -7438,7 +7487,7 @@
   };
   // display text only: what drives the leader behind a threat, from SW.LEADER_MINDS and SW.LEADERS
   SW.threatMind = function (Q, T) {
-    var lid = T.kind === 'bloc' ? Q[T.group + '_leader_id'] : Q.rimward_leader_id;
+    var lid = T.kind === 'bloc' ? Q[T.group + '_leader_id'] : 'corvane';
     var L = SW.LEADERS[lid] || {}, M = SW.LEADER_MINDS[lid] || {};
     Q.threat_motive = M.motive || L.blurb || ' ';
     Q.threat_demand = L.demand ? 'What ' + (L.name || 'their leader') + ' asks of the Caucus is ' + L.demand + '.' : ' ';
@@ -7456,7 +7505,7 @@
     if (T.kind === 'bloc') SW.callCongress(Q, T.group, 'crisis'); else Q.faction_leader_timer = 0;
     Q.threat_id = id;
     Q.threat_group_name = T.kind === 'bloc' ? SW.name(Q, T.group) : 'our Rimward wing';
-    Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : (SW.leader(Q, 'rimward').name || '');
+    Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : 'Jessa Corvane';
     Q[id + '_threat_leader_name'] = Q.threat_leader;
     Q.threats_seen = (Q.threats_seen || 0) + 1;
     SW.threatMind(Q, T);
@@ -7478,14 +7527,14 @@
     if (!T) return;
     Q.threat_id = id;
     Q.threat_group_name = T.kind === 'bloc' ? SW.name(Q, T.group) : 'our Rimward wing';
-    Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : (SW.leader(Q, 'rimward').name || '');
+    Q.threat_leader = T.kind === 'bloc' ? (Q[T.group + '_leader'] || SW.leader(Q, T.group).name || '') : 'Jessa Corvane';
     Q.threat_old_leader = Q[id + '_threat_leader_name'] || Q.threat_leader;
     SW.threatMind(Q, T);
     var how = SW.threatAverted(Q, id);
     Q[id + '_threat'] = 0;
     Q.threat_how = how;
     Q.threat_averted = how ? 1 : 0;
-    if (how) { Q[id + '_threat_cool'] = Q.time + 10; Q.threats_averted = (Q.threats_averted || 0) + 1; return; }
+    if (how) { Q[id + '_threat_cool'] = Q.time + 10; Q.threats_averted = (Q.threats_averted || 0) + 1; if (id === 'rimward') Q.corvane_sway = 0; return; }
     Q[id + '_done'] = 1;
     Q.threats_happened = (Q.threats_happened || 0) + 1;
     Q.threat_left_senate = Q.parties.indexOf('cis') < 0 && id !== 'sec' ? 1 : 0;
@@ -7613,7 +7662,7 @@
     if (Q.date < 60 || Q.finale || Q.game_ending || SW.off('rimradical')) return;
     var g = SW.rimRadicalGroups(Q);
     if (!g.wing && !g.coalition && !g.rfc) return;
-    if (SW.rimTackled(Q)) { if ((Q.rim_radical || 0) > 0) Q.rim_radical -= 1; return; }
+    if (SW.rimTackled(Q)) { if ((Q.rim_radical || 0) > 0) Q.rim_radical -= 1; if (Q.rim_radical < 2 && !Q.rimward_threat) Q.corvane_sway = 0; return; }
     if ((Q.rim_radical || 0) >= 3) return;
     Q.rim_radical = (Q.rim_radical || 0) + 1;
     Q.rim_radical_ready = 1;
@@ -7628,7 +7677,7 @@
       if (g.coalition) Q.rim_relation -= 6;
       if (g.rfc) Q.rfc_relation -= 6;
     } else if (lv === 2) {
-      if (g.wing) { if (Q.rimward_leader_id !== 'corvane') { SW.setLeader(Q, 'rimward', 'corvane'); Q.rr_corvane_new = 1; } Q.rad_rimward += 6; }
+      if (g.wing) { if (!Q.corvane_sway) { Q.corvane_sway = 1; Q.rr_corvane_new = 1; } Q.rad_rimward += 6; }
       if (g.coalition) { if (Q.rim_leader_id !== 'ardana') { SW.setLeader(Q, 'rim', 'ardana'); Q.rr_ardana_new = 1; } Q.rim_relation -= 4; }
       if (g.rfc) { if (['tandeth', 'corvane'].indexOf(Q.rfc_leader_id) < 0) { SW.setLeader(Q, 'rfc', 'tandeth'); Q.rr_tandeth_new = 1; } Q.rfc_relation -= 4; }
     } else if (lv >= 3) {
