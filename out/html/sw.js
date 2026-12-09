@@ -7696,7 +7696,7 @@
     amedda: {name: 'Mas Amedda', role: 'the Vice Chair of the Senate',
       finding: 'The Vice Chair has sold places on the Senate\'s agenda for years, through a cousin on Champala who keeps the accounts. But the calendar shows a man who takes his instructions from someone else, by appointment and late in the evening, and never gives any of his own.'},
     pestage: {name: 'Sate Pestage', role: 'a fixer in the Senate\'s back offices',
-      finding: 'Pestage sells appointments in the Senate\'s back offices to anyone who can pay, and keeps a careful ledger of who paid what. One name in the ledger never pays at all. In his calendar it is a standing meeting, twice a week, with someone he calls only "the client".'},
+      finding: 'Pestage sells appointments in the Senate\'s back offices to anyone who can pay, and keeps careful accounts of who paid what. One name in his accounts never pays at all. In his calendar it is a standing meeting, twice a week, with someone he calls only "the client".'},
     free_taa: {name: 'Orn Free Taa', role: 'the Senator of Ryloth',
       finding: 'Orn Free Taa takes money from the spice cartels and the slavers of Ryloth, and spends it in the bars of the Uscru district. The trail is long, and every step of it is ordinary greed. None of it leads anywhere near a Sith.'},
     dod: {name: 'Lott Dod', role: 'the Trade Federation\'s senator',

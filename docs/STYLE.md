@@ -57,7 +57,7 @@ The thread of the Sith, his circle, the evidence and the arrests reads as a lite
 - **A scene, not a summary.** Put the reader in one place at one hour: the records annexe of the Senate Office Building after the late session; a box at the Galaxies Opera House; a CSF interview room in the lower levels. One or two physical details, chosen because they matter, such as a datapad's timestamp or a door that should have been locked.
 - **People act and speak.** Aides, investigators, informants, Jedi and clone troopers say short things to each other. What they leave out tells as much as what they say. Speech goes in double quotation marks, with the speaker named or clear.
 - **Evidence is shown, not labelled.**
-  - Show the ledger, the gap in the transmission log, the requisition with a name blacked out, a poison that harms only Rodians.
+  - Show the payment records, the gap in the transmission log, the requisition with a name blacked out, a poison that harms only Rodians.
   - Don't write "a sinister clue" or "a dark secret".
   - The player knows who Palpatine is. The characters don't. Let that do the work.
 - **Understatement.** Facts carry the dread: no adjectives of menace, no mood words.
@@ -155,8 +155,9 @@ These make text sound generated. `tools/style_lint.js` catches what it can; the 
 - **Stock words:**
   - delve, tapestry, testament, pivotal, navigate (except ships), landscape (except land);
   - beacon, echo(es), whisper(s), looming, shadows used as a metaphor;
-  - palpable, stark, unwavering, underscore, amid;
+  - palpable, stark, unwavering, underscore, amid, ledger(s);
   - "a chill", "the walls have ears", "the weight of", "hangs in the air", "sends shockwaves".
+- **Stock idioms**, above all in titles and labels: "by the book", "honest broker", "open the books", "cook the books", "paper trail", "smoking gun", "nerves of steel", "iron grip", and images such as "sunlight" for openness or "steel" for resolve. A title names the business plainly: *Closed Sessions*, not *Sunlight*. Records are "accounts", "bank records" or "payment records".
 - **Abstractions with feelings:** "Fear grips the Senate", "the galaxy holds its breath". Name who is afraid and what they do.
 - **Rhetorical questions in narration.** Questions belong to characters.
 - **Openers:** "Somewhere,", "For now,", "And yet,", "In the end,", "Something has changed.", "It is worth noting".

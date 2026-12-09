@@ -38,9 +38,9 @@ const STOCK = ['delve', 'delves', 'delving', 'tapestry', 'testament', 'pivotal',
   'beacon', 'echo', 'echoes', 'echoed', 'echoing', 'whisper', 'whispers', 'whispered', 'whispering', 'looming', 'looms', 'loomed',
   'palpable', 'stark', 'starkly', 'unwavering', 'underscore', 'underscores', 'underscored', 'amid', 'amidst', 'shadowy',
   'intricate', 'multifaceted', 'realm', 'unravel', 'unravels', 'unravelling', 'resonate', 'resonates', 'ominous', 'ominously',
-  'sinister', 'harrowing', 'seismic', 'crucible', 'linchpin', 'bustling', 'meticulous', 'meticulously'];
+  'sinister', 'harrowing', 'seismic', 'crucible', 'linchpin', 'bustling', 'meticulous', 'meticulously', 'ledger', 'ledgers'];
 const STOCK_RE = new RegExp('\\b(' + STOCK.join('|') + ')\\b', 'i');
-const PHRASES = /\b(a chill\b|the walls have ears|the weight of|hangs in the air|hung in the air|sends? shockwaves|holds? its breath|held its breath|grips the|gripped the|a sense of|in the shadows|from the shadows|into the shadows|casts? a long shadow|history will (remember|judge)|turning point|(will )?never be the same|time will tell|only time will tell|the clock is ticking|that is rather the point|nobody asks too many questions|make no mistake|little did|a dark secret|sinister clue|dark forces|game-changer|a stark reminder)/i;
+const PHRASES = /\b(a chill\b|the walls have ears|the weight of|hangs in the air|hung in the air|sends? shockwaves|holds? its breath|held its breath|grips the|gripped the|a sense of|in the shadows|from the shadows|into the shadows|casts? a long shadow|history will (remember|judge)|turning point|(will )?never be the same|time will tell|only time will tell|the clock is ticking|that is rather the point|nobody asks too many questions|make no mistake|little did|a dark secret|sinister clue|dark forces|game-changer|a stark reminder|by the book|honest broker|(open|opens|opened|opening|cook|cooks|cooked|cooking) the books|paper trail|smoking gun|nerves of steel|steely|iron grip)/i;
 const OPENER = /(^|[.!?]["”’]?\s+)(Somewhere,|For now,|And yet,|In the end,|Something has changed|It is worth noting|Meanwhile, somewhere|Little by little,|Make no mistake)/;
 const NOT_BUT = /\bnot (just|merely|simply|only)\b|\bnot\b[^.;:!?"“”]{1,50}?,? but (rather )?\b|\bmore than (just )?(a|an)\b[^.;]{1,40}, it is\b/i;
 const DASH = /—| – | -- |\s-\s/;

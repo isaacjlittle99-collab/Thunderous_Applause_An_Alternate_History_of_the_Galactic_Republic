@@ -11,14 +11,14 @@ on-arrival: damask_seen = 1; evidence += 0.6
 
 The auditor we borrowed from the Finance and Commerce committee asks to see our chief of staff in the records annexe of the Senate Office Building, after the late session, with the door closed.
 
-She has three ledgers open on the desk. All three belong to **Damask Holdings**, the investment house of the Muun financier **Hego Damask**. Damask money paid for the Trade Federation's new freighters and for the guilds' campaign against the taxation of the trade routes. It paid for the re-election of eleven senators. It also built the plasma refinery at Theed, in a joint venture with the government of Naboo, and Naboo's senator of the day hosted the opening.
+She has three sets of accounts open on the desk. All three belong to **Damask Holdings**, the investment house of the Muun financier **Hego Damask**. Damask money paid for the Trade Federation's new freighters and for the guilds' campaign against the taxation of the trade routes. It paid for the re-election of eleven senators. It also built the plasma refinery at Theed, in a joint venture with the government of Naboo, and Naboo's senator of the day hosted the opening.
 
 Damask died in 32 BBY, the year of the Naboo crisis. The auditor turns the datapad round. The transfer orders carry on after his death, every quarter, in the same amounts.
 
 "Someone is still signing for him," she says. "The accounts go through a law office here on Coruscant. It has one client worth the name, a senator from the Chommell sector."
 
 - @pursue: Follow the money, quietly.
-- @jedi: Take the ledgers to the Jedi.
+- @jedi: Take the accounts to the Jedi.
 - @leave: Leave it. A dead man's accounts are a dead end.
 
 @pursue
@@ -35,10 +35,10 @@ The suite is furnished and empty. The building's concierge droid tells our peopl
 subtitle: The Jedi Council will start asking its own questions.
 on-arrival: jedi_suspicion += 1; jedi_relation += 2
 
-Master **Jocasta Nu** receives the ledgers in the Temple Archives herself. She reads the first page standing and the second sitting down. She asks how many copies exist and who in the Senate has seen them, and she does not tell us what the Archives hold on Hego Damask.
+Master **Jocasta Nu** receives the accounts in the Temple Archives herself. She reads the first page standing and the second sitting down. She asks how many copies exist and who in the Senate has seen them, and she does not tell us what the Archives hold on Hego Damask.
 
 Three days later, two Jedi Knights are seen at the Coruscant Registry of Deeds, asking for the same files.
 
 @leave
 
-The auditor goes back to the Finance committee, and the ledgers go into a locked drawer in our offices. Damask Holdings goes on paying. In its next quarterly filing it funds the campaigns of two new senators, both from the Chommell sector.
+The auditor goes back to the Finance committee, and the accounts go into a locked drawer in our offices. Damask Holdings goes on paying. In its next quarterly filing it funds the campaigns of two new senators, both from the Chommell sector.

@@ -41,7 +41,7 @@ view-if: gs_step = 1 and (chair_judiciary = "rc" or evidence >= 3)
 subtitle: Faith will rise, and the guilds will not forgive it.
 on-arrival: {! Q.faith += 1; Q.corruption -= 1; SW.guildPatience(Q, -5, 'our exposure of their lobbying'); !}
 
-The Caucus publishes the guilds' lobbying ledgers, with the dates of the dinners and the names of the guests. Several senators discover urgent business on their home worlds. The guilds' lawyers send letters to every newsfeed that printed the ledgers.
+The Caucus publishes the guilds' lobbying accounts, with the dates of the dinners and the names of the guests. Several senators discover urgent business on their home worlds. The guilds' lawyers send letters to every newsfeed that printed them.
 
 @accept_lobby
 view-if: gs_step = 1

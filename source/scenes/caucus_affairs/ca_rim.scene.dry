@@ -35,7 +35,7 @@ choose-if: capital >= 2
 unavailable-subtitle: Needs 2 political capital.
 on-arrival: capital -= 2; slavery_campaign += 1; rimward_strength += 3; rad_rimward -= 4; rim_hardship += 1; outer_rc += 1; anakin_fall -= 0.3
 
-[? if slavery_campaign <= 1 : Caucus observers go into the slave markets of Nar Shaddaa and Tatooine with recorders in their luggage. The footage reaches the Core a week later, and the HoloNet runs it uncut. ?][? if slavery_campaign >= 2 : A second mission goes deeper, to the auction yards of Nal Hutta, and comes back with ledgers: names, prices and the shipping lines that carried the people sold. The case for an abolition bill is now overwhelming. ?]
+[? if slavery_campaign <= 1 : Caucus observers go into the slave markets of Nar Shaddaa and Tatooine with recorders in their luggage. The footage reaches the Core a week later, and the HoloNet runs it uncut. ?][? if slavery_campaign >= 2 : A second mission goes deeper, to the auction yards of Nal Hutta, and comes back with the sale records: names, prices and the shipping lines that carried the people sold. The case for an abolition bill is now overwhelming. ?]
 
 @listen
 view-if: outer_sep > 12
