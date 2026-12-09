@@ -266,7 +266,7 @@
     D.radicals_steps0 = -1; D.hutt_rep_kind = ''; D.hutt_turned_why = ''; D.rc_lead = '';
     // the Caucus's leaders
     D.rc_chair_id = ''; D.rc_chancellor_id = ''; D.rfc_founder = ''; D.corvane_sway = 0;
-    for (var cli = 0; cli < SW.CAUCUS_IDS.length; cli++) { D['left_' + SW.CAUCUS_IDS[cli]] = 0; D['terms_' + SW.CAUCUS_IDS[cli]] = 0; D['stood_' + SW.CAUCUS_IDS[cli]] = 0; }
+    for (var cli = 0; cli < SW.CAUCUS_IDS.length; cli++) { D['left_' + SW.CAUCUS_IDS[cli]] = 0; D['terms_' + SW.CAUCUS_IDS[cli]] = 0; D['ousted_n_' + SW.CAUCUS_IDS[cli]] = 0; D['stood_' + SW.CAUCUS_IDS[cli]] = 0; }
     // a wing in revolt while our Chancellor sits
     D.chair_revolt_ready = 0; D.chair_revolt_f = ''; D.chair_revolts = 0; D.crv_name = ''; D.crv_label = ''; D.crv_grv = ''; D.crv_own = 0; D.crv_odds = ' ';
     D.crv_base = 50; D.crv_for = 0; D.crv_against = 0; D.crv_won = 0; D.crv_how = ''; D.crv_walk = 0; D.cw_revolt = 0; D.crv_have = 'have'; D.crv_leader = '';
@@ -282,7 +282,8 @@
     D.rr_go = 0; D.reforms_repealed = 0; D.rr_name = ' '; D.rr_line = ' '; D.rr_bloc = ' '; D.rr_minister = ' '; D.rr_committee = ' ';
     for (var rpf in SW.REPEALS) { D['since_' + rpf] = -1; D['repealed_' + rpf] = 0; }
     D.stoke_target = '';
-    for (var cwf = 0; cwf < SW.FACTIONS.length; cwf++) { var cwx = SW.FACTIONS[cwf]; D['rad_why_' + cwx] = ''; D['rad_why2_' + cwx] = ''; D['cpush_' + cwx] = 0; D['cstr_prev_' + cwx] = -1; }
+    for (var cwf = 0; cwf < SW.FACTIONS.length; cwf++) { var cwx = SW.FACTIONS[cwf]; D['rad_why_' + cwx] = ''; D['rad_why2_' + cwx] = ''; D['cpush_' + cwx] = 0; D['cstr_prev_' + cwx] = -1; D['ousted_' + cwx] = 0; }
+    D.el_ousted = 0; D.el_ousted_f = ''; D.el_ousted_text = ' '; D.ousters = 0;
     D.road_inst = 0; D.road_rimward = 0; D.road_pacifist = 0; D.road_hawk = 0; D.road_ok = 0; D.road_lead = ''; D.road_card_ok = 0; D.road_inst_ok = 0; D.road_satine_ok = 0; D.road_accord_ok = 0; D.road_strike_ok = 0;
     D.road_wait_inst = -99; D.road_wait_rimward = -99; D.road_wait_pacifist = -99; D.road_wait_hawk = -99; D.road_event_ready = ''; D.road_events = 0; D.road_event_timer = 0;
     D.charter_passed = 0; D.charter_ratified = 0; D.charter_lapse = 0; D.charter_lapsed = 0; D.rim_charter = 0; D.homecoming = 0; D.homecoming_from = -1; D.worlds_home = 0; D.rim_home_peace = 0;
@@ -2909,6 +2910,31 @@
   ];
   // meeting a wing's cause calms it, once, as it happens
   SW.CAUCUS_CALM = {rim_relief_act: ['rimward', 10], slavery_abolished: ['rimward', 10], rim_enfranchised: ['rimward', 10], sentience_rights: ['rimward', 10]};
+  // Our Chancellor forced from office mid-term (not by our own withdrawal, nor by losing an election) costs their wing
+  // a third of its strength. The loss lingers in the wing's target and fades by a tenth a quarter.
+  SW.OUSTER_REASONS = ['collapse', 'budget', 'bureaucrats', 'confidence', 'vonc', 'caucus'];
+  SW.ousterPenalty = function (Q) {
+    Q.el_ousted = 0; Q.el_ousted_text = ' ';
+    if (!Q.govt_fell_now || Q.chancellor_bloc !== 'rc' || SW.OUSTER_REASONS.indexOf(Q.fall_reason) < 0) return 0;
+    var id = Q.rc_chancellor_id, L = SW.LEADERS[id], f = L && SW.FACTIONS.indexOf(L.group) >= 0 ? L.group : SW.rcLead(Q);
+    if (!f || !SW.factionActive(Q, f)) return 0;
+    var cut = (Q[f + '_strength'] || 0) / 3, others = SW.FACTIONS.filter(function (o) { return o !== f && SW.factionActive(Q, o); }), sum = 0, j;
+    for (j = 0; j < others.length; j++) sum += Q[others[j] + '_strength'] || 0;
+    Q[f + '_strength'] -= cut;
+    // the delegates go to our other wings, in proportion to their size
+    for (j = 0; j < others.length; j++) Q[others[j] + '_strength'] = (Q[others[j] + '_strength'] || 0) + (sum > 0 ? cut * (Q[others[j] + '_strength'] || 0) / sum : cut / others.length);
+    Q['ousted_' + f] = (Q['ousted_' + f] || 0) + cut;
+    SW.normCaucus(Q);
+    // the drop is the ouster's alone: the quarterly tick must not count it again as a push
+    for (var i = 0; i < SW.FACTIONS.length; i++) Q['cstr_prev_' + SW.FACTIONS[i]] = Q[SW.FACTIONS[i] + '_strength'];
+    Q.ousters = (Q.ousters || 0) + 1;
+    if (id) Q['ousted_n_' + id] = (Q['ousted_n_' + id] || 0) + 1;
+    var one = f === 'rimward';
+    Q.el_ousted = 1; Q.el_ousted_f = f;
+    Q.el_ousted_text = 'The fall of ' + (L ? L.name : 'our Chancellor') + ' costs our ' + SW.factionSpan(f) + ' dearly. A third of ' + (one ? 'its' : 'their') +
+      ' delegates in the Caucus drift to our other wings, and they will be slow to return.';
+    return cut;
+  };
   SW.caucusPush = function (Q, f, d) { if (SW.FACTIONS.indexOf(f) >= 0 && d) Q['cpush_' + f] = (Q['cpush_' + f] || 0) + d; };
   SW.caucusTargets = function (Q) {
     var raw = {}, sum = 0, t = {}, f;
@@ -2923,6 +2949,7 @@
     for (f in raw) room += Q[f + '_strength'] || 0;
     for (f in raw) t[f] = room * raw[f] / (sum || 1);
     for (f in t) if (Q['cpush_' + f]) t[f] = Math.max(0.5, t[f] + Q['cpush_' + f]);
+    for (f in t) if (Q['ousted_' + f]) t[f] = Math.max(0.5, t[f] - Q['ousted_' + f]);
     return t;
   };
   // each quarter: changes our cards made become lingering pushes; moments push; strengths drift a fifth of the way
@@ -2953,6 +2980,8 @@
       f = SW.FACTIONS[i];
       var v = Q['cpush_' + f];
       if (v) Q['cpush_' + f] = Math.abs(v) < 0.2 ? 0 : v * Math.pow(0.8, rf);
+      var ov = Q['ousted_' + f];
+      if (ov) Q['ousted_' + f] = ov < 0.2 ? 0 : ov * Math.pow(0.9, rf);
     }
     SW.normCaucus(Q);
     for (i = 0; i < SW.FACTIONS.length; i++) Q['cstr_prev_' + SW.FACTIONS[i]] = Q[SW.FACTIONS[i] + '_strength'];
