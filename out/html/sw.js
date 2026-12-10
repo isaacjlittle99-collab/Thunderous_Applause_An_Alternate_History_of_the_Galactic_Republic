@@ -351,6 +351,7 @@
     D.bd_pend = ''; D.bd_changes = 0; D.bd_amend = 0; D.bd_base = ''; D.bd_emerg = 0; D.bd_gov_pend = ''; D.bd_gov_fc = ''; D.bd_lines_html = ' '; D.bd_fc_text = ''; D.bd_pend_text = '';
     D.bd_pend_breaks = ''; D.bd_pend_breaks_n = 0; D.bd_first = 0; D.bd_draft = 0; D.bd_limit = 2; D.bd_can_restart = 0; D.bd_gov_n = 0; D.bd_pass_text = ''; D.bd_last_n = 0; D.bd_last_cuts = ''; D.bd_last_text = ''; D.budget_shape = ''; D.bd_spend = 0; D.bd_taxes = 0; D.pri_n_relief = 0; D.pri_n_defence = 0;
     for (var bde = 0; bde < SW.BL_EM.length; bde++) { D['bl_' + SW.BL_EM[bde]] = 0; D['bly_' + SW.BL_EM[bde]] = 0; D['bd_bname_' + SW.EM_BLOCS[bde]] = ''; D['bd_em_name_' + SW.EM_BLOCS[bde]] = ''; }
+    D.bd_emerg_date = -99; D.bd_emerg_due = 0; D.bd_emerg_n = 0; D.bd_emerg_ok = 0; D.bd_emerg_ai = 0; D.bd_emerg_can = 0; D.bd_emerg_why = ' ';
     D.em_count = 0; D.debt_corruption = 0; D.bd_waste = 0; D.bd_demands = ''; D.bd_dem_n = 0;
     var bdk = [];
     for (var bdi = 0; bdi < SW.BL_IDS.length; bdi++) { bdk.push(SW.BL_IDS[bdi] + '_up', SW.BL_IDS[bdi] + '_down'); D['bd_c_' + SW.BL_IDS[bdi]] = 0; }
@@ -4931,6 +4932,7 @@
   SW.chancelleryStrings = function (Q) {
     SW.chancellery(Q);
     SW.abilityStrings(Q);
+    Q.bd_emerg_why = SW.emergencyWhy(Q) || ' '; Q.bd_emerg_can = Q.bd_emerg_why === ' ' ? 1 : 0;
     var esc = function (s) { return String(s === undefined ? '' : s); };
     var who = Q.rc_chancellor ? 'one of ours' : SW.name(Q, Q.chancellor_bloc);
     var months = Q.chan_months || 0;
@@ -6407,6 +6409,7 @@
       SW.warWorldsTick(Q, f);
     }
     SW.economyTick(Q, f);
+    SW.emergencyCheck(Q);
     Q.rc_momentum = (Q.rc_momentum || 0) * Math.pow(0.8, f);
     for (var gr = 0; gr < SW.REGIONS.length; gr++) {
       Q['grievance_' + SW.REGIONS[gr]] = (Q['grievance_' + SW.REGIONS[gr]] || 0) * Math.pow(0.9, f);
@@ -7093,7 +7096,7 @@
   SW.budgetPropose = function (Q, pend, rcYes, writer, emerg) {
     Q._reactions = [];
     Q._owns = (writer || rcYes) ? 1 : 0;
-    var plan = SW.budgetPlan(Q, pend), st = SW.budgetStance(Q, plan, emerg), why = Q._budget_why;
+    var plan = SW.budgetPlan(Q, pend), st = SW.budgetStance(Q, plan, emerg), why = Q._budget_why, f0 = emerg ? SW.budgetForecast(Q) : null;
     Q.bd_vote = SW.vote(Q, st, rcYes);
     var bt = SW.budgetTopics(plan);
     // a budget that passes is the whole government's: its partners own its taxes and spending, whatever their senators voted
@@ -7130,11 +7133,13 @@
     var linesHtml = SW.budgetLinesHtml(Q, Q.bd_failed ? undefined : plan);
     if (!Q.bd_failed) {
       SW.budgetEnact(Q, plan, Q._owns, writer);
+      if (emerg) { SW.budgetProrate(Q, plan, f0); if (Q.rc_chancellor) Q.bd_emerg_ok = (Q.bd_emerg_ok || 0) + 1; }
       Q.bd_last_n = plan.ch.length; Q.bd_last_cuts = plan.down.join(',');
       if (writer) Q.budget_defeats = 0;
     } else if (writer) {
       Q.budget_defeats = (Q.budget_defeats || 0) + 1; Q.budget_defeats_total = (Q.budget_defeats_total || 0) + 1;
       Q.faith -= 0.5;
+      if (emerg) Q.rc_momentum = (Q.rc_momentum || 0) - 0.5;
       if (Q.rc_in_govt) Q.coalition_dissent += 1.5;
       SW.react(Q, 'Our budget is defeated. Last year\'s budget stays in force, and the Senate wonders whether the Caucus can govern.');
       if (Q.budget_defeats >= 2 && Q.rc_chancellor && !Q.constructive_vonc && !Q.election_due) {
@@ -7146,6 +7151,7 @@
       }
     } else SW.react(Q, 'The government\'s budget is defeated, and last year\'s budget stays in force.');
     if (!emerg) SW.budgetYear(Q);
+    else if (Q.bd_failed) Q.bd_summary = 'Nothing changes before the next budget';
     Q.bd_reactions = Q._reactions.length ? '<ul class="reactions"><li>' + Q._reactions.join('</li><li>') + '</li></ul>' : ' ';
     Q._reactions = [];
     Q.ab_breemu_budget = 0;
@@ -7693,11 +7699,13 @@
   };
   // an amendment keeps the government's first change and adds one of ours
   SW.budgetLimit = function (Q) { return Q.bd_amend ? SW.pendList(Q.bd_base).length + 1 : SW.BUDGET_LIMIT; };
-  SW.govBudget = function (Q) {
+  SW.govBudget = function (Q, emerg) {
     var P = SW.GOV_PROFILE[Q.chancellor_bloc] || SW.GOV_PROFILE.ind, lv = (Q.war && P.war) || P.lv, ch = [];
     var can = function (tok) { return !SW.budgetBlock(Q, tok, ch.join(',')); };
     // the debt first, when it is heavy and the treasury can carry it
     if ((Q.debt || 0) >= 22 && Q.treasury >= 4 && !SW.lineOn(Q, 'repay') && can('repay+')) ch.push('repay+');
+    // an emergency budget is for money, except a wartime Chancellor who borrows for the army
+    else if (emerg && !(Q.war && P.warTax === '')) { /* no new programme */ }
     else for (var i = 0; i < P.want.length; i++) {
       var id = P.want[i];
       if ((Q['bl_' + id] || 0) < (lv[id] || 0) && can(id + '+')) { ch.push(id + '+'); break; }
@@ -7717,12 +7725,12 @@
     return ch.slice(0, SW.BUDGET_LIMIT).join(',');
   };
   SW.budgetOpen = function (Q, emerg) {
-    if (!emerg) Q.budget_due = 0;
+    if (!emerg) Q.budget_due = 0; else Q.bd_emerg_due = 0;
     Q.bd_emerg = emerg ? 1 : 0;
     Q.bd_write = SW.budgetWriter(Q);
     if (!Q.spice_legal) Q.bl_spice = 0;
     Q.bd_pend = ''; Q.bd_amend = 0; Q.bd_base = ''; Q.bd_first = 1;
-    Q.bd_gov_pend = Q.bd_write ? '' : SW.govBudget(Q);
+    Q.bd_gov_pend = Q.bd_write ? '' : SW.govBudget(Q, emerg);
     Q.bd_gov_n = SW.pendList(Q.bd_gov_pend).length;
     var gp = SW.budgetPlan(Q, Q.bd_gov_pend);
     Q.bd_gov_text = SW.budgetChangeText(gp);
@@ -7786,6 +7794,39 @@
       opt('m_' + mk, 'm:' + mk);
       Q['bd_c_m_' + mk] = SW.round1(SW.BUDGET_MEASURES[mk].yield(Q));
     }
+  };
+  // an emergency budget's changes take effect at once: the rest of the year's money and effects, paid now
+  SW.budgetProrate = function (Q, plan, f0) {
+    var months = SW.clamp(13 - (Q.month || 1), 0, 12), frac = months / 12, f1 = SW.budgetForecast(Q);
+    var dm = SW.round1((f1.money - f0.money) * frac), e = SW.budgetEff(Q), own = SW.budgetOwned(Q);
+    Q.treasury += dm;
+    for (var i = 0; i < plan.up.length; i++) {
+      var id = plan.up[i], L = SW.BUDGET_LINES[id];
+      if (L.kind === 'spend') L.year(Q, frac, e, id === 'repay' ? Math.min(1.5, Math.max(0, Q.debt || 0)) * frac : 0); else L.keep(Q, frac, own);
+    }
+    Q.bd_borrowed = 0;
+    if (Q.treasury < 0) { Q.bd_borrowed = SW.round1(-Q.treasury); Q.debt += -Q.treasury; Q.treasury = 0; SW.react(Q, 'The Banking Clan lends the shortfall of ' + Q.bd_borrowed + '.'); }
+    Q.trade_tax = Q.bl_tariffs >= 1 ? 1 : 0;
+    Q.bd_summary = 'With ' + months + ' months to the next budget, the changes ' + (dm >= 0 ? 'bring in about ' + dm : 'cost about ' + SW.round1(-dm)) + ' before then';
+    SW.econStrings(Q);
+  };
+  // why our Chancellor cannot call an emergency budget now ('' if it can)
+  SW.emergencyWhy = function (Q) {
+    if (Q.budget_due) return 'The yearly budget is due.';
+    if ((Q.month || 1) <= 1) return 'The yearly budget has only just passed.';
+    if (Q.date < (Q.bd_emerg_date === undefined ? -99 : Q.bd_emerg_date) + 12) return 'Our Chancellor called one less than a year ago.';
+    return '';
+  };
+  SW.emergencyCall = function (Q) {
+    Q.bd_emerg_date = Q.date; Q.bd_emerg_n = (Q.bd_emerg_n || 0) + 1;
+    SW.budgetOpen(Q, 1);
+  };
+  // another Chancellor short of money calls one, at most once a year
+  SW.emergencyCheck = function (Q) {
+    if (Q.rc_chancellor || Q.finale || Q.game_ending || Q.bd_emerg_due || !Q.chancellor_bloc || Q.chancellor_bloc === 'rc' || !(Q.budgets >= 1)) return;
+    if (SW.emergencyWhy(Q) || Q.treasury >= 1 || SW.budgetForecast(Q).net > -4) return;
+    if (SW.budgetWriter(Q) ? false : !SW.govBudget(Q, 1)) return;
+    Q.bd_emerg_due = 1; Q.bd_emerg_date = Q.date; Q.bd_emerg_ai = (Q.bd_emerg_ai || 0) + 1;
   };
   // a year under the standing budget: its money into or out of the treasury, and each line's effects
   SW.budgetYear = function (Q) {

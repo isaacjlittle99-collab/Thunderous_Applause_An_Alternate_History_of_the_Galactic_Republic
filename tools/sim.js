@@ -225,6 +225,7 @@ function smartWeight(id, Q) {
     // the budget
     // the careful player writes the changes budgetWants picks, then tables the bill
     [/^rec_budget\.(spending|taxes|measures|projects|back|restart|table|[a-z_]+_(up|down)|m_[a-z]+)$/, /^rec_budget\./.test(id) ? budgetWeight(id, Q) : 0],
+    [/^chancellery\.emergency$/, Q.treasury < 1 && SW.budgetForecast(Q).net <= -3 ? 6 : 0.05],
     [/^rec_budget\.support$/, 4], [/^rec_budget\.oppose$/, 0.5], [/^rec_budget\.amend$/, Q.capital >= 2 ? 3 : 0.2],
     // leaders, debt and markets
     [/^rec_leader_moment\.accept$/, Q.treasury >= (Q.lm_cost || 0) + 1 ? 5 : 1], [/^rec_leader_moment\.refuse$/, 2], [/^rec_leader_moment\.vote$/, 5],

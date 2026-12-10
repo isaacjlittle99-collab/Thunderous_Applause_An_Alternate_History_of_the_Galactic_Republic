@@ -1,0 +1,9 @@
+title: An Emergency Budget
+subtitle: The Chancellor wants a second budget this year.
+tags: event
+view-if: bd_emerg_due and not budget_due and not new_session and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_trade.svg
+on-arrival: {! SW.budgetOpen(Q, 1); !}
+go-to: rec_budget.hub

@@ -18,7 +18,13 @@ on-departure: bd_first = 0
 
 = The Budget of [+ bby +] BBY
 
-[? if bd_first : The appropriations bill for [+ bby +] BBY comes up from the Finance & Commerce Committee at the turn of the year. Every programme and tax in last year's budget runs on unless the bill changes it, and one bill can change two of them. The treasury holds **[+ treasury_txt +]**, and the Republic owes the InterGalactic Banking Clan **[+ debt_txt +]** ([+ debt_label +]). ?]
+[? if bd_first and bd_emerg and rc_chancellor : Our Chancellor brings a supplementary appropriation back to the Senate, months after the last budget. ?]
+
+[? if bd_first and bd_emerg and not rc_chancellor : Chancellor [+ chancellor +] brings a supplementary appropriation to the Senate, months after the last budget[? if pal_chancellor and war : , and this one is for the Grand Army?]. ?]
+
+[? if bd_first and bd_emerg : Senators resent being asked for money twice in a year, and every bloc is harder to win. The bill can change two lines of the standing budget, and its changes take effect at once. The treasury holds **[+ treasury_txt +]**, and the Republic owes the InterGalactic Banking Clan **[+ debt_txt +]** ([+ debt_label +]). ?]
+
+[? if bd_first and not bd_emerg : The appropriations bill for [+ bby +] BBY comes up from the Finance & Commerce Committee at the turn of the year. Every programme and tax in last year's budget runs on unless the bill changes it, and one bill can change two of them. The treasury holds **[+ treasury_txt +]**, and the Republic owes the InterGalactic Banking Clan **[+ debt_txt +]** ([+ debt_label +]). ?]
 
 [? if bd_first and war : The war's costs come out of the treasury month by month, whatever the bill says. ?]
 
@@ -445,4 +451,4 @@ new-page: true
 
 [+ bd_lines_html +]
 
-[? if not bd_emerg : [+ bd_summary +]. ?]The treasury now holds [+ treasury_txt +], and the debt stands at [+ debt_txt +] ([+ debt_label +]).
+[+ bd_summary +]. The treasury now holds [+ treasury_txt +], and the debt stands at [+ debt_txt +] ([+ debt_label +]).
