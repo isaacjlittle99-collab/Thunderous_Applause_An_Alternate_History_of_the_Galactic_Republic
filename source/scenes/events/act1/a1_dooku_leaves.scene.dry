@@ -21,7 +21,7 @@ Many in the Caucus agree with the first half of that, though few would say so on
 
 @meet
 subtitle: A powerful critic of corruption, and a contact we may want one day.
-on-arrival: dooku_contact = 1; dooku_doubt += 2; jedi_relation -= 3; corruption -= 0.5
+on-arrival: {! Q.dooku_contact = 1; Q.dooku_doubt += 2; SW.jediSlight(Q, -3, 'our welcome for Count Dooku after he left the Order'); Q.corruption -= 0.5; !}
 
 Dooku speaks to the Caucus for forty minutes without notes. He knows which committee chairs take guild money, and how much. Our senators applaud, and some of them are uneasy afterwards without being able to say why.
 

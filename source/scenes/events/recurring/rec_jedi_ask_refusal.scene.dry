@@ -1,0 +1,30 @@
+title: A Jedi General Refuses an Order
+subtitle: The Council asks the Senate to stand by one of its Knights.
+tags: event
+view-if: jedi_ask_ready = "refusal" and jedi_relation >= 45 and war and jedi_generals and not finale and not game_ending
+max-visits: 1
+priority: 2
+new-page: true
+face-image: img/ev_war.svg
+on-arrival: {! SW.jediAskOpen(Q); !}
+
+= A Jedi General Refuses an Order
+
+On a Mid Rim world held by the Separatists, the Navy ordered a bombardment of a city where droid factories stood beside homes. The Jedi general commanding the ground forces refused to pass the order on, and the city was taken street by street instead, at a cost of three hundred clone troopers. The Navy has charged the general with disobeying a lawful order, and the court martial sits next month.
+
+The Jedi Council asks the Caucus to speak for the general in the Senate. A Jedi cannot be ordered to kill civilians, the Council says, and if the Senate will not say so, the Order must reconsider its place in the war.
+
+- @grant: Speak for the general in the Senate.
+- @refuse: Leave the matter to the Navy's court.
+
+@grant
+subtitle: The Council will be grateful, and the admirals will not.
+on-arrival: {! SW.jediAskResolve(Q, 'refusal', 1); !}
+
+Our senators take the case to the floor, and after a week of speeches the Navy drops the charge. The general returns to the front with orders that leave bombardments to the fleet. The admirals let the Caucus know, through their friends in the Senate, that they will remember who spoke.
+
+@refuse
+subtitle: The admirals approve, and the Council will feel abandoned.
+on-arrival: {! SW.jediAskResolve(Q, 'refusal', 0); !}
+
+The court martial finds the general guilty and strips the commission. The Council recalls the Knight to the Temple before sentence can be passed, and the Navy lets the matter drop. Our envoy's next visit to the Temple is short, and the Master who receives our envoy does not mention the court martial at all.

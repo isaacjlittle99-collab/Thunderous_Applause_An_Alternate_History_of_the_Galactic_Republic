@@ -1,0 +1,30 @@
+title: The Council Asks Us to Stop a Hearing
+subtitle: A Jedi mission has gone wrong, and the Senate wants answers.
+tags: event
+view-if: jedi_ask_ready = "hearing" and jedi_relation >= 45 and not war and not finale and not game_ending
+max-visits: 1
+priority: 2
+new-page: true
+face-image: img/ev_jedi.svg
+on-arrival: {! SW.jediAskOpen(Q); !}
+
+= The Council Asks Us to Stop a Hearing
+
+A Jedi mediator was sent to settle a dispute over water between two cities on a Mid Rim world. The talks failed, and the riot that followed killed forty people before the local police restored order. Rim senators want the Judiciary Committee to hold public hearings into the mission, with the mediator called as a witness.
+
+A Master of the Council comes to our offices in person. The Order will hold its own inquiry, she says, and a Jedi questioned in public by politicians can never mediate anywhere again. She asks the Caucus to see that the hearings never open.
+
+- @grant: Use our votes in committee to stop the hearings.
+- @refuse: Let the hearings go ahead.
+
+@grant
+subtitle: The Council will be grateful, and the Rim's senators will not.
+on-arrival: {! SW.jediAskResolve(Q, 'hearing', 1); !}
+
+Our members on the committee vote to refer the matter to the Order's own inquiry, and the hearings never open. The Council thanks us in a short private letter. On the Senate floor, the Rim's senators ask whether the Republic now keeps a separate law for the Jedi.
+
+@refuse
+subtitle: The Senate will have its answers, and the Order will resent the spectacle.
+on-arrival: {! SW.jediAskResolve(Q, 'hearing', 0); !}
+
+The hearings run for a week. The mediator answers every question calmly, and the HoloNet runs the worst ten seconds of her testimony every hour. The committee finds that the Order made mistakes and broke no laws. The Council recalls the mediator to the Temple, and she does not leave it again that year.

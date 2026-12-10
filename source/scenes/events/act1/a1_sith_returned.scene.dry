@@ -33,7 +33,7 @@ The Temple notices. Our liaison's calls are answered on the first try from now o
 
 @push
 subtitle: The Jedi will look, and resent being pushed.
-on-arrival: jedi_suspicion += 1; jedi_relation -= 3; senate_resolve += 0.3
+on-arrival: {! Q.jedi_suspicion += 1; SW.jediSlight(Q, -3, 'our pressure over the Sith after Naboo'); Q.senate_resolve += 0.3; !}
 
 The Council's answer is cool: it will "remain vigilant".
 
@@ -41,7 +41,7 @@ A week later, two Jedi archivists in plain brown robes sign in at the Senate's r
 
 @leak
 subtitle: Fear will spread, and the Jedi will be furious.
-on-arrival: fear += 5; jedi_relation -= 10; jedi_standing -= 3; pal_relation += 2; core_pal += 1; colonies_pal += 1
+on-arrival: {! Q.fear += 5; SW.jediSlight(Q, -10, 'our leak of the Sith\'s return to the HoloNet'); Q.jedi_standing -= 3; Q.pal_relation += 2; Q.core_pal += 1; Q.colonies_pal += 1; !}
 
 The HoloNet runs "SITH RETURN" for a week, over pictures of the palace at Theed. The Temple refuses all comment, and the Jedi's liaison stops taking our calls.
 

@@ -39,6 +39,6 @@ The Caucus denounces the intimidation from the Senate floor and names the date, 
 subtitle: [? if jedi_relation >= 50 : The Jedi will help. ?][? if jedi_relation < 50 : The Jedi may refuse. ?]
 choose-if: jedi_relation >= 50
 unavailable-subtitle: Our relations with the Jedi are too weak.
-on-arrival: jedi_suspicion += 0.8; jedi_relation -= 2; investigators_protected = 1
+on-arrival: {! Q.jedi_suspicion += 0.8; SW.jediSlight(Q, -2, 'being asked to guard our investigators'); Q.investigators_protected = 1; !}
 
 Two Jedi Knights take rooms in a building across the plaza from our offices, and one of them rides with our investigators when they go out at night. The Temple asks the Caucus to keep the arrangement to itself. It also asks, more carefully, what our investigators have found.

@@ -25,7 +25,7 @@ The Caucus chairs the Senate's Jedi Affairs Committee, which answers for the Ord
 @reform
 view-if: (date >= 108 or war) and jedi_reform < 3 and not jedi_reformed
 subtitle: Public hearings on the Jedi Code, which the Order will resent. A gentler Code might keep its troubled Knights.
-on-arrival: jedi_reform += 1; jedi_relation -= 4; anakin_fall -= 0.7; jedi_standing += 1; jedi_affairs_timer = 1
+on-arrival: {! Q.jedi_reform += 1; SW.jediSlight(Q, -4, 'our hearings on the Jedi Code'); Q.anakin_fall -= 0.7; Q.jedi_standing += 1; Q.jedi_affairs_timer = 1; !}
 
 [? if jedi_reform < 2 : The committee hears from Knights who left the Order, from parents whose children were taken to the Temple as infants, and from Masters who defend the Code. Some of the younger Jedi watch the hearings closely. ?][? if jedi_reform >= 2 and jedi_reform < 3 : The committee's hearings turn to the rule against attachment. A Knight who left the Order to raise a family testifies for an afternoon, and the Masters in the gallery hear her out without interrupting. ?][? if jedi_reform >= 3 : The hearings close with the committee's report. The Code should change, it says, and the Order itself should be the one to change it. ?]
 
@@ -34,7 +34,7 @@ view-if: jedi_reform >= 3 and not jedi_reformed
 subtitle: −1 political capital. The Code's rule against attachment is the one that matters most.
 choose-if: capital >= 1 and jedi_relation >= 60
 unavailable-subtitle: [? if jedi_relation < 60 : Needs closer relations with the Jedi. The Council does not trust us enough yet. ?][? if jedi_relation >= 60 : Needs 1 political capital. ?]
-on-arrival: capital -= 1; jedi_reformed = 1; anakin_fall -= 1.5; jedi_relation -= 3; jedi_standing += 2; jedi_affairs_timer = 1
+on-arrival: {! Q.capital -= 1; Q.jedi_reformed = 1; Q.anakin_fall -= 1.5; SW.jediSlight(Q, -3, 'our pressure over the rule on attachment'); Q.jedi_standing += 2; Q.jedi_affairs_timer = 1; !}
 
 After three years of argument the Council relents: a Jedi may love, and marry, and remain a Jedi. Master Yoda is said to have laughed when the vote was taken. Master Windu is said not to have.
 

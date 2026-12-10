@@ -142,6 +142,8 @@ Each entry opens with one sentence saying what it is.
 | an acting leader (who stands for Chancellor when the chair cannot) | a stand-in, a deputy |
 | a pledge to the congress; the chair's pledge | a promise, a campaign pledge (that is an election pledge) |
 | our Chancellor's ability (one per leader, on the Chancellery card) | a power (the Chancellery's powers are the emergency ones) |
+| relations with the Jedi Council; in panels, The Jedi Council (how the Council regards the Caucus) | the Jedi's trust, our standing with the Jedi |
+| public trust in the Jedi (how the public regards the Order) | the Jedi's popularity, the Order's reputation |
 | the Senate's blocs: Core Moderates, the Commerce Guilds, the Chommell Circle, the Rimward Coalition, the Security Bloc, the Independents, the Rim Freedom Caucus, the Separatist Caucus | parties |
 | the Chancellery (the Chancellor's office and staff) | the executive |
 | the Vice Chair (Mas Amedda's office) | the Speaker |

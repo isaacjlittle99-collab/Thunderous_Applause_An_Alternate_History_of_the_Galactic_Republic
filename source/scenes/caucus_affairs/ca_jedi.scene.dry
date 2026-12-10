@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Jedi Relations
 
-The Jedi Order is older than the Senate, and less understood than any other institution in the Republic. Our relations with the Order are [+ jedi_relation : relationships +], and public trust in the Jedi is [+ jedi_standing : level +].
+The Jedi Order is older than the Senate, and less understood than any other institution in the Republic. Our relations with the Order are [+ jedi_relation : relationships +], and public trust in the Jedi is [+ jedi_standing : level +]. The Council keeps every senator at a distance, and our warmth with it fades unless we tend it.
 
 - @visit: Visit the Temple and listen.
 - @hunt: Urge the Council to hunt for the Sith Master.
@@ -22,7 +22,7 @@ The Jedi Order is older than the Senate, and less understood than any other inst
 
 @visit
 view-if: jedi_relation < 85
-subtitle: Better relations with the Jedi.
+subtitle: Better relations with the Jedi, which fade unless tended.
 on-arrival: jedi_relation += 6
 
 Our delegation walks the Temple's halls with a member of the Council, and is given tea, a tour of the Archives and a great many proverbs. It leaves with no promises, and with better friends than it came with.
@@ -33,13 +33,13 @@ subtitle: [? if jedi_relation >= 45 : They may listen. ?][? if jedi_relation < 4
 choose-if: jedi_relation >= 45
 unavailable-subtitle: Our relations with the Jedi are too weak.
 count-visits-max: 9
-on-arrival: jedi_suspicion += 1; jedi_relation -= 2; evidence += 0.2
+on-arrival: {! Q.jedi_suspicion += 1; SW.jediSlight(Q, -2, 'our pressure to widen the hunt for the Sith'); Q.evidence += 0.2; !}
 
 [? if @ca_jedi.hunt <= 1 : The Council agrees to widen its search, quietly. Master Yoda hears our envoy's account to the end with his eyes closed. "Clouded, this is," he says when it is over, and nothing more. ?][? if @ca_jedi.hunt > 1 : The Council agrees to widen its search again. Master Windu asks what, exactly, the Caucus has found since the last time, and our envoy has less to tell him than either of them would like. ?]
 
 @defend
 view-if: jedi_standing < 85
-subtitle: More public trust in the Jedi.
+subtitle: [? if jedi_exposure <= 0 : More public trust in the Jedi. ?][? if jedi_exposure > 0 : More public trust in the Jedi, which eases the cost of our closeness to them. ?]
 on-arrival: jedi_standing += 4; jedi_relation += 2; sec_relation -= 2
 
 The Caucus reminds the Senate that the Jedi kept the peace for a thousand years without an army. [? if war : They did not ask to lead the one they command now, and our senators say so on the floor. ?]
@@ -47,7 +47,7 @@ The Caucus reminds the Senate that the Jedi kept the peace for a thousand years 
 @reform
 view-if: (date >= 108 or war) and jedi_reform < 3 and not jedi_reformed
 subtitle: The Order will resent it, and a less rigid Order might keep its troubled Knights.
-on-arrival: jedi_reform += 1; jedi_relation -= 4; anakin_fall -= 0.7; jedi_standing += 1; jedi_timer = 1
+on-arrival: {! Q.jedi_reform += 1; SW.jediSlight(Q, -4, 'our campaign to reform the Jedi Code'); Q.anakin_fall -= 0.7; Q.jedi_standing += 1; Q.jedi_timer = 1; !}
 
 [? if jedi_reform < 2 : The Caucus argues in the Senate that the Order's rules on attachment, and on taking infants from their families, belong to a calmer age. [? if war : So does the rule that makes its Knights generals at the Chancellor's word. ?] Some of the younger Jedi agree, quietly. ?][? if jedi_reform >= 2 and jedi_reform < 3 : The argument for reform reaches the Temple itself. A few Knights write to the Council asking for the rule on attachment to be reconsidered, and the Council does not answer them in public. ?][? if jedi_reform >= 3 : The debate over the Order's rules is now open, in the Senate and inside the Temple. The Council agrees to hear the case for reform at a full session. ?]
 

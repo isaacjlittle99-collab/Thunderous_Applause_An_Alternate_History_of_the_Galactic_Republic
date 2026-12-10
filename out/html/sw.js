@@ -213,7 +213,7 @@
       federal_compact: 0, recognized_cis: 0, judicial_expansion: 0,
 
       // forces
-      jedi_strength: 8, jedi_standing: 60, jedi_generals: 0, jedi_relation: 50,
+      jedi_strength: 8, jedi_standing: 60, jedi_generals: 0, jedi_relation: 48, jedi_why: '', jedi_why_date: -99, jedi_exposure: 0, jedi_taint_ready: 0, jedi_taint_date: -99, jedi_taints: 0, o66_friends: 0, jedi_ask_ready: '', jedi_ask_date: -99, jedi_ask_hearing: 0, jedi_ask_corps: 0, jedi_ask_refusal: 0,
       judicial_forces: 3, member_forces: 1, pact_formed: 0, clones: 0, navy_loyalty: 50,
       governors: 0, droid_armies: 0,
 
@@ -4137,6 +4137,8 @@
       base = (a === 'rc' || b === 'rc') ? 55 : ((SW.AFFINITY[pa] && SW.AFFINITY[pa][pb] !== undefined) ? SW.AFFINITY[pa][pb] : 20);
     }
     if (b === 'rc' && a !== 'rc') base += ((Q[a + '_relation'] || 30) - 40) * 0.8 + SW.chairAppeal(Q, a);
+    // Palpatine's bloc cools as we grow close to the Temple
+    if (a === 'pal' && b === 'rc') base -= SW.jediTies(Q) * 15;
     if (a === 'rc' && b !== 'rc') base += ((Q[b + '_relation'] || 30) - 40) * 0.5;
     if (b === 'pal' && a !== 'pal') {
       base += (Q.corruption - 55) * 0.4 + (Q.fear - 30) * 0.4 + Q.grand_plan * 0.15 - Q.evidence_public * 6;
@@ -4792,6 +4794,7 @@
     if (!SW.decreeOk(Q, id)) return 0;
     Q.capital -= D.cost; D.fx(Q);
     Q.decrees_used = (Q.decrees_used || 0) + 1; Q.turn_actions += 1; Q.decree_last = id;
+    SW.jediSlight(Q, -1, 'our Chancellor\'s rule by decree');
     SW.chancellery(Q);
     return 1;
   };
@@ -5843,13 +5846,16 @@
       }
     },
     frame_jedi: {
-      weight: function (Q) { return Q.jedi_suspicion >= 3 ? 0.3 + Q.jedi_suspicion * 0.15 : 0; },
+      weight: function (Q) { return (Q.jedi_suspicion >= 3 ? 0.3 + Q.jedi_suspicion * 0.15 : 0) + SW.jediTies(Q) * 0.5; },
       foresee: 'Our friends in the Temple come to the Caucus with a warning they cannot explain. Several Masters on the Council have felt a plot against the Order taking shape in the Senate, and none of them can see who is behind it.',
       counter: 'Warn the Council',
       foiled: 'When the forged reports reach the HoloNet\'s newsrooms, the Council is ready for them. Its archivists show where each document was altered, and the story is pulled before it airs.',
       apply: function (Q) {
+        var named = SW.jediTies(Q) >= 0.3;
         Q.jedi_standing -= 12; Q.jedi_relation -= 5; Q.jedi_suspicion = Math.max(0, Q.jedi_suspicion - 1.5);
-        return 'Forged reports accuse ' + (Q.jedi_generals ? 'Jedi generals' : 'Jedi peacekeepers') + ' of atrocities, with holorecordings that pass every test the HoloNet runs on them. The Council spends the season answering the charges, and has no time to spare for its own inquiries.';
+        if (named) SW.momentum(Q, -0.5, 'forgeries that name us as the Order\'s friends');
+        return 'Forged reports accuse ' + (Q.jedi_generals ? 'Jedi generals' : 'Jedi peacekeepers') + ' of atrocities, with holorecordings that pass every test the HoloNet runs on them. The Council spends the season answering the charges, and has no time to spare for its own inquiries.' +
+          (named ? ' The same reports name the Caucus as the Order\'s friends in the Senate, and our senators spend the season answering for it.' : '');
       }
     },
     guilds: {
@@ -5895,7 +5901,7 @@
   };
   SW.threat = function (Q) {
     return Q.evidence * 0.5 + Q.jedi_suspicion * 0.3 + (Q.rc_r || 0) / 5 + SW.reformCount(Q) * 0.8 + Q.senate_resolve * 0.4 +
-      (Q.rc_chancellor ? 3 : 0) + Q.peace_talks * 0.5;
+      (Q.rc_chancellor ? 3 : 0) + Q.peace_talks * 0.5 + SW.jediTies(Q) * 5;
   };
   // called each turn: Sidious picks his next move
   SW.schemeTick = function (Q) {
@@ -6001,6 +6007,81 @@
     Q.bureau_dossier = SW.clamp(Q.bureau_dossier, 0, 6);
   };
 
+  // ------------------------------------------------------------------ the Jedi Council
+  // The Council keeps every senator at a distance. Our ties fade towards the Order's own reserve unless something
+  // lasting holds them up, and the public's trust in the Order settles where the war puts it.
+  // warmth above the Council's reserve fades (faster above 70); a grudge below it stays until we mend it
+  SW.JEDI_DRIFT = {base: 55, rate: 0.015, wary: 0.04, trust: 0.05};
+  SW.jediBase = function (Q) {
+    return SW.JEDI_DRIFT.base + (Q.jedi_independence ? 10 : 0) + (Q.jedi_compact ? 6 : 0) + (Q.jedi_service_act ? 4 : 0) + (Q.new_jedi_order ? 6 : 0) +
+      ((Q.adv_organa || Q.adv_bendon) ? 4 : 0) - (Q.jedi_generals ? 8 : 0);
+  };
+  SW.jediTrustBase = function (Q) { return !Q.war ? 62 : (Q.jedi_generals ? 40 : 50); };
+  // how close we are to the Temple (0 at 50, 1 at 75), and how much that costs while the public distrusts the Order
+  SW.jediTies = function (Q) { return SW.clamp(((Q.jedi_relation || 0) - 50) / 25, 0, 1); };
+  SW.jediExposure = function (Q) { return SW.jediTies(Q) * SW.clamp((55 - (Q.jedi_standing || 0)) / 25, 0, 1); };
+  // something the Council resents: the reason stays in the sidebar for two years
+  SW.jediSlight = function (Q, d, why) {
+    Q.jedi_relation += d;
+    if (d < 0 && why) { Q.jedi_why = why; Q.jedi_why_date = Q.date; }
+  };
+  SW.jediTick = function (Q, rf) {
+    if (SW.off('jedi') || Q.order66 || Q.finale) return;
+    var gap = SW.jediBase(Q) - Q.jedi_relation;
+    if (gap < 0) Q.jedi_relation += gap * (Q.jedi_relation > 70 ? SW.JEDI_DRIFT.wary : SW.JEDI_DRIFT.rate) * rf;
+    Q.jedi_standing += (SW.jediTrustBase(Q) - Q.jedi_standing) * SW.JEDI_DRIFT.trust * rf;
+    var e = Q.jedi_exposure = Math.round(SW.jediExposure(Q) * 100) / 100;
+    // being the Order's friends costs us while the public distrusts it
+    if (e > 0) {
+      SW.momentum(Q, -0.1 * e * rf, 'our closeness to an unpopular Jedi Order');
+      Q.sec_relation -= 1.5 * e * rf;
+      Q.rad_hawk += e * rf;
+    }
+    Q.jedi_taint_ready = (Q.jedi_relation >= 60 && Q.jedi_standing < 45 && e >= 0.2 && Q.date - Q.jedi_taint_date >= 24) ? 1 : 0;
+    SW.jediAskTick(Q);
+  };
+  // The Council asks only its friends, and each request costs us something elsewhere.
+  // Each comes once; 0 = not yet asked, 1 = granted, -1 = refused.
+  SW.JEDI_ASKS = {
+    hearing: {ok: function (Q) { return !Q.war && Q.date >= 12; },
+      grant: function (Q) { Q.jedi_relation += 6; Q.faith -= 1; Q.rad_rimward += 3; },
+      refuse: function (Q) { SW.jediSlight(Q, -6, 'our hearings into a Jedi mission'); Q.jedi_standing -= 3; Q.faith += 1; }},
+    corps: {ok: function (Q) { return Q.rim_hardship >= 38; },
+      grant: function (Q) { Q.treasury -= 1; Q.jedi_relation += 5; Q.rim_hardship -= 3; Q.mod_relation -= 2; },
+      refuse: function (Q) { SW.jediSlight(Q, -4, 'our refusal to fund the Agricultural Corps'); }},
+    refusal: {ok: function (Q) { return Q.war && Q.jedi_generals; },
+      grant: function (Q) { Q.jedi_relation += 6; Q.navy_loyalty -= 3; Q.sec_relation -= 3; Q.faith += 0.5; },
+      refuse: function (Q) { SW.jediSlight(Q, -7, 'our silence at a Jedi general\'s court martial'); Q.navy_loyalty += 1; Q.sec_relation += 2; }}
+  };
+  SW.jediAskTick = function (Q) {
+    if (Q.jedi_ask_ready && (Q.jedi_relation < 45 || !SW.JEDI_ASKS[Q.jedi_ask_ready] || !SW.JEDI_ASKS[Q.jedi_ask_ready].ok(Q))) Q.jedi_ask_ready = '';
+    if (Q.jedi_ask_ready || Q.jedi_relation < 45 || Q.date - Q.jedi_ask_date < 18 || SW.rnd() >= 0.25) return;
+    for (var k in SW.JEDI_ASKS) if (!Q['jedi_ask_' + k] && SW.JEDI_ASKS[k].ok(Q)) { Q.jedi_ask_ready = k; return; }
+  };
+  SW.jediAskOpen = function (Q) { Q.jedi_ask_ready = ''; Q.jedi_ask_date = Q.date; };
+  SW.jediAskResolve = function (Q, k, grant) {
+    Q['jedi_ask_' + k] = grant ? 1 : -1;
+    SW.JEDI_ASKS[k][grant ? 'grant' : 'refuse'](Q);
+  };
+  // the HoloNet paints us as the Temple's party: stand by the Order, step back, or turn on its generals
+  SW.jediTaintOpen = function (Q) {
+    Q.jedi_taint_ready = 0; Q.jedi_taint_date = Q.date; Q.jedi_taints += 1;
+  };
+  SW.jediTaintResolve = function (Q, k) {
+    if (k === 'stand') {
+      Q.jedi_relation += 5; Q.jedi_standing += 3; Q.sec_relation -= 5; Q.pal_relation -= 5;
+      SW.momentum(Q, -0.5, 'standing by an unpopular Jedi Order');
+    } else if (k === 'distance') {
+      SW.jediSlight(Q, -10, 'our silence when the Order needed friends');
+      Q.sec_relation += 3; SW.momentum(Q, 0.2, 'our distance from the Temple');
+    } else if (k === 'inquiry') {
+      SW.jediSlight(Q, -15, 'our call for an inquiry into the Jedi command');
+      Q.jedi_standing -= 5; Q.sec_relation += 6; Q.rad_pacifist += 3;
+      SW.momentum(Q, 0.4, 'our call for an inquiry into the Jedi command');
+    }
+    Q.jedi_exposure = Math.round(SW.jediExposure(Q) * 100) / 100;
+  };
+
   // The bureaucrats strike: a "reorganisation" ejects the Caucus from government, or, against a
   // Caucus Chancellor, a manufactured crisis and a no-confidence vote (Valorum's fate).
   SW.bureauPurge = function (Q) {
@@ -6103,7 +6184,7 @@
       for (var bk = 0; bk < backers.length; bk++) SW.radicalise(Q, backers[bk][0], rt, 0.3 + 1.4 * (backers[bk][1] - 0.5));
       if (rcYes >= 0.75 && SW.radicaliseCaucus) SW.radicaliseCaucus(Q, rt, 0.5);
     }
-    if (live && rcYes >= 0.75 && topics.indexOf('powers') >= 0) Q.rc_powers_votes = (Q.rc_powers_votes || 0) + 1;
+    if (live && rcYes >= 0.75 && topics.indexOf('powers') >= 0) { Q.rc_powers_votes = (Q.rc_powers_votes || 0) + 1; SW.jediSlight(Q, -2, 'our votes for emergency powers'); }
     if (lobbied) SW._notes.push('guild lobbying');
     if (total <= 0) total = 1;
     var share = SW.round1(100 * yes / total);
@@ -6561,7 +6642,7 @@
       def: 'b', options: {
         a: ['Let them withdraw.', 'The Order is spared, and the war goes harder.', function (Q) { Q.jedi_generals = 0; Q.jedi_strength += 0.5; Q.war_balance -= 0.7; Q.jedi_relation += 5; Q.anakin_fall -= 0.3; },
           'Jedi Masters hand their commands to clone officers and come back to Coruscant a few at a time. In the Temple the Council begins, slowly, to remember what the Order was for before it had armies.'],
-        b: ['Keep them at the front.', 'The war goes better, and the Order bleeds.', function (Q) { Q.war_balance += 0.5; Q.jedi_strength -= 0.5; Q.jedi_standing -= 3; Q.anakin_fall += 0.3; },
+        b: ['Keep them at the front.', 'The war goes better, and the Order bleeds.', function (Q) { Q.war_balance += 0.5; Q.jedi_strength -= 0.5; Q.jedi_standing -= 3; Q.anakin_fall += 0.3; SW.jediSlight(Q, -3, 'our choice to keep the Jedi at the front'); },
           'The Jedi stay at the front, because the war needs them, the Senate says. Fewer come back each season. The young ones who do come back have learned to command, and some of them have learned to like it.']}},
     citadel: {title: 'The Citadel', when: function (Q) { return Q.date >= 150 && (Q.tarkin_rising > 0 || Q.sec_leader_id === 'tarkin') && !Q.citadel; },
       text: 'Wilhuff Tarkin proposes the Citadel, a fortress prison on Lola Sayu for Separatist commanders and for Jedi the Navy calls deserters. It would be run by the military, and its prisoners would be held beyond the reach of the courts.</p><p>Tarkin\'s friends say the civilian courts are too slow for a war and too open for its secrets. The Senate\'s own legal counsel advises that the proposal has no basis in the Republic\'s constitution.',
@@ -7270,7 +7351,7 @@
         if (e === 'satine') { bonusRc(Q, 'ind', 6); Q.rad_pacifist -= 3; Q.rad_hawk += 3; Q.outer_rc += 0.5; SW.momentum(Q, 0.5, 'Duchess Satine\'s endorsement'); }
         if (e === 'moncal') { Q.capital -= 1; bonusRc(Q, 'rim', 5); bonusRc(Q, 'rfc', 5); Q.outer_rc += 1.5; SW.momentum(Q, 0.5, 'the Mon Calamari endorsement'); }
         if (e === 'kdy') { bonusRc(Q, 'sec', 8); Q.core_rc += 1; Q.rad_pacifist += 4; Q.corruption += 1; SW.momentum(Q, 0.4, 'Kuat Drive Yards\' endorsement'); }
-        if (e === 'jedi') { Q.jedi_relation -= 6; Q.jedi_standing -= 2; SW.momentum(Q, -0.2, 'an embarrassing approach to the Jedi'); }
+        if (e === 'jedi') { SW.jediSlight(Q, -6, 'our attempt to draw the Order into the election'); Q.jedi_standing -= 2; SW.momentum(Q, -0.2, 'an embarrassing approach to the Jedi'); }
         Q.endorsements = (Q.endorsements || 0) + (e === 'jedi' ? 0 : 1);
       } else if (e === 'jedi') { Q.jedi_relation += 3; Q.faith += 0.3; }
     }
@@ -7429,7 +7510,7 @@
       senate_resolve: [0, 10], corruption: [0, 100], faith: [0, 100], fear: [0, 100], rim_hardship: [0, 100],
       guild_embargo: [0, 10], outer_sep: [0, 100], midrim_sep: [0, 100], corporate_sep: [0, 100],
       war_balance: [-10, 10], war_weariness: [0, 100], anakin_fall: [0, 10], dooku_doubt: [0, 10],
-      jedi_strength: [0, 10], jedi_standing: [0, 100], jedi_relation: [0, 100], judicial_forces: [0, 10],
+      jedi_strength: [0, 10], jedi_standing: [0, 100], jedi_relation: [0, 100], jedi_exposure: [0, 1], judicial_forces: [0, 10],
       member_forces: [0, 10], clones: [0, 10], navy_loyalty: [0, 100], droid_armies: [0, 12],
       coalition_dissent: [0, 10], capital: [-5, 40], treasury: [-10, 30], leverage: [0, 60], bureau_relation: [0, 100], bureau_dossier: [0, 6], guild_patience: [0, 100], patrons_goodwill: [0, 100], inflation: [0, 100], trade: [0, 100], bacta: [0, 100], tibanna: [0, 100], spice: [0, 100], debt: [0, 80]
     };
@@ -7695,6 +7776,7 @@
     for (var rb in REL_BASE) {
       var lb = SW.leader(Q, rb).relBase;
       var base = lb !== undefined ? lb : REL_BASE[rb];
+      if (rb === 'pal') base -= SW.jediTies(Q) * 12;
       Q[rb + '_relation'] += (base - Q[rb + '_relation']) * 0.07 * rf;
     }
     SW.relTick(Q, rf);
@@ -7702,6 +7784,7 @@
     SW.wingEffects(Q, rf);
     SW.programmeTick(Q, rf);
     SW.bureauTick(Q);
+    SW.jediTick(Q, rf);
     SW.schemeTick(Q);
     Q.assassination_roll = Math.random();
     var leanOn = (Q.govt_blocs || []).filter(function (b) { return b !== 'rc'; }).concat(Q.minority_support || []);

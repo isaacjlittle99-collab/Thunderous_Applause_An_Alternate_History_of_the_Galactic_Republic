@@ -32,7 +32,7 @@ Ahsoka is cleared. The Council offers to take her back, and she refuses. She tel
 
 @tribunal
 subtitle: [? if parties_has_sec : The Security Bloc?][? if not parties_has_sec : The Chommell Circle?] will approve, and Anakin will not forgive it.
-on-arrival: sec_relation += 3; anakin_fall += 1; jedi_relation -= 4
+on-arrival: {! Q.sec_relation += 3; Q.anakin_fall += 1; SW.jediSlight(Q, -4, 'our silence at Ahsoka Tano\'s tribunal'); !}
 
 The tribunal sits in a military courtroom, in front of three officers of the Navy. Tarkin asks for the death penalty. The Caucus says nothing.
 

@@ -28,7 +28,7 @@ Master Yoda sends the Caucus a message of thanks three words long: "Remembered, 
 subtitle: −1 political capital. Slower, but under the Senate's control.
 choose-if: capital >= 1
 unavailable-subtitle: Not enough political capital.
-on-arrival: capital -= 1; judicial_forces += 0.5; sec_relation += 4; rad_hawk -= 4; jedi_relation -= 2
+on-arrival: {! Q.capital -= 1; Q.judicial_forces += 0.5; Q.sec_relation += 4; Q.rad_hawk -= 4; SW.jediSlight(Q, -2, 'our choice of the Judicial Forces over the Jedi at Yinchorri'); !}
 
 We win a vote to enlarge the Judicial Forces and send them to the Yinchorri sector. They arrive after the Jedi have done most of the work.
 

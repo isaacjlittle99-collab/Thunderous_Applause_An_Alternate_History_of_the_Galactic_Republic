@@ -21,6 +21,9 @@ const SW = require(path.join(repo, 'out/html/sw.js'));
 // which kinds of patronage the ministries hand out
 const MIN_PORK_KINDS = {};
 { const pb = SW.porkBarrel; SW.porkBarrel = function (Q, c, b, k) { const n = Q.pork_count || 0; pb.apply(this, arguments); if (b !== 'rc' && (Q.pork_count || 0) > n) MIN_PORK_KINDS[c + ':' + Q['pork_mv_' + c]] = 1; }; }
+// whether the Jedi were with us when the Caucus moved to arrest the Chancellor
+const JEDI_ARREST = [0, 0];
+{ const ca = SW.chancellorArrest; SW.chancellorArrest = function (Q) { JEDI_ARREST[(Q.senate_jedi_pact || Q.jedi_relation >= 60) ? 1 : 0]++; return ca.apply(this, arguments); }; }
 globalThis.SW = SW;
 require(path.join(repo, 'out/html/history.js'));
 // EPISODE=1|2|3 chooses the episode on the title menu (default: The Phantom Menace)
@@ -140,12 +143,16 @@ function smartWeight(id, Q) {
     // keep the bureaucrats on side
     [/bureau_reform$/, Q.bureau_relation < 45 ? 9 : 1], [/valorum_bureaucracy$|organa_bureau$|antilles_bureau$/, Q.bureau_relation < 35 ? 9 : 0.5],
     [/soothe$/, Q.capital >= 2 ? 5 : 1], [/truce$/, (Q.bureau_relation < 8 || Q.bureau_dossier >= 3) ? 6 : 1], [/valorum_way$/, Q.capital >= 3 ? 4 : 0.5],
+    // keep the Jedi Council on side, and answer its requests and the attacks on our ties to it
+    [/^ca_jedi$/, Q.jedi_relation < 60 ? 8 : 3], [/^ca_jedi\.visit$/, Q.jedi_relation < 62 ? 8 : 1],
+    [/^rec_jedi_ask_\w+\.grant$/, Q.jedi_relation < 68 ? 6 : 2], [/^rec_jedi_ask_\w+\.refuse$/, Q.jedi_relation < 68 ? 1 : 3],
+    [/^rec_jedi_tainted\.stand$/, Q.jedi_relation < 72 ? 5 : 2], [/^rec_jedi_tainted\.distance$/, Q.jedi_relation >= 72 ? 4 : 1], [/^rec_jedi_tainted\.inquiry$/, 0.3],
     // the arrest plan
     [/\.expose$/, 10], [/\.warrant$/, 9], [/fin_arrest_plan\.jedi$/, 0.3],
     // build the case
     [/^ca_investigate$/, Q.evidence < 10 ? 6 : 1], [/^sa_judiciary$/, 7], [/^sa_constitution$/, Q.senate_resolve >= 3 ? 7 : 3],
     [/^sa_security$/, 6], [/^sa_clones$/, 5], [/^ca_contributions$/, Q.capital <= 1 ? 7 : 1], [/^ca_routine$/, Q.capital <= 0 ? 4 : 0.5],
-    [/^ca_rim$/, Q.rim_hardship > 35 ? 5 : 2], [/^ca_jedi$/, 4], [/^ca_confront$/, 3], [/^ca_pact$/, (Q.war && (Q.war_ratio || 2) < 0.9) ? 8 : (Q.dooku_movement ? 5 : 2)],
+    [/^ca_rim$/, Q.rim_hardship > 35 ? 5 : 2], [/^ca_confront$/, 3], [/^ca_pact$/, (Q.war && (Q.war_ratio || 2) < 0.9) ? 8 : (Q.dooku_movement ? 5 : 2)],
     [/^ca_peace$/, Q.war ? 5 : 1], [/^ca_relations$/, 3], [/^ca_media$/, 3], [/^sa_rimaffairs$/, 5], [/^sa_finance$/, 4],
     [/^sa_diplomacy$/, Q.war ? 6 : 3],
     // advisors and leadership
@@ -332,6 +339,10 @@ const PREMISES = [
   [/^ld_delegation$/, Q => Q.delegation_formed, 'Delegation rallied without a Delegation'],
   [/^ld_evidence$/, Q => Q.evidence >= 3, 'evidence secured without a case'],
   [/^ld_jedi$/, Q => Q.jedi_relation >= 60, 'Jedi coordinated with without close relations'],
+  [/^rec_jedi_tainted$/, Q => Q.jedi_relation >= 60 && Q.jedi_standing < 45, 'our ties to the Jedi attacked while not close, or while the public trusted the Order'],
+  [/^rec_jedi_ask_\w+$/, Q => Q.jedi_relation >= 45, 'a request from a Council that is not our friend'],
+  [/^rec_jedi_ask_hearing$/, Q => !Q.war, 'the peacetime hearing request in wartime'],
+  [/^rec_jedi_ask_refusal$/, Q => Q.war && Q.jedi_generals, 'the Jedi general\'s court martial without Jedi generals'],
   [/^ld_anakin$/, Q => (Q.padme_alive && (Q.padme_married || Q.adv_amidala)) || Q.jedi_relation >= 60 || Q.quigon_alive, 'Anakin reached without anyone close to him'],
   [/^fin_gambit_response\.pact$/, Q => Q.pact_formed, 'Defence Pact mobilised without a Pact'],
   [/^fin_gambit_response\.army$/, Q => Q.army_oversight || Q.chips_removed || Q.senate_command, 'army called on without Senate command'],
@@ -573,6 +584,15 @@ function playOne(gameIndex) {
         if (Q.time !== trace._lt4 && Q.started) { trace._lt4 = Q.time; const ct = trace.ct = trace.ct || {chair: {}, wing: {}, wl: {}};
           if (Q.rc_chair_id) ct.chair[Q.rc_chair_id] = (ct.chair[Q.rc_chair_id] || 0) + 1; if (Q.rc_lead) ct.wing[Q.rc_lead] = (ct.wing[Q.rc_lead] || 0) + 1;
           for (const f of SW.FACTIONS) if (Q[f + '_leader_id']) { ct.wl[f] = ct.wl[f] || {}; ct.wl[f][Q[f + '_leader_id']] = 1; } }
+        // the Jedi: relations by date, the lowest point, and what close ties (relations 60.5 and up) cost us with Palpatine
+        if (Q.finale && trace.jdFin === undefined) trace.jdFin = (Q.senate_jedi_pact || Q.jedi_relation >= 60) ? 1 : 0;
+        if (Q.time !== trace._lt5 && Q.started && !Q.finale) { trace._lt5 = Q.time; const jd = trace.jd = trace.jd || {at: {}, min: 100, turns: [0, 0], schemes: [0, 0], palGov: [0, 0], exp: 0, sc: Q.schemes_total || 0};
+          const rel = Q.jedi_relation, hi = rel >= 60.5 ? 1 : 0;
+          for (const d of [48, 108, 156]) if (Q.date >= d && jd.at[d] === undefined) jd.at[d] = rel;
+          if (Q.date >= 12) jd.min = Math.min(jd.min, rel);
+          jd.turns[hi]++; const ns = Q.schemes_total || 0; if (ns > jd.sc) jd.schemes[hi] += ns - jd.sc; jd.sc = ns;
+          if (Q.rc_in_govt && (Q.govt_blocs || []).indexOf('pal') >= 0) jd.palGov[hi]++;
+          if ((Q.jedi_exposure || 0) > 0) jd.exp++; }
         if (Q.finale && trace.csfFinale === undefined) trace.csfFinale = Q.csf_loyalty;
         if (Q.finale && trace.circleFinale === undefined) trace.circleFinale = Q.circle_formed ? SW.circleForces(Q) : null;
         if (Q.finale && trace.afFinale === undefined) { trace.afFinale = Q.anakin_fall; trace.forces = SW.forces(Q); trace.navy = Q.navy_loyalty; trace.palV = Q.pal_r; trace.corr = Q.corruption; }
@@ -780,6 +800,13 @@ function playOne(gameIndex) {
       audit.el = audit.el || {noms: {}, second: 0, deals: 0, pledges: 0, broken: 0, wins: 0, losses: 0, refWon: 0, refLost: 0, disrupt: 0, protWon: 0, protLost: 0, recalls: 0, mandWon: 0, mandLost: 0, campaigns: 0, debates: 0, endorse: 0, momEnd: []};
       for (const n of SW.CAUCUS_IDS) if (Q['stood_' + n]) audit.el.noms[n] = (audit.el.noms[n] || 0) + Q['stood_' + n];
       // who chaired the Caucus, which wing led it, and who held each wing for the whole game
+      audit.jd = audit.jd || {at: {48: [], 108: [], 156: []}, games: 0, below35: 0, turns: [0, 0], schemes: [0, 0], palGov: [0, 0], expGames: 0, warGames: 0, tainted: 0, taintedGames: 0, asks: {}};
+      { const a = audit.jd, jd = t.jd, v = r.visits || {};
+        if (jd) { a.games++; for (const d in jd.at) a.at[d].push(jd.at[d]); if (jd.min < 35) a.below35++; for (const i of [0, 1]) { a.turns[i] += jd.turns[i]; a.schemes[i] += jd.schemes[i]; a.palGov[i] += jd.palGov[i]; } if (jd.exp) a.expGames++; }
+        if (t.jdFin !== undefined) { a.fin = (a.fin || 0) + 1; a.finWith = (a.finWith || 0) + t.jdFin; }
+        if (Q.geonosis_seen) a.warGames++;
+        const tn = v['rec_jedi_tainted'] || 0; a.tainted += tn; if (tn) a.taintedGames++;
+        for (const k in v) { const m = /^rec_jedi_ask_(\w+)\.(grant|refuse)$/.exec(k); if (m) a.asks[m[1] + ':' + m[2]] = (a.asks[m[1] + ':' + m[2]] || 0) + 1; } }
       audit.ct = audit.ct || {games: 0, chairG: {}, chairT: {}, wingG: {}, sole: {}};
       { const a = audit.ct, ct = t.ct || {chair: {}, wing: {}, wl: {}}; a.games++;
         for (const k in ct.chair) { a.chairG[k] = (a.chairG[k] || 0) + 1; a.chairT[k] = (a.chairT[k] || 0) + ct.chair[k]; }
@@ -867,6 +894,13 @@ function playOne(gameIndex) {
   if (audit.el) { const e = audit.el;
     if (audit.ls) origLog('audit: storylines started ' + JSON.stringify(audit.ls.started) + '; completed ' + JSON.stringify(audit.ls.done) + '; roads ' + JSON.stringify(audit.ls.roads) + '; abilities used ' + JSON.stringify(audit.ls.ab));
     if (audit.ls) origLog('audit: ousters ' + audit.ls.ousters + ', revolts against our Chancellor ' + audit.ls.revolts + ', chair pledges broken ' + audit.ls.pledgesBroken + ', rival events ' + audit.ls.rivalEvents + ', acting leaders who stood ' + audit.ls.acting);
+    if (audit.jd) { const a = audit.jd, pc = (arr, p) => { const x = arr.slice().sort((m, n) => m - n); return x.length ? Math.round(x[Math.floor(p * (x.length - 1))]) : '-'; };
+      origLog('audit: Jedi relations p10/50/90 ' + [48, 108, 156].map(d => 'date ' + d + ' ' + pc(a.at[d], 0.1) + '/' + pc(a.at[d], 0.5) + '/' + pc(a.at[d], 0.9)).join(', ') + '; fell below 35 in ' + a.below35 + ' of ' + a.games + ' games' +
+        '; Jedi with us at the finale ' + (a.finWith || 0) + ' of ' + (a.fin || 0) + ', at our arrest ' + JEDI_ARREST[1] + ' of ' + (JEDI_ARREST[0] + JEDI_ARREST[1]));
+      const per = (n, d) => d ? (10 * n / d).toFixed(2) : '-';
+      origLog('audit: Jedi ties, turns close ' + a.turns[1] + ' of ' + (a.turns[0] + a.turns[1]) + '; schemes per 10 turns ' + per(a.schemes[0], a.turns[0]) + ' (not close) / ' + per(a.schemes[1], a.turns[1]) + ' (close)' +
+        '; turns governing with Palpatine\'s bloc per 10 ' + per(a.palGov[0], a.turns[0]) + ' / ' + per(a.palGov[1], a.turns[1]) + '; games with exposure ' + a.expGames +
+        '; tainted events ' + a.tainted + ' in ' + a.taintedGames + ' games (' + a.warGames + ' reached the war); requests ' + JSON.stringify(a.asks)); }
     if (audit.ct) { const a = audit.ct; origLog('audit: chair games ' + JSON.stringify(a.chairG) + '; chair turns ' + JSON.stringify(a.chairT) + '; leading-wing games ' + JSON.stringify(a.wingG) + '; held their wing all game ' + JSON.stringify(a.sole) + ' (of ' + a.games + ')'); }
     origLog('audit: elections candidates ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
     origLog('audit: campaigns run ' + e.campaigns + ', debates won ' + e.debates + ', endorsements ' + e.endorse + ', rallies disrupted ' + e.disrupt + ' (protected ' + e.protWon + ', broken up ' + e.protLost + '); world elections won ' + e.wins + ' lost ' + e.losses + '; referendums stayed ' + e.refWon + ' left ' + e.refLost + '; recalls ' + e.recalls + '; momentum at end avg ' + avg(e.momEnd)); }

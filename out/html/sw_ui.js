@@ -234,12 +234,20 @@
       var ref = SW.leader ? (SW.leader(Q, bb).refuses || []).filter(function (x) { return Q.parties.indexOf(x) >= 0; }) : [];
       if (ref.length) h += '<div class="sb-note">' + Q[bb + '_leader'] + ' will not govern with the ' + ref.map(function (x) { return SW.name(Q, x); }).join(' or the ') + '.</div>';
       if ((bb === 'rim' || (bb === 'rfc' && Q.rfc_kind === 'rimward')) && Q.rim_radical_word) h += '<div class="sb-note ' + ((Q.rim_radical || 0) >= 2 ? 'bad' : 'warn') + '">' + Q.rim_radical_word + '.</div>';
+      if (bb === 'pal' && SW.jediTies && SW.jediTies(Q) >= 0.3 && !Q.order66) h += '<div class="sb-note warn">Wary of our ties to the Jedi.</div>';
     }
     // the Senate's permanent staff, shown like a bloc ("the true rulers of the Republic")
     h += row('The Senate bureaucracy', SW.label('relation', Q.bureau_relation));
     if (Q.bureau_relation < 25 && (Q.rc_in_govt || Q.rc_chairs > 0)) h += '<div class="sb-note warn">Our bills are being lost in committee.</div>';
     var dos = Q.bureau_dossier || 0;
     if (dos >= 0.5 && (Q.rc_in_govt || Q.rc_chairs > 0)) h += '<div class="sb-note ' + (dos >= 3 ? 'bad' : 'warn') + '">Their case against us: ' + (dos >= 5 ? '<b>ready to strike</b>' : (dos >= 3 ? 'half built' : 'gathering files')) + '.</div>';
+    // the Jedi Council, shown like a bloc: its warmth fades, it remembers grievances, and closeness has a price
+    if (!Q.order66 && SW.jediBase) {
+      h += row('The Jedi Council', SW.label('relation', Q.jedi_relation));
+      if (Q.jedi_relation > SW.jediBase(Q) + 1) h += '<div class="sb-note">Fading: the Council keeps every senator at a distance.</div>';
+      if (Q.jedi_why && Q.date - (Q.jedi_why_date || 0) < 24) h += '<div class="sb-note warn">The Council resents ' + Q.jedi_why + '.</div>';
+      if ((Q.jedi_exposure || 0) > 0.2) h += '<div class="sb-note ' + (Q.jedi_exposure >= 0.5 ? 'bad' : 'warn') + '">Our closeness to the Order costs us while the public distrusts it.</div>';
+    }
     // relations between the other blocs: who will not sit together, and each bloc's closest ally
     if (SW.rel) {
       h += head('Between the blocs');
@@ -388,7 +396,7 @@
     h += row('Corporate separatism', SW.label('sep', Q.corporate_sep));
     if (Q.seceded_total) h += row('Delegations seceded', Q.seceded_total + '%');
     h += head('Who would stand with the Senate?');
-    h += row('Jedi Order', SW.label('strength', Q.jedi_strength) + ' · trust ' + SW.label('level', Q.jedi_standing));
+    h += row('Jedi Order', SW.label('strength', Q.jedi_strength) + ' · public trust ' + SW.label('level', Q.jedi_standing));
     h += row('Judicial Forces', SW.label('strength', Q.judicial_forces));
     h += row('Member-world forces', SW.label('strength', Q.member_forces) + (Q.pact_formed ? ' (Defence Pact)' : ''));
     if (Q.clones > 0) h += row('Clone army', SW.label('strength', Q.clones) + (Q.army_oversight ? ' · Senate oversight' : ''));
