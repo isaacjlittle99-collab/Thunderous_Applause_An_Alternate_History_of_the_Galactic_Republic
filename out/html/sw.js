@@ -5492,7 +5492,8 @@
   SW.storyStep = function (Q, id, n) {
     Q['ls_' + id] = n; Q.ls_ready = '';
     Q.ls_office = Q.rc_chancellor && Q.rc_chancellor_id === id ? 1 : 0; Q.ls_title = Q.ls_office ? 'Chancellor' : 'Senator';
-    Q['ls_' + id + '_next'] = Q.date + ((SW.LEADERS[id] || {}).gap || 6);
+    // Revenge of the Sith has only a few turns before the end: its storylines move a turn at a time
+    Q['ls_' + id + '_next'] = Q.date + (Q.episode >= 3 ? 3 : ((SW.LEADERS[id] || {}).gap || 6));
     var S = SW.STORIES[id], r = Q['ls_' + id + '_road'];
     if (n === 3) { Q.ls_done = (Q.ls_done || 0) + 1; if (S && S['r' + r]) S['r' + r](Q); }
   };
