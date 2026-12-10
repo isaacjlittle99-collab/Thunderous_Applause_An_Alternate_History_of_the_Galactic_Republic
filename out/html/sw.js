@@ -3137,6 +3137,21 @@
     pacifist: {name: 'Stand Down the Armies', ending: 'long_peace'},
     hawk: {name: 'The Senate\'s Sword', ending: 'senate_sword'}
   };
+  // The paths to victory. Stopping the Sith Lord saves the Republic only when one of them has been carried through:
+  // a wing's road to its third step, or charges against him that stick in the Senate. Without one, his fall leaves the
+  // Republic as it was (SW.routeEnding).
+  SW.PATHS = {
+    inst: {name: 'The Constitutional Convention', done: function (Q) { return !!Q.charter_ratified; }},
+    rimward: {name: 'Bring the Rim Home', done: function (Q) { return (Q.road_rimward || 0) >= 3; }},
+    pacifist: {name: 'Stand Down the Armies', done: function (Q) { return (Q.road_pacifist || 0) >= 3; }},
+    hawk: {name: 'The Senate\'s Sword', done: function (Q) { return (Q.road_hawk || 0) >= 3; }},
+    unmask: {name: 'Charges before the Senate', done: function (Q) { return !!Q.charges_ok; }}
+  };
+  // the first path carried through, or ''
+  SW.pathDone = function (Q) {
+    for (var p in SW.PATHS) if (SW.PATHS[p].done(Q)) return p;
+    return '';
+  };
   SW.roadWord = function (Q, f) {
     var n = Q['road_' + f] || 0;
     return n ? SW.ROADS[f].name + (n >= 3 ? ', complete' : ', ' + n + ' of 3') : '';
@@ -9116,6 +9131,11 @@
     }
     if (Q.sidious_defeated && !Q.restoration_passed && Q.emergency_powers >= 5) return 'admirals';
     if (Q.civil_war_result === 'won') return 'blood';
+    // the Sith Lord was never stopped: only a stripped, exposed Chancellery leaves the Republic standing
+    var contained = !Q.sidious_defeated && Q.emergency_powers <= 2 && Q.evidence_public >= 4 && Q.term_limits_protected;
+    if (contained) Q.shadow_remains = 1;
+    // saving the Republic takes a path carried through: without one, his fall changes nothing that lasts
+    if ((Q.sidious_defeated || contained) && !SW.pathDone(Q)) return 'unchanged';
     if (Q.sidious_defeated && Q.restoration_passed && Q.faith >= 50 && (Q.corruption < 65 || Q.anti_corruption) &&
         Q.sidious_method === 'trial' && SW.safeguardCount(Q) >= 1) return 'reborn';
     if (Q.sidious_defeated) {
@@ -9125,8 +9145,7 @@
       if ((Q.road_pacifist || 0) >= 3) return 'long_peace';
       return 'endures';
     }
-    // the Sith Lord was never stopped: only a stripped, exposed Chancellery leaves the Republic standing
-    if (Q.emergency_powers <= 2 && Q.evidence_public >= 4 && Q.term_limits_protected) { Q.shadow_remains = 1; return 'endures'; }
+    if (contained) return 'endures';
     return 'empire';
   };
 
@@ -9135,7 +9154,8 @@
     divided: 'The Galaxy Divided', protectorate: 'The Jedi Protectorate', admirals: 'The Admirals\' Republic',
     hollow_crown: 'The Hollow Crown', confederacy: 'Confederacy Triumphant', dissolved: 'A Republic Dissolved', endless_war: 'The Endless War',
     empire: 'The Galactic Empire', sith_confederacy: 'The Sith Confederacy', republic_falls: 'The Fall of the Republic',
-    second_reformation: 'The Second Reformation', republic_whole: 'The Republic Whole', long_peace: 'The Long Peace', senate_sword: 'The Senate\'s Sword'
+    second_reformation: 'The Second Reformation', republic_whole: 'The Republic Whole', long_peace: 'The Long Peace', senate_sword: 'The Senate\'s Sword',
+    unchanged: 'The Republic Unchanged'
   };
 
   // ------------------------------------------------------------------ ideas to imagine

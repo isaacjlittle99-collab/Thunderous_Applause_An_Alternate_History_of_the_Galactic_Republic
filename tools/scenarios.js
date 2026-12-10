@@ -320,6 +320,42 @@ E.convertJSONToGame(json, (err, G) => {
     expect('the achievements are listed', ['episode_aotc', 'episode_rots'].map(x => SW.ACHIEVEMENTS.some(y => y[0] === x)), [true, true]);
   }
 
+  section('Victory needs a path');
+  {
+    const PATH_FLAGS = {inst: Q => { Q.road_inst = 3; Q.charter_ratified = 1; }, rimward: Q => { Q.road_rimward = 3; }, pacifist: Q => { Q.road_pacifist = 3; },
+      hawk: Q => { Q.road_hawk = 3; Q.sword_success = 1; }, unmask: Q => { Q.charges_ok = 1; }};
+    expect('no path is done at the start', SW.pathDone(fresh().Q), '');
+    expect('each path is done once carried through', Object.keys(PATH_FLAGS).map(p => SW.pathDone(fresh(PATH_FLAGS[p]).Q)), Object.keys(PATH_FLAGS));
+    expect('two steps of a road are not a path', SW.pathDone(fresh(Q => { Q.road_rimward = 2; Q.road_hawk = 2; Q.road_inst = 2; Q.charter_passed = 1; }).Q), '');
+    // Sidious beaten and tried after the war, with the Restoration Act passed: everything the best ending needs but a path
+    const beaten = Q => { Q.war = 0; Q.sidious_defeated = 1; Q.sidious_gone = 1; Q.sidious_method = 'trial'; Q.restoration_passed = 1; Q.emergency_powers = 1;
+      Q.faith = 70; Q.corruption = 30; Q.term_limits_protected = 1; Q.emergency_sunset = 1; Q.army_oversight = 1; };
+    const ending = (...setups) => { const {Q} = fresh(Q => setups.forEach(s => s(Q))); return [SW.routeEnding(Q), SW.goodEnding(Object.assign({}, Q, {ending: SW.routeEnding(Q)}))]; };
+    expect('beating Sidious with no path leaves the Republic unchanged', ending(beaten), ['unchanged', false]);
+    expect('with a path, the same game is reborn', ending(beaten, PATH_FLAGS.unmask), ['reborn', true]);
+    const noRest = Q => { Q.restoration_passed = 0; };
+    expect('each road gives its own ending when the Republic is not reborn',
+      ['inst', 'rimward', 'pacifist', 'hawk', 'unmask'].map(p => ending(beaten, noRest, PATH_FLAGS[p])[0]),
+      ['second_reformation', 'republic_whole', 'long_peace', 'senate_sword', 'endures']);
+    const contained = Q => { Q.war = 0; Q.emergency_powers = 2; Q.evidence_public = 4; Q.term_limits_protected = 1; };
+    const c0 = fresh(contained).Q, e0 = SW.routeEnding(c0);
+    expect('a contained Sith Lord with no path leaves the Republic unchanged, with a shadow over it', [e0, c0.shadow_remains], ['unchanged', 1]);
+    expect('with a path, the Republic endures', ending(contained, PATH_FLAGS.rimward)[0], 'endures');
+    expect('an unstopped Sith Lord is still the Empire, path or not', [ending()[0], ending(PATH_FLAGS.inst)[0]], ['empire', 'empire']);
+    // the slide
+    for (const shadow of [0, 1]) {
+      const {eng, Q} = fresh(Q => { Q.episode = 2; Q.ending = 'unchanged'; Q.ending_title = SW.ENDING_TITLES.unchanged; Q.game_ending = 1; Q.shadow_remains = shadow;
+        Q.sidious_defeated = shadow ? 0 : 1; Q.emergency_powers = shadow ? 2 : 6; Q.corruption = 70; });
+      const got = []; eng.achieve = a => got.push(a);
+      eng.goToScene('ending_slides');
+      const t = text(eng);
+      expect('the unchanged slide' + (shadow ? ', with a shadow,' : '') + ' reads cleanly, earns its own achievement, and has no epilogue',
+        [t.indexOf('The Republic Unchanged') >= 0, t.indexOf(shadow ? 'retires to Naboo' : 'Darth Sidious is gone') >= 0, bad(t), got.indexOf('ending_unchanged') >= 0, got.indexOf('episode_aotc') >= 0, Q.epilogue_shape],
+        [true, true, false, true, false, '']);
+    }
+    expect('the unchanged ending is listed among the achievements', SW.ACHIEVEMENTS.some(y => y[0] === 'ending_unchanged'), true);
+  }
+
   // ------------------------------------------------------------------ the Caucus's leaders
   section('Leaders: the chair stands, and acting leaders');
   {
