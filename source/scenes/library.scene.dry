@@ -19,6 +19,7 @@ is-special: true
 - @lib_meters: The state of the Republic, explained
 - @lib_systems: How the systems interact
 - @lib_bureaucrats: The bureaucrats
+- @lib_jedi: The Jedi Council
 - @lib_schemes: Sidious's schemes
 - @lib_endings: How the game ends
 - @lib_war: The War Council
@@ -485,6 +486,25 @@ If the Caucus is a junior partner, a "reorganisation" throws it out of the gover
 
 **The payroll.** Once our evidence is strong enough, the Shadow tab shows where the bureaucracy's payroll leads.
 
+@lib_jedi
+is-special: true
+new-page: true
+go-to: menu
+
+= The Jedi Council
+
+The Jedi Order serves the Republic and answers to its own Council. Our relations with the Council appear under **Our relations** on the Senate tab, as a bloc's do. Public trust in the Jedi is a separate measure, shown beside the Order's strength.
+
+**Warmth fades.** The Council keeps every senator at a distance. Warm and close relations fade a little every turn, and faster once they are close, unless we keep visiting the Temple and doing the Order favours. Lasting ties raise the level they fade to: the Jedi Independence Amendment, the Senate–Jedi Compact, the Jedi Service Act, a New Jedi Order, and Bail Organa or Tendau Bendon among our advisors. Jedi generals lower it, because the Council blames the Senate that sent them to war. A grudge does not fade on its own, and only our own efforts mend it.
+
+**What the Council resents.** Pressure on the Order, such as hearings on the Jedi Code or demands that the Council hunt the Sith, and any attempt to draw it into an election. It also resents our votes for emergency powers, our Chancellor's decrees, and sending the Jedi to war as generals or keeping them at the front. The Senate tab names the latest grievance for two years.
+
+**Its requests.** The Council asks favours only of its friends. Granting one costs us something elsewhere, often in the treasury or the Senate, and refusing it costs us the Council's goodwill.
+
+**The price of closeness.** While the public trusts the Order, our friendship with it costs nothing. When public trust falls, as it does in a war fought by Jedi generals, closeness costs momentum and the goodwill of the hawks, and the HoloNet may start calling the Caucus the Temple's party. Palpatine counts our closeness against us whatever the public thinks. His bloc is less willing to work with us, and his schemes come sooner. If the Order is purged, the senators closest to it are named with it.
+
+**What warm relations open.** The Council's help in the hunt for the Sith, its confidence about young Skywalker, the reform of the Order, and its support when the Caucus moves against the Sith Lord.
+
 @lib_schemes
 is-special: true
 new-page: true
@@ -494,7 +514,7 @@ go-to: menu
 
 A hidden hand answers the Caucus's successes. Every few turns someone moves against us: an ally poisoned, a smear on the HoloNet, a bomb on the eve of peace talks, a bloc leader bought, records erased, the Jedi framed, the guilds turned against us, the bureaucrats given new orders, Separatist agitators paid, senators drawn across the floor.
 
-**What draws the hand.** Whatever threatens its master most. Strong evidence draws poisoners and archive thieves. A popular Caucus draws smears and defections. Peace talks draw bombs, and a suspicious Jedi Order draws forgeries. The more the Caucus achieves, the more often it happens.
+**What draws the hand.** Whatever threatens its master most. Strong evidence draws poisoners and archive thieves. A popular Caucus draws smears and defections. Peace talks draw bombs, and a suspicious Jedi Order, or a Caucus close to the Temple, draws forgeries. Close ties to the Jedi also bring the next scheme sooner. The more the Caucus achieves, the more often it happens.
 
 **Seeing it coming.** A scheme is **foreseen** a turn early if the Jedi's suspicion is well into *alarmed*, if our evidence amounts to a circumstantial case, if we have an informant close to him, if the Commission for the Protection of the Republic sits, or if we have run a *Shadow Investigation* in the last two turns. Then we can counter it with political capital or an advisor's time. A scheme that fails leaves a little evidence behind.
 

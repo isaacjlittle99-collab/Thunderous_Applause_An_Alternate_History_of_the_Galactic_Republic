@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Jedi Relations
 
-The Jedi Order is older than the Senate, and less understood than any other institution in the Republic. Our relations with the Order are [+ jedi_relation : relationships +], and public trust in the Jedi is [+ jedi_standing : level +].
+The Jedi Order is older than the Senate, and less understood than any other institution in the Republic. Our relations with the Order are [+ jedi_relation : relationships +], and public trust in the Jedi is [+ jedi_standing : level +]. The Council keeps every senator at a distance, and our warmth with it fades unless we tend it.
 
 - @visit: Visit the Temple and listen.
 - @hunt: Urge the Council to hunt for the Sith Master.
@@ -22,7 +22,7 @@ The Jedi Order is older than the Senate, and less understood than any other inst
 
 @visit
 view-if: jedi_relation < 85
-subtitle: Better relations with the Jedi.
+subtitle: Better relations with the Jedi, which fade unless tended.
 on-arrival: jedi_relation += 6
 
 Our delegation walks the Temple's halls with a member of the Council, and is given tea, a tour of the Archives and a great many proverbs. It leaves with no promises, and with better friends than it came with.
@@ -39,7 +39,7 @@ on-arrival: {! Q.jedi_suspicion += 1; SW.jediSlight(Q, -2, 'our pressure to wide
 
 @defend
 view-if: jedi_standing < 85
-subtitle: More public trust in the Jedi.
+subtitle: [? if jedi_exposure <= 0 : More public trust in the Jedi. ?][? if jedi_exposure > 0 : More public trust in the Jedi, which eases the cost of our closeness to them. ?]
 on-arrival: jedi_standing += 4; jedi_relation += 2; sec_relation -= 2
 
 The Caucus reminds the Senate that the Jedi kept the peace for a thousand years without an army. [? if war : They did not ask to lead the one they command now, and our senators say so on the floor. ?]

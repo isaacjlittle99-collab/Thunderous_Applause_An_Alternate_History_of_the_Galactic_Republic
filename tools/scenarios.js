@@ -403,6 +403,81 @@ E.convertJSONToGame(json, (err, G) => {
     expect('Farr dies, and the Rimward wing has a new leader', [fr.rimward_leader_id !== 'farr' && !!fr.rimward_leader_id, SW.caucusLeaderOk(fr, 'farr')], [true, false]);
   }
 
+  // ------------------------------------------------------------------ the Jedi Council
+  section('Jedi: warmth fades, grudges stay');
+  {
+    fixed();
+    const {Q} = fresh(Q => { Q.war = 0; Q.jedi_generals = 0; });
+    const base = SW.jediBase(Q);
+    Q.jedi_relation = 80; Q.jedi_standing = 70; SW.jediTick(Q, 1);
+    expect('warmth fades towards the Council\'s reserve, faster when close', SW.round1(Q.jedi_relation), SW.round1(80 + (base - 80) * SW.JEDI_DRIFT.wary));
+    Q.jedi_relation = 60; SW.jediTick(Q, 1);
+    expect('and more slowly when only warm', SW.round1(Q.jedi_relation), SW.round1(60 + (base - 60) * SW.JEDI_DRIFT.rate));
+    Q.jedi_relation = 30; SW.jediTick(Q, 1);
+    expect('a grudge does not fade on its own', Q.jedi_relation, 30);
+    Q.jedi_independence = 1; const ind = SW.jediBase(Q); Q.jedi_generals = 1;
+    expect('the Independence Amendment raises the reserve, and Jedi generals lower it', [ind - base, SW.jediBase(Q) - ind], [10, -8]);
+    Q.war = 1; Q.jedi_standing = 70; SW.jediTick(Q, 1);
+    expect('public trust falls towards its wartime level while the Jedi are generals', SW.round1(Q.jedi_standing), SW.round1(70 + (40 - 70) * SW.JEDI_DRIFT.trust));
+    const v = fresh().Q; v.jedi_relation = 55; v.jedi_why = '';
+    SW.vote(v, {mod: 0.5, guild: 0.5, rim: 0.5, sec: 0.5, ind: 0.5, pal: 0.5, cis: 0.5, rfc: 0.5}, 1, 'powers');
+    expect('our vote for emergency powers costs us with the Council, and says why', [v.jedi_relation, v.jedi_why], [53, 'our votes for emergency powers']);
+  }
+  section('Jedi: the price of closeness');
+  {
+    const {eng, Q} = fresh(Q => { Q.war = 1; Q.jedi_generals = 1; });
+    Q.jedi_relation = 75; Q.jedi_standing = 70;
+    expect('no exposure while the public trusts the Order', SW.jediExposure(Q), 0);
+    Q.jedi_standing = 30;
+    expect('full exposure when we are close and it does not', SW.jediExposure(Q), 1);
+    Q.jedi_relation = 50;
+    expect('and none while we are merely cordial', SW.jediExposure(Q), 0);
+    Q.jedi_relation = 70; Q.jedi_standing = 35; Q.jedi_taint_date = -99; Q.finale = 0;
+    const mo = Q.rc_momentum, sec = Q.sec_relation; SW.jediTick(Q, 1);
+    expect('closeness to an unpopular Order costs momentum and the hawks\' goodwill', [Q.rc_momentum < mo, Q.sec_relation < sec, Q.jedi_taint_ready], [true, true, 1]);
+    expect('and the HoloNet\'s attack on our ties can come', viewable(eng, 'rec_jedi_tainted'), true);
+    SW.jediTaintOpen(Q); SW.jediTick(Q, 1);
+    expect('but not again for two years', [Q.jedi_taint_ready, viewable(eng, 'rec_jedi_tainted')], [0, false]);
+    const r0 = Q.jedi_relation; SW.jediTaintResolve(Q, 'distance');
+    expect('keeping our distance cools the Council, and says why', [SW.round1(r0 - Q.jedi_relation), Q.jedi_why], [10, 'our silence when the Order needed friends']);
+    const o = fresh(Q => { Q.finale = 1; Q.finale_day = 7; Q.sidious_free = 1; Q.contingency = 0; Q.clones = 5; Q.chips_removed = 0; Q.jedi_relation = 65; Q.rc_r = 20; });
+    o.eng.goToScene('fin_order66');
+    expect('when Order 66 lands, the Order\'s close friends are named with it', [o.Q.o66_friends, o.Q.rc_r], [1, 19]);
+    const p = fresh(Q => { Q.finale = 1; Q.finale_day = 7; Q.sidious_free = 1; Q.contingency = 0; Q.clones = 5; Q.chips_removed = 0; Q.jedi_relation = 55; Q.rc_r = 20; });
+    p.eng.goToScene('fin_order66');
+    expect('and merely cordial friends are not', [p.Q.o66_friends, p.Q.rc_r], [0, 20]);
+  }
+  section('Jedi: Palpatine takes note');
+  {
+    const a = fresh(Q => { Q.jedi_relation = 50; Q.jedi_suspicion = 0; }).Q, b = fresh(Q => { Q.jedi_relation = 75; Q.jedi_suspicion = 0; }).Q;
+    a.jedi_relation = 50; b.jedi_relation = 75;
+    expect('his bloc warms less to a Caucus close to the Temple', SW.round1(SW.affinity(a, 'pal', 'rc') - SW.affinity(b, 'pal', 'rc')), 15);
+    expect('and his schemes come sooner', SW.round1(SW.threat(b) - SW.threat(a)), 5);
+    expect('he is likelier to frame the Order', SW.round1(SW.SCHEMES.frame_jedi.weight(b) - SW.SCHEMES.frame_jedi.weight(a)), 0.5);
+    a.pal_relation = 38; b.pal_relation = 38; SW.advanceTurn(a); SW.advanceTurn(b);
+    expect('and his bloc\'s view of us settles lower', a.pal_relation > b.pal_relation, true);
+    const ma = a.rc_momentum, mb = b.rc_momentum;
+    const ta = SW.SCHEMES.frame_jedi.apply(a), tb = SW.SCHEMES.frame_jedi.apply(b);
+    expect('framing the Order names its friends in the Senate', [ma - a.rc_momentum, SW.round1(mb - b.rc_momentum), /the Caucus as the Order's friends/.test(ta), /the Caucus as the Order's friends/.test(tb)], [0, 0.5, false, true]);
+  }
+  section('Jedi: the Council\'s requests');
+  {
+    fixed();
+    const {eng, Q} = fresh(Q => { Q.war = 0; Q.jedi_generals = 0; Q.rim_hardship = 30; Q.finale = 0; });
+    Q.jedi_relation = 50; Q.jedi_ask_ready = ''; Q.jedi_ask_date = -99; SW.jediAskTick(Q);
+    expect('the Council asks a friend for a favour', [Q.jedi_ask_ready, viewable(eng, 'rec_jedi_ask_hearing')], ['hearing', true]);
+    Q.jedi_relation = 40; SW.jediAskTick(Q);
+    expect('and withdraws the request once we are no longer friends', [Q.jedi_ask_ready, viewable(eng, 'rec_jedi_ask_hearing')], ['', false]);
+    Q.jedi_relation = 50; SW.jediAskTick(Q); SW.jediAskOpen(Q); SW.jediAskResolve(Q, 'hearing', 0);
+    expect('a refusal costs us, and says why', [Q.jedi_ask_hearing, Q.jedi_relation, Q.jedi_why], [-1, 44, 'our hearings into a Jedi mission']);
+    Q.jedi_relation = 50; SW.jediAskTick(Q);
+    expect('no new request for eighteen months', Q.jedi_ask_ready, '');
+    Q.date += 18; Q.rim_hardship = 50; SW.jediAskTick(Q);
+    expect('each request comes once', Q.jedi_ask_ready, 'corps');
+    const tr = Q.treasury; SW.jediAskResolve(Q, 'corps', 1);
+    expect('granting one costs us elsewhere', [Q.jedi_ask_corps, Q.jedi_relation, Q.treasury], [1, 55, tr - 1]);
+  }
+
   // ------------------------------------------------------------------ old saves
   section('Old saves');
   for (const diff of [-1, 1]) {
@@ -412,7 +487,7 @@ E.convertJSONToGame(json, (err, G) => {
     playOn(eng, 40, mulberry(5));
     const st = JSON.parse(JSON.stringify(eng.getExportableState()));
     const Q0 = st.qualities;
-    for (const k of Object.keys(Q0)) if (/^idea|^ideas_|^devbank|^epilogue_|^crawl_html$|^history_|^episode$|^war_began$|^chancellor_since$|^open_senate$|^scandals_n$|^ls_|^lsg_|^apx_|^cp_|^terms_|^left_|^ousted_|^rival_|^ab_|^advok_|^rc_chair_id$|^rc_chancellor_id$|^rc_acting_id$|^corvane_sway$|^in_history$/.test(k)) delete Q0[k];
+    for (const k of Object.keys(Q0)) if (/^idea|^ideas_|^devbank|^epilogue_|^crawl_html$|^history_|^episode$|^war_began$|^chancellor_since$|^open_senate$|^scandals_n$|^ls_|^lsg_|^apx_|^cp_|^terms_|^left_|^ousted_|^rival_|^ab_|^advok_|^rc_chair_id$|^rc_chancellor_id$|^rc_acting_id$|^corvane_sway$|^in_history$|^jedi_why|^jedi_exposure$|^jedi_taint|^jedi_ask|^o66_friends$/.test(k)) delete Q0[k];
     // an old save's Rimward wing led by Corvane, who no longer leads it
     Q0.rimward_leader_id = 'corvane'; Q0.rimward_leader = 'Jessa Corvane';
     Q0.difficulty = diff;

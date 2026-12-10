@@ -93,6 +93,7 @@ Page names are Wookieepedia titles (`starwars.fandom.com/wiki/<title>`; add `/Le
   - Farr's murder, under the Senate below;
   - *Labyrinth of Evil* (L): the hunt for Sidious through the lower levels of Coruscant in the last year of the war.
 - **Order 66** (C) and the **Declaration of a New Order** (C), at the end.
+- **The Jedi Agricultural Corps** (C) works on poor worlds as farmers and engineers. The Council's requests to the Caucus are the game's inventions (G): the failed mediation on a Mid Rim world, the Corps' failed harvests, and the Jedi general court-martialled for refusing to order a bombardment. So is the HoloNet's name for the Caucus, "the Temple's party", and the list of the Order's friends in the Senate that follows Order 66.
 
 ## The Confederacy and the war
 - **The Separatist Crisis** (C, 24–22 BBY): thousands of systems leave and follow **Count Dooku**. The **Separatist Senate** sits on **Raxus**. **Mina Bonteri** of Onderon is one of its senators, until she is murdered on Dooku's orders.
