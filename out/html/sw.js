@@ -252,7 +252,9 @@
       D[lg + '_leader_id'] = SW.LEADER_START[lg];
       D[lg + '_leader'] = SW.LEADERS[SW.LEADER_START[lg]].name;
       D[lg + '_favour'] = 0; D[lg + '_grudge'] = 0; D[lg + '_asked'] = -99; D['vote_boost_' + lg] = 0;
+      if (SW.FACTIONS.indexOf(lg) >= 0) D[lg + '_leader_since'] = 0;
     }
+    D.rc_lead_was = ''; D.rc_lead_since = 0; D.rcg_tired = '';
     // party wings and congresses
     D.wings_seeded = 0; D.congresses_quiet = 0; D.congress_go = 0; D.pork_count = 0; D.pork_said = '';
     D.pork_v_finance = 0; D.pork_v_judiciary = 0; D.pork_v_security = 0; D.pork_v_rimaffairs = 0;
@@ -864,36 +866,36 @@
       demand: 'talks before arms, and no standing army for the Republic',
       blurb: 'Ithor\'s senator, from a people who settle their quarrels by talking. He wants the Republic to keep no army it does not need.',
       appeal: {ind: 5, rim: 2, sec: -7, guild: -2}, rivals: ['darsana', 'bel_iblis'], pledge: 'no_defence', ability: 'bendon',
-      rise: function (Q) { return 0.3 + (Q.war_weariness || 0) / 150 + 0.1 * on((Q.peace_talks || 0) >= 1); }},
+      rise: function (Q) { return 0.36 + (Q.war_weariness || 0) / 120 + 0.1 * on((Q.peace_talks || 0) >= 1) - 0.1 * on(Q.war); }},
     papanoida: {group: 'pacifist', name: 'Chi Eekway Papanoida', note: 'A stickler for the constitution, respected by the Independents and disliked by the hawks and Palpatine\'s bloc.', world: 'Pantora', tag: 'constitutionalist', firm: 0.7,
       demand: 'no emergency powers without a sunset, and no army above the law',
       blurb: 'A Pantoran senator for whom the constitution is not negotiable. She opposes every war power the Chancellery asks for, whoever holds it.',
       appeal: {ind: 4, mod: 2, sec: -4, pal: -3}, rivals: ['chuchi', 'tills'], pledge: 'no_print', ability: 'papanoida',
-      rise: function (Q) { return 0.1 + 0.15 * on((Q.emergency_powers || 0) >= 3 && !Q.emergency_sunset) + Math.max(0, (Q.rad_pacifist || 0) - 40) / 60; }},
+      rise: function (Q) { return 0.26 + 0.05 * Math.min(5, Q.emergency_powers || 0) + 0.1 * on((Q.emergency_powers || 0) >= 3 && !Q.emergency_sunset) + Math.max(0, (Q.rad_pacifist || 0) - 40) / 60; }},
     mothma: {group: 'pacifist', name: 'Mon Mothma', note: 'The Senate\'s finest speaker. The Core and the peace-minded admire her, and the hawks do not.', world: 'Chandrila', tag: 'orator', firm: 0.6, founds: 1, orator: 1,
       demand: 'fewer emergency powers, and every one of them used in the open',
       blurb: 'Chandrila\'s senator and the best speaker in the chamber. She believes the Republic\'s strength is in its laws, and distrusts every army raised in a hurry.',
       ok: function (Q) { return (Q.mothma_joined || Q.date >= 36) && !(Q.mothma_out_until > Q.date); },
       appeal: {mod: 3, ind: 5, sec: -9, guild: -4}, rivals: ['bel_iblis', 'darsana'], pledge: 'no_powers', ability: 'mothma', home: 'chandrila',
-      rise: function (Q) { return 0.35 + 0.1 * on((Q.emergency_powers || 0) >= 2); }},
+      rise: function (Q) { return 0.32 + 0.02 * Math.min(5, Q.emergency_powers || 0) + 0.08 * on((Q.fear || 0) > 45) + 0.06 * on(Q.war); }},
     amidala: {group: 'pacifist', name: 'Padmé Amidala', note: 'A former Queen of Naboo, popular in the Mid Rim, who can take the sympathy vote away from Palpatine.', world: 'Naboo', tag: 'reformer', firm: 0.5, orator: 1,
       demand: 'a peace the Senate makes itself, and no army raised without a vote',
       blurb: 'Naboo\'s senator and its former Queen. She saw her world occupied while the Senate argued, and holds that an army is the last thing the Republic should reach for.',
       ok: function (Q) { return Q.padme_senator && Q.padme_alive; },
       appeal: {rim: 5, ind: 2, guild: -4, sec: -2}, sympathy: 1, rivals: ['bel_iblis', 'darsana'], pledge: 'no_bonds', ability: 'amidala',
-      rise: function (Q) { return 0.3 + 0.1 * on(Q.naboo_sympathy) + 0.1 * on(Q.war); }},
+      rise: function (Q) { return 0.26 + 0.1 * on(Q.naboo_sympathy) + 0.1 * on(Q.war) + 0.03 * Math.min(4, Q.emergency_powers || 0); }},
 
     bel_iblis: {group: 'hawk', name: 'Garm Bel Iblis', note: 'A Corellian hawk. The Senate\'s hawks respect him, and the guilds loathe him.', world: 'Corellia', tag: 'independent hawk', firm: 0.75, founds: 1,
       demand: 'a strong defence, with the Senate in command of it',
       blurb: 'Corellia\'s senator. He wants the Republic able to defend itself, and trusts no Chancellor with the command.',
       ok: function (Q) { return !(Q.bel_iblis_out_until > Q.date); },
       appeal: {sec: 9, mod: 1, guild: -9, ind: -2}, rivals: ['mothma', 'bendon'], pledge: 'defence', ability: 'bel_iblis', home: 'corellia',
-      rise: function (Q) { return 0.35 + Math.max(0, (Q.fear || 0) - 35) / 60; }},
+      rise: function (Q) { return 0.33 + Math.max(0, (Q.fear || 0) - 35) / 120; }},
     darsana: {group: 'hawk', name: 'Darsana', note: 'A Mid Rim hawk the Security Bloc trusts. The Independents and the Core Moderates think Darsana too quick to send ships.', world: 'Glee Anselm', tag: 'Mid Rim hawk', firm: 0.6,
       demand: 'protection for the Mid Rim, and a fleet that can give it',
       blurb: 'Glee Anselm\'s senator, a Nautolan. Raiders reach Glee Anselm sooner than the Judicial Forces do, and Darsana wants that changed.',
       appeal: {sec: 6, rim: 2, mod: -2, ind: -4}, rivals: ['bendon', 'mothma'], pledge: 'no_cuts', ability: 'darsana',
-      rise: function (Q) { return 0.2 + 0.15 * on((Q.midrim_sep || 0) >= 12) + 0.1 * on(Q.war && Q.war_balance < 0); }},
+      rise: function (Q) { return 0.24 + 0.1 * on((Q.midrim_sep || 0) >= 10) + 0.03 * Math.min(4, Q.pirate_raids || 0) + 0.12 * on(Q.war && (Q.war_balance || 0) < 0) + 0.04 * Math.min(3, Q.worlds_lost || 0); }},
 
     farr: {group: 'rimward', name: 'Onaconda Farr', note: 'The Rim\'s oldest friend in the Senate. The Rimward Coalition and the Rim Freedom Caucus will vote for him, and the Core will not.', world: 'Rodia', tag: 'pragmatist', firm: 0.35, founds: 1, relBase: 45,
       views: {rim: 0.05}, likes: {rc: 8},
@@ -901,18 +903,18 @@
       blurb: 'Rodia\'s senator and one of the oldest hands in the chamber. His world eats what the Trade Federation chooses to ship it.',
       ok: function (Q) { return !Q.farr_dead && !Q.farr_relation_broken; }, available: function (Q) { return !Q.farr_dead; },
       appeal: {rim: 8, rfc: 6, mod: -5, guild: -3}, rivals: ['breemu', 'antilles'], pledge: 'no_tariffs', ability: 'farr', home: 'rodia',
-      rise: function (Q) { return 0.35 + 0.1 * on((Q.rim_hardship || 0) > 40); }},
+      rise: function (Q) { return 0.33 + 0.1 * on((Q.rim_hardship || 0) > 45); }},
     tills: {group: 'rimward', name: 'Meena Tills', note: 'Popular on the Rim, and respected by the hawks for the shipyards she fights for. The Core is cooler.', world: 'Mon Cala', tag: 'mainstream', firm: 0.5,
       demand: 'relief for the Rim, an end to slavery and Rim seats in the Senate',
       blurb: 'Mon Cala\'s senator. She wants the Rim treated as part of the Republic, and its shipyards given Republic work.',
       appeal: {rim: 5, sec: 3, mod: -3, guild: -2}, rivals: ['bel_iblis', 'darsana'], pledge: 'no_spice', ability: 'tills',
-      rise: function (Q) { return 0.3 + 0.1 * on((Q.rim_relief || 0) >= 1); }},
+      rise: function (Q) { return 0.27 + 0.08 * on((Q.rim_relief || 0) >= 1) + 0.06 * on(Q.rim_enfranchised) + 0.1 * on(Q.war); }},
     chuchi: {group: 'rimward', name: 'Riyo Chuchi', note: 'Young and well liked across the Rim and among the Independents. The guilds and the Core think her too green.', world: 'Pantora', tag: 'conciliator', firm: 0.45, unifier: 1,
       demand: 'fair treatment for the Rim\'s smaller peoples',
       blurb: 'Pantora\'s youngest senator. She is new to the chamber, and the one Rimward leader the other wings trust.',
       ok: function (Q) { return Q.date >= 132; },
       appeal: {rim: 4, ind: 4, rfc: 3, mod: -2, guild: -3}, pledge: 'no_subsidies', ability: 'chuchi',
-      rise: function (Q) { return 0.25 + 0.15 * on(Q.war) + 0.1 * on(Q.rim_enfranchised); }}
+      rise: function (Q) { return 0.25 + 0.12 * on(Q.war) + 0.1 * on(Q.rim_enfranchised) + 0.05 * on(Q.sentience_rights); }}
   };
   // ------------------------------------------------------------------ what leaders want
   // Each leader has a motive (why they hold or bend) and things they care about. What they care
@@ -1185,6 +1187,8 @@
     }
     // a leaderless wing cannot lead the Caucus: the congress chooses again
     if (Q.rc_lead && !Q[Q.rc_lead + '_leader_id'] && !SW.chairInOffice(Q)) Q.rc_lead = '';
+    // how long the leading wing has led (an election won for the Chancellery restarts the count)
+    if ((Q.rc_lead || '') !== (Q.rc_lead_was || '')) { Q.rc_lead_was = Q.rc_lead || ''; Q.rc_lead_since = Q.date || 0; }
     var lead = SW.rcLead(Q), cid = lead ? (Q[lead + '_leader_id'] || '') : '';
     Q.rc_chair_id = cid && SW.LEADERS[cid] ? cid : '';
     if (Q.rc_chair_id) Q.rc_chair = SW.LEADERS[cid].name;
@@ -1215,7 +1219,7 @@
           if (id === chair || !SW.canStand(Q, id)) continue;
           var r = 0.3;
           try { r = SW.LEADERS[id].rise ? SW.LEADERS[id].rise(Q) : 0.3; } catch (e) { r = 0.3; }
-          r += Q[w + '_leader_id'] === id ? 0.15 : 0;
+          r += Q[w + '_leader_id'] === id ? 0.08 : 0;
           if (r > bs) { bs = r; cand = id; }
         }
       }
@@ -1252,6 +1256,7 @@
     if (!L) return;
     Q[group + '_leader_id'] = id;
     Q[group + '_leader'] = L.name;
+    if (SW.FACTIONS.indexOf(group) >= 0) Q[group + '_leader_since'] = Q.date || 0;
     // a new leader starts from today's figures: earlier changes are not rescaled
     if (SW.FACTIONS.indexOf(group) < 0) Q[group + '_relation_prev'] = Q[group + '_relation'];
     Q.leader_changes = (Q.leader_changes || 0) + 1;
@@ -2670,7 +2675,7 @@
   SW.prepareCaucusCongress = function (Q) {
     Q.congress_timer = 1;
     // each wing puts up its strongest figure
-    for (var cf in SW.caucusShares(Q)) SW.caucusLeaderPick(Q, cf);
+    for (var cf in SW.caucusShares(Q)) SW.caucusLeaderPick(Q, cf, 1);
     var sh = SW.caucusShares(Q), lead = SW.rcLead(Q), fs = Object.keys(sh), i;
     Q.rcg_why = Q.rc_congress_why || 'election';
     var rvf = Q.rcg_revolt_f || lead || 'inst', grv = SW.caucusGrievance(Q, rvf);
@@ -2734,6 +2739,14 @@
     var kc = SW.LEADERS[Q.cp_by];
     if (SW.chairPledge(Q) && kc && sh[kc.group] !== undefined && Q.date - (Q.cp_since || 0) >= 12) { sh[kc.group] += 3; Q.rcg_kept = 1; Q.rcg_kept_who = kc.name; Q['rad_' + kc.group] = Math.max(0, (Q['rad_' + kc.group] || 0) - 6); }
     if (how === 'adv' && backed) { sh[backed] += 5; Q.advisor_action_timer = Math.max(Q.advisor_action_timer || 0, 3); }
+    // a wing that has led for six years without winning the Chancellery wears out its welcome (less under a unifier)
+    Q.rcg_tired = '';
+    var tl = SW.rcLead(Q);
+    if (tl && sh[tl] !== undefined && (Q.date || 0) - (Q.rc_lead_since || 0) >= 72) {
+      var wear = (SW.LEADERS[Q.rc_chair_id] || {}).unifier ? 1.5 : 3;
+      for (f in sh) if (f !== tl) sh[f] += wear;
+      Q.rcg_tired = tl;
+    }
     var tot = 0; for (f in sh) tot += sh[f];
     for (f in sh) sh[f] = (100 - SW.CAUCUS_NONAFF) * sh[f] / tot;
     Q.rcg_table = SW.caucusTable(Q, sh);
@@ -2790,6 +2803,7 @@
     Q.rcg_result = (Q.rcg_changed ? 'The ' + SW.factionSpan(winner) + (w1 ? ' now leads' : ' now lead') + ' the Caucus, and ' + (Q.rc_chair || 'its leader') + ' takes the party\'s chair.' :
       'The ' + SW.factionSpan(winner) + (w1 ? ' keeps' : ' keep') + ' the lead of the Caucus, with ' + (Q.rc_chair || 'its leader') + ' in the chair.') +
       ' Our programme is now ' + SW.PROGRAMME_TEXT[winner] + '.' + (backed && backed !== winner ? ' The faction we backed lost, and will remember that we backed it.' : '');
+    if (Q.rcg_tired) Q.rcg_result += ' After so long under the ' + SW.factionSpan(Q.rcg_tired) + ', many delegates voted for a change' + (Q.rcg_tired === winner ? ', but not enough of them.' : '.');
     if (Q.rcg_changed) { var rp = SW.applyRipples(Q, winner); if (rp) Q.rcg_result += ' ' + rp; }
     if (Q.rcg_kept) Q.rcg_result += ' ' + Q.rcg_kept_who + ' kept the pledge made at the last congress, and the delegates remembered it.';
     SW.syncChair(Q); SW.renewChairPledge(Q);
@@ -2886,15 +2900,20 @@
     for (var i = 0; i < SW.FACTIONS.length; i++) { var f = SW.FACTIONS[i]; if (SW.factionActive(Q, f) && (Q['rad_' + f] || 0) > br) { br = Q['rad_' + f]; best = f; } }
     return best;
   };
-  // each wing puts up its strongest figure (its sitting leader keeps an edge)
-  SW.caucusLeaderPick = function (Q, f) {
-    var pool = SW.leaderPool(Q, f), best = pool.indexOf(Q[f + '_leader_id']) >= 0 ? Q[f + '_leader_id'] : (pool[0] || ''), bs = -99;
+  // each wing puts up its strongest figure. The sitting leader keeps a small edge, which wears off after eight years;
+  // a senator we keep close as an advisor (or, less, as a minister) gains ground. At a congress (noisy) the delegates'
+  // mood adds a little chance.
+  SW.caucusLeaderPick = function (Q, f, noisy) {
+    var pool = SW.leaderPool(Q, f), inc = Q[f + '_leader_id'], best = pool.indexOf(inc) >= 0 ? inc : (pool[0] || ''), bs = -99;
     for (var i = 0; i < pool.length; i++) {
-      var L = SW.LEADERS[pool[i]], r = 0.3;
+      var id = pool[i], L = SW.LEADERS[id], r = 0.3;
       try { r = L.rise ? L.rise(Q) : 0.3; } catch (e) { r = 0.3; }
-      r += pool[i] === Q[f + '_leader_id'] ? 0.15 : 0;
-      if (Q['cp_broken_' + pool[i]] > Q.date) r -= 1;
-      if (r > bs) { bs = r; best = pool[i]; }
+      if (id === inc) r += (Q.date || 0) - (Q[f + '_leader_since'] || 0) >= 96 ? -0.02 : 0.08;
+      if (Q['adv_' + id]) r += 0.25;
+      else if (SW.rivalSeated(Q, id)) r += 0.12;
+      if (Q['cp_broken_' + id] > Q.date) r -= 1;
+      if (noisy) r += 0.12 * SW.rnd();
+      if (r > bs) { bs = r; best = id; }
     }
     if (best && best !== Q[f + '_leader_id']) SW.setLeader(Q, f, best);
     return best;
@@ -2926,7 +2945,10 @@
   // our wings grow with what we do: a natural size, and what has lately happened to them
   SW.CAUCUS_BASE = {inst: 40, rimward: 25, pacifist: 20, hawk: 15};
   SW.CAUCUS_GROW = {
-    hawk: function (Q) { return 0.1 * Math.min(6, Q.mil_invest || 0) + 0.2 * on(Q.chair_security === 'rc') + 0.1 * Math.min(4, Q.rc_powers_votes || 0) + 0.45 * on(Q.war); },
+    hawk: function (Q) {
+      return 0.1 * Math.min(6, Q.mil_invest || 0) + 0.2 * on(Q.chair_security === 'rc') + 0.1 * Math.min(4, Q.rc_powers_votes || 0) + 0.45 * on(Q.war) +
+        0.007 * Math.max(0, (Q.fear || 0) - 45) + 0.02 * Math.min(5, Q.pirate_raids || 0) + 0.25 * on(Q.war && (Q.war_balance || 0) < 0);
+    },
     pacifist: function (Q) {
       return 0.15 * on((Q.jedi_relation || 0) >= 60) + 0.1 * on((Q.jedi_relation || 0) >= 75) + 0.06 * Math.min(4, Q.peace_talks || 0) +
         0.1 * on(Q.dooku_contact || Q.chan_ceasefire) + 0.04 * Math.min(5, Q.mil_cuts || 0) + 0.45 * on(Q.war);
@@ -4872,6 +4894,8 @@
     Q.rc_acting_id = ''; Q.el_acting = 0;
     SW.recomputeGovt(Q);
     SW.syncChair(Q);
+    // winning the Chancellery renews the leading wing's welcome
+    if (bloc === 'rc') { Q.rc_lead_was = Q.rc_lead || ''; Q.rc_lead_since = Q.date || 0; }
   };
 
   // coalition options for an rc-led government, exposed as flat qualities for the scene
