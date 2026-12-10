@@ -31,7 +31,7 @@ if (process.env.BUDTRACE) {
     const f = SW.budgetForecast(Q), lv = SW.BL_IDS.filter(id => Q['bl_' + id]).map(id => id + Q['bl_' + id]).join(' ');
     traceLog('budtrace g' + (globalThis.SIM_GAME || 0) + ' d' + Q.date + ' ' + (Q.chancellor_bloc || '-') + (SW.budgetWriter(Q) ? '*' : '') + (Q.war ? ' war' : '') +
       ' [' + lv + '] inc ' + SW.round1(f.income + f.taxes) + ' spend ' + SW.round1(f.spend) + ' upk ' + f.upkeep + ' int ' + f.interest + ' war ' + SW.round1(f.war) + ' net ' + f.net +
-      ' tr ' + SW.round1(Q.treasury) + ' debt ' + SW.round1(Q.debt || 0));
+      ' tr ' + SW.round1(Q.treasury) + ' debt ' + SW.round1(Q.debt || 0) + ' jf ' + SW.round1(Q.judicial_forces) + ' tib ' + Math.round(Q.tibanna) + ' pg ' + Math.round(Q.patrons_goodwill) + ' hs ' + Math.round(Q.rim_hardship) + ' sp ' + Math.round(Q.spice || 0) + ' trd ' + Math.round(Q.trade || 0) + ' cor ' + Math.round(Q.corruption || 0) + ' emb ' + SW.round1(Q.guild_embargo || 0) + ' gpat ' + Math.round(Q.guild_patience || 0) + ' inf ' + Math.round(Q.inflation || 0) + ' rr ' + SW.round1(Q.rim_relief || 0));
     return by.apply(this, arguments);
   };
 }
@@ -468,12 +468,13 @@ const budgetPremises = Q => {
   // the standing budget's rules: two changes a bill, one emergency budget in twelve months
   const bpr = SW.budgetPropose;
   SW.budgetPropose = function (Q, pend) { if (SW.pendList(pend).length > SW.BUDGET_LIMIT) premHit('a budget with more than two changes'); return bpr.apply(this, arguments); };
-  const bop = SW.budgetOpen, EMERG_LAST = {};
+  // keyed on the game's own state, so that each history played before an episode keeps its own clock
+  const bop = SW.budgetOpen, EMERG_LAST = new WeakMap();
   SW.budgetOpen = function (Q, emerg) {
     if (emerg) {
-      const g = globalThis.SIM_GAME || 0;
-      if (EMERG_LAST[g] !== undefined && EMERG_LAST[g].ep === EPISODE && Q.date - EMERG_LAST[g].date < 12) premHit('two emergency budgets within twelve months');
-      EMERG_LAST[g] = {date: Q.date, ep: EPISODE};
+      const last = EMERG_LAST.get(Q);
+      if (last !== undefined && Q.date - last < 12) premHit('two emergency budgets within twelve months');
+      EMERG_LAST.set(Q, Q.date);
     }
     return bop.apply(this, arguments);
   };

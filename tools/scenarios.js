@@ -504,6 +504,13 @@ E.convertJSONToGame(json, (err, G) => {
     const rr1 = c1.rim_relation, rr4 = c4.rim_relation;
     SW.budgetEnact(c1, SW.budgetPlan(c1, 'relief-'), 1, 1); SW.budgetEnact(c4, SW.budgetPlan(c4, 'relief-'), 1, 1);
     expect('cutting relief after four years hurts more than after one', [SW.cutWeight(c1, 'relief'), SW.cutWeight(c4, 'relief'), rr4 - c4.rim_relation > rr1 - c1.rim_relation], [1.25, 2, true]);
+    const dp = fresh(standing).Q, dg = fresh(standing).Q, dw = fresh(standing).Q;
+    dg.bl_defence = 2; dw.bl_defence = 2; dw.war = 1;
+    for (const q of [dp, dg, dw]) { q.corruption = 40; q._jf = q.judicial_forces; q._tib = q.tibanna; SW.BUDGET_LINES.defence.year(q, q.bl_defence, SW.budgetEff(q)); }
+    expect('a modest defence keeps the cruisers flying, a generous one builds the forces in peace', [r1(dp.judicial_forces - dp._jf), r1(dg.judicial_forces - dg._jf), r1(dw.judicial_forces - dw._jf), r1(dp.tibanna - dp._tib), r1(dg.tibanna - dg._tib)], [0, 0.3, 0, 1, 2]);
+    const du = fresh(standing).Q, jf0 = du.judicial_forces, tb0 = du.tibanna;
+    SW.budgetEnact(du, SW.budgetPlan(du, 'defence+'), 1, 1);
+    expect('raising defence strengthens the forces once, and Tibanna grows dearer', [du.bl_defence, Math.round(100 * (du.judicial_forces - jf0)) / 100, r1(du.tibanna - tb0)], [2, 0.35, 3]);
     const ra = fresh(standing).Q; ra.rim_relief_act = 1; ra.bd_write = 1; ra.bd_pend = '';
     expect('the Rim Relief Act keeps relief funded', [SW.budgetBlock(ra, 'relief-'), SW.budgetCard(ra, 'relief-'), ra.bl_relief], ['The Rim Relief Act requires it.', 0, 1]);
   }
@@ -547,7 +554,7 @@ E.convertJSONToGame(json, (err, G) => {
     const e = fresh(standing).Q; SW.installChancellor(e, 'rc'); e.month = 6; e.budget_due = 0; e.bd_emerg_date = -99;
     expect('our Chancellor can call an emergency budget', SW.emergencyWhy(e), '');
     SW.emergencyCall(e);
-    expect('it opens the budget for us to write, and cannot be called again for a year', [e.bd_emerg, e.bd_write, SW.emergencyWhy(e)], [1, 1, 'Our Chancellor called one less than a year ago.']);
+    expect('it opens the budget for us to write, and cannot be called again for a year', [e.bd_emerg, e.bd_write, SW.emergencyWhy(e)], [1, 1, 'The Senate sat for an emergency budget less than a year ago.']);
     const t0 = e.treasury, nb = e.budgets || 0;
     voteAs(70, () => SW.budgetPropose(e, 'levy+', 1, 1, 1));
     expect('a levy raised in the sixth month brings in seven months of its yield at once', [r1(e.treasury - t0), e.budgets || 0, e.bl_levy, e.bd_emerg_ok], [r1(1.5 * 7 / 12), nb, 2, 1]);
@@ -560,8 +567,11 @@ E.convertJSONToGame(json, (err, G) => {
     Object.assign(ai, {chancellor_bloc: 'pal', rc_chancellor: 0, chair_finance: 'mod', war: 1, treasury: 0, month: 6, budget_due: 0, budgets: 3, bd_emerg_date: -99, bd_emerg_due: 0, finale: 0});
     SW.emergencyCheck(ai);
     expect('Palpatine at war calls a supplementary appropriation for the army', [ai.bd_emerg_due, SW.govBudget(ai, 1).indexOf('defence+') >= 0], [1, true]);
-    ai.bd_emerg_due = 0; ai.date += 6; SW.emergencyCheck(ai);
-    expect('but not twice in a year', ai.bd_emerg_due, 0);
+    const called = ai.date;
+    ai.date += 3; SW.budgetOpen(ai, 1);
+    expect('its year runs from the day it sits, not the day it was called', [ai.bd_emerg_date, ai.bd_emerg_due], [called + 3, 0]);
+    ai.date = called + 12; ai.treasury = 0; SW.emergencyCheck(ai);
+    expect('so none is called again within a year of the last sitting', [ai.bd_emerg_due, SW.emergencyWhy(ai)], [0, 'The Senate sat for an emergency budget less than a year ago.']);
   }
   section('The standing budget: cards and pledges');
   {

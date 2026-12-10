@@ -6791,11 +6791,17 @@
     defence: {kind: 'spend', max: 2, name: 'defence',
       // the war's own cost, the Grand Army's included, is paid month by month outside the budget
       cost: function (Q) { return 1.5 + ((Q.tibanna || 0) >= 55 ? 0.5 : 0); },
+      // a modest level keeps the cruisers flying; only a generous one builds the forces in peace, or helps the front in war.
+      // In wartime the war itself sets the price of Tibanna gas.
       year: function (Q, lv, e) {
-        Q.judicial_forces += 0.35 * lv * e; Q.tibanna += 3 * lv; Q.sec_relation += lv; Q.rad_pacifist += lv;
-        if (Q.war) SW.pushFront(Q, SW.weakestFront(Q), 0.5 * lv * e);
+        if (!Q.war) Q.tibanna += lv;
+        Q.sec_relation += lv; Q.rad_pacifist += lv;
+        if (lv >= 2) { if (Q.war) SW.pushFront(Q, SW.weakestFront(Q), 0.5 * e); else Q.judicial_forces += 0.3 * e; }
       },
-      up: function (Q) { SW.react(Q, 'The hawks approve and our Pacifists do not. Tibanna gas grows dearer.'); },
+      up: function (Q) {
+        Q.judicial_forces += 0.35; Q.tibanna += 3;
+        SW.react(Q, 'The hawks approve and our Pacifists do not. Tibanna gas grows dearer.');
+      },
       cut: function (Q, m, own) {
         Q.sec_relation -= 3 * m; Q.rad_hawk += 2 * m;
         if (own) { Q.mil_cuts = (Q.mil_cuts || 0) + 1; if (Q.war) SW.grieve(Q, 'colonies', 1.5); }
@@ -6818,9 +6824,9 @@
       cut: function (Q, m) { Q.patrons_goodwill -= 2 * m; SW.react(Q, 'The Core\'s bankers note that the Republic has stopped paying down its debt.'); }},
     tariffs: {kind: 'tax', max: 2, name: 'trade-route tariffs',
       yield: function (Q) { return 0.5 + (Q.trade || 60) / 50; },
-      keep: function (Q, lv, own) { SW.guildPatience(Q, -4 * lv * (own ? 1 : 0.35), 'the tariffs'); Q.trade -= 1.5 * lv; Q.rim_hardship += 0.5 * lv; Q.guild_relation -= lv; },
+      keep: function (Q, lv, own) { SW.guildPatience(Q, -4 * lv * (own ? 1 : 0.35), 'the tariffs'); Q.trade -= 0.75 * lv; Q.guild_relation -= lv; },
       up: function (Q, own) {
-        SW.guildPatience(Q, -8 * (own ? 1 : 0.35), 'new tariffs'); Q.guild_relation -= 4; Q.patrons_goodwill -= 3;
+        SW.guildPatience(Q, -8 * (own ? 1 : 0.35), 'new tariffs'); Q.guild_relation -= 4; Q.patrons_goodwill -= 3; Q.rim_hardship += 1;
         SW.react(Q, 'The guilds\' patience wears thinner over the new tariffs, and shippers pass the cost on to the Rim.');
       },
       cut: function (Q) { SW.guildPatience(Q, 8); Q.trade += 2; SW.react(Q, 'The guilds welcome lower tariffs, and freighters crowd the trade routes again.'); }},
@@ -7762,7 +7768,8 @@
     }
     var f = SW.budgetForecast(Q, SW.budgetPlan(Q, ch.join(','))), tax = (Q.war && P.warTax !== undefined) ? P.warTax : P.tax;
     // a deficit: any government acts on a large one, and on a small one once the treasury runs low
-    if (f.net <= -1.5 || (f.net < -0.3 && Q.treasury < 6)) {
+    // a wartime Chancellor who borrows for the army leaves the deficit to the Banking Clan
+    if (!(Q.war && P.warTax === '') && (f.net <= -1.5 || (f.net < -0.3 && Q.treasury < 6))) {
       // governments only raise new money when the treasury runs low: their own tax first, then their second choice
       var taxes = tax && Q.treasury < 6 ? [tax, P.tax2] : [], done = 0;
       for (var x = 0; x < taxes.length && !done; x++) if (taxes[x] && can(taxes[x] + '+')) { ch.push(taxes[x] + '+'); done = 1; }
@@ -7782,7 +7789,8 @@
     return ch.slice(0, SW.BUDGET_LIMIT).join(',');
   };
   SW.budgetOpen = function (Q, emerg) {
-    if (!emerg) Q.budget_due = 0; else Q.bd_emerg_due = 0;
+    // an emergency budget's year runs from the day it sits, not the day it was called
+    if (!emerg) Q.budget_due = 0; else { Q.bd_emerg_due = 0; Q.bd_emerg_date = Q.date; }
     Q.bd_emerg = emerg ? 1 : 0;
     Q.bd_write = SW.budgetWriter(Q);
     if (!Q.spice_legal) Q.bl_spice = 0;
@@ -7872,7 +7880,7 @@
   SW.emergencyWhy = function (Q) {
     if (Q.budget_due) return 'The yearly budget is due.';
     if ((Q.month || 1) <= 1) return 'The yearly budget has only just passed.';
-    if (Q.date < (Q.bd_emerg_date === undefined ? -99 : Q.bd_emerg_date) + 12) return 'Our Chancellor called one less than a year ago.';
+    if (Q.date < (Q.bd_emerg_date === undefined ? -99 : Q.bd_emerg_date) + 12) return 'The Senate sat for an emergency budget less than a year ago.';
     return '';
   };
   SW.emergencyCall = function (Q) {
