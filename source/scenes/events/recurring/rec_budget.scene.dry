@@ -6,130 +6,427 @@ priority: 2
 new-page: true
 face-image: img/ev_trade.svg
 on-arrival: {! SW.budgetOpen(Q); !}
+go-to: hub
+
+- @priority: Open the bill.
+
+@hub
+new-page: true
+face-image: img/ev_trade.svg
+on-arrival: {! SW.budgetHub(Q); !}
+on-departure: bd_first = 0
 
 = The Budget of [+ bby +] BBY
 
-The Treasury's accounts come up to the Finance & Commerce Committee at the turn of the year. The treasury holds **[+ treasury_txt +]**, and the Republic owes the InterGalactic Banking Clan **[+ debt_txt +]** ([+ debt_label +]). Trade along the hyperlanes is [+ trade_label +], which brings in about [+ bd_income_base +] before any new revenue. Running the Republic and its forces costs [+ bd_upkeep +], and the interest comes to [+ bd_interest +].
+[? if bd_first and bd_emerg and rc_chancellor : Our Chancellor brings a supplementary appropriation back to the Senate, months after the last budget. ?]
 
-The guilds' patience is [+ gp_label +], and our Core patrons are [+ pg_label +].
+[? if bd_first and bd_emerg and not rc_chancellor : Chancellor [+ chancellor +] brings a supplementary appropriation to the Senate, months after the last budget[? if pal_chancellor and war : , and this one is for the Grand Army?]. ?]
 
-[? if bd_write : The Caucus [? if rc_chancellor : holds the Chancellery?][? if not rc_chancellor : chairs the Finance & Commerce Committee?], so we write this year's budget, though it must still pass the Senate. The first decision is how the Republic will raise its money. ?][? if not bd_write : The government proposes to [+ bd_gov_text +]. On present form it would win about [+ bd_gov_outlook +]% of the Senate. ?]
+[? if bd_first and bd_emerg : Senators resent being asked for money twice in a year, and every bloc is harder to win. The bill can change two lines of the standing budget, and its changes take effect at once. The treasury holds **[+ treasury_txt +]**, and the Republic owes the InterGalactic Banking Clan **[+ debt_txt +]** ([+ debt_label +]). ?]
 
-- @rev_tariffs: Trade-route tariffs (about [+ bd_tariff_yield +]).
-- @rev_levy: A levy on the Core worlds (3).
-- @rev_loan: Borrow from the Banking Clan (3).
-- @rev_bonds: Sell war bonds (about [+ bd_bond_yield +]).
-- @rev_spice: Collect the spice duty (2).
-- @rev_print: Debase the Republic credit (4).
-- @rev_none: No new revenue: existing taxes only.
-- @support: Support the government's budget.
+[? if bd_first and not bd_emerg : The appropriations bill for [+ bby +] BBY comes up from the Finance & Commerce Committee at the turn of the year. Every programme and tax in last year's budget runs on unless the bill changes it, and one bill can change two of them. The treasury holds **[+ treasury_txt +]**, and the Republic owes the InterGalactic Banking Clan **[+ debt_txt +]** ([+ debt_label +]). ?]
+
+[? if bd_first and war : The war's costs come out of the treasury month by month, whatever the bill says. ?]
+
+[? if bd_first and debt >= 25 : The Muun bankers of Muunilinst charge more on every credit as the debt grows, and their clerks sit in the gallery for the vote. ?]
+
+[? if bd_write : The Caucus [? if rc_chancellor : holds the Chancellery?][? if not rc_chancellor : chairs the Finance & Commerce Committee?], so we draft the bill. It still needs a majority when the Vice Chair calls the vote in the rotunda. ?]
+
+[? if bd_amend : We keep the government's first change and write the other ourselves. ?]
+
+[? if not bd_draft : The government's bill proposes [+ bd_gov_text +]. On present form it would win about [+ bd_gov_outlook +]% of the Senate and leave [+ bd_gov_fc +] next year. ?]
+
+**The standing budget**
+
+[+ bd_lines_html +]
+
+[? if bd_notes_n : [+ bd_notes +] ?]
+
+[? if bd_draft and bd_dem_n : **Our partners' demands.** [+ bd_demands +] ?]
+
+[? if bd_draft : As drafted, the bill leaves [+ bd_fc_text +] next year, and about [+ bd_outlook +]% of the Senate would back it. Changes so far: [+ bd_changes +] of [+ bd_limit +]. ?]
+
+[? if bd_draft and bd_pend_breaks_n : **[+ bd_pend_breaks +]** ?]
+
+- @spending: Change the spending programmes.
+- @taxes: Change the taxes.
+- @measures: Add a one-off measure.
+- @projects: Fund a project for a bloc's worlds.
+- @restart: Start the draft again.
+- @table: Put the bill to the Senate.
+- @support: Support the government's bill.
 - @oppose: Vote against it.
-- @amend: Demand a different spending priority.
+- @amend: Amend the bill.
 
-@rev_tariffs
-view-if: bd_write
-subtitle: The guilds' patience will wear thinner[? if rev_streak_tariffs >= 1 : , and faster than last year?], and the shippers will pass the cost on to the Rim. The guilds will vote against it. [? if bd_brkn_rev_tariffs : **[+ bd_brk_rev_tariffs +]** ?]
-choose-if: date >= tariff_ban_until and guild_hold = 0
-unavailable-subtitle: [? if guild_hold > 0 : The guilds whose money we took will not allow it. ?][? if guild_hold = 0 : We promised the guilds no new tariffs for now. ?]
-on-arrival: bd_rev = "tariffs"
-go-to: priority
+@spending
+view-if: bd_draft
+subtitle: Each programme runs every year until a budget changes it.
+choose-if: bd_changes < bd_limit
+unavailable-subtitle: The bill already makes all the changes it can.
+new-page: true
 
-@rev_levy
-view-if: bd_write
-subtitle: Our own Core patrons will pay it[? if rev_streak_levy >= 1 : , for another year?]. Their goodwill and donations will fall, and the Core Moderates will vote against. [? if bd_brkn_rev_levy : **[+ bd_brk_rev_levy +]** ?]
-choose-if: date >= levy_ban_until
-unavailable-subtitle: We promised the Core no new levy for now.
-on-arrival: bd_rev = "levy"
-go-to: priority
+= Spending
 
-@rev_loan
-view-if: bd_write
-subtitle: Painless now, and the guilds will approve. The debt will grow, and so will the Banking Clan's leverage. [? if bd_brkn_rev_loan : **[+ bd_brk_rev_loan +]** ?]
-on-arrival: bd_rev = "loan"
-go-to: priority
+Each programme runs every year until a budget changes it. Raising one in a bill we write earns its bloc's thanks once. Cutting one costs more the longer it has run[? if rim_relief_act : , and the Rim Relief Act keeps relief at a modest level at least?].
 
-@rev_bonds
-view-if: bd_write and war
-subtitle: [? if faith >= 45 : Faith in the Republic is high enough to sell them. ?][? if faith < 45 : Faith in the Republic is low, and the drive may fail in public. ?] [? if bd_brkn_rev_bonds : **[+ bd_brk_rev_bonds +]** ?]
-on-arrival: bd_rev = "bonds"
-go-to: priority
+As drafted, the bill leaves [+ bd_fc_text +] next year.
 
-@rev_spice
-view-if: bd_write and spice_legal
-subtitle: Easy money from the Kessel trade. Corruption will grow, and the syndicates' money will go where it likes. [? if bd_brkn_rev_spice : **[+ bd_brk_rev_spice +]** ?]
-on-arrival: bd_rev = "spice"
-go-to: priority
+- @relief_up: Spend more on Rim relief.
+- @relief_down: Cut Rim relief.
+- @defence_up: Spend more on defence.
+- @defence_down: Cut defence.
+- @subsidies_up: Spend more on subsidies for the Core and the guilds.
+- @subsidies_down: Cut the subsidies.
+- @repay_up: Repay more of the Banking Clan's loans.
+- @repay_down: Repay less.
+- @back: Return to the bill.
 
-@rev_print
-view-if: bd_write
-subtitle: The most money, for now. Prices will rise, the Rim will suffer first and the Core's savers will turn on us. If it goes too far, the Rim will stop using Republic credits. [? if bd_brkn_rev_print : **[+ bd_brk_rev_print +]** ?]
-on-arrival: bd_rev = "print"
-go-to: priority
+@taxes
+view-if: bd_draft
+subtitle: Each tax brings in money every year until a budget changes it.
+choose-if: bd_changes < bd_limit
+unavailable-subtitle: The bill already makes all the changes it can.
+new-page: true
 
-@rev_none
-view-if: bd_write
-subtitle: Nobody will be angered, and the treasury will have to manage on trade and the existing taxes. [? if bd_brkn_rev_none : **[+ bd_brk_rev_none +]** ?]
-on-arrival: bd_rev = "none"
-go-to: priority
+= Taxes
+
+Each tax brings in money every year until a budget changes it, and the people who pay it resent it every year. A new tax angers them most in the year it arrives.
+
+As drafted, the bill leaves [+ bd_fc_text +] next year.
+
+- @tariffs_up: Raise the trade-route tariffs.
+- @tariffs_down: Lower the trade-route tariffs.
+- @levy_up: Raise the Core levy.
+- @levy_down: Lower the Core levy.
+- @spice_up: Levy a duty on the spice trade.
+- @spice_down: End the spice duty.
+- @back: Return to the bill.
+
+@measures
+view-if: bd_draft
+subtitle: Money for this year only.
+choose-if: bd_changes < bd_limit
+unavailable-subtitle: The bill already makes all the changes it can.
+new-page: true
+
+= One-off Measures
+
+A measure brings in money this year only. It counts as one of the bill's changes, and the public tires of it when it comes back year after year.
+
+As drafted, the bill leaves [+ bd_fc_text +] next year.
+
+- @m_bonds: Sell war bonds.
+- @m_print: Debase the Republic credit.
+- @back: Return to the bill.
+
+@back
+new-page: true
+go-to: hub
+
+@projects
+view-if: bd_draft
+subtitle: Each project costs money every year and wins a bloc's votes.
+choose-if: bd_changes < bd_limit
+unavailable-subtitle: The bill already makes all the changes it can.
+new-page: true
+
+= Projects for the Blocs
+
+A project for a bloc's worlds buys its votes for this bill and its goodwill after. It costs money every year until a budget cancels it, and some of that money finds its way to officials. No more than three projects can stand at once, and cancelling one angers the bloc that had it.
+
+As drafted, the bill leaves [+ bd_fc_text +] next year.
+
+- @em_sec_up: Fund [+ bd_em_name_sec +].
+- @em_rim_up: Fund [+ bd_em_name_rim +].
+- @em_rfc_up: Fund [+ bd_em_name_rfc +].
+- @em_mod_up: Fund [+ bd_em_name_mod +].
+- @em_guild_up: Fund [+ bd_em_name_guild +].
+- @em_ind_up: Fund [+ bd_em_name_ind +].
+- @em_pal_up: Fund [+ bd_em_name_pal +].
+- @em_sec_down: Cancel the project: [+ bd_em_name_sec +].
+- @em_rim_down: Cancel the project: [+ bd_em_name_rim +].
+- @em_rfc_down: Cancel the project: [+ bd_em_name_rfc +].
+- @em_mod_down: Cancel the project: [+ bd_em_name_mod +].
+- @em_guild_down: Cancel the project: [+ bd_em_name_guild +].
+- @em_ind_down: Cancel the project: [+ bd_em_name_ind +].
+- @em_pal_down: Cancel the project: [+ bd_em_name_pal +].
+- @back: Return to the bill.
+
+@em_sec_up
+view-if: bd_v_em_sec_up
+choose-if: bd_ok_em_sec_up
+unavailable-subtitle: [+ bd_why_em_sec_up +]
+subtitle: Costs [+ bd_c_em_sec +] a year. The [+ bd_bname_sec +] will back the bill more readily. Next year: [+ bd_f_em_sec_up +]. Expected support [+ bd_o_em_sec_up +]%. [? if bd_bn_em_sec_up : **[+ bd_b_em_sec_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_sec+'); !}
+go-to: hub
+
+@em_sec_down
+view-if: bd_v_em_sec_down
+choose-if: bd_ok_em_sec_down
+unavailable-subtitle: [+ bd_why_em_sec_down +]
+subtitle: Saves [+ bd_c_em_sec +] a year. The [+ bd_bname_sec +] will take it badly. Next year: [+ bd_f_em_sec_down +]. Expected support [+ bd_o_em_sec_down +]%. [? if bd_bn_em_sec_down : **[+ bd_b_em_sec_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_sec-'); !}
+go-to: hub
+
+@em_rim_up
+view-if: bd_v_em_rim_up
+choose-if: bd_ok_em_rim_up
+unavailable-subtitle: [+ bd_why_em_rim_up +]
+subtitle: Costs [+ bd_c_em_rim +] a year. The [+ bd_bname_rim +] will back the bill more readily. Next year: [+ bd_f_em_rim_up +]. Expected support [+ bd_o_em_rim_up +]%. [? if bd_bn_em_rim_up : **[+ bd_b_em_rim_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rim+'); !}
+go-to: hub
+
+@em_rim_down
+view-if: bd_v_em_rim_down
+choose-if: bd_ok_em_rim_down
+unavailable-subtitle: [+ bd_why_em_rim_down +]
+subtitle: Saves [+ bd_c_em_rim +] a year. The [+ bd_bname_rim +] will take it badly. Next year: [+ bd_f_em_rim_down +]. Expected support [+ bd_o_em_rim_down +]%. [? if bd_bn_em_rim_down : **[+ bd_b_em_rim_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rim-'); !}
+go-to: hub
+
+@em_rfc_up
+view-if: bd_v_em_rfc_up
+choose-if: bd_ok_em_rfc_up
+unavailable-subtitle: [+ bd_why_em_rfc_up +]
+subtitle: Costs [+ bd_c_em_rfc +] a year. The [+ bd_bname_rfc +] will back the bill more readily. Next year: [+ bd_f_em_rfc_up +]. Expected support [+ bd_o_em_rfc_up +]%. [? if bd_bn_em_rfc_up : **[+ bd_b_em_rfc_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rfc+'); !}
+go-to: hub
+
+@em_rfc_down
+view-if: bd_v_em_rfc_down
+choose-if: bd_ok_em_rfc_down
+unavailable-subtitle: [+ bd_why_em_rfc_down +]
+subtitle: Saves [+ bd_c_em_rfc +] a year. The [+ bd_bname_rfc +] will take it badly. Next year: [+ bd_f_em_rfc_down +]. Expected support [+ bd_o_em_rfc_down +]%. [? if bd_bn_em_rfc_down : **[+ bd_b_em_rfc_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rfc-'); !}
+go-to: hub
+
+@em_mod_up
+view-if: bd_v_em_mod_up
+choose-if: bd_ok_em_mod_up
+unavailable-subtitle: [+ bd_why_em_mod_up +]
+subtitle: Costs [+ bd_c_em_mod +] a year. The [+ bd_bname_mod +] will back the bill more readily. Next year: [+ bd_f_em_mod_up +]. Expected support [+ bd_o_em_mod_up +]%. [? if bd_bn_em_mod_up : **[+ bd_b_em_mod_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_mod+'); !}
+go-to: hub
+
+@em_mod_down
+view-if: bd_v_em_mod_down
+choose-if: bd_ok_em_mod_down
+unavailable-subtitle: [+ bd_why_em_mod_down +]
+subtitle: Saves [+ bd_c_em_mod +] a year. The [+ bd_bname_mod +] will take it badly. Next year: [+ bd_f_em_mod_down +]. Expected support [+ bd_o_em_mod_down +]%. [? if bd_bn_em_mod_down : **[+ bd_b_em_mod_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_mod-'); !}
+go-to: hub
+
+@em_guild_up
+view-if: bd_v_em_guild_up
+choose-if: bd_ok_em_guild_up
+unavailable-subtitle: [+ bd_why_em_guild_up +]
+subtitle: Costs [+ bd_c_em_guild +] a year. The [+ bd_bname_guild +] will back the bill more readily. Next year: [+ bd_f_em_guild_up +]. Expected support [+ bd_o_em_guild_up +]%. [? if bd_bn_em_guild_up : **[+ bd_b_em_guild_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_guild+'); !}
+go-to: hub
+
+@em_guild_down
+view-if: bd_v_em_guild_down
+choose-if: bd_ok_em_guild_down
+unavailable-subtitle: [+ bd_why_em_guild_down +]
+subtitle: Saves [+ bd_c_em_guild +] a year. The [+ bd_bname_guild +] will take it badly. Next year: [+ bd_f_em_guild_down +]. Expected support [+ bd_o_em_guild_down +]%. [? if bd_bn_em_guild_down : **[+ bd_b_em_guild_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_guild-'); !}
+go-to: hub
+
+@em_ind_up
+view-if: bd_v_em_ind_up
+choose-if: bd_ok_em_ind_up
+unavailable-subtitle: [+ bd_why_em_ind_up +]
+subtitle: Costs [+ bd_c_em_ind +] a year. The [+ bd_bname_ind +] will back the bill more readily. Next year: [+ bd_f_em_ind_up +]. Expected support [+ bd_o_em_ind_up +]%. [? if bd_bn_em_ind_up : **[+ bd_b_em_ind_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_ind+'); !}
+go-to: hub
+
+@em_ind_down
+view-if: bd_v_em_ind_down
+choose-if: bd_ok_em_ind_down
+unavailable-subtitle: [+ bd_why_em_ind_down +]
+subtitle: Saves [+ bd_c_em_ind +] a year. The [+ bd_bname_ind +] will take it badly. Next year: [+ bd_f_em_ind_down +]. Expected support [+ bd_o_em_ind_down +]%. [? if bd_bn_em_ind_down : **[+ bd_b_em_ind_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_ind-'); !}
+go-to: hub
+
+@em_pal_up
+view-if: bd_v_em_pal_up
+choose-if: bd_ok_em_pal_up
+unavailable-subtitle: [+ bd_why_em_pal_up +]
+subtitle: Costs [+ bd_c_em_pal +] a year. The [+ bd_bname_pal +] will back the bill more readily. Next year: [+ bd_f_em_pal_up +]. Expected support [+ bd_o_em_pal_up +]%. [? if bd_bn_em_pal_up : **[+ bd_b_em_pal_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_pal+'); !}
+go-to: hub
+
+@em_pal_down
+view-if: bd_v_em_pal_down
+choose-if: bd_ok_em_pal_down
+unavailable-subtitle: [+ bd_why_em_pal_down +]
+subtitle: Saves [+ bd_c_em_pal +] a year. The [+ bd_bname_pal +] will take it badly. Next year: [+ bd_f_em_pal_down +]. Expected support [+ bd_o_em_pal_down +]%. [? if bd_bn_em_pal_down : **[+ bd_b_em_pal_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_pal-'); !}
+go-to: hub
+
+@relief_up
+view-if: bd_v_relief_up
+choose-if: bd_ok_relief_up
+unavailable-subtitle: [+ bd_why_relief_up +]
+subtitle: Costs [+ bd_c_relief +] a year for each level. Grain ships and bacta for the Outer Rim, with Judicial patrols on the Rimma Trade Route and the Hydian Way. Next year: [+ bd_f_relief_up +]. Expected support [+ bd_o_relief_up +]%. [? if bd_bn_relief_up : **[+ bd_b_relief_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'relief+'); !}
+go-to: hub
+
+@relief_down
+view-if: bd_v_relief_down
+choose-if: bd_ok_relief_down
+unavailable-subtitle: [+ bd_why_relief_down +]
+subtitle: Saves [+ bd_c_relief +] a year for each level. The Rim will feel betrayed[? if bly_relief >= 3 : , after years of counting on it?]. Next year: [+ bd_f_relief_down +]. Expected support [+ bd_o_relief_down +]%. [? if bd_bn_relief_down : **[+ bd_b_relief_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'relief-'); !}
+go-to: hub
+
+@defence_up
+view-if: bd_v_defence_up
+choose-if: bd_ok_defence_up
+unavailable-subtitle: [+ bd_why_defence_up +]
+subtitle: Costs [+ bd_c_defence +] a year for each level. [? if clones > 0 : Contracts with Kuat Drive Yards and Kamino for the Grand Army. ?][? if clones = 0 : Cruisers and crews for the Judicial Department. ?]Our Pacifists will object. Next year: [+ bd_f_defence_up +]. Expected support [+ bd_o_defence_up +]%. [? if bd_bn_defence_up : **[+ bd_b_defence_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'defence+'); !}
+go-to: hub
+
+@defence_down
+view-if: bd_v_defence_down
+choose-if: bd_ok_defence_down
+unavailable-subtitle: [+ bd_why_defence_down +]
+subtitle: Saves [+ bd_c_defence +] a year for each level. The hawks will call it reckless. Next year: [+ bd_f_defence_down +]. Expected support [+ bd_o_defence_down +]%. [? if bd_bn_defence_down : **[+ bd_b_defence_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'defence-'); !}
+go-to: hub
+
+@subsidies_up
+view-if: bd_v_subsidies_up
+choose-if: bd_ok_subsidies_up
+unavailable-subtitle: [+ bd_why_subsidies_up +]
+subtitle: Costs [+ bd_c_subsidies +] a year for each level. Money for the Core shipyards and the trade guilds. Our Rimward wing will call it a handout. Next year: [+ bd_f_subsidies_up +]. Expected support [+ bd_o_subsidies_up +]%. [? if bd_bn_subsidies_up : **[+ bd_b_subsidies_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'subsidies+'); !}
+go-to: hub
+
+@subsidies_down
+view-if: bd_v_subsidies_down
+choose-if: bd_ok_subsidies_down
+unavailable-subtitle: [+ bd_why_subsidies_down +]
+subtitle: Saves [+ bd_c_subsidies +] a year for each level. The guilds and the Core's patrons will lose patience. Next year: [+ bd_f_subsidies_down +]. Expected support [+ bd_o_subsidies_down +]%. [? if bd_bn_subsidies_down : **[+ bd_b_subsidies_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'subsidies-'); !}
+go-to: hub
+
+@repay_up
+view-if: bd_v_repay_up
+choose-if: bd_ok_repay_up
+unavailable-subtitle: [+ bd_why_repay_up +]
+subtitle: Costs [+ bd_c_repay +] a year for each level. Repayments to the Muun bankers of Muunilinst loosen the Banking Clan's grip. Next year: [+ bd_f_repay_up +]. Expected support [+ bd_o_repay_up +]%. [? if bd_bn_repay_up : **[+ bd_b_repay_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'repay+'); !}
+go-to: hub
+
+@repay_down
+view-if: bd_v_repay_down
+choose-if: bd_ok_repay_down
+unavailable-subtitle: [+ bd_why_repay_down +]
+subtitle: Saves [+ bd_c_repay +] a year for each level. The debt will shrink more slowly. Next year: [+ bd_f_repay_down +]. Expected support [+ bd_o_repay_down +]%. [? if bd_bn_repay_down : **[+ bd_b_repay_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'repay-'); !}
+go-to: hub
+
+@tariffs_up
+view-if: bd_v_tariffs_up
+choose-if: bd_ok_tariffs_up
+unavailable-subtitle: [+ bd_why_tariffs_up +]
+subtitle: Raises about [+ bd_c_tariffs +] a year for each level, less as trade slows. The guilds will vote against it. Next year: [+ bd_f_tariffs_up +]. Expected support [+ bd_o_tariffs_up +]%. [? if bd_bn_tariffs_up : **[+ bd_b_tariffs_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'tariffs+'); !}
+go-to: hub
+
+@tariffs_down
+view-if: bd_v_tariffs_down
+choose-if: bd_ok_tariffs_down
+unavailable-subtitle: [+ bd_why_tariffs_down +]
+subtitle: Gives up about [+ bd_c_tariffs +] a year for each level. The guilds will welcome it. Next year: [+ bd_f_tariffs_down +]. Expected support [+ bd_o_tariffs_down +]%. [? if bd_bn_tariffs_down : **[+ bd_b_tariffs_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'tariffs-'); !}
+go-to: hub
+
+@levy_up
+view-if: bd_v_levy_up
+choose-if: bd_ok_levy_up
+unavailable-subtitle: [+ bd_why_levy_up +]
+subtitle: Raises [+ bd_c_levy +] a year for each level. Our own Core patrons will pay it, and the Core Moderates will vote against it. Next year: [+ bd_f_levy_up +]. Expected support [+ bd_o_levy_up +]%. [? if bd_bn_levy_up : **[+ bd_b_levy_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'levy+'); !}
+go-to: hub
+
+@levy_down
+view-if: bd_v_levy_down
+choose-if: bd_ok_levy_down
+unavailable-subtitle: [+ bd_why_levy_down +]
+subtitle: Gives up [+ bd_c_levy +] a year for each level. The Core's patrons will welcome it. Next year: [+ bd_f_levy_down +]. Expected support [+ bd_o_levy_down +]%. [? if bd_bn_levy_down : **[+ bd_b_levy_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'levy-'); !}
+go-to: hub
+
+@spice_up
+view-if: bd_v_spice_up
+choose-if: bd_ok_spice_up
+unavailable-subtitle: [+ bd_why_spice_up +]
+subtitle: Raises [+ bd_c_spice +] a year. Spice from the mines of Kessel pays the Republic, and corruption will grow with it. Next year: [+ bd_f_spice_up +]. Expected support [+ bd_o_spice_up +]%. [? if bd_bn_spice_up : **[+ bd_b_spice_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'spice+'); !}
+go-to: hub
+
+@spice_down
+view-if: bd_v_spice_down
+choose-if: bd_ok_spice_down
+unavailable-subtitle: [+ bd_why_spice_down +]
+subtitle: Gives up [+ bd_c_spice +] a year. The Kessel trade keeps its money. Next year: [+ bd_f_spice_down +]. Expected support [+ bd_o_spice_down +]%. [? if bd_bn_spice_down : **[+ bd_b_spice_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'spice-'); !}
+go-to: hub
+
+@m_bonds
+view-if: war
+choose-if: bd_ok_m_bonds
+unavailable-subtitle: [+ bd_why_m_bonds +]
+subtitle: Raises about [+ bd_c_m_bonds +] this year. [? if faith >= 45 : Citizens with faith in the Republic will buy them. ?][? if faith < 45 : Faith in the Republic is low, and the drive may fail in public. ?]Next year: [+ bd_f_m_bonds +]. Expected support [+ bd_o_m_bonds +]%. [? if bd_bn_m_bonds : **[+ bd_b_m_bonds +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'm:bonds'); !}
+go-to: hub
+
+@m_print
+choose-if: bd_ok_m_print
+unavailable-subtitle: [+ bd_why_m_print +]
+subtitle: Raises [+ bd_c_m_print +] this year. Prices will rise, and if it goes too far the Rim will stop taking Republic credits. Next year: [+ bd_f_m_print +]. Expected support [+ bd_o_m_print +]%. [? if bd_bn_m_print : **[+ bd_b_m_print +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'm:print'); !}
+go-to: hub
+
+@restart
+view-if: bd_draft and bd_can_restart
+subtitle: Every change in the draft is dropped.
+new-page: true
+on-arrival: {! SW.budgetClear(Q); !}
+go-to: hub
+
+@table
+view-if: bd_draft
+subtitle: Expected support [+ bd_outlook +]%. [? if bd_pend_breaks_n : **[+ bd_pend_breaks +]** ?]
+on-arrival: {! SW.budgetPropose(Q, Q.bd_pend, 1, Q.bd_amend ? 0 : Q.bd_write, Q.bd_emerg); !}
+go-to: budget_result
 
 @support
-view-if: not bd_write
-subtitle: Our votes will go to the government's budget. If it passes, the government will be grateful[? if rc_in_govt : , and the coalition calmer?]. [? if bd_gov_breaks_n : **[+ bd_gov_breaks +]** ?]
-on-arrival: {! SW.budgetPropose(Q, Q.bd_gov_rev, Q.bd_gov_pri, 1, 0); if (!Q.bd_failed) { Q[Q.chancellor_bloc + '_relation'] += 2; if (Q.rc_in_govt) Q.coalition_dissent -= 0.5; } !}
+view-if: not bd_draft
+subtitle: Our votes will go to the government's bill. If it passes, the government will be grateful[? if rc_in_govt : , and the coalition calmer?]. [? if bd_gov_breaks_n : **[+ bd_gov_breaks +]** ?]
+on-arrival: {! SW.budgetPropose(Q, Q.bd_gov_pend, 1, 0, Q.bd_emerg); if (!Q.bd_failed) { Q[Q.chancellor_bloc + '_relation'] += 2; if (Q.rc_in_govt) Q.coalition_dissent -= 0.5; } !}
 go-to: budget_result
 
 @oppose
-view-if: not bd_write
-subtitle: If it fails, a stopgap will pass, with no new revenue and no priorities. The government will not forgive it.
-on-arrival: {! SW.budgetPropose(Q, Q.bd_gov_rev, Q.bd_gov_pri, 0, 0); Q[Q.chancellor_bloc + '_relation'] -= 4; if (Q.rc_in_govt) Q.coalition_dissent += 1; if (Q.bd_failed) { Q.faith -= 0.5; Q.rc_momentum += 0.3; } !}
+view-if: not bd_draft
+subtitle: If it fails, last year's budget stays in force. The government will not forgive it.
+on-arrival: {! SW.budgetPropose(Q, Q.bd_gov_pend, 0, 0, Q.bd_emerg); Q[Q.chancellor_bloc + '_relation'] -= 4; if (Q.rc_in_govt) Q.coalition_dissent += 1; if (Q.bd_failed) { Q.faith -= 0.5; Q.rc_momentum += 0.3; } !}
 go-to: budget_result
 
 @amend
-view-if: not bd_write and rc_in_govt
-subtitle: −1 political capital. We will keep the government's revenue plan but choose what it pays for.
+view-if: not bd_draft and rc_in_govt
+subtitle: −1 political capital. [? if bd_gov_n >= 1 : We keep the government's first change and choose the other. ?][? if bd_gov_n = 0 : We add one change of our own. ?]
 choose-if: capital >= 1
 unavailable-subtitle: Needs 1 political capital.
-on-arrival: {! Q.capital -= 1; Q.bd_rev = Q.bd_gov_rev; Q[Q.chancellor_bloc + '_relation'] -= 2; !}
-go-to: priority
+on-arrival: {! Q.capital -= 1; Q[Q.chancellor_bloc + '_relation'] -= 2; SW.budgetAmend(Q); !}
+go-to: hub
 
 @priority
-new-page: true
-on-arrival: {! SW.budgetPriorityOutlook(Q); !}
-
-= What the Republic Will Pay For
-
-Choose one priority for the year. The treasury has [+ treasury_txt +], with upkeep of [+ bd_upkeep +] and interest of [+ bd_interest +] to cover. Whatever we cannot pay, the Banking Clan will lend. Each option shows roughly how much of the Senate would back the whole budget.
-
-- @pri_relief: Rim relief and hyperlane patrols (3).
-- @pri_defence: Defence ([+ bd_defence_cost +]).
-- @pri_subsidies: Subsidies for the Core and the guilds (2).
-- @pri_repay: Repay the Banking Clan (3).
-- @pri_none: Nothing new: balance the books.
-
-@pri_relief
-subtitle: Less hardship on the Rim, busier trade lanes and Rim donors for the Caucus. The Core will grumble. Expected support [+ bd_out_relief +]%. [? if bd_brkn_relief : **[+ bd_brk_relief +]** ?]
-on-arrival: {! SW.budgetPropose(Q, Q.bd_rev, 'relief', 1, Q.bd_write); !}
-go-to: budget_result
-
-@pri_defence
-subtitle: Stronger Judicial Forces[? if war : , with help for the weakest front?]. Our Pacifists will object, and Tibanna will grow dearer. Expected support [+ bd_out_defence +]%. [? if bd_brkn_defence : **[+ bd_brk_defence +]** ?]
-on-arrival: {! SW.budgetPropose(Q, Q.bd_rev, 'defence', 1, Q.bd_write); !}
-go-to: budget_result
-
-@pri_subsidies
-subtitle: The guilds' patience and our Core patrons will recover. Corruption will grow, and our Rimward wing will object. Expected support [+ bd_out_subsidies +]%. [? if bd_brkn_subsidies : **[+ bd_brk_subsidies +]** ?]
-on-arrival: {! SW.budgetPropose(Q, Q.bd_rev, 'subsidies', 1, Q.bd_write); !}
-go-to: budget_result
-
-@pri_repay
-subtitle: The debt will shrink, and with it the Banking Clan's grip. Expected support [+ bd_out_repay +]%. [? if bd_brkn_repay : **[+ bd_brk_repay +]** ?]
-on-arrival: {! SW.budgetPropose(Q, Q.bd_rev, 'repay', 1, Q.bd_write); !}
-go-to: budget_result
-
-@pri_none
-subtitle: No new spending this year[? if budget_pri = "relief" : , and the Rim will feel its relief cut?]. Expected support [+ bd_out_none +]%. [? if bd_brkn_none : **[+ bd_brk_none +]** ?]
-on-arrival: {! SW.budgetPropose(Q, Q.bd_rev, 'none', 1, Q.bd_write); !}
-go-to: budget_result
+on-arrival: {! SW.budgetOpen(Q); !}
+go-to: hub
 
 @budget_result
 new-page: true
@@ -140,10 +437,18 @@ new-page: true
 
 *How the blocs lined up:* [+ bd_stances +].
 
-[? if bd_failed : The budget is defeated. A stopgap keeps the Republic running, with no new revenue and no new priorities, and the committee's clerks start drafting next year's. ?][? if not bd_failed : The Republic will raise money through **[+ bd_rev_name +]** and spend it on **[+ bd_pri_name +]**. ?]
+[? if bd_failed : The bill is defeated, and last year's budget stays in force. The committee's clerks start on the next draft. ?]
+
+[? if not bd_failed and bd_last_n > 0 : The appropriations bill passes, and the standing budget changes: [+ bd_pass_text +]. ?]
+
+[? if not bd_failed and bd_last_n = 0 : The appropriations bill passes, and last year's budget runs on unchanged. ?]
 
 **How the galaxy reacts**
 
 [+ bd_reactions +]
+
+**The standing budget**
+
+[+ bd_lines_html +]
 
 [+ bd_summary +]. The treasury now holds [+ treasury_txt +], and the debt stands at [+ debt_txt +] ([+ debt_label +]).

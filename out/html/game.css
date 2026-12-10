@@ -966,10 +966,12 @@ body:not(.dark-mode) a.card {
   margin: 2px 1px 0;
 }
 
-/* "How the galaxy reacts" after a budget */
+/* "How the galaxy reacts" after a budget, and the standing budget's lines */
 ul.reactions {
   margin: 0.3em 0 0.9em 1.2em;
   padding: 0;
+  /* beside an event's image, the list keeps its bullets clear of it */
+  display: flow-root;
 }
 ul.reactions li {
   margin: 0.25em 0;

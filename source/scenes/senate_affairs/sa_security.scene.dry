@@ -36,12 +36,14 @@ The Caucus chairs the Security & Defence Committee, which pays for the Judicial 
 
 @judicials
 view-if: judicial_forces < 8
-subtitle: A heavy cost to the treasury. Stronger Judicial Forces, loyal to the Senate.
+subtitle: [? if bl_defence < 2 : A cost to the treasury every year, until a budget cuts it. ?][? if bl_defence >= 2 : A heavy cost to the treasury. ?]Stronger Judicial Forces, loyal to the Senate.
 choose-if: treasury >= 2
 unavailable-subtitle: The treasury cannot afford it.
-on-arrival: treasury -= 2; judicial_forces += 1; judicial_expansion = 1; sec_relation += 2; rad_hawk -= 3; mil_invest += 1
+on-arrival: {! Q.card_line_raised = SW.budgetCard(Q, 'defence+'); if (!Q.card_line_raised) Q.treasury -= 2; Q.judicial_forces += 1; Q.judicial_expansion = 1; Q.sec_relation += 2; Q.rad_hawk -= 3; Q.mil_invest = (Q.mil_invest || 0) + 1; !}
 
 The committee commissions new Judicial cruisers from the Rendili yards and crews them with volunteers sworn to the Senate. The Judicial Forces are now [+ judicial_forces : strength +].
+
+[? if card_line_raised : The cruisers join the standing budget, where defence now runs at a [? if bl_defence = 1 : modest?][? if bl_defence >= 2 : generous?] level and costs the treasury every year. ?]
 
 @oversight
 view-if: not army_oversight and kamino_army and (clones > 0 or kamino_known)
@@ -175,9 +177,11 @@ The committee orders that commissions and promotions be open to every species of
 @demobilise
 view-if: judicial_forces >= 1
 subtitle: Free. Money back for the treasury, and smaller Judicial Forces. [? if parties_has_sec : The Security Bloc and our Hawks will not like it. ?][? if not parties_has_sec : Our Hawks will not like it. ?]
-on-arrival: {! Q.treasury += 1; Q.mil_cuts = (Q.mil_cuts || 0) + 1; Q.judicial_forces = Math.max(0, Q.judicial_forces - 1); Q.sec_relation -= 2; Q.rad_hawk += 3; Q.rad_pacifist -= 2; !}
+on-arrival: {! Q.judicial_forces = Math.max(0, Q.judicial_forces - 1); Q.rad_pacifist -= 2; Q.card_line_cut = SW.budgetCard(Q, 'defence-'); if (!Q.card_line_cut) { Q.treasury += 1; Q.mil_cuts = (Q.mil_cuts || 0) + 1; Q.sec_relation -= 2; Q.rad_hawk += 3; } !}
 
 A squadron of Judicial cruisers is stood down, and its crews go home. The savings go back to the treasury, and the hawks ask in the Senate who will guard the lanes now.
+
+[? if card_line_cut : Defence falls a level in the standing budget, and the savings run on every year until a budget restores it. ?]
 
 @patronage_1
 view-if: not senators_expelled and pork_v_security = 1

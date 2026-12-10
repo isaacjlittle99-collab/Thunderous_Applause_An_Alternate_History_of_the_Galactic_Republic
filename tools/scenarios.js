@@ -362,8 +362,9 @@ E.convertJSONToGame(json, (err, G) => {
     const {Q} = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; });
     SW.renewChairPledge(Q);
     expect('Antilles pledges no loans from the Banking Clan', [SW.chairPledge(Q), Q.cp_state], ['no_loan', 'kept']);
-    expect('a loan budget warns that it breaks the pledge', /chair's congress pledge: no loans/.test(SW.pledgesBrokenBy(Q, 'loan', 'relief')), true);
-    const r0 = Q.rad_inst || 0; SW.checkBudgetPledges(Q, 'loan', 'relief');
+    Q.treasury = 0; const lp = SW.budgetPlan(Q, 'relief+');
+    expect('a budget that needs a loan warns that it breaks the pledge', /chair's congress pledge: no loans/.test(SW.pledgesBrokenBy(Q, lp)), true);
+    const r0 = Q.rad_inst || 0; SW.checkBudgetPledges(Q, lp);
     expect('backing it turns his own wing on him', [Q.cp_state, Q.cpb_ready, Q.rad_inst >= r0 + 15, Q.cp_broken_antilles > Q.date], ['broken', 1, true, true]);
     const k = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; }).Q;
     const rv = SW.chairRival(k), rg = SW.LEADERS[rv].group, rr0 = k['rad_' + rg] || 0;
@@ -478,6 +479,125 @@ E.convertJSONToGame(json, (err, G) => {
     expect('granting one costs us elsewhere', [Q.jedi_ask_corps, Q.jedi_relation, Q.treasury], [1, 55, tr - 1]);
   }
 
+  // ------------------------------------------------------------------ the standing budget
+  // the Senate's verdict, fixed for a check; a standing budget of relief, defence, subsidies and the Core levy
+  const voteAs = (pct, fn) => { const v0 = SW.vote; SW.vote = () => pct; try { fn(); } finally { SW.vote = v0; } };
+  const lineStr = Q => SW.BL_IDS.map(id => Q['bl_' + id] || 0).join('');
+  const standing = Q => {
+    Object.assign(Q, {bl_relief: 1, bl_defence: 1, bl_subsidies: 1, bl_repay: 0, bl_tariffs: 0, bl_levy: 1, bl_spice: 0, treasury: 10, debt: 5, war: 0, rim_relief_act: 0});
+    for (const id of SW.BL_IDS) Q['bly_' + id] = Q['bl_' + id] ? 2 : 0;
+  };
+  section('The standing budget: the year, the forecast, two changes');
+  {
+    fixed();
+    const a = fresh(standing).Q, before = lineStr(a), b0 = a.budgets || 0;
+    voteAs(30, () => SW.budgetPropose(a, 'relief+,levy-', 1, 1, 0));
+    expect('a defeated budget leaves last year\'s lines standing, and their year still runs', [a.bd_failed, lineStr(a) === before, a.budgets, a.bly_relief, a.budget_defeats], [1, true, b0 + 1, 3, 1]);
+    voteAs(70, () => SW.budgetPropose(a, 'relief+,levy-', 1, 1, 0));
+    expect('one that passes changes them, and the change stands', [a.bl_relief, a.bl_levy, a.bly_levy, a.budget_defeats], [2, 0, 0, 0]);
+    const f = fresh(standing).Q, fc = SW.budgetForecast(f), t0 = f.treasury;
+    SW.budgetYear(f);
+    expect('the forecast is the year\'s money when nothing else happens', r1(f.treasury - t0), fc.money);
+    const w = fresh(standing).Q; w.bd_write = 1; w.bd_amend = 0; w.bd_pend = 'relief+,levy-';
+    expect('a third change is refused', [SW.budgetBlock(w, 'tariffs+'), SW.budgetAdd(w, 'tariffs+'), w.bd_pend], ['This budget already makes two changes.', 0, 'relief+,levy-']);
+    const c1 = fresh(Q => { standing(Q); Q.bly_relief = 1; }).Q, c4 = fresh(Q => { standing(Q); Q.bly_relief = 4; }).Q;
+    const rr1 = c1.rim_relation, rr4 = c4.rim_relation;
+    SW.budgetEnact(c1, SW.budgetPlan(c1, 'relief-'), 1, 1); SW.budgetEnact(c4, SW.budgetPlan(c4, 'relief-'), 1, 1);
+    expect('cutting relief after four years hurts more than after one', [SW.cutWeight(c1, 'relief'), SW.cutWeight(c4, 'relief'), rr4 - c4.rim_relation > rr1 - c1.rim_relation], [1.25, 2, true]);
+    const dp = fresh(standing).Q, dg = fresh(standing).Q, dw = fresh(standing).Q;
+    dg.bl_defence = 2; dw.bl_defence = 2; dw.war = 1;
+    for (const q of [dp, dg, dw]) { q.corruption = 40; q._jf = q.judicial_forces; q._tib = q.tibanna; SW.BUDGET_LINES.defence.year(q, q.bl_defence, SW.budgetEff(q)); }
+    expect('a modest defence keeps the cruisers flying, a generous one builds the forces in peace', [r1(dp.judicial_forces - dp._jf), r1(dg.judicial_forces - dg._jf), r1(dw.judicial_forces - dw._jf), r1(dp.tibanna - dp._tib), r1(dg.tibanna - dg._tib)], [0, 0.3, 0, 1, 2]);
+    const du = fresh(standing).Q, jf0 = du.judicial_forces, tb0 = du.tibanna;
+    SW.budgetEnact(du, SW.budgetPlan(du, 'defence+'), 1, 1);
+    expect('raising defence strengthens the forces once, and Tibanna grows dearer', [du.bl_defence, Math.round(100 * (du.judicial_forces - jf0)) / 100, r1(du.tibanna - tb0)], [2, 0.35, 3]);
+    const dwr = fresh(standing).Q; dwr.war = 1; const jw0 = dwr.judicial_forces, tw0 = dwr.tibanna;
+    SW.budgetEnact(dwr, SW.budgetPlan(dwr, 'defence+'), 1, 1);
+    expect('in wartime the raise goes to the Grand Army\'s contracts, and the war sets the price of Tibanna', [dwr.bl_defence, dwr.judicial_forces - jw0, dwr.tibanna - tw0], [2, 0, 0]);
+    const rp = fresh(standing).Q; rp.bl_repay = 1; rp.bly_repay = 3; rp.debt = 1; rp._reactions = [];
+    SW.budgetYear(rp);
+    expect('once the debt is repaid in full, the repayments end, and a new one waits for a new debt', [rp.debt, rp.bl_repay, rp.bly_repay, SW.budgetBlock(rp, 'repay+', '')], [0, 0, 0, 'The Republic owes the Banking Clan almost nothing.']);
+    const ra = fresh(standing).Q; ra.rim_relief_act = 1; ra.bd_write = 1; ra.bd_pend = '';
+    expect('the Rim Relief Act keeps relief funded', [SW.budgetBlock(ra, 'relief-'), SW.budgetCard(ra, 'relief-'), ra.bl_relief], ['The Rim Relief Act requires it.', 0, 1]);
+  }
+  section('The standing budget: waste, debt and corruption');
+  {
+    const clean = fresh(standing).Q, dirty = fresh(standing).Q;
+    clean.corruption = 40; dirty.corruption = 85; clean.rim_hardship = dirty.rim_hardship = 50;
+    const cc = SW.lineCost(clean, 'relief', 1), cd = SW.lineCost(dirty, 'relief', 1);
+    SW.BUDGET_LINES.relief.year(clean, 1, SW.budgetEff(clean)); SW.BUDGET_LINES.relief.year(dirty, 1, SW.budgetEff(dirty));
+    expect('corruption wastes what relief does, not what it costs', [SW.budgetEff(clean), SW.budgetEff(dirty), r1(50 - clean.rim_hardship), r1(50 - dirty.rim_hardship), cc === cd], [1, 0.6, 2, 1.2, true]);
+    const d1 = fresh().Q, d2 = fresh().Q, d3 = fresh().Q;
+    d1.debt = 40; d2.debt = 15; d3.debt = 40; d3.banking_dereg = 1;
+    for (const q of [d1, d2, d3]) { q.debt_corruption = 0; SW.economyTick(q, 1); }
+    expect('debt above 20 breeds corruption, faster once the banks are deregulated', [r1(d1.debt_corruption), r1(d2.debt_corruption), r1(d3.debt_corruption)], [0.2, 0, 0.3]);
+  }
+  section('The standing budget: partners\' demands and projects');
+  {
+    const dm = fresh(standing).Q;
+    for (const b of ['rim', 'mod']) if (dm.parties.indexOf(b) < 0) dm.parties.push(b);
+    dm.rc_in_govt = 1; dm.govt_blocs = ['rc', 'rim', 'mod']; dm.bl_levy = 0; dm.coalition_dissent = 0;
+    const lp = SW.budgetPlan(dm, 'levy+'), cut = SW.budgetPlan(dm, 'relief-');
+    expect('partners in government make demands, and a draft can break them', [SW.demandsBroken(dm, lp), SW.demandsBroken(dm, cut), SW.demandsBroken(dm, SW.budgetPlan(dm, 'defence+'))], [['mod'], ['rim'], []]);
+    const sIn = SW.budgetStance(dm, cut).rim; dm.rc_in_govt = 0; const sOut = SW.budgetStance(dm, cut).rim; dm.rc_in_govt = 1;
+    expect('breaking one costs that partner\'s votes', r1(sOut - sIn), 0.3);
+    const mr = dm.mod_relation;
+    voteAs(70, () => SW.budgetPropose(dm, 'levy+', 1, 1, 0));
+    expect('and backing it strains the coalition', [dm.coalition_dissent, dm.mod_relation <= mr - 6], [1, true]);
+    const em = fresh(standing).Q; em.bl_subsidies = 0; em.bd_write = 1; em.bd_amend = 0; em.bd_pend = '';
+    for (const b of ['sec', 'rim', 'mod', 'guild']) { if (em.parties.indexOf(b) < 0) em.parties.push(b); em[b + '_relation'] = 40; }
+    voteAs(70, () => SW.budgetPropose(em, 'em_sec+', 1, 1, 0));
+    const c0 = em.corruption, sp = r1(SW.budgetForecast(em).spend - SW.budgetForecast(em, SW.budgetPlan(em, 'em_sec-')).spend);
+    SW.budgetYear(em);
+    expect('a project stands, costs 0.5 every year and breeds a little corruption', [em.bl_em_sec, sp, r1(em.corruption - c0), em.bly_em_sec], [1, 0.5, 0.2, 2]);
+    em.bl_em_rim = 1; em.bl_em_mod = 1;
+    expect('three projects at most', SW.budgetBlock(em, 'em_guild+'), 'Three projects already stand.');
+    em.bl_em_mod = 0; em.guild_relation = 5;
+    expect('and none for a bloc that dislikes us', /too poor/.test(SW.budgetBlock(em, 'em_guild+')), true);
+  }
+  section('The standing budget: emergency budgets');
+  {
+    const e = fresh(standing).Q; SW.installChancellor(e, 'rc'); e.month = 6; e.budget_due = 0; e.bd_emerg_date = -99;
+    expect('our Chancellor can call an emergency budget', SW.emergencyWhy(e), '');
+    SW.emergencyCall(e);
+    expect('it opens the budget for us to write, and cannot be called again for a year', [e.bd_emerg, e.bd_write, SW.emergencyWhy(e)], [1, 1, 'The Senate sat for an emergency budget less than a year ago.']);
+    const t0 = e.treasury, nb = e.budgets || 0;
+    voteAs(70, () => SW.budgetPropose(e, 'levy+', 1, 1, 1));
+    expect('a levy raised in the sixth month brings in seven months of its yield at once', [r1(e.treasury - t0), e.budgets || 0, e.bl_levy, e.bd_emerg_ok], [r1(1.5 * 7 / 12), nb, 2, 1]);
+    const e2 = fresh(standing).Q; SW.installChancellor(e2, 'rc'); e2.month = 6; e2.budget_due = 0; e2.bd_emerg_date = -99; e2.budget_defeats = 1; e2.election_due = 0; e2.constructive_vonc = 0;
+    const m0 = e2.rc_momentum || 0;
+    SW.emergencyCall(e2);
+    voteAs(30, () => SW.budgetPropose(e2, 'levy+', 1, 1, 1));
+    expect('a defeated emergency budget costs momentum and counts towards the two defeats that bring a government down', [e2.budget_defeats, e2.govt_fell_now, e2.fall_reason, e2.rc_momentum <= m0 - 0.5, e2.bl_levy], [2, 1, 'budget', true, 1]);
+    const ai = fresh(standing).Q;
+    Object.assign(ai, {chancellor_bloc: 'pal', rc_chancellor: 0, chair_finance: 'mod', war: 1, treasury: 0, month: 6, budget_due: 0, budgets: 3, bd_emerg_date: -99, bd_emerg_due: 0, finale: 0});
+    SW.emergencyCheck(ai);
+    expect('Palpatine at war calls a supplementary appropriation for the army', [ai.bd_emerg_due, SW.govBudget(ai, 1).indexOf('defence+') >= 0], [1, true]);
+    const called = ai.date;
+    ai.date += 3; SW.budgetOpen(ai, 1);
+    expect('its year runs from the day it sits, not the day it was called', [ai.bd_emerg_date, ai.bd_emerg_due], [called + 3, 0]);
+    ai.date = called + 12; ai.treasury = 0; SW.emergencyCheck(ai);
+    expect('so none is called again within a year of the last sitting', [ai.bd_emerg_due, SW.emergencyWhy(ai)], [0, 'The Senate sat for an emergency budget less than a year ago.']);
+  }
+  section('The standing budget: cards and pledges');
+  {
+    const r = fresh(Q => { standing(Q); Q.bl_relief = 0; Q.bly_relief = 0; Q.rim_hardship = 40; Q.treasury = 6; Q.month = 1; });
+    const rb = r.Q.blr_relief || 0;
+    r.eng.goToScene('sa_rimaffairs.relief');
+    expect('the Rim Relief Programme raises relief in the standing budget, and pays its year now', [r.Q.bl_relief, r.Q.card_line_raised, (r.Q.blr_relief || 0) - rb, r1(6 - r.Q.treasury)], [1, 1, 1, 1.5]);
+    const j = fresh(Q => { standing(Q); Q.judicial_forces = 3; });
+    j.eng.goToScene('sa_security.judicials');
+    expect('expanding the Judicial Forces raises defence', [j.Q.bl_defence, j.Q.card_line_raised], [2, 1]);
+    const p = fresh(standing).Q; p.cp_state = ''; p.pl_no_tariffs = 1; p.pl_rim_relief = 1;
+    expect('campaign pledges are judged on the budget left standing', [SW.pledgesBrokenBy(p, SW.budgetPlan(p, 'tariffs+')), SW.pledgesBrokenBy(p, SW.budgetPlan(p, 'relief-')), SW.pledgesBrokenBy(p, SW.budgetPlan(p, 'levy+'))],
+      ['Breaks our pledge of no trade-route tariffs.', 'Breaks our pledge of Rim relief in every budget.', '']);
+    p.rc_chair_id = p.rc_chair_id || 'antilles';
+    const cp = (pid, pend) => { p.cp_state = 'kept'; p.cp_by = p.rc_chair_id; p.cp_active = pid; return SW.chairPledgeBudgetBreak(p, SW.budgetPlan(p, pend)); };
+    expect('chair pledges: a tax left standing, a programme raised, one left unfunded, a one-off measure',
+      [cp('no_levy', ''), cp('no_tariffs', ''), cp('no_tariffs', 'tariffs+'), cp('no_defence', ''), cp('no_defence', 'defence+'), cp('relief', 'relief-'), cp('no_print', 'm:print')],
+      [true, false, true, false, true, true, true]);
+  }
+
   // ------------------------------------------------------------------ old saves
   section('Old saves');
   for (const diff of [-1, 1]) {
@@ -487,7 +607,9 @@ E.convertJSONToGame(json, (err, G) => {
     playOn(eng, 40, mulberry(5));
     const st = JSON.parse(JSON.stringify(eng.getExportableState()));
     const Q0 = st.qualities;
-    for (const k of Object.keys(Q0)) if (/^idea|^ideas_|^devbank|^epilogue_|^crawl_html$|^history_|^episode$|^war_began$|^chancellor_since$|^open_senate$|^scandals_n$|^ls_|^lsg_|^apx_|^cp_|^terms_|^left_|^ousted_|^rival_|^ab_|^advok_|^rc_chair_id$|^rc_chancellor_id$|^rc_acting_id$|^corvane_sway$|^in_history$|^jedi_why|^jedi_exposure$|^jedi_taint|^jedi_ask|^o66_friends$/.test(k)) delete Q0[k];
+    for (const k of Object.keys(Q0)) if (/^idea|^ideas_|^devbank|^epilogue_|^crawl_html$|^history_|^episode$|^war_began$|^chancellor_since$|^open_senate$|^scandals_n$|^ls_|^lsg_|^apx_|^cp_|^terms_|^left_|^ousted_|^rival_|^ab_|^advok_|^rc_chair_id$|^rc_chancellor_id$|^rc_acting_id$|^corvane_sway$|^in_history$|^jedi_why|^jedi_exposure$|^jedi_taint|^jedi_ask|^o66_friends$|^bl_|^bly_|^blr_|^bd_|^em_count$|^debt_corruption$|^aus_|^card_line_|^profiteering_unchecked$/.test(k)) delete Q0[k];
+    // an old save's last budget: relief first, paid for by a levy, with Valorum's tariffs in force
+    Object.assign(Q0, {budget_pri: 'relief', budget_rev: 'levy', trade_tax: 1, pri_n_relief: 2});
     // an old save's Rimward wing led by Corvane, who no longer leads it
     Q0.rimward_leader_id = 'corvane'; Q0.rimward_leader = 'Jessa Corvane';
     Q0.difficulty = diff;
@@ -496,6 +618,7 @@ E.convertJSONToGame(json, (err, G) => {
     const Q = e2.state.qualities;
     expect('a save from before the episodes (difficulty ' + diff + ') becomes The Phantom Menace', [Q.episode, Q.idea_recovery_pool >= 0, Q.idea_recovery_stage, Q.war_began], [1, true, 0, -1]);
     expect('its undo follows its old difficulty', viewable(e2, 'easy_discard'), diff <= 0);
+    expect('its last budget becomes the standing budget', [Q.bl_relief, Q.bl_levy, Q.bl_tariffs, Q.bl_defence, Q.bl_subsidies, Q.blr_relief], [1, 1, 1, 0, 0, 2]);
     expect('Corvane gives way to a leader of the wing, and speaks for its radicals', [SW.LEADERS[Q.rimward_leader_id].group, Q.corvane_sway, Q.rc_chair_id === Q[SW.rcLead(Q) + '_leader_id']], ['rimward', 1, true]);
     const why = playOn(e2, 120, mulberry(6));
     expect('and plays on', [why, nanIn(e2.state.qualities)], ['', []]);

@@ -1,7 +1,7 @@
 title: The Core Revolts Against the Levy
 subtitle: Our own worlds are tired of paying.
 tags: event
-view-if: patrons_goodwill < 25 and (rc_in_govt or rc_chancellor or chair_finance = "rc") and core_revolt_timer <= 0 and not finale and not game_ending
+view-if: patrons_goodwill < 25 and bl_levy >= 1 and (rc_in_govt or rc_chancellor or chair_finance = "rc") and core_revolt_timer <= 0 and not finale and not game_ending
 priority: 2
 new-page: true
 face-image: img/ev_senate.svg
@@ -19,9 +19,9 @@ Delegations that have voted with the Caucus for a generation are threatening to 
 
 @repeal
 subtitle: The patrons will be mollified, and the treasury will lose its most reliable tax.
-on-arrival: {! Q.levy_ban_until = Q.date + 24; Q.patrons_goodwill += 20; Q.rad_inst -= 3; !}
+on-arrival: {! SW.budgetCard(Q, 'levy-', 1); if (Q.bl_levy) SW.budgetCard(Q, 'levy-', 1); Q.levy_ban_until = Q.date + 24; Q.patrons_goodwill += 20; Q.rad_inst -= 3; !}
 
-The levy goes. The Core's great houses send polite notes of thanks, and in time their donations. The treasury's officials, who will now have to find the money elsewhere, send a note of a different kind.
+The levy goes from the standing budget. The Core's great houses send polite notes of thanks, and in time their donations. The treasury's officials, who will now have to find the money elsewhere, send a note of a different kind.
 
 @hold
 subtitle: Our Institutionalists will be furious.

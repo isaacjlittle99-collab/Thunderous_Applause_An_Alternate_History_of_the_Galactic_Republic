@@ -74,7 +74,7 @@ The Caucus waits. The slowdown ends when the Federation has made its point, and 
 @negotiate_strike
 view-if: gs_step = 3
 subtitle: The strike will end, at the cost of the trade tax and two years without tariffs. Our Rimward wing will be furious.
-on-arrival: {! Q.trade_tax = 0; Q.tariff_ban_until = Math.max(Q.tariff_ban_until, Q.date + 24); SW.guildPatience(Q, 20); Q.rad_rimward += 6; Q.guild_embargo = Math.max(0, Q.guild_embargo - 2); !}
+on-arrival: {! Q.trade_tax = 0; Q.bl_tariffs = 0; Q.tariff_ban_until = Math.max(Q.tariff_ban_until, Q.date + 24); SW.guildPatience(Q, 20); Q.rad_rimward += 6; Q.guild_embargo = Math.max(0, Q.guild_embargo - 2); !}
 
 The guilds get their concessions in writing: the trade tax repealed, and no tariffs for two years. Credit flows again within the week. Our Rimward wing calls it the most expensive surrender in the Caucus's history.
 
@@ -95,7 +95,7 @@ The Finance & Commerce Committee freezes the guilds' accounts on Republic worlds
 @give_in
 view-if: gs_step = 4
 subtitle: The blockade will lift, at the cost of the trade tax and three years without tariffs. The Caucus will look weak.
-on-arrival: {! SW.guildPatience(Q, 30); Q.tariff_ban_until = Math.max(Q.tariff_ban_until, Q.date + 36); Q.trade_tax = 0; Q.faith -= 2; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] -= 0.5; Q.trade += 6; !}
+on-arrival: {! SW.guildPatience(Q, 30); Q.tariff_ban_until = Math.max(Q.tariff_ban_until, Q.date + 36); Q.trade_tax = 0; Q.bl_tariffs = 0; Q.faith -= 2; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] -= 0.5; Q.trade += 6; !}
 
 The Caucus agrees to the Federation's terms, and the battleships leave Rodia. The first relief ships land the next day. Everyone in the Senate saw who blinked, and the guilds' newsfeeds make sure that everyone outside it did too.
 
@@ -116,7 +116,7 @@ var st = SW.stance(Q, {mod: 0.55, rim: 0.75, rfc: 0.75, ind: 0.5, sec: 0.5, pal:
 Q.gs_vote = SW.vote(Q, st, 1, 'regulate');
 Q.vote_html = SW.voteBanner('Condemn the blockade of Rodia', Q.gs_vote);
 if (Q.gs_vote >= 50) { Q.gs_senate_ok = 1; Q.guild_relation -= 10; SW.guildPatience(Q, 15); Q.faith += 1; Q.trade += 6; }
-else { Q.gs_senate_ok = 0; SW.guildPatience(Q, 30); Q.tariff_ban_until = Math.max(Q.tariff_ban_until, Q.date + 36); Q.trade_tax = 0; Q.faith -= 3; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] -= 0.8; }
+else { Q.gs_senate_ok = 0; SW.guildPatience(Q, 30); Q.tariff_ban_until = Math.max(Q.tariff_ban_until, Q.date + 36); Q.trade_tax = 0; Q.bl_tariffs = 0; Q.faith -= 3; for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_rc'] -= 0.8; }
 !}
 go-to: senate_result
 

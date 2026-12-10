@@ -19,7 +19,7 @@ The shipyards' lobbyists say that the Republic is paying for speed. Our Rim sena
 
 @investigate
 subtitle: The procurement committee will not thank us.
-on-arrival: corruption -= 2.5; sec_relation -= 4; faith += 0.5
+on-arrival: corruption -= 2.5; sec_relation -= 4; faith += 0.5; profiteering_unchecked = 0
 
 [? if @rec_profiteering <= 1 : The ethics committee opens an inquiry and finds what everyone expected. Two members of the procurement committee resign their seats rather than answer its questions under oath, and a Kuat vice-president leaves for a long holiday in the Colonies. ?][? if @rec_profiteering > 1 : The ethics committee has done this before, and its staff know where to look. A senator resigns, an admiral retires early, and the contracts go out to tender again at lower prices. ?][? if parties_has_sec : The Security Bloc's senators, who sit on the procurement committee in numbers, vote against the report. ?]
 
@@ -31,6 +31,6 @@ on-arrival: treasury += 2; guild_relation -= 5; sec_relation -= 3; rad_rimward -
 
 @ignore
 subtitle: Our Hawks will approve.
-on-arrival: corruption += 1; rad_hawk -= 2
+on-arrival: corruption += 1; rad_hawk -= 2; profiteering_unchecked = 1
 
 We let it pass. The contracts keep coming, and so do the estates. Our Hawks say that a fleet built at a profit is still a fleet, and that the Republic needs the fleet more than it needs the inquiry.
