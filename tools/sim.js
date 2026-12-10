@@ -107,38 +107,48 @@ const SMART_DILEMMA = {umbara: 'b', ryloth: 'a', blockade: 'b', mandalore: 'a', 
 const BUDGET_PAGE = {relief: 'spending', defence: 'spending', subsidies: 'spending', repay: 'spending', tariffs: 'taxes', levy: 'taxes', spice: 'taxes'};
 function budgetWants(Q) {
   const w = [], lv = k => Q['bl_' + k] || 0;
-  const ok = tok => { const l = w.concat([tok]); return !SW.budgetBlock(Q, tok, w.join(',')) && !SW.pledgesBrokenBy(Q, SW.budgetPlan(Q, l.join(','))); };
-  const add = tok => { if (w.length < SW.BUDGET_LIMIT && w.indexOf(tok) < 0 && ok(tok)) w.push(tok); };
+  // how many pledges and partners' demands a list of changes breaks
+  const nBreaks = l => { const p = SW.budgetPlan(Q, l.join(',')); return SW.demandsBroken(Q, p).length + (SW.pledgesBrokenBy(Q, p).match(/Breaks| and /g) || []).length; };
+  const ok = tok => !SW.budgetBlock(Q, tok, w.join(',')) && nBreaks(w.concat([tok])) <= nBreaks(w);
+  const add = tok => { if (w.length < SW.BUDGET_LIMIT && w.indexOf(tok) < 0 && ok(tok)) { w.push(tok); return true; } return false; };
+  const first = toks => toks.some(add);
+  // first mend what the standing budget already breaks
+  const fix = {rim: 'relief+', rfc: 'relief+', sec: 'defence+', mod: 'levy-', guild: 'tariffs-', pal: Q.war ? 'defence+' : 'subsidies+', ind: ''};
+  for (const bl of SW.demandsBroken(Q, SW.budgetPlan(Q, ''))) if (fix[bl] && nBreaks([fix[bl]]) < nBreaks([])) add(fix[bl]);
+  if (Q.pl_no_levy && lv('levy')) add('levy-');
+  if (Q.pl_no_tariffs && lv('tariffs')) add('tariffs-');
+  if (Q.pl_rim_relief && !lv('relief')) add('relief+');
+  if (Q.pl_defence && !lv('defence')) add('defence+');
   if (STRAT === 'rimward' && lv('relief') < 2) add('relief+');
   if (STRAT === 'hawk' && lv('defence') < 2) add('defence+');
   if ((Q.debt || 0) >= 22 && Q.treasury >= 4 && lv('repay') < 1) add('repay+');
   if (Q.rim_hardship > 40 && lv('relief') < (Q.rim_hardship > 55 ? 2 : 1)) add('relief+');
   if (Q.war && lv('defence') < 2 && (Q.war_ratio || 2) < 1.2) add('defence+');
   // keep the guilds and our patrons from running out of patience
-  if (Q.guild_patience < 40 && lv('tariffs') >= 1) add('tariffs-');
-  else if (Q.guild_patience < 40 && lv('subsidies') < 2) add('subsidies+');
+  if (Q.guild_patience < 40) first(['tariffs-', 'subsidies+']);
   if (Q.patrons_goodwill < 35 && lv('levy') >= 1) add('levy-');
   const net = () => SW.budgetForecast(Q, SW.budgetPlan(Q, w.join(','))).net;
   if (net() <= (Q.treasury < 4 ? -0.6 : -2) && Q.treasury < 8) {
-    if (Q.patrons_goodwill >= 45 && lv('levy') < 2) add('levy+');
-    else if (Q.guild_patience >= 55 && lv('tariffs') < 2) add('tariffs+');
-    else if (lv('subsidies') >= 1 && Q.guild_patience >= 50) add('subsidies-');
-    else if (Q.war && Q.faith >= 50) add('m:bonds');
-  } else if (net() >= 1.5 && Q.treasury >= 5) {
-    if (lv('tariffs') >= 1) add('tariffs-'); else if (lv('levy') >= 1) add('levy-');
-  }
+    first([Q.patrons_goodwill >= 45 ? 'levy+' : '', Q.guild_patience >= 55 ? 'tariffs+' : '', Q.guild_patience >= 50 && lv('subsidies') ? 'subsidies-' : '',
+      Q.war && Q.faith >= 50 ? 'm:bonds' : '', Q.spice_legal ? 'spice+' : '', lv('repay') && Q.treasury < 2 ? 'repay-' : ''].filter(Boolean));
+  } else if (net() >= 1.5 && Q.treasury >= 5) first(['tariffs-', 'levy-', 'spice-']);
   // a peacetime surplus of fleet: wind down the second level of defence
   if (!Q.war && lv('defence') >= 2 && STRAT !== 'hawk') add('defence-');
+  // a bill short of votes: a project for the biggest bloc that will take one
+  if (w.length < SW.BUDGET_LIMIT && SW.budgetOutlook(Q, SW.budgetPlan(Q, w.join(','))) < 52) {
+    const em = SW.EM_BLOCS.filter(bl => !lv('em_' + bl) && ok('em_' + bl + '+')).sort((x, y) => SW.seats(Q, [y]) - SW.seats(Q, [x]));
+    if (em.length) add('em_' + em[0] + '+');
+  }
   return w;
 }
 function budgetWeight(id, Q) {
   const k = id.split('.').pop(), pend = SW.pendList(Q.bd_pend), want = budgetWants(Q).filter(t => pend.indexOf(t) < 0);
   const next = want.find(t => !SW.budgetBlock(Q, t));
-  const page = next ? (next.indexOf('m:') === 0 ? 'measures' : BUDGET_PAGE[next.slice(0, -1)]) : '';
+  const page = next ? (next.indexOf('m:') === 0 ? 'measures' : (next.indexOf('em_') === 0 ? 'projects' : BUDGET_PAGE[next.slice(0, -1)])) : '';
   const tokOf = x => x.indexOf('m_') === 0 ? 'm:' + x.slice(2) : x.replace(/_up$/, '+').replace(/_down$/, '-');
   if (k === 'table') return next ? 0.05 : 50;
   if (k === 'restart') return 0.01;
-  if (k === 'spending' || k === 'taxes' || k === 'measures') return k === page ? 50 : 0.05;
+  if (k === 'spending' || k === 'taxes' || k === 'measures' || k === 'projects') return k === page ? 50 : 0.05;
   if (k === 'back') return next ? 0.05 : 50;
   return tokOf(k) === next ? 50 : 0.05;
 }
@@ -214,7 +224,7 @@ function smartWeight(id, Q) {
     [/^war_dilemma\.opt_[ab]$/, (SMART_DILEMMA[Q.wd_id] === id.slice(-1)) ? 6 : 1],
     // the budget
     // the careful player writes the changes budgetWants picks, then tables the bill
-    [/^rec_budget\.(spending|taxes|measures|back|restart|table|[a-z]+_(up|down)|m_[a-z]+)$/, budgetWeight(id, Q)],
+    [/^rec_budget\.(spending|taxes|measures|projects|back|restart|table|[a-z_]+_(up|down)|m_[a-z]+)$/, /^rec_budget\./.test(id) ? budgetWeight(id, Q) : 0],
     [/^rec_budget\.support$/, 4], [/^rec_budget\.oppose$/, 0.5], [/^rec_budget\.amend$/, Q.capital >= 2 ? 3 : 0.2],
     // leaders, debt and markets
     [/^rec_leader_moment\.accept$/, Q.treasury >= (Q.lm_cost || 0) + 1 ? 5 : 1], [/^rec_leader_moment\.refuse$/, 2], [/^rec_leader_moment\.vote$/, 5],

@@ -34,6 +34,10 @@ on-departure: bd_first = 0
 
 [+ bd_lines_html +]
 
+[? if bd_waste >= 5 : Corruption wastes about [+ bd_waste +]% of what the Republic spends on its programmes. ?]
+
+[? if bd_draft and bd_dem_n : **Our partners' demands.** [+ bd_demands +] ?]
+
 [? if bd_draft : As drafted, the bill leaves [+ bd_fc_text +] next year, and about [+ bd_outlook +]% of the Senate would back it. Changes so far: [+ bd_changes +] of [+ bd_limit +]. ?]
 
 [? if bd_draft and bd_pend_breaks_n : **[+ bd_pend_breaks +]** ?]
@@ -41,6 +45,7 @@ on-departure: bd_first = 0
 - @spending: Change the spending programmes.
 - @taxes: Change the taxes.
 - @measures: Add a one-off measure.
+- @projects: Fund a project for a bloc's worlds.
 - @restart: Start the draft again.
 - @table: Put the bill to the Senate.
 - @support: Support the government's bill.
@@ -110,6 +115,147 @@ As drafted, the bill leaves [+ bd_fc_text +] next year.
 
 @back
 new-page: true
+go-to: hub
+
+@projects
+view-if: bd_draft
+subtitle: Each project costs money every year and wins a bloc's votes.
+choose-if: bd_changes < bd_limit
+unavailable-subtitle: The bill already makes all the changes it can.
+new-page: true
+
+= Projects for the Blocs
+
+A project for a bloc's worlds buys its votes for this bill and its goodwill after. It costs money every year until a budget cancels it, and some of that money finds its way to officials. No more than three projects can stand at once, and cancelling one angers the bloc that had it.
+
+As drafted, the bill leaves [+ bd_fc_text +] next year.
+
+- @em_sec_up: Fund [+ bd_em_name_sec +].
+- @em_rim_up: Fund [+ bd_em_name_rim +].
+- @em_rfc_up: Fund [+ bd_em_name_rfc +].
+- @em_mod_up: Fund [+ bd_em_name_mod +].
+- @em_guild_up: Fund [+ bd_em_name_guild +].
+- @em_ind_up: Fund [+ bd_em_name_ind +].
+- @em_pal_up: Fund [+ bd_em_name_pal +].
+- @em_sec_down: Cancel the project: [+ bd_em_name_sec +].
+- @em_rim_down: Cancel the project: [+ bd_em_name_rim +].
+- @em_rfc_down: Cancel the project: [+ bd_em_name_rfc +].
+- @em_mod_down: Cancel the project: [+ bd_em_name_mod +].
+- @em_guild_down: Cancel the project: [+ bd_em_name_guild +].
+- @em_ind_down: Cancel the project: [+ bd_em_name_ind +].
+- @em_pal_down: Cancel the project: [+ bd_em_name_pal +].
+- @back: Return to the bill.
+
+@em_sec_up
+view-if: bd_v_em_sec_up
+choose-if: bd_ok_em_sec_up
+unavailable-subtitle: [+ bd_why_em_sec_up +]
+subtitle: Costs [+ bd_c_em_sec +] a year. The [+ bd_bname_sec +] will back the bill more readily. Next year: [+ bd_f_em_sec_up +]. Expected support [+ bd_o_em_sec_up +]%. [? if bd_bn_em_sec_up : **[+ bd_b_em_sec_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_sec+'); !}
+go-to: hub
+
+@em_sec_down
+view-if: bd_v_em_sec_down
+choose-if: bd_ok_em_sec_down
+unavailable-subtitle: [+ bd_why_em_sec_down +]
+subtitle: Saves [+ bd_c_em_sec +] a year. The [+ bd_bname_sec +] will take it badly. Next year: [+ bd_f_em_sec_down +]. Expected support [+ bd_o_em_sec_down +]%. [? if bd_bn_em_sec_down : **[+ bd_b_em_sec_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_sec-'); !}
+go-to: hub
+
+@em_rim_up
+view-if: bd_v_em_rim_up
+choose-if: bd_ok_em_rim_up
+unavailable-subtitle: [+ bd_why_em_rim_up +]
+subtitle: Costs [+ bd_c_em_rim +] a year. The [+ bd_bname_rim +] will back the bill more readily. Next year: [+ bd_f_em_rim_up +]. Expected support [+ bd_o_em_rim_up +]%. [? if bd_bn_em_rim_up : **[+ bd_b_em_rim_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rim+'); !}
+go-to: hub
+
+@em_rim_down
+view-if: bd_v_em_rim_down
+choose-if: bd_ok_em_rim_down
+unavailable-subtitle: [+ bd_why_em_rim_down +]
+subtitle: Saves [+ bd_c_em_rim +] a year. The [+ bd_bname_rim +] will take it badly. Next year: [+ bd_f_em_rim_down +]. Expected support [+ bd_o_em_rim_down +]%. [? if bd_bn_em_rim_down : **[+ bd_b_em_rim_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rim-'); !}
+go-to: hub
+
+@em_rfc_up
+view-if: bd_v_em_rfc_up
+choose-if: bd_ok_em_rfc_up
+unavailable-subtitle: [+ bd_why_em_rfc_up +]
+subtitle: Costs [+ bd_c_em_rfc +] a year. The [+ bd_bname_rfc +] will back the bill more readily. Next year: [+ bd_f_em_rfc_up +]. Expected support [+ bd_o_em_rfc_up +]%. [? if bd_bn_em_rfc_up : **[+ bd_b_em_rfc_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rfc+'); !}
+go-to: hub
+
+@em_rfc_down
+view-if: bd_v_em_rfc_down
+choose-if: bd_ok_em_rfc_down
+unavailable-subtitle: [+ bd_why_em_rfc_down +]
+subtitle: Saves [+ bd_c_em_rfc +] a year. The [+ bd_bname_rfc +] will take it badly. Next year: [+ bd_f_em_rfc_down +]. Expected support [+ bd_o_em_rfc_down +]%. [? if bd_bn_em_rfc_down : **[+ bd_b_em_rfc_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_rfc-'); !}
+go-to: hub
+
+@em_mod_up
+view-if: bd_v_em_mod_up
+choose-if: bd_ok_em_mod_up
+unavailable-subtitle: [+ bd_why_em_mod_up +]
+subtitle: Costs [+ bd_c_em_mod +] a year. The [+ bd_bname_mod +] will back the bill more readily. Next year: [+ bd_f_em_mod_up +]. Expected support [+ bd_o_em_mod_up +]%. [? if bd_bn_em_mod_up : **[+ bd_b_em_mod_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_mod+'); !}
+go-to: hub
+
+@em_mod_down
+view-if: bd_v_em_mod_down
+choose-if: bd_ok_em_mod_down
+unavailable-subtitle: [+ bd_why_em_mod_down +]
+subtitle: Saves [+ bd_c_em_mod +] a year. The [+ bd_bname_mod +] will take it badly. Next year: [+ bd_f_em_mod_down +]. Expected support [+ bd_o_em_mod_down +]%. [? if bd_bn_em_mod_down : **[+ bd_b_em_mod_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_mod-'); !}
+go-to: hub
+
+@em_guild_up
+view-if: bd_v_em_guild_up
+choose-if: bd_ok_em_guild_up
+unavailable-subtitle: [+ bd_why_em_guild_up +]
+subtitle: Costs [+ bd_c_em_guild +] a year. The [+ bd_bname_guild +] will back the bill more readily. Next year: [+ bd_f_em_guild_up +]. Expected support [+ bd_o_em_guild_up +]%. [? if bd_bn_em_guild_up : **[+ bd_b_em_guild_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_guild+'); !}
+go-to: hub
+
+@em_guild_down
+view-if: bd_v_em_guild_down
+choose-if: bd_ok_em_guild_down
+unavailable-subtitle: [+ bd_why_em_guild_down +]
+subtitle: Saves [+ bd_c_em_guild +] a year. The [+ bd_bname_guild +] will take it badly. Next year: [+ bd_f_em_guild_down +]. Expected support [+ bd_o_em_guild_down +]%. [? if bd_bn_em_guild_down : **[+ bd_b_em_guild_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_guild-'); !}
+go-to: hub
+
+@em_ind_up
+view-if: bd_v_em_ind_up
+choose-if: bd_ok_em_ind_up
+unavailable-subtitle: [+ bd_why_em_ind_up +]
+subtitle: Costs [+ bd_c_em_ind +] a year. The [+ bd_bname_ind +] will back the bill more readily. Next year: [+ bd_f_em_ind_up +]. Expected support [+ bd_o_em_ind_up +]%. [? if bd_bn_em_ind_up : **[+ bd_b_em_ind_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_ind+'); !}
+go-to: hub
+
+@em_ind_down
+view-if: bd_v_em_ind_down
+choose-if: bd_ok_em_ind_down
+unavailable-subtitle: [+ bd_why_em_ind_down +]
+subtitle: Saves [+ bd_c_em_ind +] a year. The [+ bd_bname_ind +] will take it badly. Next year: [+ bd_f_em_ind_down +]. Expected support [+ bd_o_em_ind_down +]%. [? if bd_bn_em_ind_down : **[+ bd_b_em_ind_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_ind-'); !}
+go-to: hub
+
+@em_pal_up
+view-if: bd_v_em_pal_up
+choose-if: bd_ok_em_pal_up
+unavailable-subtitle: [+ bd_why_em_pal_up +]
+subtitle: Costs [+ bd_c_em_pal +] a year. The [+ bd_bname_pal +] will back the bill more readily. Next year: [+ bd_f_em_pal_up +]. Expected support [+ bd_o_em_pal_up +]%. [? if bd_bn_em_pal_up : **[+ bd_b_em_pal_up +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_pal+'); !}
+go-to: hub
+
+@em_pal_down
+view-if: bd_v_em_pal_down
+choose-if: bd_ok_em_pal_down
+unavailable-subtitle: [+ bd_why_em_pal_down +]
+subtitle: Saves [+ bd_c_em_pal +] a year. The [+ bd_bname_pal +] will take it badly. Next year: [+ bd_f_em_pal_down +]. Expected support [+ bd_o_em_pal_down +]%. [? if bd_bn_em_pal_down : **[+ bd_b_em_pal_down +]** ?]
+on-arrival: {! SW.budgetAdd(Q, 'em_pal-'); !}
 go-to: hub
 
 @relief_up

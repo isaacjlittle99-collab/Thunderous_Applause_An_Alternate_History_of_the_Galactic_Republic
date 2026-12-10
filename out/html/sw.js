@@ -350,6 +350,8 @@
     D.bly_relief = 0; D.bly_defence = 2; D.bly_subsidies = 2; D.bly_repay = 0; D.bly_tariffs = 0; D.bly_levy = 0; D.bly_spice = 0;
     D.bd_pend = ''; D.bd_changes = 0; D.bd_amend = 0; D.bd_base = ''; D.bd_emerg = 0; D.bd_gov_pend = ''; D.bd_gov_fc = ''; D.bd_lines_html = ' '; D.bd_fc_text = ''; D.bd_pend_text = '';
     D.bd_pend_breaks = ''; D.bd_pend_breaks_n = 0; D.bd_first = 0; D.bd_draft = 0; D.bd_limit = 2; D.bd_can_restart = 0; D.bd_gov_n = 0; D.bd_pass_text = ''; D.bd_last_n = 0; D.bd_last_cuts = ''; D.bd_last_text = ''; D.budget_shape = ''; D.bd_spend = 0; D.bd_taxes = 0; D.pri_n_relief = 0; D.pri_n_defence = 0;
+    for (var bde = 0; bde < SW.BL_EM.length; bde++) { D['bl_' + SW.BL_EM[bde]] = 0; D['bly_' + SW.BL_EM[bde]] = 0; D['bd_bname_' + SW.EM_BLOCS[bde]] = ''; D['bd_em_name_' + SW.EM_BLOCS[bde]] = ''; }
+    D.em_count = 0; D.debt_corruption = 0; D.bd_waste = 0; D.bd_demands = ''; D.bd_dem_n = 0;
     var bdk = [];
     for (var bdi = 0; bdi < SW.BL_IDS.length; bdi++) { bdk.push(SW.BL_IDS[bdi] + '_up', SW.BL_IDS[bdi] + '_down'); D['bd_c_' + SW.BL_IDS[bdi]] = 0; }
     for (var bdm = 0; bdm < SW.BL_MEASURE_IDS.length; bdm++) { bdk.push('m_' + SW.BL_MEASURE_IDS[bdm]); D['bd_c_m_' + SW.BL_MEASURE_IDS[bdm]] = 0; }
@@ -4508,7 +4510,7 @@
     rimaffairs: [
       {id: 'relief_act', text: 'passed the Rim Relief Act', bill: 'the Rim Relief Act', vec: {rim: 1, regulate: 0.3}, ok: function (Q) { return !Q.rim_relief_act; },
         vote: function (Q) { return SW.ministryVote(Q, {mod: 0.5, guild: 0.35, rim: 0.9, sec: 0.35, ind: 0.6, pal: 0.4, cis: 0.7}, 'rim'); },
-        fx: function (Q) { Q.rim_relief_act = 1; Q.rim_relief += 1; Q.rim_hardship -= 3; Q.rim_relation += 4; Q.outer_sep -= 2; Q.midrim_sep -= 1; }},
+        fx: function (Q) { Q.rim_relief_act = 1; Q.bl_relief = Math.max(1, Q.bl_relief || 0); Q.rim_relief += 1; Q.rim_hardship -= 3; Q.rim_relation += 4; Q.outer_sep -= 2; Q.midrim_sep -= 1; }},
       {id: 'relief', text: 'sent relief to the Rim', vec: {rim: 1}, fx: function (Q) { Q.rim_hardship -= 2; Q.treasury -= 0.5; }},
       {id: 'hutt', text: 'protected the Hutts\' trade', vec: {regulate: -0.8, rim: -0.5}, fx: function (Q) { Q.guild_relation += 2; Q.rim_hardship += 1; }},
       {id: 'crackdown', text: 'cracked down on unrest on the Rim', vec: {army: 0.7, rim: -1}, fx: function (Q) { Q.fear += 1; Q.rim_relation -= 3; Q.outer_sep += 1; }},
@@ -6748,13 +6750,23 @@
   SW.cap = function (s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; };
   SW.BL_PROG = ['relief', 'defence', 'subsidies', 'repay'];
   SW.BL_TAX = ['tariffs', 'levy', 'spice'];
-  SW.BL_IDS = SW.BL_PROG.concat(SW.BL_TAX);
+  // earmarks: one project for a bloc's worlds, standing until a budget cuts it (G, invented)
+  SW.EARMARKS = {sec: 'a cruiser contract for the yards at Kuat', rim: 'a medcenter on Ryloth', mod: 'a new spaceport ring on Brentaal',
+    guild: 'refinery credits for the Techno Union on Skako', pal: 'a renovation of the Senate District', ind: 'a hyperspace relay on the Perlemian Trade Route',
+    rfc: 'fuel depots on Malastare'};
+  SW.EM_BLOCS = Object.keys(SW.EARMARKS);
+  SW.BL_EM = SW.EM_BLOCS.map(function (b) { return 'em_' + b; });
+  SW.EARMARK_LIMIT = 3;
+  SW.BL_SPEND = SW.BL_PROG.concat(SW.BL_EM);
+  SW.BL_IDS = SW.BL_PROG.concat(SW.BL_TAX).concat(SW.BL_EM);
   SW.BL_MEASURE_IDS = ['bonds', 'print'];
   SW.BUDGET_LIMIT = 2;
   // the Caucus answers for the Republic's taxes while it holds the pen or sits in government
   SW.budgetOwned = function (Q) { return !!(Q.rc_chancellor || Q.chair_finance === 'rc' || Q.rc_in_govt); };
   // a programme cut after years of funding hurts more: a quarter more for each year it has run, up to six
   SW.cutWeight = function (Q, id) { return 1 + 0.25 * Math.min(6, Q['bly_' + id] || 0); };
+  // corruption wastes what the Republic spends: programmes do less, and cost the same
+  SW.budgetEff = function (Q) { return SW.clamp(1 - Math.max(0, (Q.corruption || 0) - 45) / 100, 0.55, 1); };
   SW.BUDGET_LINES = {
     relief: {kind: 'spend', max: 2, name: 'Rim relief',
       cost: function (Q) { return 1.5 + Math.max(0, (Q.rim_hardship || 0) - 40) / 20; },
@@ -6782,8 +6794,8 @@
       }},
     subsidies: {kind: 'spend', max: 2, name: 'subsidies for the Core and the guilds',
       cost: function () { return 1; },
-      year: function (Q, lv) {
-        Q.mod_relation += 2 * lv; Q.guild_relation += 2 * lv; SW.guildPatience(Q, 5 * lv); Q.patrons_goodwill += 3 * lv; Q.corruption += 0.25 * lv; Q.rad_rimward += lv;
+      year: function (Q, lv, e) {
+        Q.mod_relation += 2 * lv; Q.guild_relation += 2 * lv; SW.guildPatience(Q, 5 * lv * e); Q.patrons_goodwill += 3 * lv * e; Q.corruption += 0.25 * lv; Q.rad_rimward += lv;
       },
       up: function (Q) { SW.react(Q, 'The guilds and the Core\'s patrons are pleased. Our Rimward wing calls it a handout to the rich.'); },
       cut: function (Q, m) {
@@ -6817,6 +6829,13 @@
       up: function (Q) { Q.corruption += 0.5; SW.react(Q, 'The spice trade pays its duty, and buys a few officials along the way.'); },
       cut: function (Q) { SW.react(Q, 'The spice duty ends, and the Kessel trade keeps its money.'); }}
   };
+  SW.EM_BLOCS.forEach(function (b) {
+    SW.BUDGET_LINES['em_' + b] = {kind: 'spend', em: b, max: 1, name: SW.EARMARKS[b],
+      cost: function () { return 0.5; },
+      year: function (Q, lv) { Q.corruption += 0.2 * lv; },
+      up: function (Q) { Q[b + '_relation'] += 3; SW.react(Q, 'The ' + SW.name(Q, b) + ' have their project: ' + SW.EARMARKS[b] + '.'); },
+      cut: function (Q, m) { Q[b + '_relation'] -= 4 * m; SW.react(Q, 'The ' + SW.name(Q, b) + ' lose their project, ' + SW.EARMARKS[b] + ', and take it badly.'); }};
+  });
   SW.BUDGET_MEASURES = {
     bonds: {name: 'war bonds', ok: function (Q) { return !!Q.war; },
       yield: function (Q) { var y = 1 + Q.faith / 25; return Q.faith >= 45 ? y : y / 2; },
@@ -6839,7 +6858,7 @@
   };
   SW.lineOn = function (Q, id) { return (Q['bl_' + id] || 0) >= 1; };
   SW.reliefOn = function (Q) { return !!(Q.bl_relief >= 1 || Q.rim_relief_act); };
-  SW.budgetShape = function (Q) { return SW.BL_IDS.map(function (id) { return id.charAt(0) + (Q['bl_' + id] || 0); }).join(''); };
+  SW.budgetShape = function (Q) { return SW.BL_PROG.concat(SW.BL_TAX).map(function (id) { return id.charAt(0) + (Q['bl_' + id] || 0); }).join(''); };
   SW.pendList = function (s) { return String(s || '').split(',').filter(function (x) { return !!x; }); };
   // the standing levels after a list of changes: 'relief+' or 'levy-' moves a line one level; 'm:bonds' is a one-off measure
   SW.budgetPlan = function (Q, pend) {
@@ -6861,7 +6880,7 @@
     plan = plan || SW.budgetPlan(Q, '');
     var f = {income: SW.baseIncome(Q), taxes: 0, oneoff: 0, spend: 0, upkeep: SW.upkeep(Q), interest: SW.interestDue(Q), war: 0};
     for (var i = 0; i < SW.BL_TAX.length; i++) { var t = SW.BL_TAX[i]; if (plan.lv[t]) f.taxes += plan.lv[t] * SW.BUDGET_LINES[t].yield(Q); }
-    for (var j = 0; j < SW.BL_PROG.length; j++) f.spend += SW.lineCost(Q, SW.BL_PROG[j], plan.lv[SW.BL_PROG[j]]);
+    for (var j = 0; j < SW.BL_SPEND.length; j++) f.spend += SW.lineCost(Q, SW.BL_SPEND[j], plan.lv[SW.BL_SPEND[j]]);
     for (var k = 0; k < plan.m.length; k++) f.oneoff += SW.BUDGET_MEASURES[plan.m[k]].yield(Q);
     if (Q.war) f.war = 4 * (1 + (Q.clones || 0) * 0.08);
     f.money = SW.round1(f.income + f.taxes + f.oneoff - f.spend - f.upkeep - f.interest);
@@ -6880,12 +6899,14 @@
       var L = SW.BUDGET_LINES[id], lv = plan.lv[id], was = Q['bl_' + id] || 0, yrs = Q['bly_' + id] || 0;
       if (!lv && !was) return;
       var amt = L.kind === 'spend' ? SW.round1(SW.lineCost(Q, id, lv)) : SW.round1(lv * L.yield(Q));
-      var s = '<b>' + SW.cap(L.name) + '</b>: ' + SW.LEVEL_WORDS[L.kind][lv] + (lv ? ' (' + (L.kind === 'spend' ? 'costs ' : 'raises ') + amt + ' a year' + (yrs >= 2 && was ? ', ' + yrs + ' years running' : '') + ')' : '');
+      var s = L.em ? '<b>' + SW.cap(L.name) + '</b>, for the ' + SW.name(Q, L.em) + (lv ? ' (costs ' + amt + ' a year)' : '') :
+        '<b>' + SW.cap(L.name) + '</b>: ' + SW.LEVEL_WORDS[L.kind][lv] + (lv ? ' (' + (L.kind === 'spend' ? 'costs ' : 'raises ') + amt + ' a year' + (yrs >= 2 && was ? ', ' + yrs + ' years running' : '') + ')' : '');
       if (lv !== was) s += ' <span class="warn">' + (lv > was ? 'raised' : 'cut') + '</span>';
       rows.push(s);
     };
     for (var i = 0; i < SW.BL_PROG.length; i++) row(SW.BL_PROG[i]);
     for (var j = 0; j < SW.BL_TAX.length; j++) row(SW.BL_TAX[j]);
+    for (var k = 0; k < SW.BL_EM.length; k++) row(SW.BL_EM[k]);
     out.push('<ul class="reactions"><li>' + (rows.length ? rows.join('</li><li>') : 'No programmes and no new taxes.') + '</li></ul>');
     out.push('<p class="sb-note">Trade and the old taxes bring in ' + SW.round1(f.income) + '. Running the Republic and its forces costs ' + f.upkeep + ', and the interest comes to ' + f.interest + '.' +
       (f.war ? ' The war costs about ' + SW.round1(f.war) + ' more over the year.' : '') + '</p>');
@@ -6974,6 +6995,39 @@
       repay: {mod: 0.1, guild: 0.1}},
     m: {print: {mod: -0.2, guild: -0.15}, bonds: {sec: 0.1}}
   };
+  SW.EM_BLOCS.forEach(function (b) { var o = {}; o[b] = 0.25; SW.BUDGET_LEANS.line['em_' + b] = o; });
+  // partners' demands: while we govern, each bloc in the government insists on one thing in our budgets
+  var dem = function (ok, want, bad) { return {ok: !!ok, want: want, bad: bad}; };
+  SW.BUDGET_DEMANDS = {
+    rim: function (Q, p) { return dem(p.lv.relief >= 1, 'relief for the Rim kept', 'no relief for the Rim'); },
+    rfc: function (Q, p) { return dem(p.lv.relief >= 1, 'relief for the Rim kept', 'no relief for the Rim'); },
+    sec: function (Q, p) { return Q.war ? dem(p.lv.defence >= 2, 'generous spending on defence while the war lasts', 'too little for defence') : dem(p.lv.defence >= 1, 'money for defence kept', 'no money for defence'); },
+    mod: function (Q, p) { return dem(!p.lv.levy, 'no levy on the Core', 'the Core levy'); },
+    guild: function (Q, p) { return dem(!p.lv.tariffs, 'no tariffs on the trade routes', 'the tariffs'); },
+    ind: function (Q, p) { return dem(!p.up.some(function (id) { return SW.BUDGET_LINES[id].kind === 'tax'; }), 'no new taxes', 'a new tax'); },
+    pal: function (Q, p) { return Q.war ? dem(p.lv.defence >= 1, 'money for defence kept', 'no money for defence') : dem(p.lv.subsidies >= 1, 'subsidies for the Core kept', 'no subsidies for the Core'); }
+  };
+  SW.budgetPartners = function (Q) {
+    if (!Q.rc_in_govt) return [];
+    return (Q.govt_blocs || []).filter(function (b) { return SW.BUDGET_DEMANDS[b] && (Q.parties || []).indexOf(b) >= 0; });
+  };
+  SW.demandSpeaker = function (Q, b) { return Q[b + '_leader'] ? Q[b + '_leader'] + ' of the ' + SW.name(Q, b) : 'The ' + SW.name(Q, b); };
+  // the partners whose demand a plan breaks
+  SW.demandsBroken = function (Q, plan) {
+    return SW.budgetPartners(Q).filter(function (b) { return !SW.BUDGET_DEMANDS[b](Q, plan).ok; });
+  };
+  SW.demandsText = function (Q, plan) {
+    return SW.budgetPartners(Q).map(function (b) {
+      var d = SW.BUDGET_DEMANDS[b](Q, plan);
+      return SW.demandSpeaker(Q, b) + ' wants ' + d.want + (d.ok ? '.' : '. <span class="warn">This draft breaks it.</span>');
+    }).join(' ');
+  };
+  // what a plan breaks: our pledges, and our partners' demands
+  SW.budgetBreaks = function (Q, plan) {
+    var t = SW.pledgesBrokenBy(Q, plan), br = SW.demandsBroken(Q, plan);
+    if (br.length) t += (t ? ' ' : '') + 'Breaks the demand of ' + br.map(function (b) { return SW.demandSpeaker(Q, b).replace(/^The /, 'the '); }).join(' and of ') + '.';
+    return t;
+  };
   // what a budget's changes mean to the wings that resent them (for radicalism; the budget's odds have their own leans)
   SW.BUDGET_TOPICS = {tariffs: 'trade_tax', levy: 'core_tax', relief: 'rim', defence: 'army', subsidies: '-regulate'};
   SW.budgetTopics = function (plan) {
@@ -6990,6 +7044,7 @@
     if (c.indexOf('m:') === 0) return SW.BUDGET_MEASURES[c.slice(2)].name;
     var id = c.slice(0, -1), up = c.charAt(c.length - 1) === '+', L = SW.BUDGET_LINES[id];
     if (!L) return '';
+    if (L.em) return up ? L.name : 'cancelling ' + L.name;
     if (L.kind === 'tax') return (up ? 'a higher ' : 'a lower ') + (id === 'levy' ? 'Core levy' : (id === 'spice' ? 'spice duty' : 'tariff'));
     return (up ? 'more for ' : 'cuts to ') + L.name;
   };
@@ -7012,6 +7067,11 @@
         }
         p += l;
         if (l < worst) { worst = l; wn = SW.changeName(ch); }
+      }
+      // a partner whose demand the budget breaks
+      if (SW.budgetPartners(Q).indexOf(b) >= 0) {
+        var dd = SW.BUDGET_DEMANDS[b](Q, plan);
+        if (!dd.ok) { p -= 0.3; if (worst > -0.3) { worst = -0.3; wn = dd.bad; } }
       }
       // the Core's sound-money blocs dislike a budget that leaves the Republic deep in deficit
       if (f.net <= -2 && (b === 'mod' || b === 'ind')) { p -= b === 'mod' ? 0.1 : 0.05; if (worst > -0.1) { worst = -0.1; wn = 'the deficit'; } }
@@ -7048,9 +7108,14 @@
       if (b === 'cis') continue;
       var word = st[b] >= 0.65 ? 'for' : (st[b] <= 0.35 ? 'against' : 'split');
       lines.push(SW.name(Q, b) + ' ' + word + (word === 'against' && why[b] ? ' (' + why[b] + ')' : ''));
-      if (Q.rc_in_govt && (Q.govt_blocs || []).indexOf(b) >= 0 && st[b] < 0.35 && rcYes) {
-        Q.coalition_dissent += 0.5;
-        SW.react(Q, 'The ' + SW.name(Q, b) + ' object to ' + (why[b] || 'the budget') + ', and the coalition strains.');
+    }
+    // a draft of ours that breaks a partner's demand strains the coalition, whatever the vote
+    if ((writer || Q.bd_amend) && rcYes) {
+      var brk = SW.demandsBroken(Q, plan);
+      for (var di = 0; di < brk.length; di++) {
+        var db = brk[di];
+        Q.coalition_dissent += 1; Q[db + '_relation'] -= 6;
+        SW.react(Q, SW.demandSpeaker(Q, db) + ' wanted ' + SW.BUDGET_DEMANDS[db](Q, plan).want + '. The coalition strains.');
       }
     }
     Q.bd_stances = lines.join(' · ');
@@ -7615,6 +7680,13 @@
       if (id === 'tariffs' && up && Q.guild_hold > 0) return 'The guilds whose money we took will not allow it.';
       if (id === 'levy' && up && Q.date < Q.levy_ban_until) return 'We promised the Core no new levy for now.';
       if (id === 'relief' && !up && lv <= 1 && Q.rim_relief_act) return 'The Rim Relief Act requires it.';
+      if (L.em && up) {
+        if ((Q.parties || []).indexOf(L.em) < 0) return 'The bloc is gone.';
+        if ((Q[L.em + '_relation'] || 0) < 10) return 'Our relations with the ' + SW.name(Q, L.em) + ' are too poor.';
+        var plv = SW.budgetPlan(Q, list.join(',')).lv, nem = 0;
+        for (var e = 0; e < SW.BL_EM.length; e++) if (plv[SW.BL_EM[e]] >= 1) nem++;
+        if (nem >= SW.EARMARK_LIMIT) return 'Three projects already stand.';
+      }
     }
     if (list.length >= SW.budgetLimit(Q)) return Q.bd_amend ? 'An amendment can change only one thing.' : 'This budget already makes two changes.';
     return '';
@@ -7687,18 +7759,22 @@
     Q.bd_fc_text = SW.forecastText(f);
     Q.bd_pend_text = SW.budgetChangeText(plan);
     Q.bd_outlook = SW.budgetOutlook(Q, plan, Q.bd_emerg);
-    Q.bd_pend_breaks = SW.pledgesBrokenBy(Q, plan); Q.bd_pend_breaks_n = Q.bd_pend_breaks ? 1 : 0;
+    Q.bd_pend_breaks = SW.budgetBreaks(Q, plan); Q.bd_pend_breaks_n = Q.bd_pend_breaks ? 1 : 0;
+    Q.bd_demands = SW.demandsText(Q, plan); Q.bd_dem_n = Q.bd_demands ? 1 : 0;
+    Q.bd_waste = Math.round(100 * (1 - SW.budgetEff(Q)));
+    for (var eb = 0; eb < SW.EM_BLOCS.length; eb++) { var emb = SW.EM_BLOCS[eb]; Q['bd_bname_' + emb] = SW.name(Q, emb); Q['bd_em_name_' + emb] = SW.EARMARKS[emb]; }
     Q.bd_spend = SW.round1(f.spend); Q.bd_upkeep = f.upkeep; Q.bd_interest = f.interest; Q.bd_income_base = SW.round1(f.income); Q.bd_taxes = SW.round1(f.taxes);
     var opt = function (key, tok) {
       var why = SW.budgetBlock(Q, tok), id = tok.indexOf('m:') === 0 ? '' : tok.slice(0, -1), up = tok.charAt(tok.length - 1) === '+';
       var L = SW.BUDGET_LINES[id], lv = id ? (Q['bl_' + id] || 0) : 0;
       // shown unless the line cannot move that way at all; choosable only if nothing blocks it
-      Q['bd_v_' + key] = (!id || (up ? lv < L.max : lv > 0)) && (id !== 'spice' || Q.spice_legal || lv > 0) ? 1 : 0;
+      Q['bd_v_' + key] = (!id || (up ? lv < L.max : lv > 0)) && (id !== 'spice' || Q.spice_legal || lv > 0) &&
+        (!L || !L.em || !up || ((Q.parties || []).indexOf(L.em) >= 0 && L.em !== 'cis')) ? 1 : 0;
       Q['bd_ok_' + key] = why ? 0 : 1; Q['bd_why_' + key] = why || ' ';
       var p2 = SW.budgetPlan(Q, Q.bd_pend ? Q.bd_pend + ',' + tok : tok);
       Q['bd_f_' + key] = SW.forecastText(SW.budgetForecast(Q, p2));
       Q['bd_o_' + key] = SW.budgetOutlook(Q, p2, Q.bd_emerg);
-      Q['bd_b_' + key] = SW.pledgesBrokenBy(Q, p2); Q['bd_bn_' + key] = Q['bd_b_' + key] ? 1 : 0;
+      Q['bd_b_' + key] = SW.budgetBreaks(Q, p2); Q['bd_bn_' + key] = Q['bd_b_' + key] ? 1 : 0;
     };
     for (var i = 0; i < SW.BL_IDS.length; i++) {
       var id = SW.BL_IDS[i], L = SW.BUDGET_LINES[id];
@@ -7732,6 +7808,7 @@
       (f.money >= 0 ? 'surplus ' + f.money : 'deficit ' + SW.round1(-f.money)) + (f.war ? ' · the war costs about ' + SW.round1(f.war) + ' more over the year' : '');
     Q.budgets = (Q.budgets || 0) + 1;
     Q.budget_shape = SW.budgetShape(Q);
+    Q.em_count = SW.BL_EM.filter(function (id) { return SW.lineOn(Q, id); }).length;
     SW.econStrings(Q);
   };
   SW.econStrings = function (Q) {
@@ -7751,6 +7828,8 @@
     Q.tibanna += f * ((Q.war ? 4.5 : 0) + (Q.judicial_forces > 5 ? 1 : 0) - 1);
     Q.spice += f * ((Q.rim_hardship - 38) / 14 + (Q.corruption - 62) / 30 - (Q.spice_legal ? 1.5 : 0));
     if (Q.debt > 28) { Q.faith -= 0.06 * f; Q.corporate_sep += 0.1 * f; }
+    // the Banking Clan's money buys officials: heavy debt breeds corruption
+    if (Q.debt > 20) { var dcor = f * (Q.debt - 20) / 100; Q.corruption += dcor; Q.debt_corruption = (Q.debt_corruption || 0) + dcor; }
     if (Q.treasury < 0) { Q.debt += -Q.treasury; Q.treasury = 0; }
     SW.guildTick(Q, f);
     // a debased credit: prices rise, the Rim suffers first, Core savers lose faith

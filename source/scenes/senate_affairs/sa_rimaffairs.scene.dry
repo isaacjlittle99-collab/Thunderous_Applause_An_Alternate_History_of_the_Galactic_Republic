@@ -109,7 +109,7 @@ Q.capital -= 1;
 var st = SW.stance(Q, {mod: 0.5, guild: 0.35, rim: 0.9, sec: 0.35, ind: 0.6, pal: 0.4, cis: 0.7}, true);
 Q.ra_vote = SW.vote(Q, st, 1, 'rim');
 Q.vote_html = SW.voteBanner('Rim Relief Act', Q.ra_vote);
-if (Q.ra_vote >= 50) { Q.rim_relief_act = 1; Q.rim_relief += 1; Q.rim_hardship -= 3; Q.rim_relation += 4; Q.outer_sep -= 2; Q.midrim_sep -= 1; }
+if (Q.ra_vote >= 50) { Q.rim_relief_act = 1; Q.bl_relief = Math.max(1, Q.bl_relief || 0); Q.rim_relief += 1; Q.rim_hardship -= 3; Q.rim_relation += 4; Q.outer_sep -= 2; Q.midrim_sep -= 1; }
 !}
 
 [+ vote_html +]
