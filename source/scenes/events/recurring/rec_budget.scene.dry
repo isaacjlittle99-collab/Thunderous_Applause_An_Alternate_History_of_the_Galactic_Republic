@@ -276,7 +276,7 @@ go-to: hub
 view-if: bd_v_relief_down
 choose-if: bd_ok_relief_down
 unavailable-subtitle: [+ bd_why_relief_down +]
-subtitle: Saves [+ bd_c_relief +] a year for each level. The Rim will feel betrayed[? if bly_relief >= 3 : after years of counting on it?]. Next year: [+ bd_f_relief_down +]. Expected support [+ bd_o_relief_down +]%. [? if bd_bn_relief_down : **[+ bd_b_relief_down +]** ?]
+subtitle: Saves [+ bd_c_relief +] a year for each level. The Rim will feel betrayed[? if bly_relief >= 3 : , after years of counting on it?]. Next year: [+ bd_f_relief_down +]. Expected support [+ bd_o_relief_down +]%. [? if bd_bn_relief_down : **[+ bd_b_relief_down +]** ?]
 on-arrival: {! SW.budgetAdd(Q, 'relief-'); !}
 go-to: hub
 

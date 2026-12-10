@@ -24,6 +24,17 @@ const MIN_PORK_KINDS = {};
 // whether the Jedi were with us when the Caucus moved to arrest the Chancellor
 const JEDI_ARREST = [0, 0];
 { const ca = SW.chancellorArrest; SW.chancellorArrest = function (Q) { JEDI_ARREST[(Q.senate_jedi_pact || Q.jedi_relation >= 60) ? 1 : 0]++; return ca.apply(this, arguments); }; }
+// BUDTRACE=1 logs every budget year: who wrote it, the standing lines, the forecast and the books
+if (process.env.BUDTRACE) {
+  const by = SW.budgetYear, traceLog = console.log;
+  SW.budgetYear = function (Q) {
+    const f = SW.budgetForecast(Q), lv = SW.BL_IDS.filter(id => Q['bl_' + id]).map(id => id + Q['bl_' + id]).join(' ');
+    traceLog('budtrace g' + (globalThis.SIM_GAME || 0) + ' d' + Q.date + ' ' + (Q.chancellor_bloc || '-') + (SW.budgetWriter(Q) ? '*' : '') + (Q.war ? ' war' : '') +
+      ' [' + lv + '] inc ' + SW.round1(f.income + f.taxes) + ' spend ' + SW.round1(f.spend) + ' upk ' + f.upkeep + ' int ' + f.interest + ' war ' + SW.round1(f.war) + ' net ' + f.net +
+      ' tr ' + SW.round1(Q.treasury) + ' debt ' + SW.round1(Q.debt || 0));
+    return by.apply(this, arguments);
+  };
+}
 globalThis.SW = SW;
 require(path.join(repo, 'out/html/history.js'));
 // EPISODE=1|2|3 chooses the episode on the title menu (default: The Phantom Menace)
@@ -422,6 +433,17 @@ const BACKLASH = {repeals: {}, walkoutCause: {}};
 const CW_WALK = {};
 { const fs0 = SW.factionSplit; SW.factionSplit = function (Q, f) { CW_WALK[f] = (CW_WALK[f] || 0) + 1; return fs0.apply(this, arguments); }; }
 const premHit = k => { PREMISE_HITS[k] = (PREMISE_HITS[k] || 0) + 1; };
+// every standing line within its levels, no more than three projects, and relief kept while the Rim Relief Act stands
+const budgetPremises = Q => {
+  let em = 0;
+  for (const id of SW.BL_IDS) {
+    const lv = Q['bl_' + id] || 0, L = SW.BUDGET_LINES[id];
+    if (!(lv >= 0 && lv <= L.max && lv === Math.round(lv))) premHit('a budget line outside its levels');
+    if (L.em && lv >= 1) em++;
+  }
+  if (em > SW.EARMARK_LIMIT) premHit('more than three projects standing');
+  if (Q.rim_relief_act && !((Q.bl_relief || 0) >= 1)) premHit('relief below modest while the Rim Relief Act stands');
+};
 {
   const rr = SW.reformRepealed;
   SW.reformRepealed = function (Q, f) {
@@ -442,6 +464,18 @@ const premHit = k => { PREMISE_HITS[k] = (PREMISE_HITS[k] || 0) + 1; };
     const b = Q.congress_ready;
     if (b && Q.congress_why === 'revolt' && Q.date < (Q[b + '_congress_hold'] || -99)) premHit('a radical revolt during a congress hold');
     return pc.apply(this, arguments);
+  };
+  // the standing budget's rules: two changes a bill, one emergency budget in twelve months
+  const bpr = SW.budgetPropose;
+  SW.budgetPropose = function (Q, pend) { if (SW.pendList(pend).length > SW.BUDGET_LIMIT) premHit('a budget with more than two changes'); return bpr.apply(this, arguments); };
+  const bop = SW.budgetOpen, EMERG_LAST = {};
+  SW.budgetOpen = function (Q, emerg) {
+    if (emerg) {
+      const g = globalThis.SIM_GAME || 0;
+      if (EMERG_LAST[g] !== undefined && EMERG_LAST[g].ep === EPISODE && Q.date - EMERG_LAST[g].date < 12) premHit('two emergency budgets within twelve months');
+      EMERG_LAST[g] = {date: Q.date, ep: EPISODE};
+    }
+    return bop.apply(this, arguments);
   };
   const dw = SW.doWalkout;
   SW.doWalkout = function (Q) { const k = Q.cg_why === 'revolt' ? 'after a revolt' : 'after a congress'; if (Q.walkout_ready) BACKLASH.walkoutCause[k] = (BACKLASH.walkoutCause[k] || 0) + 1; return dw.apply(this, arguments); };
@@ -594,6 +628,7 @@ function checkPremises(id, Q, game, out) {
 }
 
 function playOne(gameIndex) {
+  globalThis.SIM_GAME = gameIndex;
   return new Promise((resolve) => {
     engineLib.convertJSONToGame(json, function (err, game) {
       if (err) throw err;
@@ -658,7 +693,7 @@ function playOne(gameIndex) {
         if (Q.rc_lead) { trace.led = trace.led || {}; trace.led[Q.rc_lead] = 1; if (!Q.war && !Q.geonosis_seen) { trace.ledPre = trace.ledPre || {}; trace.ledPre[Q.rc_lead] = 1; } }
         if (Q.war && !trace.warSnap) trace.warSnap = {pal: Q.pal_wing || '', chanc: (Q.pal_chancellor || Q.puppet_chancellor) ? 1 : 0, rim: Q.rim_wing || ''};
         if (Q.date >= 60 && !trace.rim60) trace.rim60 = Q.rim_wing || '';
-        if (Q.time !== trace._ltr) { trace._ltr = Q.time; for (const w in SW.WINGS) if (!(Q['rad_' + w] >= 0 && Q['rad_' + w] <= 100)) { premHit('radicalism outside 0-100'); break; } }
+        if (Q.time !== trace._ltr) { trace._ltr = Q.time; for (const w in SW.WINGS) if (!(Q['rad_' + w] >= 0 && Q['rad_' + w] <= 100)) { premHit('radicalism outside 0-100'); break; } if (Q.date !== undefined) budgetPremises(Q); }
         if (game.scenes[eng.state.sceneId] && game.scenes[eng.state.sceneId].isCard) trace.cardPlays[eng.state.sceneId] = (trace.cardPlays[eng.state.sceneId] || 0) + 1;
         if (process.env.FORCE_MERGERS && Q.date >= 30 && !Q.union_done && Q.parties.includes('ind') && !Q.finale) { SW.unionVote(Q, 'stay'); if (!Q.union_passed) SW.blocJoin(Q, 'ind', 'mod', 'Republic Union'); }
         if (Q.time === lastTime) sameTimeSteps++; else { sameTimeSteps = 0; lastTime = Q.time; }

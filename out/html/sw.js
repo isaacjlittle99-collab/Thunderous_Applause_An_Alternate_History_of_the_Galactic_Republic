@@ -6789,7 +6789,8 @@
         SW.react(Q, (Q.bly_relief >= 3 ? 'Relief the Rim has counted on for years is cut. ' : 'Relief for the Rim is cut. ') + 'Hardship rises, and the Rim feels betrayed.');
       }},
     defence: {kind: 'spend', max: 2, name: 'defence',
-      cost: function (Q) { return 1.5 + (Q.war ? 0.5 : 0) + ((Q.tibanna || 0) >= 55 ? 0.5 : 0); },
+      // the war's own cost, the Grand Army's included, is paid month by month outside the budget
+      cost: function (Q) { return 1.5 + ((Q.tibanna || 0) >= 55 ? 0.5 : 0); },
       year: function (Q, lv, e) {
         Q.judicial_forces += 0.35 * lv * e; Q.tibanna += 3 * lv; Q.sec_relation += lv; Q.rad_pacifist += lv;
         if (Q.war) SW.pushFront(Q, SW.weakestFront(Q), 0.5 * lv * e);
@@ -7708,13 +7709,13 @@
   // What each bloc's government wants from the standing budget: the programmes it funds, the tax it prefers
   // ('' borrows instead) and the programme it cuts first when the books run short.
   SW.GOV_PROFILE = {
-    pal: {want: ['subsidies', 'defence'], lv: {subsidies: 1, defence: 1}, war: {defence: 2, subsidies: 1}, tax: 'levy', warTax: '', cut: 'relief'},
-    mod: {want: ['repay', 'subsidies'], lv: {repay: 1, subsidies: 1}, tax: 'levy', cut: 'relief'},
-    rim: {want: ['relief'], lv: {relief: 2}, tax: 'tariffs', cut: 'subsidies'},
-    rfc: {want: ['relief'], lv: {relief: 2}, tax: 'tariffs', cut: 'subsidies'},
-    sec: {want: ['defence'], lv: {defence: 2}, tax: 'levy', warTax: '', cut: 'relief'},
+    pal: {want: ['subsidies', 'defence'], lv: {subsidies: 1, defence: 1}, war: {defence: 2, subsidies: 1}, tax: 'levy', tax2: 'tariffs', warTax: '', cut: 'relief'},
+    mod: {want: ['repay', 'subsidies'], lv: {repay: 1, subsidies: 1}, tax: 'levy', tax2: 'tariffs', cut: 'relief'},
+    rim: {want: ['relief'], lv: {relief: 2}, tax: 'tariffs', tax2: 'levy', cut: 'subsidies'},
+    rfc: {want: ['relief'], lv: {relief: 2}, tax: 'tariffs', tax2: 'levy', cut: 'subsidies'},
+    sec: {want: ['defence'], lv: {defence: 2}, tax: 'levy', tax2: 'tariffs', warTax: '', cut: 'relief'},
     guild: {want: ['subsidies'], lv: {subsidies: 2}, tax: '', cut: 'relief'},
-    ind: {want: ['repay'], lv: {repay: 1}, tax: 'levy', cut: 'subsidies'}
+    ind: {want: ['repay'], lv: {repay: 1}, tax: 'levy', tax2: 'tariffs', cut: 'subsidies'}
   };
   // whether a change can join a budget, and why not ('' if it can)
   SW.budgetBlock = function (Q, tok, pend) {
@@ -7760,10 +7761,17 @@
       if ((Q['bl_' + id] || 0) < (lv[id] || 0) && can(id + '+')) { ch.push(id + '+'); break; }
     }
     var f = SW.budgetForecast(Q, SW.budgetPlan(Q, ch.join(','))), tax = (Q.war && P.warTax !== undefined) ? P.warTax : P.tax;
-    if (f.net <= -1.5) {
-      // governments only raise new money when the treasury runs low
-      if (tax && Q.treasury < 6 && can(tax + '+')) ch.push(tax + '+');
-      else if (P.cut && (Q['bl_' + P.cut] || 0) > (lv[P.cut] || 0) && can(P.cut + '-')) ch.push(P.cut + '-');
+    // a deficit: any government acts on a large one, and on a small one once the treasury runs low
+    if (f.net <= -1.5 || (f.net < -0.3 && Q.treasury < 6)) {
+      // governments only raise new money when the treasury runs low: their own tax first, then their second choice
+      var taxes = tax && Q.treasury < 6 ? [tax, P.tax2] : [], done = 0;
+      for (var x = 0; x < taxes.length && !done; x++) if (taxes[x] && can(taxes[x] + '+')) { ch.push(taxes[x] + '+'); done = 1; }
+      // otherwise a cut: the programme it likes least, then any it does not want, never the army in wartime
+      var cuts = [P.cut].concat(SW.BL_PROG.filter(function (c) { return c !== P.cut && P.want.indexOf(c) < 0; }));
+      for (var y = 0; y < cuts.length && !done; y++) {
+        var cid = cuts[y];
+        if (cid && !(cid === 'defence' && Q.war) && (Q['bl_' + cid] || 0) > (lv[cid] || 0) && can(cid + '-')) { ch.push(cid + '-'); done = 1; }
+      }
     } else if (f.net >= 2) {
       // a comfortable surplus: drop the tax this government likes least
       for (var t = 0; t < SW.BL_TAX.length; t++) {
@@ -7874,8 +7882,15 @@
   // another Chancellor short of money calls one, at most once a year
   SW.emergencyCheck = function (Q) {
     if (Q.rc_chancellor || Q.finale || Q.game_ending || Q.bd_emerg_due || !Q.chancellor_bloc || Q.chancellor_bloc === 'rc' || !(Q.budgets >= 1)) return;
-    if (SW.emergencyWhy(Q) || Q.treasury >= 1 || SW.budgetForecast(Q).net > -4) return;
-    if (SW.budgetWriter(Q) ? false : !SW.govBudget(Q, 1)) return;
+    var f0 = SW.budgetForecast(Q);
+    if (SW.emergencyWhy(Q) || Q.treasury >= 1 || f0.net > -4) return;
+    // when we chair Finance, we write it; otherwise the Chancellor needs a bill worth calling the Senate back for:
+    // a supplementary appropriation for the army in wartime, or one that mends the books
+    if (!SW.budgetWriter(Q)) {
+      var pend = SW.govBudget(Q, 1);
+      if (!pend) return;
+      if (!(Q.war && pend.indexOf('defence+') >= 0) && SW.budgetForecast(Q, SW.budgetPlan(Q, pend)).net < f0.net + 1) return;
+    }
     Q.bd_emerg_due = 1; Q.bd_emerg_date = Q.date; Q.bd_emerg_ai = (Q.bd_emerg_ai || 0) + 1;
   };
   // a year under the standing budget: its money into or out of the treasury, and each line's effects
