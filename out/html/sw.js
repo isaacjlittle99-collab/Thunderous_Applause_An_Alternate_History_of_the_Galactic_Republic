@@ -121,7 +121,7 @@
     'corruption_scandal', 'piracy', 'famine', 'embargo', 'secession', 'profiteering', 'protest',
     'assassination', 'leak', 'unease', 'sunset', 'battle', 'gunray', 'pal_media', 'faction_crisis',
     'last_days', 'coalition_strain', 'leadership', 'faction_leader', 'bureau_reform', 'scheme',
-    'trail', 'world_election', 'referendum', 'recall', 'case', 'congress', 'hutt_offer', 'hutt_rep', 'militia', 'lead_event', 'chan_peace'
+    'trail', 'world_election', 'referendum', 'recall', 'case', 'congress', 'hutt_offer', 'hutt_rep', 'militia', 'lead_event', 'chan_peace', 'ability'
   ];
 
   // Initial pairwise affinity of each bloc for each potential partner/candidate bloc (0-100).
@@ -272,6 +272,9 @@
     for (var cli = 0; cli < SW.CAUCUS_IDS.length; cli++) { D['left_' + SW.CAUCUS_IDS[cli]] = 0; D['terms_' + SW.CAUCUS_IDS[cli]] = 0; D['ousted_n_' + SW.CAUCUS_IDS[cli]] = 0; D['cp_broken_' + SW.CAUCUS_IDS[cli]] = -99; D['stood_' + SW.CAUCUS_IDS[cli]] = 0; }
     // the leaders' storylines
     D.ls_ready = ''; D.ls_chair_prev = ''; D.ls_done = 0; D.in_history = 0; D.ls_title = 'Senator'; D.ls_office = 0; D.ls_amidala_lc = 0;
+    // our Chancellor's ability
+    D.ab_ok = 0; D.ab_can = 0; D.ab_label = ' '; D.ab_sub = ' '; D.ab_locked = ' '; D.ab_text = ' '; D.ab_breemu_budget = 0; D.ab_uses = 0;
+    for (var abi = 0; abi < SW.CAUCUS_IDS.length; abi++) { D['ab_term_' + SW.CAUCUS_IDS[abi]] = 0; D['ab_n_' + SW.CAUCUS_IDS[abi]] = 0; }
     for (var lsi = 0; lsi < SW.CAUCUS_IDS.length; lsi++) { var lsk = 'ls_' + SW.CAUCUS_IDS[lsi]; D[lsk] = 0; D[lsk + '_road'] = ''; D[lsk + '_next'] = -99; }
     var LSF = ['ls_antilles_leverage', 'ls_organa_network', 'ls_breemu_approp', 'ls_papanoida_commission', 'ls_bendon_double', 'ls_mothma_open', 'ls_mothma_seats',
       'ls_amidala_inside', 'ls_bel_iblis_patrol', 'ls_farr_defiant', 'ls_farr_deal', 'ls_tills_unifier', 'ls_tills_double',
@@ -4807,9 +4810,101 @@
     SW.chancellery(Q);
     return 1;
   };
+  // ------------------------------------------------------------------ our Chancellor's own ability
+  // Each Caucus leader, as our Chancellor, has one ability: an option on the Chancellery card that costs political capital
+  // and takes the turn. every: turns before it can be used again (0: once a term). Bendon's and Tills's storylines can
+  // double theirs. fx(Q, k) applies it (k = 2 when doubled); text(Q, k, n) is the page that follows (n = uses so far).
+  var pick = function (n, first, again) { return n <= 1 ? first : again; };
+  SW.ABILITIES = {
+    antilles: {label: 'Send the guild bribery files to the prosecutors.', cost: 2, every: 0, hint: 'The guilds will not forgive it.',
+      fx: function (Q) {
+        Q.guild_relation -= 8; Q.corruption -= 4;
+        for (var i = 0; i < SW.REGIONS.length; i++) Q[SW.REGIONS[i] + '_guild'] = (Q[SW.REGIONS[i] + '_guild'] || 0) * 0.95;
+        SW.callCongress(Q, 'guild', 'scandal');
+      },
+      text: function (Q, k, n) { return pick(n, 'The Chancellery sends its files on the guilds\' payments to the Senate\'s prosecutors, with a covering note signed by Chancellor Antilles. Within the week two guild directors are summoned to answer for them, and the Commerce Guilds\' senators begin to argue among themselves about who is to blame.',
+        'The Chancellery sends a fresh set of files to the prosecutors. The guilds\' lawyers have seen this before, and so has the HoloNet, but the directors named in them are summoned all the same, and the guilds\' senators quarrel again over who should take the blame.'); }},
+    organa: {label: 'Send relief convoys to the Rim.', cost: 1, every: 4, hint: 'Hardship on the Rim eases.',
+      fx: function (Q, k) { Q.rim_hardship = Math.max(0, Q.rim_hardship - 3 * k); Q.faith += 1 * k; },
+      text: function () { return 'Relief convoys leave Coruscant under the Chancellery\'s seal, loaded at Alderaan\'s expense and the Republic\'s. The Rim\'s newsfeeds film them as they land, and on the worlds they reach the queues at the ration offices grow shorter.'; }},
+    breemu: {label: 'Settle the budget with our partners before it is tabled.', cost: 1, every: 0, hint: 'Our partners will back our next budget more readily.',
+      ok: function (Q) { return (Q.govt_blocs || []).some(function (b) { return b !== 'rc'; }); }, no: 'Our government has no partners to settle a budget with.',
+      fx: function (Q) { Q.ab_breemu_budget = 1; },
+      text: function () { return 'Chancellor Breemu invites the government\'s partners to the Chancellery and goes through the next budget with them line by line, before a word of it reaches the Senate. They leave with their changes written in, and with their whips\' promises to vote for it.'; }},
+    bendon: {label: 'Call talks aboard an Ithorian herd ship.', cost: 2, every: 6, hint: 'Less separatism, and in wartime a step towards peace.',
+      fx: function (Q, k) { Q.outer_sep = Math.max(0, Q.outer_sep - 2 * k); Q.midrim_sep = Math.max(0, Q.midrim_sep - 2 * k); if (Q.war) Q.peace_talks = (Q.peace_talks || 0) + 0.5 * k; },
+      text: function (Q, k) {
+        return 'The *Tafanda Bay* takes delegates from the wavering worlds on a slow circuit of the Mid Rim, with Chancellor Bendon aboard. ' +
+          (k > 1 ? 'The assemblies that signed the toll settlement send their delegates first, and bring others with them. ' : '') +
+          (Q.war ? 'Envoys from the Confederacy come aboard at night by shuttle, to listen, and they ask to come back.' : 'The delegates leave with promises that the Chancellery means to keep.');
+      }},
+    papanoida: {label: 'Let an emergency power lapse.', cost: 2, every: 0, hint: 'Faith in the Republic rises.',
+      ok: function (Q) { return (Q.emergency_powers || 0) >= 1; }, no: 'The Republic holds no emergency powers to let lapse.',
+      fx: function (Q) { Q.emergency_powers = Math.max(0, Q.emergency_powers - 1); Q.faith += 2; },
+      text: function () { return 'Chancellor Papanoida lets an emergency power run out without asking the Senate to renew it, and has the day it lapsed read into the record. Senators from every bloc come to the chamber to hear the notice read, and the Hawks\' benches stay quiet throughout.'; }},
+    mothma: {label: 'Admit the press to the Chancellor\'s council.', cost: 1, every: 4, hint: 'Faith in the Republic rises, and fear eases.',
+      fx: function (Q) { Q.faith += 1.5; Q.fear = Math.max(0, Q.fear - 3); if (Q.sith_presence && !Q.sidious_known && !Q.sidious_defeated) Q.evidence += 0.3; },
+      text: function (Q, k, n) { return pick(n, 'Chancellor Mothma opens the council\'s next session to the press gallery. Reporters sit along the wall and take notes while the Chancellor\'s advisors argue, and the HoloNet carries the session to worlds that have never seen the council at work.',
+        'The press gallery is back in the council chamber for another session. The reporters know the advisors by name now, and they write down who asks for what, and who stays silent.'); }},
+    amidala: {label: 'Address the Senate in person.', cost: 1, every: 3, hint: 'The Mid Rim will listen.',
+      fx: function (Q) { SW.momentum(Q, 0.8, 'the Chancellor\'s address'); Q.midrim_rc += 1; },
+      text: function () { return 'Chancellor Amidala comes down from the Chancellery to speak from the floor of the Senate, as a senator would. The chamber is full, and the Mid Rim\'s newsfeeds carry the speech from beginning to end.'; }},
+    bel_iblis: {label: 'Send a Corellian task force where it is needed.', cost: 2, every: 4,
+      hint: function (Q) { return Q.war ? 'The weakest front will hold better.' : 'The pirates on the Rim\'s lanes will scatter.'; },
+      fx: function (Q) { if (Q.war) SW.pushFront(Q, SW.weakestFront(Q), 1); else Q.rim_hardship = Math.max(0, Q.rim_hardship - 2); },
+      text: function (Q) { return Q.war ? 'A Corellian task force leaves for the hardest-pressed front under orders signed by Chancellor Bel Iblis himself. Its captains are Corellians who volunteered, and the front\'s commanders are glad to see them.' :
+        'A Corellian task force sweeps the pirate lanes of the Rim under orders from Chancellor Bel Iblis. Freighters that had stopped running the lanes start again, and prices fall on the worlds at the end of them.'; }},
+    darsana: {label: 'Sign defence pacts with the Mid Rim sectors.', cost: 2, every: 0, hint: 'Less separatism in the Mid Rim.',
+      fx: function (Q) { Q.midrim_sep = Math.max(0, Q.midrim_sep - 5); Q.sec_relation += 5; },
+      text: function (Q, k, n) { return pick(n, 'Chancellor Darsana signs defence pacts with the Mid Rim sectors in a single afternoon, in the Chancellery\'s reception hall, with each sector\'s governor in turn. The Security Bloc applauds, and the Mid Rim\'s assemblies vote their thanks.',
+        'Chancellor Darsana renews the Mid Rim\'s defence pacts for another term, and the sectors that held back the first time sign with the rest. The Security Bloc applauds again, and the Mid Rim\'s assemblies vote their thanks.'); }},
+    farr: {label: 'Open talks with the Outer Rim assemblies.', cost: 2, every: 6, hint: 'Less separatism in the Outer Rim.',
+      fx: function (Q) { Q.outer_sep = Math.max(0, Q.outer_sep - 4); Q.rim_relation += 5; },
+      text: function () { return 'Chancellor Farr opens talks with the Outer Rim\'s assemblies in Rodia\'s embassy on Coruscant, away from the Chancellery. The delegates eat Rodian food, and they leave with promises of relief signed under the Chancellery\'s seal.'; }},
+    tills: {label: 'Award shipyard contracts to Rim worlds.', cost: 1, every: 4, hint: 'The Rim will be grateful, and the Core\'s yards will not.',
+      fx: function (Q, k) {
+        Q.rim_relation += 4 * k; Q.outer_sep = Math.max(0, Q.outer_sep - 2 * k); Q.midrim_sep = Math.max(0, Q.midrim_sep - k);
+        if (Q.war) Q.member_forces = (Q.member_forces || 0) + 0.5 * k;
+        Q.mod_relation -= 3; Q.core_rc -= 0.5;
+      },
+      text: function (Q, k) {
+        return 'Chancellor Tills awards the next round of shipyard contracts to yards on the Rim' + (k > 1 ? ', with Mon Cala\'s slips at the head of the list' : '') + '. ' +
+          (Q.war ? 'The new hulls go to the member-world fleets as fast as the yards can launch them, ' : 'The Rim\'s shipwrights hire by the thousand, ') + 'and the Core\'s yards lodge a formal complaint with the Senate.';
+      }},
+    chuchi: {label: 'Mediate between our partners in person.', cost: 1, every: 4, hint: 'Our partners\' quarrels will quieten.',
+      ok: function (Q) { return (Q.govt_blocs || []).some(function (b) { return b !== 'rc'; }); }, no: 'Our government has no partners to mediate between.',
+      fx: function (Q) { Q.coalition_dissent = Math.max(0, (Q.coalition_dissent || 0) - 1.5); Q.rim_relation += 3; },
+      text: function () { return 'Chancellor Chuchi spends a week in the partners\' offices rather than her own, and hears each of their grievances in person. The coalition\'s quarrels quieten, and the partners\' whips tell the press gallery so.'; }}
+  };
+  SW.abilityMult = function (Q, id) { return (id === 'bendon' && Q.ls_bendon_double) || (id === 'tills' && Q.ls_tills_double) ? 2 : 1; };
+  // the option's label, subtitle and whether it can be used: only our sitting Chancellor has one
+  SW.abilityStrings = function (Q) {
+    var id = Q.rc_chancellor ? Q.rc_chancellor_id : '', A = SW.ABILITIES[id];
+    Q.ab_ok = A && !Q.finale && !Q.game_ending ? 1 : 0;
+    if (!Q.ab_ok) { Q.ab_can = 0; Q.ab_label = ' '; Q.ab_sub = ' '; Q.ab_locked = ' '; return; }
+    var hint = typeof A.hint === 'function' ? A.hint(Q) : A.hint;
+    Q.ab_label = A.label;
+    Q.ab_sub = '\u2212' + A.cost + ' political capital. Takes the turn. ' + (A.every ? '' : 'Once a term. ') + hint;
+    var used = !A.every && Q['ab_term_' + id] === (Q.elections_held || 0) + 1, wait = A.every ? (Q.ability_timer || 0) : 0, okNow = !A.ok || A.ok(Q);
+    Q.ab_can = !used && wait <= 0 && okNow && Q.capital >= A.cost ? 1 : 0;
+    Q.ab_locked = used ? 'Our Chancellor has used it this term.' : (!okNow ? A.no : (wait > 0 ? 'Our Chancellor can do it again in ' + wait + ' turn' + (wait === 1 ? '' : 's') + '.' : 'Needs ' + A.cost + ' political capital.'));
+  };
+  SW.useAbility = function (Q) {
+    var id = Q.rc_chancellor_id, A = SW.ABILITIES[id];
+    if (!Q.rc_chancellor || !A) { Q.ab_text = ' '; return; }
+    var k = SW.abilityMult(Q, id);
+    Q.capital -= A.cost;
+    A.fx(Q, k);
+    Q['ab_n_' + id] = (Q['ab_n_' + id] || 0) + 1; Q.ab_uses = (Q.ab_uses || 0) + 1;
+    if (A.every) Q.ability_timer = A.every; else Q['ab_term_' + id] = (Q.elections_held || 0) + 1;
+    Q.ab_text = A.text(Q, k, Q['ab_n_' + id]);
+    if (!(Q.turn_actions >= 1)) Q.turn_actions = 1;
+    SW.abilityStrings(Q);
+  };
   // The Chancellery screen: the office, its powers, the government and the decrees' record.
   SW.chancelleryStrings = function (Q) {
     SW.chancellery(Q);
+    SW.abilityStrings(Q);
     var esc = function (s) { return String(s === undefined ? '' : s); };
     var who = Q.rc_chancellor ? 'one of ours' : SW.name(Q, Q.chancellor_bloc);
     var months = Q.chan_months || 0;
@@ -6692,6 +6787,8 @@
       if (SW.CONTEST_BLOCS.indexOf(b) >= 0 && Q[b + '_leader_id']) p += 0.03 * SW.leaderMood(Q, b).score;
       // Bana Breemu chairs the appropriations committee with the Moderates' blessing: the Core's blocs back budgets more readily
       if (Q.ls_breemu_approp && (b === 'mod' || b === 'guild')) p += 0.08;
+      // Chancellor Breemu settled the budget with our partners before it was tabled
+      if (Q.ab_breemu_budget && (Q.govt_blocs || []).indexOf(b) >= 0) p += 0.12;
       if (b === 'cis') p = 0;
       st[b] = SW.clamp(p, 0, 1);
       why[b] = lr < -0.15 ? SW.REVENUE[rev].name : (lp < -0.05 ? (pri === 'none' ? 'the spending cuts' : SW.PRIORITY[pri].name) : '');
@@ -6760,6 +6857,7 @@
     }
     Q.bd_reactions = Q._reactions.length ? '<ul class="reactions"><li>' + Q._reactions.join('</li><li>') + '</li></ul>' : ' ';
     Q._reactions = [];
+    Q.ab_breemu_budget = 0;
   };
   SW.budgetOutlook = function (Q, rev, pri) {
     var st = SW.budgetStance(Q, rev, pri), yes = 0, tot = 0;

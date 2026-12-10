@@ -37,6 +37,7 @@ on-arrival: {! SW.chancelleryStrings(Q); SW.decreeScan(Q, this); !}
 - @w_review: Refer the emergency powers to the Supreme Court.
 - @w_councillors: Seat Rim councillors in the Chancellery.
 - @w_navy: Reshape the Navy's high command.
+- @ability: [+ ab_label +]
 - @giveback: Return a power to the Senate.
 - @go_back: Back.
 
@@ -413,6 +414,15 @@ unavailable-subtitle: Needs 2 political capital.
 on-arrival: {! SW.decree(Q, 'investigate'); !}
 
 The loyal analysts of the Bureau of Intelligence are set loose on the questions the Caucus has been asking for years. Their reports come straight to our Chancellor's desk.
+
+@ability
+view-if: ab_ok
+subtitle: [+ ab_sub +]
+choose-if: ab_can
+unavailable-subtitle: [+ ab_locked +]
+on-arrival: {! SW.useAbility(Q); !}
+
+[+ ab_text +]
 
 @giveback
 view-if: rc_chancellor and chan_powers > 0

@@ -132,7 +132,7 @@ function smartWeight(id, Q) {
     [/^rec_hutt_deal\.deal$/, (Q.war_ratio || 2) < 0.6 ? 4 : 0.5], [/^rec_hutt_deal\.refuse$/, (Q.war_ratio || 2) < 0.6 ? 1 : 4],
     // the Chancellery: decree sometimes, hand powers back sometimes
     [/^chancellery\.reform$/, 6], [/^chancellery\.dr_/, 5], [/^chancellery\.d_/, 2], [/^chancellery\.rv_/, 1],
-    [/^chancellery\.giveback$/, 3], [/^chancellery\.gb_/, 1], [/^chancellery\.go_back_page$/, 0.2],
+    [/^chancellery\.giveback$/, 3], [/^chancellery\.gb_/, 1], [/^chancellery\.go_back_page$/, 0.2], [/^chancellery\.ability$/, 5],
     [/^rec_war_in_shadows\.(purge|back|leave)$/, 2],
     // never waste a foreseen scheme or a warning
     [/counter_adv$/, Q.advisor_action_timer <= 0 ? 9 : 0], [/counter$/, Q.capital >= 2 ? 8 : 3],
@@ -282,6 +282,7 @@ const PREMISES = [
   [/^chancellery\.w_review$/, Q => Q.rc_lead === 'inst', 'a wing\'s Chancellery option under another wing'],
   [/^chancellery\.w_councillors$/, Q => Q.rc_lead === 'rimward', 'a wing\'s Chancellery option under another wing'],
   [/^chancellery\.w_navy$/, Q => Q.rc_lead === 'hawk', 'a wing\'s Chancellery option under another wing'],
+  [/^chancellery\.ability$/, Q => Q.rc_chancellor && !!SW.ABILITIES[Q.rc_chancellor_id], 'a Chancellor\'s ability with no Chancellor of ours'],
   [/^(sa_clones|a4_fives)$/, Q => Q.kamino_army, 'clone scene without a clone army'],
   [/^a2_tf_sanctions$/, Q => !Q.tf_broken_up, 'sanctions after the Trade Federation was broken up'],
   [/^a2_hutt_report$/, Q => !Q.slavery_abolished, 'slavery report after abolition'],
@@ -779,8 +780,9 @@ function playOne(gameIndex) {
         for (const k in ct.wing) a.wingG[k] = (a.wingG[k] || 0) + 1;
         for (const f in ct.wl) { const ids = Object.keys(ct.wl[f]); if (ids.length === 1) a.sole[ids[0]] = (a.sole[ids[0]] || 0) + 1; } }
       // the leaders' storylines: how far each got, and which road each took
-      audit.ls = audit.ls || {started: {}, done: {}, roads: {}};
+      audit.ls = audit.ls || {started: {}, done: {}, roads: {}, ab: {}};
       for (const n of SW.CAUCUS_IDS) {
+        if (Q['ab_n_' + n]) audit.ls.ab[n] = (audit.ls.ab[n] || 0) + Q['ab_n_' + n];
         const st = Q['ls_' + n] || 0;
         if (st >= 1) audit.ls.started[n] = (audit.ls.started[n] || 0) + 1;
         if (st >= 3) { audit.ls.done[n] = (audit.ls.done[n] || 0) + 1; const rk = n + '_' + Q['ls_' + n + '_road']; audit.ls.roads[rk] = (audit.ls.roads[rk] || 0) + 1; }
@@ -856,7 +858,7 @@ function playOne(gameIndex) {
     origLog('audit: guild pressure steps reached ' + JSON.stringify(e.gsteps || {}) + ' (1 lobbying, 2 slowdown, 3 credit strike, 4 blockade, 5 defection); our budgets defeated ' + (e.bdef || 0) + ', governments brought down by budgets ' + (e.bfall || 0) + '; Core revolts ' + (e.revolts || 0) + '; credits refused ' + (e.credits || 0));
     origLog('audit: leaders ultimatums met ' + e.met + ' refused ' + e.refused + '; war aims ' + JSON.stringify(e.aims) + ', war dilemmas decided ' + e.dilemmas + ', front breakpoints ' + e.collapses); }
   if (audit.el) { const e = audit.el;
-    if (audit.ls) origLog('audit: storylines started ' + JSON.stringify(audit.ls.started) + '; completed ' + JSON.stringify(audit.ls.done) + '; roads ' + JSON.stringify(audit.ls.roads));
+    if (audit.ls) origLog('audit: storylines started ' + JSON.stringify(audit.ls.started) + '; completed ' + JSON.stringify(audit.ls.done) + '; roads ' + JSON.stringify(audit.ls.roads) + '; abilities used ' + JSON.stringify(audit.ls.ab));
     if (audit.ct) { const a = audit.ct; origLog('audit: chair games ' + JSON.stringify(a.chairG) + '; chair turns ' + JSON.stringify(a.chairT) + '; leading-wing games ' + JSON.stringify(a.wingG) + '; held their wing all game ' + JSON.stringify(a.sole) + ' (of ' + a.games + ')'); }
     origLog('audit: elections candidates ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
     origLog('audit: campaigns run ' + e.campaigns + ', debates won ' + e.debates + ', endorsements ' + e.endorse + ', rallies disrupted ' + e.disrupt + ' (protected ' + e.protWon + ', broken up ' + e.protLost + '); world elections won ' + e.wins + ' lost ' + e.losses + '; referendums stayed ' + e.refWon + ' left ' + e.refLost + '; recalls ' + e.recalls + '; momentum at end avg ' + avg(e.momEnd)); }
