@@ -26,7 +26,7 @@ Our Institutionalists do not expect the Republic to be saved by unmasking one ma
 view-if: road_inst = 0
 subtitle: −1 political capital. The first step towards a second charter.
 choose-if: wroad_timer <= 0 and road_laid_inst and capital >= 1 and road_inst_ok
-unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_inst : Needs [+ road_gw_left_inst +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_inst : [? if not road_inst_ok : Needs two constitutional or anti-corruption reforms in force. Our jurists' drafts can stand in for them, given [+ road_gw_togo_inst +]. ?][? if road_inst_ok : Needs 1 political capital. ?] ?]
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_inst : Needs [+ road_gw_left_inst +] of groundwork. [? if not road_inst_ok : It also needs two constitutional or anti-corruption reforms in force. Our jurists' drafts can stand in for them, given [+ road_gw_togo_inst +]. ?] ?][? if wroad_timer <= 0 and road_laid_inst : [? if not road_inst_ok : Needs two constitutional or anti-corruption reforms in force. Our jurists' drafts can stand in for them, given [+ road_gw_togo_inst +]. ?][? if road_inst_ok : Needs 1 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'inst', 1); !}
 
 Jurists, clerks and senators of every bloc gather in the old Ruusan chamber beneath the Senate. The bureaucrats, who have waited a generation for someone to tidy the constitution, are delighted.

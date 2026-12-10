@@ -35,7 +35,7 @@ on-arrival: {! SW.roadStep(Q, 'pacifist', 1); !}
 view-if: road_pacifist = 1
 subtitle: Another channel for talks, and the neutral worlds step back from both sides.
 choose-if: wroad_timer <= 0 and road_laid_pacifist and road_satine_ok
-unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_pacifist : Needs [+ road_gw_left_pacifist +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_pacifist : Needs Duchess Satine's friendship, or the neutral systems organised. Our own envoys can stand in for either, given [+ road_gw_togo_pacifist +]. ?]
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_pacifist : Needs [+ road_gw_left_pacifist +] of groundwork. [? if not road_satine_ok : It also needs Duchess Satine's friendship, or the neutral systems organised. Our own envoys can stand in for either, given [+ road_gw_togo_pacifist +]. ?] ?][? if wroad_timer <= 0 and road_laid_pacifist : Needs Duchess Satine's friendship, or the neutral systems organised. Our own envoys can stand in for either, given [+ road_gw_togo_pacifist +]. ?]
 on-arrival: {! SW.roadStep(Q, 'pacifist', 2); !}
 
 The neutral systems agree to carry messages that neither side will admit to sending. [? if war : Dozens of their worlds withdraw their volunteers from both armies. ?][? if not war : Dozens of their worlds close their shipyards to warship contracts from either side. ?]
@@ -44,7 +44,7 @@ The neutral systems agree to carry messages that neither side will admit to send
 view-if: road_pacifist = 2
 subtitle: −2 political capital. If it passes, the armies stand down within a year.
 choose-if: wroad_timer <= 0 and road_laid_pacifist and capital >= 2 and road_accord_ok and date >= road_wait_pacifist
-unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_pacifist : Needs [+ road_gw_left_pacifist +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_pacifist : [? if not road_accord_ok : Needs the war over, or a ceasefire. Pressing both sides to stand down together can stand in for either, given [+ road_gw_togo_pacifist +]. ?][? if road_accord_ok : [? if date < road_wait_pacifist : The Senate voted it down too recently. ?][? if date >= road_wait_pacifist : Needs 2 political capital. ?] ?] ?]
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_pacifist : Needs [+ road_gw_left_pacifist +] of groundwork. [? if not road_accord_ok : It also needs the war over, or a ceasefire. Pressing both sides to stand down together can stand in for either, given [+ road_gw_togo_pacifist +]. ?] ?][? if wroad_timer <= 0 and road_laid_pacifist : [? if not road_accord_ok : Needs the war over, or a ceasefire. Pressing both sides to stand down together can stand in for either, given [+ road_gw_togo_pacifist +]. ?][? if road_accord_ok : [? if date < road_wait_pacifist : The Senate voted it down too recently. ?][? if date >= road_wait_pacifist : Needs 2 political capital. ?] ?] ?]
 on-arrival: {! SW.roadStep(Q, 'pacifist', 3); !}
 
 [+ vote_html +]
