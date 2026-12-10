@@ -58,8 +58,17 @@ for (const k of incrMissing.sort()) console.log('  ' + k + '  <- ' + [...usedJsI
 const neverSet = [...usedAll.keys()].filter(k => !known.has(k) && !assigned.has(k) && !ignore.has(k) && !/^achievement_|^game_achievement_/.test(k));
 console.log('\nQualities read but never assigned anywhere (typo or missing default?):');
 for (const k of neverSet.sort()) console.log('  ' + k + '  <- ' + [...usedAll.get(k)].slice(0, 4).join(', '));
-const missingTimers = [...timers.keys()].filter(t => !SW.TIMERS.includes(t));
+// names that end in _timer without being a countdown
+const NOT_TIMERS = {
+  last_card: 'a string naming the timer a card set last, read by set_aside and easy_discard'
+};
+const missingTimers = [...timers.keys()].filter(t => !SW.TIMERS.includes(t) && !NOT_TIMERS[t]);
 console.log('\nTimers not in SW.TIMERS:');
 for (const t of missingTimers) console.log('  ' + t + '_timer  <- ' + [...timers.get(t)].join(', '));
 const notDefaulted = [...assigned].filter(k => !known.has(k)).sort();
 console.log('\nAssigned but not in DEFAULTS (' + notDefaulted.length + '): ' + notDefaulted.join(' '));
+// a missing default turns an increment into NaN, and a missing timer never counts down: both fail the check.
+// The other two lists are for reading, since most of their names are set and read in ways this check cannot see.
+const failures = incrMissing.length + missingTimers.length;
+console.log('\ncheck: ' + failures + ' failure(s): ' + incrMissing.length + ' increment(s) without a default, ' + missingTimers.length + ' timer(s) not in SW.TIMERS');
+process.exitCode = failures ? 1 : 0;

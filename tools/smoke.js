@@ -17,6 +17,7 @@ fs.mkdirSync(outdir, { recursive: true });
   try { browser = await chromium.launch(); } catch (e) { browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); }
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 }, deviceScaleFactor: SCALE });
   const errors = [];
+  let unfinished = 0;
   page.on('console', m => { const t = m.text(); if (/^Error|TypeError|ReferenceError|Uncaught/.test(t)) errors.push(t.slice(0, 200)); });
   page.on('pageerror', e => errors.push('pageerror: ' + e.message.slice(0, 200)));
   const url = 'file://' + path.join(repo, 'out/html/index.html');
@@ -84,9 +85,12 @@ fs.mkdirSync(outdir, { recursive: true });
     }
     const final = await page.evaluate(() => { const Q = dendryUI.dendryEngine.state.qualities; return { ending: Q.ending, date: Q.date_label, time: Q.time }; });
     console.log('game', g, ended ? 'ended' : 'NOT ENDED', JSON.stringify(final), 'steps', steps);
+    if (!ended) unfinished++;
     if (g === 0) { await page.waitForTimeout(300); await shot('08_epilogue', true); }
   }
   console.log('console errors:', errors.length);
   [...new Set(errors)].slice(0, 20).forEach(e => console.log('  ' + e));
   await browser.close();
-})();
+  // a console error, or a game that never reached its ending, fails the test
+  process.exitCode = errors.length || unfinished ? 1 : 0;
+})().catch(e => { console.error(e); process.exit(1); });
