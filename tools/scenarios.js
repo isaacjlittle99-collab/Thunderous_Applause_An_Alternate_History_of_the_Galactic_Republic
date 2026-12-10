@@ -514,6 +514,9 @@ E.convertJSONToGame(json, (err, G) => {
     const dwr = fresh(standing).Q; dwr.war = 1; const jw0 = dwr.judicial_forces, tw0 = dwr.tibanna;
     SW.budgetEnact(dwr, SW.budgetPlan(dwr, 'defence+'), 1, 1);
     expect('in wartime the raise goes to the Grand Army\'s contracts, and the war sets the price of Tibanna', [dwr.bl_defence, dwr.judicial_forces - jw0, dwr.tibanna - tw0], [2, 0, 0]);
+    const rp = fresh(standing).Q; rp.bl_repay = 1; rp.bly_repay = 3; rp.debt = 1; rp._reactions = [];
+    SW.budgetYear(rp);
+    expect('once the debt is repaid in full, the repayments end, and a new one waits for a new debt', [rp.debt, rp.bl_repay, rp.bly_repay, SW.budgetBlock(rp, 'repay+', '')], [0, 0, 0, 'The Republic owes the Banking Clan almost nothing.']);
     const ra = fresh(standing).Q; ra.rim_relief_act = 1; ra.bd_write = 1; ra.bd_pend = '';
     expect('the Rim Relief Act keeps relief funded', [SW.budgetBlock(ra, 'relief-'), SW.budgetCard(ra, 'relief-'), ra.bl_relief], ['The Rim Relief Act requires it.', 0, 1]);
   }

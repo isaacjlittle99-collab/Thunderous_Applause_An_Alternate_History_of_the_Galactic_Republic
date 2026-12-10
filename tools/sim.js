@@ -150,6 +150,15 @@ function budgetWants(Q) {
     const em = SW.EM_BLOCS.filter(bl => !lv('em_' + bl) && ok('em_' + bl + '+')).sort((x, y) => SW.seats(Q, [y]) - SW.seats(Q, [x]));
     if (em.length) add('em_' + em[0] + '+');
   }
+  // a careful player does not table a bill that would fail: drop the change that costs the most votes,
+  // and if the bill still falls short, leave last year's budget standing
+  const out = l => SW.budgetOutlook(Q, SW.budgetPlan(Q, l.join(',')), Q.bd_emerg);
+  if (w.length && out(w) < 50) {
+    let best = w, bo = out(w);
+    for (let i = 0; i < w.length; i++) { const l = w.filter((_, j) => j !== i), o = out(l); if (o > bo) { best = l; bo = o; } }
+    if (best.length && bo < 50 && out([]) > bo) best = [];
+    return best;
+  }
   return w;
 }
 function budgetWeight(id, Q) {

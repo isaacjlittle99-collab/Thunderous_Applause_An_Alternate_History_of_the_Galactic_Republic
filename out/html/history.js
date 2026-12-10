@@ -50,6 +50,9 @@
   SW.historyPick = function (choices, rnd) {
     var tally = choices.filter(function (x) { return x.c.id.indexOf('el_tally') >= 0; })[0];
     if (tally) return tally;
+    // nor does it redraw the standing budget: it tables the bill unchanged, or backs the government's
+    var budget = choices.filter(function (x) { return /^rec_budget\.(table|support)$/.test(x.c.id); })[0];
+    if (budget) return budget;
     var cheap = choices.filter(function (x) { return !CHEAP_SKIP.test(x.c.id); });
     var pool = cheap.length ? cheap : choices;
     return pool[Math.floor(rnd() * pool.length)];

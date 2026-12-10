@@ -7742,6 +7742,7 @@
       if (id === 'tariffs' && up && Q.date < Q.tariff_ban_until) return 'We promised the guilds no new tariffs for now.';
       if (id === 'tariffs' && up && Q.guild_hold > 0) return 'The guilds whose money we took will not allow it.';
       if (id === 'levy' && up && Q.date < Q.levy_ban_until) return 'We promised the Core no new levy for now.';
+      if (id === 'repay' && up && (Q.debt || 0) < 1) return 'The Republic owes the Banking Clan almost nothing.';
       if (id === 'relief' && !up && lv <= SW.lineFloor(Q, id)) return 'The Rim Relief Act requires it.';
       if (id === 'defence' && !up && lv <= SW.lineFloor(Q, id)) return 'The Military Creation Act requires it.';
       if (L.em && up) {
@@ -7796,6 +7797,8 @@
     Q.bd_emerg = emerg ? 1 : 0;
     Q.bd_write = SW.budgetWriter(Q);
     if (!Q.spice_legal) Q.bl_spice = 0;
+    // a debt repaid between budgets leaves nothing to repay
+    if ((Q.bl_repay || 0) >= 1 && (Q.debt || 0) < 0.05) { Q.bl_repay = 0; Q.bly_repay = 0; }
     Q.bd_pend = ''; Q.bd_amend = 0; Q.bd_base = ''; Q.bd_first = 1;
     Q.bd_gov_pend = Q.bd_write ? '' : SW.govBudget(Q, emerg);
     Q.bd_gov_n = SW.pendList(Q.bd_gov_pend).length;
@@ -7872,6 +7875,7 @@
       var id = plan.up[i], L = SW.BUDGET_LINES[id];
       if (L.kind === 'spend') L.year(Q, frac, e, id === 'repay' ? Math.min(1.5, Math.max(0, Q.debt || 0)) * frac : 0); else L.keep(Q, frac, own);
     }
+    SW.repaidCheck(Q);
     Q.bd_borrowed = 0;
     if (Q.treasury < 0) { Q.bd_borrowed = SW.round1(-Q.treasury); SW.borrow(Q); SW.react(Q, 'The Banking Clan lends the shortfall of ' + Q.bd_borrowed + '.'); }
     Q.trade_tax = Q.bl_tariffs >= 1 ? 1 : 0;
@@ -7903,6 +7907,13 @@
     }
     Q.bd_emerg_due = 1; Q.bd_emerg_date = Q.date; Q.bd_emerg_ai = (Q.bd_emerg_ai || 0) + 1;
   };
+  // once the debt is repaid in full, the repayments end
+  SW.repaidCheck = function (Q) {
+    if ((Q.bl_repay || 0) >= 1 && (Q.debt || 0) < 0.05) {
+      Q.debt = Math.max(0, Q.debt || 0); Q.bl_repay = 0; Q.bly_repay = 0;
+      SW.react(Q, 'The Republic has repaid the Banking Clan in full, and the repayments end.');
+    }
+  };
   // a year under the standing budget: its money into or out of the treasury, and each line's effects
   SW.budgetYear = function (Q) {
     var f = SW.budgetForecast(Q), e = SW.budgetEff ? SW.budgetEff(Q) : 1, own = SW.budgetOwned(Q), paid = SW.lineCost(Q, 'repay', Q.bl_repay || 0);
@@ -7913,6 +7924,7 @@
         Q['bly_' + id] = (Q['bly_' + id] || 0) + 1;
       } else Q['bly_' + id] = 0;
     }
+    SW.repaidCheck(Q);
     if (SW.lineOn(Q, 'relief')) Q.pri_n_relief = (Q.pri_n_relief || 0) + 1;
     if (SW.lineOn(Q, 'defence')) Q.pri_n_defence = (Q.pri_n_defence || 0) + 1;
     Q.treasury += f.money;
