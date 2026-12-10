@@ -352,8 +352,10 @@
     D.bd_pend_breaks = ''; D.bd_pend_breaks_n = 0; D.bd_first = 0; D.bd_draft = 0; D.bd_limit = 2; D.bd_can_restart = 0; D.bd_gov_n = 0; D.bd_pass_text = ''; D.bd_last_n = 0; D.bd_last_cuts = ''; D.bd_last_text = ''; D.budget_shape = ''; D.bd_spend = 0; D.bd_taxes = 0; D.pri_n_relief = 0; D.pri_n_defence = 0;
     for (var bde = 0; bde < SW.BL_EM.length; bde++) { D['bl_' + SW.BL_EM[bde]] = 0; D['bly_' + SW.BL_EM[bde]] = 0; D['bd_bname_' + SW.EM_BLOCS[bde]] = ''; D['bd_em_name_' + SW.EM_BLOCS[bde]] = ''; }
     D.bd_emerg_date = -99; D.bd_emerg_due = 0; D.bd_emerg_n = 0; D.bd_emerg_ok = 0; D.bd_emerg_ai = 0; D.bd_emerg_can = 0; D.bd_emerg_why = ' ';
+    D.aus_cuts = 0; D.aus_cut_text = ''; D.card_line_raised = 0; D.card_line_cut = 0;
     D.em_count = 0; D.debt_corruption = 0; D.bd_waste = 0; D.bd_demands = ''; D.bd_dem_n = 0;
     var bdk = [];
+    for (var bdr = 0; bdr < SW.BL_IDS.length; bdr++) D['blr_' + SW.BL_IDS[bdr]] = 0;
     for (var bdi = 0; bdi < SW.BL_IDS.length; bdi++) { bdk.push(SW.BL_IDS[bdi] + '_up', SW.BL_IDS[bdi] + '_down'); D['bd_c_' + SW.BL_IDS[bdi]] = 0; }
     for (var bdm = 0; bdm < SW.BL_MEASURE_IDS.length; bdm++) { bdk.push('m_' + SW.BL_MEASURE_IDS[bdm]); D['bd_c_m_' + SW.BL_MEASURE_IDS[bdm]] = 0; }
     for (var bdj = 0; bdj < bdk.length; bdj++) { var bk = bdk[bdj]; D['bd_v_' + bk] = 0; D['bd_ok_' + bk] = 0; D['bd_why_' + bk] = ' '; D['bd_f_' + bk] = ''; D['bd_o_' + bk] = 0; D['bd_b_' + bk] = ''; D['bd_bn_' + bk] = 0; }
@@ -588,6 +590,8 @@
     }
     if (Q.pl_no_probe || Q.pledge_no_probe) { Q.pl_no_probe = 0; Q.pledge_no_probe = ''; Q.pledge_no_probe_name = ''; var pls = SW.pledgeList(Q); Q.pledge_count = pls.length; Q.pledge_text = pls.join('; '); }
     if (Q.sith_named === undefined && (Q.evidence >= 8 || Q.finale || Q.sidious_known)) { Q.sith_named = 1; Q.sith_named_by = 'migrated'; for (var si = 0; si < SW.SUSPECT_IDS.length; si++) Q['suspect_' + SW.SUSPECT_IDS[si]] = 1; }
+    // coalition terms set before the standing budget counted budgets that put relief or defence first
+    if (Q.blr_relief === undefined) { Q.blr_relief = Q.pri_n_relief || 0; Q.blr_defence = Q.pri_n_defence || 0; }
     // the standing budget: an old save's last budget becomes its standing lines
     if (Q.bl_defence === undefined) {
       Q.bl_relief = Q.budget_pri === 'relief' ? 1 : 0; Q.bl_defence = Q.budget_pri === 'defence' ? 1 : (Q.budget_pri ? 0 : 1);
@@ -952,7 +956,7 @@
   var frontLosing = function (Q, f) { return Q.war && (Q.war_balance + (Q['war_off_' + f] || 0)) < -2; };
   SW.LEADER_MINDS = {
     teem: {motive: 'Ainlee Teem built his career on Malastare\'s grievances. He wants the Rim inside the Republic as an equal, not a colony. He bargains because a deal that feeds his worlds beats a principle that starves them, but he never forgets a broken promise.',
-      cares: [mc(function (Q) { return Q.rim_relief >= 1; }, 2, 'relief for the Rim'), mc(function (Q) { return Q.rim_enfranchised; }, 2, 'Rim seats in the Senate'),
+      cares: [mc(function (Q) { return SW.reliefOn(Q); }, 2, 'relief for the Rim'), mc(function (Q) { return Q.rim_enfranchised; }, 2, 'Rim seats in the Senate'),
         mc(function (Q) { return Q.rim_hardship > 45; }, -2, 'hunger on the Rim'), mc(function (Q) { return inGovt(Q, 'rim'); }, 1, 'a seat in government'),
         mc(function (Q) { return frontLosing(Q, 'outer'); }, -2, 'the sieges of the Rim')]},
     orn_free_taa: {motive: 'Ryloth is poor and its senator is not. Orn Free Taa trades votes for favours because the favours keep him rich and his rivals at home quiet. He bends to whoever pays, and digs in against anyone who looks at his accounts.',
@@ -1004,7 +1008,7 @@
       cares: [mc(tariffsOn, -2, 'Coruscant\'s taxes'), mc(function (Q) { return Q.bl_levy >= 1; }, -2, 'the Core levy'),
         mc(function (Q) { return Q.war; }, -1, 'the war'), mc(function (Q) { return Q.fleet_levy; }, -2, 'the fleet levy')]},
     farr: {motive: 'Onaconda Farr has kept Rodia fed through hard years by bargaining with whoever had the ships. He bargains warmly, and remembers betrayal for ever.',
-      cares: [mc(function (Q) { return Q.rim_relief >= 1; }, 2, 'relief for the Rim'), mc(function (Q) { return Q.farr_relation_broken; }, -3, 'the Caucus\'s betrayal'),
+      cares: [mc(function (Q) { return SW.reliefOn(Q); }, 2, 'relief for the Rim'), mc(function (Q) { return Q.farr_relation_broken; }, -3, 'the Caucus\'s betrayal'),
         mc(function (Q) { return Q.rim_hardship > 45; }, -2, 'hunger on Rodia')]},
     tandeth: {motive: 'Mira Tandeth thinks the Caucus sold the Rim for committee seats. She sets the price of her votes high, and in public.',
       cares: [mc(function (Q) { return Q.rim_hardship > 40; }, -2, 'the Rim\'s suffering'), mc(function (Q) { return inGovt(Q, 'guild'); }, -2, 'guild ministers in government'),
@@ -1045,7 +1049,7 @@
       cares: [mc(function (Q) { return (Q.emergency_powers || 0) >= 3; }, -2, 'the emergency powers'), mc(function (Q) { return (Q.peace_talks || 0) >= 1; }, 1, 'the peace talks'),
         mc(function (Q) { return (Q.faith || 0) >= 55; }, 1, 'a Senate the public still trusts')]},
     amidala: {motive: 'Padmé Amidala watched Naboo occupied while the Senate debated procedure. She wants a Senate that acts, and a peace it makes itself.',
-      cares: [mc(function (Q) { return Q.war && (Q.peace_talks || 0) < 1; }, -2, 'a war without talks'), mc(function (Q) { return (Q.rim_relief || 0) >= 1; }, 1, 'Rim relief'),
+      cares: [mc(function (Q) { return Q.war && (Q.peace_talks || 0) < 1; }, -2, 'a war without talks'), mc(function (Q) { return SW.reliefOn(Q); }, 1, 'Rim relief'),
         mc(function (Q) { return (Q.clones || 0) > 0 && !Q.army_oversight; }, -1, 'an army answerable to no one')]},
     bel_iblis: {motive: 'Garm Bel Iblis wants a Republic that can defend itself and a Senate that commands its defence. He bends on money and never on who holds command.',
       cares: [mc(function (Q) { return Q.pact_formed; }, 2, 'the Defence Pact'), mc(function (Q) { return (Q.clones || 0) > 0 && !Q.army_oversight; }, -2, 'an army answerable to no one'),
@@ -1054,7 +1058,7 @@
       cares: [mc(function (Q) { return (Q.midrim_sep || 0) >= 12; }, -1, 'unrest in the Mid Rim'), mc(function (Q) { return Q.pact_formed || (Q.member_forces || 0) >= 3; }, 2, 'ships to guard the Mid Rim'),
         mc(function (Q) { return Q.war && Q.war_balance < 0; }, -2, 'defeats at the front')]},
     tills: {motive: 'Meena Tills wants the Rim treated as part of the Republic. She is patient while it improves and hard to calm when it does not.',
-      cares: [mc(function (Q) { return Q.rim_hardship > 40; }, -2, 'hardship on the Rim'), mc(function (Q) { return Q.rim_relief >= 1; }, 1, 'Rim relief'),
+      cares: [mc(function (Q) { return Q.rim_hardship > 40; }, -2, 'hardship on the Rim'), mc(function (Q) { return SW.reliefOn(Q); }, 1, 'Rim relief'),
         mc(function (Q) { return Q.rim_enfranchised; }, 2, 'Rim representation'), mc(function (Q) { return Q.slavery_abolished; }, 1, 'abolition')]},
     chuchi: {motive: 'Riyo Chuchi is new enough to the Senate to believe what she is told, and quick to learn when she should not. She wants the Rim\'s smaller peoples counted.',
       cares: [mc(function (Q) { return Q.rim_enfranchised; }, 2, 'Rim representation'), mc(function (Q) { return Q.sentience_rights; }, 1, 'the Rights of Sentience'),
@@ -3603,15 +3607,15 @@
   // one or two demands, each with a deadline. Met, it remembers; missed, the coalition strains.
   var slaveryLevel = function (Q) { return on(Q.slavery_report) + on(Q.slavery_abolished) + on(Q.slavery_enforced); };
   SW.COALITION_TERMS = {
-    rim_relief: {bloc: 'rim', months: 12, text: 'the Rim Relief Act, or a budget that puts relief first',
-      done: function (Q) { return Q.rim_relief_act; }, base: function (Q) { return Q.pri_n_relief || 0; },
-      met: function (Q, b) { return Q.rim_relief_act || (Q.pri_n_relief || 0) > b; }},
+    rim_relief: {bloc: 'rim', months: 12, text: 'the Rim Relief Act, or more for Rim relief in the standing budget',
+      done: function (Q) { return Q.rim_relief_act; }, base: function (Q) { return Q.blr_relief || 0; },
+      met: function (Q, b) { return Q.rim_relief_act || (Q.blr_relief || 0) > b; }},
     rim_rights: {bloc: 'rim', months: 18, text: 'a step for the Rim\'s rights: a slavery report, abolition, the Rim\'s seats or the Rights of Sentience',
       base: function (Q) { return slaveryLevel(Q) + on(Q.rim_enfranchised) + on(Q.sentience_rights); },
       met: function (Q, b) { return slaveryLevel(Q) + on(Q.rim_enfranchised) + on(Q.sentience_rights) > b; }},
-    sec_defence: {bloc: 'sec', months: 12, text: 'a budget that puts defence first, or more Judicial Forces',
-      base: function (Q) { return 1000 * (Q.pri_n_defence || 0) + (Q.judicial_forces || 0); },
-      met: function (Q, b) { return (Q.pri_n_defence || 0) > Math.floor(b / 1000) || (Q.judicial_forces || 0) > b % 1000; }},
+    sec_defence: {bloc: 'sec', months: 12, text: 'more for defence in the standing budget, or more Judicial Forces',
+      base: function (Q) { return 1000 * (Q.blr_defence || 0) + (Q.judicial_forces || 0); },
+      met: function (Q, b) { return (Q.blr_defence || 0) > Math.floor(b / 1000) || (Q.judicial_forces || 0) > b % 1000; }},
     sec_lanes: {bloc: 'sec', months: 18, text: 'the hyperlanes cleared of pirates',
       met: function (Q) { return Q.pirates_crushed || Q.syndicates_broken; }},
     guild_no_reg: {bloc: 'guild', months: 18, keep: 1, text: 'no new regulation of the guilds and no trade taxes',
@@ -6860,6 +6864,29 @@
     return lv * SW.BUDGET_LINES[id].cost(Q);
   };
   SW.lineOn = function (Q, id) { return (Q['bl_' + id] || 0) >= 1; };
+  // the lowest level a law allows a line to fall to
+  SW.lineFloor = function (Q, id) { return (id === 'relief' && Q.rim_relief_act) ? 1 : 0; };
+  // a committee card or an event that moves a standing line: the new level stands, and the rest of the year's money is paid now.
+  // quiet: no backlash from the cut (the event has its own)
+  SW.budgetCard = function (Q, tok, quiet) {
+    var id = tok.slice(0, -1), up = tok.charAt(tok.length - 1) === '+', L = SW.BUDGET_LINES[id], lv = Q['bl_' + id] || 0;
+    if (!L || (up ? lv >= L.max : lv <= SW.lineFloor(Q, id))) return 0;
+    var frac = SW.clamp(13 - (Q.month || 1), 0, 12) / 12, c = L.kind === 'spend' ? SW.lineCost(Q, id, 1) : -L.yield(Q);
+    Q['bl_' + id] = lv + (up ? 1 : -1);
+    if (up) Q['blr_' + id] = (Q['blr_' + id] || 0) + 1;
+    Q.treasury += SW.round1((up ? -c : c) * frac);
+    if (!up && !quiet) L.cut(Q, L.kind === 'spend' ? SW.cutWeight(Q, id) : 1, 1);
+    if (Q['bl_' + id] === 0) Q['bly_' + id] = 0;
+    Q.trade_tax = Q.bl_tariffs >= 1 ? 1 : 0;
+    return 1;
+  };
+  // the debt crisis's austerity: relief and the subsidies each fall a level, and stay there
+  SW.austerity = function (Q) {
+    var cut = [];
+    if (SW.budgetCard(Q, 'relief-', 1)) cut.push('Rim relief');
+    if (SW.budgetCard(Q, 'subsidies-', 1)) cut.push('subsidies');
+    Q.aus_cuts = cut.length; Q.aus_cut_text = cut.length ? 'less for ' + cut.join(' and for ') : '';
+  };
   SW.reliefOn = function (Q) { return !!(Q.bl_relief >= 1 || Q.rim_relief_act); };
   SW.budgetShape = function (Q) { return SW.BL_PROG.concat(SW.BL_TAX).map(function (id) { return id.charAt(0) + (Q['bl_' + id] || 0); }).join(''); };
   SW.pendList = function (s) { return String(s || '').split(',').filter(function (x) { return !!x; }); };
@@ -7171,6 +7198,7 @@
       if (!L) continue;
       if (up) {
         Q[k] = Math.min(L.max, (Q[k] || 0) + 1);
+        Q['blr_' + id] = (Q['blr_' + id] || 0) + 1;
         L.up(Q, own);
         // a budget the Caucus wrote that funds what a bloc wants earns its gratitude
         if (writer && L.kind === 'spend') {
@@ -7685,7 +7713,7 @@
       if (id === 'tariffs' && up && Q.date < Q.tariff_ban_until) return 'We promised the guilds no new tariffs for now.';
       if (id === 'tariffs' && up && Q.guild_hold > 0) return 'The guilds whose money we took will not allow it.';
       if (id === 'levy' && up && Q.date < Q.levy_ban_until) return 'We promised the Core no new levy for now.';
-      if (id === 'relief' && !up && lv <= 1 && Q.rim_relief_act) return 'The Rim Relief Act requires it.';
+      if (id === 'relief' && !up && lv <= SW.lineFloor(Q, id)) return 'The Rim Relief Act requires it.';
       if (L.em && up) {
         if ((Q.parties || []).indexOf(L.em) < 0) return 'The bloc is gone.';
         if ((Q[L.em + '_relation'] || 0) < 10) return 'Our relations with the ' + SW.name(Q, L.em) + ' are too poor.';

@@ -17,9 +17,11 @@ The Republic owes [+ debt_txt +], and this year's interest alone would empty the
 
 @austerity
 subtitle: The Rim will pay for it.
-on-arrival: debt -= 6; rim_hardship += 5; faith -= 3; mod_relation += 4; rad_rimward += 6
+on-arrival: {! Q.debt -= 6; Q.rim_hardship += 5; Q.faith -= 3; Q.mod_relation += 4; Q.rad_rimward += 6; SW.austerity(Q); !}
 
 Relief convoys are cancelled, patrols grounded and pensions frozen. The books balance by the end of the year. On the Rim the cuts arrive before the explanation does, and our Rimward wing asks who exactly the Caucus thinks it is governing for.
+
+[? if aus_cuts > 0 : The cuts stay in the standing budget, with [+ aus_cut_text +], until a budget restores them. ?]
 
 @bailout
 subtitle: The banks will have a hold on the Republic.

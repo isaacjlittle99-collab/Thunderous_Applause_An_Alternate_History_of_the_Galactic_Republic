@@ -34,12 +34,14 @@ The Caucus chairs the Outer Rim Affairs Committee, which drafts the Senate's law
 
 @relief
 view-if: rim_hardship > 15
-subtitle: A heavy cost to the treasury. A lasting easing of hardship on the Rim.
+subtitle: [? if bl_relief < 2 : A cost to the treasury every year, until a budget cuts it. ?][? if bl_relief >= 2 : A heavy cost to the treasury. ?]A lasting easing of hardship on the Rim.
 choose-if: treasury >= 2
 unavailable-subtitle: The treasury cannot afford it.
-on-arrival: treasury -= 2; rim_relief += 1; rim_hardship -= 4; outer_sep -= 2; rim_relation += 3
+on-arrival: {! Q.card_line_raised = SW.budgetCard(Q, 'relief+'); if (!Q.card_line_raised) Q.treasury -= 2; Q.rim_relief += 1; Q.rim_hardship -= 4; Q.outer_sep -= 2; Q.rim_relation += 3; !}
 
 [? if rim_relief <= 1 : The Rim Relief Programme pays for clinics, repair yards and grain ships on the poorest worlds of the Outer Rim, with a Caucus official in each sector to see the money arrives. ?][? if rim_relief > 1 : The committee widens the relief programme to more of the Rim's sectors. Each new clinic and grain depot carries the Republic's crest, which on some of these worlds has not been seen for a generation. ?]
+
+[? if card_line_raised : The programme joins the standing budget, where Rim relief now runs at a [? if bl_relief = 1 : modest?][? if bl_relief >= 2 : generous?] level and costs the treasury every year. ?]
 
 @piracy
 view-if: rim_hardship > 20 and not war
