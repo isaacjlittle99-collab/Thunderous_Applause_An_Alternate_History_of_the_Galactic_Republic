@@ -181,16 +181,19 @@ function funnel(cfg, rows) {
   const line = (label, k, note) => '| ' + label + ' | ' + k + ' | ' + pct(n ? k / n : 0) + ' | ' + (note || '') + ' |';
   const out = ['| Stage | Games | Share | Notes |', '|---|---|---|---|'];
   if (cfg.path === 'unmask') {
+    out.push(line('the Sith Lord named', count(r => r.sith_named)));
+    out.push(line('the case briefed in the Senate', count(r => r.case_briefed), 'investigations per game: ' + (n ? (sum(r => r.investigations) / n).toFixed(1) : 0)));
     out.push(line('the case was ready', count(r => r.case_ready_seen)));
     out.push(line('charges laid', count(r => r.charges_laid > 0), 'charges laid in all: ' + sum(r => r.charges_laid)));
     out.push(line('charges stuck', count(r => r.charges_ok)));
   } else {
     const f = cfg.path;
     out.push(line('the wing led the Caucus', count(r => r['led_' + f])));
-    out.push(line('its road card was played', count(r => r['card_' + f] > 0)));
+    out.push(line('its road card was played', count(r => r['card_' + f] > 0), 'plays per game: ' + (n ? (sum(r => r['card_' + f]) / n).toFixed(1) : 0)));
     for (let s = 1; s <= 3; s++) {
-      const tried = sum(r => r['try_' + f + s]), failed = sum(r => r['fail_' + f + s]);
-      out.push(line('step ' + s + ' taken', count(r => r['road_' + f] >= s), tried ? 'tried ' + tried + ' times, failed ' + failed : ''));
+      const tried = sum(r => r['try_' + f + s]), failed = sum(r => r['fail_' + f + s]), locked = sum(r => r['locked_' + f + s] || 0);
+      const notes = [locked ? 'shown locked ' + locked + ' times in ' + count(r => r['locked_' + f + s] > 0) + ' games' : '', tried ? 'tried ' + tried + ' times, failed ' + failed : ''].filter(Boolean);
+      out.push(line('step ' + s + ' taken', count(r => r['road_' + f] >= s), notes.join('; ')));
     }
   }
   out.push(line('Sidious beaten', count(r => r.beaten)));

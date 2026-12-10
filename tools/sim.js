@@ -17,8 +17,8 @@ const STRAT = POLICY_ARG.split(':')[1] || '';
 let SEED = +(ARGV[5] || 1);
 const VERBOSE = ARGV[6] === 'verbose';
 const METRICS = require('./balance/metrics.js');
-// the steps of each wing's road tried and failed in the current game
-let ROAD_TRIES = {}, ROAD_FAILS = {};
+// the steps of each wing's road shown locked, tried and failed in the current game
+let ROAD_TRIES = {}, ROAD_FAILS = {}, ROAD_LOCKED = {};
 
 globalThis.window = undefined;
 // seeded Math.random (mulberry32)
@@ -654,7 +654,7 @@ function checkPremises(id, Q, game, out) {
 function playOne(gameIndex) {
   globalThis.SIM_GAME = gameIndex;
   // nothing carries over from the game before, so that a game plays the same alone or in a longer run
-  lastGovt = []; ROAD_TRIES = {}; ROAD_FAILS = {};
+  lastGovt = []; ROAD_TRIES = {}; ROAD_FAILS = {}; ROAD_LOCKED = {};
   return new Promise((resolve) => {
     engineLib.convertJSONToGame(json, function (err, game) {
       if (err) throw err;
@@ -755,6 +755,9 @@ function playOne(gameIndex) {
         }
         for (const c of (eng.getCurrentChoices() || [])) { const mf = /^ca_idea\.floor_(\w+)$/.exec(c.id); if (mf && !(SW.ideaReady(Q, mf[1]) && Q['chair_' + SW.IDEAS[mf[1]].card] !== 'rc')) PREMISE_HITS['a floor bill for an idea that is not ready, or whose chair we hold'] = (PREMISE_HITS['a floor bill for an idea that is not ready, or whose chair we hold'] || 0) + 1; }
         for (const c of (eng.getCurrentChoices() || [])) { const m = /\.idea_(\w+)$/.exec(c.id); if (m && !SW.ideaReady(Q, m[1])) PREMISE_HITS['an idea offered before it is ready'] = (PREMISE_HITS['an idea offered before it is ready'] || 0) + 1; }
+        // a road's next step, shown on its card but locked
+        { const m = /^ca_road_(inst|rimward|pacifist|hawk)$/.exec(eng.state.sceneId);
+          if (m && !Q.in_history) for (const c of (eng.getCurrentChoices() || [])) { const s = ROAD_STEP_OF(m[1], c.id.split('.')[1]); if (s && c.canChoose === false) ROAD_LOCKED[m[1] + s] = (ROAD_LOCKED[m[1] + s] || 0) + 1; } }
         const choices = (eng.getCurrentChoices() || []).map((c, i) => ({c, i})).filter(x => x.c.canChoose);
         if (!choices.length) { resolve({stuck: 'no choices at ' + eng.state.sceneId, Q, steps, visits}); return; }
         // avoid undo and back in automated play
@@ -975,7 +978,7 @@ function playOne(gameIndex) {
     }
     // the game's record, once every check on it has run
     if (JSON_OUT) rows.push(METRICS.gameRow(SW, Q, r, {g, errors: errors.length - before.errors, nan: nanHere,
-      premise: hitCount(false) - before.premise, text: hitCount(true) - before.text, roadTry: ROAD_TRIES, roadFail: ROAD_FAILS}));
+      premise: hitCount(false) - before.premise, text: hitCount(true) - before.text, roadTry: ROAD_TRIES, roadFail: ROAD_FAILS, roadLocked: ROAD_LOCKED}));
     if (VERBOSE) origLog(g, e, Q.date_label, 'steps', r.steps, r.stuck || '', 'ep', Q.emergency_powers, 'ev', (Q.evidence || 0).toFixed(1), 'gp', Math.round(Q.grand_plan), 'rc', Q.rc_r, 'pal', Q.pal_r, 'ch', Q.chancellor);
   }
   origLog('policy', POLICY_ARG, 'games', GAMES);

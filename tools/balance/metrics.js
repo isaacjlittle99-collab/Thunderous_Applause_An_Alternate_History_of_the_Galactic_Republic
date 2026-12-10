@@ -68,9 +68,13 @@ function gameRow(SW, Q, r, extra) {
     capital: num(Q.capital),
     rc_seats: num(Q.rc_r || 0),
     safeguards: num(SW.safeguardCount ? SW.safeguardCount(Q) : 0),
-    charges_laid: num((Q.premature_accusations || 0) + (Q.charges_ok ? 1 : 0)),
-    charges_ok: flag(Q.charges_ok),
+    // the case against him: named, briefed to friends in the Senate, worked on, ready, laid and stuck
+    sith_named: flag(Q.sith_named),
+    case_briefed: flag(Q.case_briefed),
+    investigations: num(visits.ca_investigate || 0),
     case_ready_seen: flag(visits.rec_case_ready),
+    charges_laid: num(visits.fin_charges || 0),
+    charges_ok: flag(Q.charges_ok),
     // failures, counted for this game alone
     errors: extra.errors || 0,
     stuck: flag(r.stuck),
@@ -79,12 +83,14 @@ function gameRow(SW, Q, r, extra) {
     text: extra.text || 0
   };
   for (const p of PATH_IDS) row['path_' + p] = flag(done.indexOf(p) >= 0);
-  // each wing's road: whether the wing ever led the Caucus, how often its card was played, the steps tried and the level reached
+  // each wing's road: whether the wing ever led the Caucus, how often its card was played, the level reached, and for each
+  // step how often it was shown but locked, tried, and failed
   for (const f of WINGS) {
     row['led_' + f] = flag(t.led && t.led[f]);
     row['card_' + f] = num(visits['ca_road_' + f] || 0);
     row['road_' + f] = num(Q['road_' + f] || 0);
     for (let s = 1; s <= 3; s++) {
+      row['locked_' + f + s] = num((extra.roadLocked || {})[f + s] || 0);
       row['try_' + f + s] = num((extra.roadTry || {})[f + s] || 0);
       row['fail_' + f + s] = num((extra.roadFail || {})[f + s] || 0);
     }
