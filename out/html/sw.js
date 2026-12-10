@@ -272,6 +272,9 @@
     D.crv_base = 50; D.crv_for = 0; D.crv_against = 0; D.crv_won = 0; D.crv_how = ''; D.crv_walk = 0; D.cw_revolt = 0;
     // the chair's congress pledge
     D.cp_by = ''; D.cp_active = ''; D.cp_state = ''; D.cp_since = 0; D.cp_name = ''; D.cp_breaks = 0; D.cp_dec_seen = 0; D.cp_pow_seen = 0; D.cp_ept_seen = 0; D.cp_cuts_seen = 0;
+    D.rival_id = ''; D.rival_name = ''; D.rival_heat = 0; D.rival_ready = 0; D.rival_events = 0; D.rv_ok = 0; D.rv_name = ''; D.rv_chair = ''; D.rv_f = ''; D.rv_wing = '';
+    D.rv_wing_label = ''; D.rv_can_seat = 0; D.rcg_stew = '';
+    for (var rsi = 0; rsi < SW.FACTIONS.length; rsi++) D['rival_stew_' + SW.FACTIONS[rsi]] = 0;
     D.cpb_ready = 0; D.cpb_who = ''; D.cpb_what = ''; D.cpb_how = ''; D.cpb_wing = ''; D.cpb_wing_label = ''; D.cpb_f = ''; D.rcg_kept = 0; D.rcg_kept_who = ''; D.crv_have = 'have'; D.crv_leader = '';
     // walkouts
     var WDS = ['walkout_ready', 'wk_wing', 'wk_wing_name', 'wk_bloc', 'wk_bloc_name', 'wk_leader', 'wk_leader_id', 'wk_winner', 'wk_winner_leader', 'wk_found', 'wk_join', 'wk_join_name', 'wk_grievance'];
@@ -2613,7 +2616,8 @@
     if (!lead) why = 'none';
     else if ((Q.elections_held || 0) > (Q.rc_congress_elections || 0)) { if (inOffice) Q.rc_congress_elections = Q.elections_held || 0; else why = 'election'; }
     else if (Q.date >= (Q.rc_congress_hold || -99)) {
-      if (!inOffice) for (var f in sh) if (f !== lead && sh[f] >= (sh[lead] || 0) + 10) why = 'outgrown';
+      var margin = (SW.LEADERS[Q.rc_chair_id] || {}).unifier ? 15 : 10;
+      if (!inOffice) for (var f in sh) if (f !== lead && sh[f] >= (sh[lead] || 0) + margin) why = 'outgrown';
       // one of our wings on the brink forces a congress, or, while our Chancellor sits, confronts the Chancellor
       var rv = SW.caucusRevolt(Q);
       if (rv && inOffice) { Q.chair_revolt_ready = 1; Q.chair_revolt_f = rv; }
@@ -2682,7 +2686,8 @@
       if (!who) return '';
       var one = f === 'rimward';
       return 'The ' + SW.factionSpan(f) + (f === lead ? (one ? ', which leads now,' : ', who lead now,') : '') + (one ? ' puts' : ' put') + ' up <b>' + who + '</b>' +
-        (L.demand ? ' and ' + (one ? 'asks' : 'ask') + ' for ' + L.demand : '') + '.' + (L.pledge ? ' The pledge to the congress: ' + SW.CHAIR_PLEDGES[L.pledge].name + '.' : '');
+        (L.demand ? ' and ' + (one ? 'asks' : 'ask') + ' for ' + L.demand : '') + '.' + (L.pledge ? ' The pledge to the congress: ' + SW.CHAIR_PLEDGES[L.pledge].name + '.' : '') +
+        (L.unifier ? ' ' + who + ' has no rival in the Caucus.' : (SW.chairRival(Q, Q[f + '_leader_id']) ? ' ' + who + ' and ' + SW.LEADERS[SW.chairRival(Q, Q[f + '_leader_id'])].name + ' are rivals in the Caucus.' : ''));
     }).filter(function (x) { return x; });
     if (standing.length > 1 && Q.rcg_intro.trim()) Q.rcg_intro = '<p>' + Q.rcg_intro + '</p><p>' + standing.join(' ') + '</p>';
     Q.rcg_lead = lead || '';
@@ -2721,6 +2726,9 @@
     for (var a in SW.ADVISOR_FACTION) if (Q['adv_' + a] && sh[SW.ADVISOR_FACTION[a]] !== undefined) sh[SW.ADVISOR_FACTION[a]] += 2;
     var backed = n ? Q['rcg_c' + n + '_f'] : '';
     if (how === 'back' && backed) { sh[backed] += 6; Q.capital -= 1; }
+    // a rival left to stew: their wing gains ground
+    Q.rcg_stew = '';
+    for (var sf in sh) if (Q['rival_stew_' + sf]) { sh[sf] += 5; Q['rival_stew_' + sf] = 0; Q.rcg_stew = sf; }
     // a chair who kept their congress pledge for a year or more is rewarded by their wing
     Q.rcg_kept = 0;
     var kc = SW.LEADERS[Q.cp_by];
@@ -2805,7 +2813,7 @@
   // what the galaxy does to them, in words (for the Senate tab, the cards and the walkout)
   SW.CAUCUS_WHY = {
     fear: 'fear in the streets', losing: 'a war being lost', weariness: 'a war without end', powers: 'the Chancellor\'s emergency powers',
-    hardship: 'the Rim\'s hardship', pledge: 'a broken pledge to the congress', secession: 'the Rim worlds lost to secession', corruption: 'a corrupt Senate', scandal: 'scandal in our own ranks'
+    hardship: 'the Rim\'s hardship', pledge: 'a broken pledge to the congress', rival: 'a feud with the chair', secession: 'the Rim worlds lost to secession', corruption: 'a corrupt Senate', scandal: 'scandal in our own ranks'
   };
   SW.addCaucusRad = function (Q, f, gain, why) {
     if (SW.FACTIONS.indexOf(f) < 0 || !gain) return;
@@ -3010,6 +3018,7 @@
       var ov = Q['ousted_' + f];
       if (ov) Q['ousted_' + f] = ov < 0.2 ? 0 : ov * Math.pow(0.9, rf);
     }
+    SW.rivalTick(Q, rf);
     SW.normCaucus(Q);
     for (i = 0; i < SW.FACTIONS.length; i++) Q['cstr_prev_' + SW.FACTIONS[i]] = Q[SW.FACTIONS[i] + '_strength'];
   };
@@ -5142,6 +5151,54 @@
     no_tariffs: {name: 'no trade-route tariffs', rev: 'tariffs', how: 'the Caucus has backed tariffs on the trade routes'},
     no_spice: {name: 'no spice duty', rev: 'spice', how: 'the Caucus has backed a duty on spice'},
     no_subsidies: {name: 'no subsidies for the Core and the guilds', pri: 'subsidies', how: 'the Caucus has backed subsidies for the Core and the guilds'}
+  };
+  // ---- rivals and unifiers. A chair's rival is the first of their rivals still in the Caucus. Each quarter the rival's wing
+  // grows more radical (half as fast while the rival sits among our advisors or chairs a committee for us), and the heat
+  // builds to an event. A unifier has no rival: every other wing calms a little each quarter instead.
+  SW.chairRival = function (Q, id) {
+    var L = SW.LEADERS[id || Q.rc_chair_id];
+    if (!L || L.unifier || !L.rivals) return '';
+    for (var i = 0; i < L.rivals.length; i++) {
+      var r = L.rivals[i];
+      if (r !== (id || Q.rc_chair_id) && SW.LEADERS[r] && SW.LEADERS[r].group !== L.group && SW.caucusLeaderOk(Q, r)) return r;
+    }
+    return '';
+  };
+  SW.rivalSeated = function (Q, r) {
+    if (Q['adv_' + r]) return true;
+    for (var i = 0; i < SW.COMMITTEES.length; i++) if (Q['minister_' + SW.COMMITTEES[i]] === r) return true;
+    return false;
+  };
+  SW.rivalTick = function (Q, rf) {
+    var C = SW.LEADERS[Q.rc_chair_id], r = SW.chairRival(Q);
+    Q.rival_id = r; Q.rival_name = r ? SW.LEADERS[r].name : '';
+    if (!C || Q.finale || Q.game_ending) return;
+    if (C.unifier) {
+      for (var i = 0; i < SW.FACTIONS.length; i++) { var o = SW.FACTIONS[i]; if (o !== C.group && SW.factionActive(Q, o)) SW.addCaucusRad(Q, o, -1 * rf, ''); }
+      Q.rival_heat = 0;
+      return;
+    }
+    if (!r) { Q.rival_heat = 0; return; }
+    var k = SW.rivalSeated(Q, r) ? 0.5 : 1;
+    SW.addCaucusRad(Q, SW.LEADERS[r].group, 2 * k * rf, 'rival');
+    Q.rival_heat = (Q.rival_heat || 0) + k * rf;
+    if (Q.rival_heat >= 4 && !Q.rival_ready) Q.rival_ready = 1;
+  };
+  SW.rivalOpen = function (Q) {
+    var r = Q.rival_id, R = SW.LEADERS[r], C = SW.LEADERS[Q.rc_chair_id];
+    Q.rival_ready = 0;
+    if (!R || !C) { Q.rv_ok = 0; return; }
+    Q.rv_ok = 1; Q.rv_name = R.name; Q.rv_chair = C.name; Q.rv_f = R.group; Q.rv_wing = SW.factionSpan(R.group); Q.rv_wing_label = SW.FACTION_LABEL[R.group];
+    SW.countAdvisors(Q);
+    Q.rv_can_seat = (SW.ADVISOR_FACTION[r] && !Q['adv_' + r] && Q.n_advisors < 3) ? 1 : 0;
+  };
+  // how: 'seat', 'concede' or 'stew'
+  SW.rivalResolve = function (Q, how) {
+    var r = Q.rival_id, f = Q.rv_f, C = SW.LEADERS[Q.rc_chair_id];
+    Q.rival_events = (Q.rival_events || 0) + 1; Q.rival_heat = 0;
+    if (how === 'seat') { Q['adv_' + r] = 1; SW.countAdvisors(Q); SW.addCaucusRad(Q, f, -8, ''); }
+    else if (how === 'concede') { Q.capital -= 2; SW.addCaucusRad(Q, f, -15, ''); if (C) SW.addCaucusRad(Q, C.group, 3, ''); }
+    else { Q['rival_stew_' + f] = 1; SW.addCaucusRad(Q, f, 4, 'rival'); }
   };
   // the pledge in force: the chair's, unless broken
   SW.chairPledge = function (Q) { return (Q.cp_state === 'kept' && Q.cp_by && Q.cp_by === Q.rc_chair_id) ? Q.cp_active : ''; };
