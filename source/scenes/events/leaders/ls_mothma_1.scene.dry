@@ -1,0 +1,23 @@
+title: Closed Sessions
+subtitle: The Chancellor's council meets without a record.
+tags: event
+view-if: ls_ready = "mothma_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: {! SW.storyStep(Q, 'mothma', 1); !}
+
+= Closed Sessions
+
+The Chancellery, the floor below the Chancellor's office, a little after the evening recess. Senator **Mon Mothma** of Chandrila waits at the clerk's desk outside the council chamber with a request for the minutes of the council's last six meetings. The clerk is young and polite, and he has been told what to say.
+
+"There are no minutes, Senator."
+
+"None at all?"
+
+"The council meets in closed session. The Chancellery keeps no record of closed sessions."
+
+Mothma asks under which rule. The clerk looks it up, which takes him some time, and shows her a regulation issued by the Chancellery itself over the signature of Chancellor [+ chancellor +]. It is a page long, and the Senate never voted on it. In those six meetings the council approved spending that the Senate learned of from the budget, and appointments that it learned of from the HoloNet.
+
+On her way out, Mothma asks the clerk his name. He gives it, and she writes it down.

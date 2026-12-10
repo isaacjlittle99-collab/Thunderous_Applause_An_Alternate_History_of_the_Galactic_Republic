@@ -1,0 +1,42 @@
+title: The Chancellor's Closed Council
+subtitle: Mothma can try to open the council, or take a seat near it.
+tags: event
+view-if: ls_ready = "mothma_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: {! SW.storyStep(Q, 'mothma', 2); !}
+
+= The Chancellor's Closed Council
+
+**Mon Mothma**'s office, before the morning session. Her aide has left two documents on the desk.
+
+The first is the draft of an Open Sessions Bill. It would require every council that advises the Chancellor to keep minutes, and to publish them within thirty days unless the Senate votes to keep them secret. The Chancellery will fight it, and so will every bloc that has a seat on the council.
+
+The second is a note from the Chancellor's own staff, delivered the morning after Mothma's visit to the clerk's desk. The Chancellery offers the Caucus two seats on the closed committees that prepare the council's business. It asks, in a separate sentence, that the Caucus stop asking for minutes.
+
+"They want us in the room," the aide says, "and quiet."
+
+Mothma reads both documents twice. Then she sends for the Caucus's whips.
+
+- @bill: Introduce the Open Sessions Bill.
+- @seats: Take the seats on the closed committees.
+
+@bill
+subtitle: −2 political capital. The Chancellor's allies will not thank us.
+choose-if: capital >= 2
+unavailable-subtitle: Needs 2 political capital.
+on-arrival: {! SW.storyRoad(Q, 'mothma', 'a'); !}
+
+The Open Sessions Bill is tabled on a Centaxday, with Mothma's name first among its sponsors. The Chancellery's allies try to bury it in the Rules Committee, so Mothma reads the clerk's answer into the record every morning until the committee lets it out. It passes by eleven votes.
+
+The clerk at the desk is moved to another post the following week. Mothma writes to him there to thank him for his courtesy.
+
+@seats
+subtitle: Our Pacifists will say we have been bought.
+on-arrival: {! SW.storyRoad(Q, 'mothma', 'b'); !}
+
+Two of our senators take seats on the closed committees, and Mothma stops asking for minutes. The committees meet in a room without windows under the Chancellery. Our senators come back from each meeting with notes in their own hand, which they are not supposed to take.
+
+Our Pacifists learn of the seats from the HoloNet. At a meeting that runs past midnight they ask Mothma what the Caucus has been paid, and she tells them that she cannot say yet.

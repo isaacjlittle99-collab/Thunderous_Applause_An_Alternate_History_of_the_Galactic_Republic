@@ -16,7 +16,7 @@ on-arrival: {! SW.storyStep(Q, 'organa', 3); !}
 
 [? if ls_organa_road = "a" and ls_office : When the Moderates' senators talk about the Caucus now, they talk about Chancellor Organa first. ?][? if ls_organa_road = "a" and not ls_office : When the Moderates' senators talk about the Caucus now, they talk about Organa first. ?]
 
-[? if ls_organa_road = "b" : The Alderaanian volunteers have been in the halls for most of a year, and the refugees talk to them. On a Benduday night a volunteer from Aldera brings Organa a list of names. ?]
+[? if ls_organa_road = "b" : The Alderaanian volunteers have been in the halls for months now, and the refugees talk to them. On a Benduday night a volunteer from Aldera brings Organa a list of names. ?]
 
 [? if ls_organa_road = "b" : Eleven men from the halls were hired by night last month to carry crates into a building in the Works, near the old LiMerge power plant, which has stood empty for as long as anyone in the halls remembers. They were paid in cash. None of them was asked to sign anything, and two of them have not come back. ?]
 

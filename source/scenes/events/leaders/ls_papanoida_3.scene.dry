@@ -1,0 +1,19 @@
+title: The Senate's Emergency Rules Reformed
+subtitle: The Senate has changed how it makes emergency rules.
+tags: event
+view-if: ls_ready = "papanoida_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_law.svg
+on-arrival: {! SW.storyStep(Q, 'papanoida', 3); !}
+
+= The Senate's Emergency Rules Reformed
+
+[? if ls_papanoida_road = "a" : The Charter Commission has been sitting for months. It meets in a committee room off the Rotunda with its doors open, and it has struck down fourteen emergency rules that nobody had voted on. The committee chairs have stopped extending rules on their own authority, since the Commission reads every one. ?]
+
+[? if ls_papanoida_road = "a" and pal_chancellor : The Chancellery has noticed as well. Its decrees now go to the Commission like everyone else's, and fewer of them come out of the Chancellor's office than before. ?][? if ls_papanoida_road = "a" and not pal_chancellor : The Commission reads the Chancellery's decrees too. Whoever holds the office will find them on the Commission's table, and the Chancellery's staff have started to draft them with that in mind. ?]
+
+[? if ls_papanoida_road = "b" : The emergency rules are now the Senate's standing orders, voted on one by one and printed in the Senate's rulebook. Newsfeeds on a hundred worlds reported the votes, and the Senate has risen in the polls on worlds that had stopped expecting anything of it. ?]
+
+[? if ls_papanoida_road = "b" : Our Pacifists have not forgiven Papanoida for it. They say the Republic now has a rulebook full of emergency powers, and at every meeting they ask her who will be the first to use them. ?]

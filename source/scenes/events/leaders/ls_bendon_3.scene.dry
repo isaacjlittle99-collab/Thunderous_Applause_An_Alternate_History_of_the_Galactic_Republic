@@ -1,0 +1,19 @@
+title: The Tafanda Bay Settlement
+subtitle: The conference aboard the herd ship comes to an end.
+tags: event
+view-if: ls_ready = "bendon_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_peace.svg
+on-arrival: {! SW.storyStep(Q, 'bendon', 3); !}
+
+= The Tafanda Bay Settlement
+
+[? if ls_bendon_road = "a" : The conference aboard the *Tafanda Bay* lasts five weeks. The delegates meet in the ship's gardens, where Ithorian custom forbids a raised voice, and they leave with a schedule of tolls that every world on the Mid Rim lanes has signed. Afterwards two of the wavering worlds vote in their assemblies to stay in the Republic. ?]
+
+[? if ls_bendon_road = "a" and ls_office : Chancellor Bendon comes home with a name for talks that hold, and with friends in assemblies that never used to answer Coruscant's calls. He means to call on them again while he holds the office. ?][? if ls_bendon_road = "a" and not ls_office : Bendon comes home with a name for talks that hold, and with friends in assemblies that never used to answer Coruscant's calls. If he ever holds the Chancellery, he will be able to call on them again. ?]
+
+[? if ls_bendon_road = "b" : The conference aboard the *Tafanda Bay* settles the tolls for the loyal worlds in three weeks, and the settlement is a good one. Their cargoes are cheaper, and their senators thank Bendon on the floor by name. The wavering worlds were not there, and they still pay the old tolls. ?]
+
+[? if ls_bendon_road = "b" : At home the conference has made Bendon the most admired senator in the Caucus. Senators from other wings ask to sit in on the Pacifists' meetings, and the Pacifists expect to come to the next congress stronger than they have been for years. ?]

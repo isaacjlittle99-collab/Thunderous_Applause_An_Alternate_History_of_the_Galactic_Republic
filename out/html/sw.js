@@ -271,7 +271,7 @@
     D.rc_chair_id = ''; D.rc_chancellor_id = ''; D.rfc_founder = ''; D.corvane_sway = 0;
     for (var cli = 0; cli < SW.CAUCUS_IDS.length; cli++) { D['left_' + SW.CAUCUS_IDS[cli]] = 0; D['terms_' + SW.CAUCUS_IDS[cli]] = 0; D['ousted_n_' + SW.CAUCUS_IDS[cli]] = 0; D['cp_broken_' + SW.CAUCUS_IDS[cli]] = -99; D['stood_' + SW.CAUCUS_IDS[cli]] = 0; }
     // the leaders' storylines
-    D.ls_ready = ''; D.ls_chair_prev = ''; D.ls_done = 0; D.in_history = 0; D.ls_title = 'Senator'; D.ls_office = 0;
+    D.ls_ready = ''; D.ls_chair_prev = ''; D.ls_done = 0; D.in_history = 0; D.ls_title = 'Senator'; D.ls_office = 0; D.ls_amidala_lc = 0;
     for (var lsi = 0; lsi < SW.CAUCUS_IDS.length; lsi++) { var lsk = 'ls_' + SW.CAUCUS_IDS[lsi]; D[lsk] = 0; D[lsk + '_road'] = ''; D[lsk + '_next'] = -99; }
     var LSF = ['ls_antilles_leverage', 'ls_organa_network', 'ls_breemu_approp', 'ls_papanoida_commission', 'ls_bendon_double', 'ls_mothma_open', 'ls_mothma_seats',
       'ls_amidala_inside', 'ls_bel_iblis_patrol', 'ls_farr_defiant', 'ls_farr_deal', 'ls_tills_unifier', 'ls_tills_double',
@@ -5283,9 +5283,9 @@
   };
   // ---- the leaders' storylines. Each Caucus leader has three events that happen only while they chair the Caucus: the first
   // sets the scene, the second offers two roads, each with a cost now, and the third settles the road with a lasting effect.
-  // A step is ready a few months after a leader takes the chair, then every nine months (Antilles: six, so that his arc fits
-  // before Alderaan replaces him). An arc pauses while its leader is out of the chair, and never runs during the history
-  // played for Episodes II and III.
+  // A step is ready a few months after a leader takes the chair, then every six months, so that an arc fits in a chair's
+  // usual time in office (and Antilles's before Alderaan replaces him). An arc pauses while its leader is out of the chair,
+  // and never runs during the history played for Episodes II and III.
   // a, b: the roads' costs now; ra, rb: what each road leaves behind
   SW.STORIES = {
     antilles: {
@@ -5314,13 +5314,13 @@
       ra: function (Q) { Q.ls_papanoida_commission = 1; Q.faith += 1; },
       rb: function (Q) { Q.faith += 4; }},
     mothma: {
-      a: function (Q) { Q.capital -= 2; Q.pal_relation -= 5; },
+      a: function (Q) { Q.capital -= 2; SW.storyAffront(Q, 5); },
       b: function (Q) { SW.addCaucusRad(Q, 'pacifist', 8, ''); },
       ra: function (Q) { Q.ls_mothma_open = 1; },
       rb: function (Q) { Q.ls_mothma_seats = 1; }},
     amidala: {
       a: function (Q) { SW.addCaucusRad(Q, 'pacifist', 6, ''); },
-      b: function (Q) { Q.capital -= 1; var cb = Q.chancellor_bloc; if (cb && cb !== 'rc' && typeof Q[cb + '_relation'] === 'number') Q[cb + '_relation'] -= 5; },
+      b: function (Q) { Q.capital -= 1; SW.storyAffront(Q, 5); },
       ra: function (Q) { Q.ls_amidala_inside = 1; },
       rb: function (Q) { SW.caucusPush(Q, 'pacifist', 6); Q.lsg_pacifist += 3; Q.apx_amidala_ind += 2; }},
     bel_iblis: {
@@ -5348,6 +5348,11 @@
       b: function (Q) { Q.ind_relation -= 4; Q.faith -= 1; },
       ra: function (Q) { Q.faith += 3; Q.apx_chuchi_ind += 4; },
       rb: function (Q) { SW.addCaucusRad(Q, 'rimward', -15, ''); SW.caucusPush(Q, 'rimward', 3); Q.lsg_rimward += 2; }}
+  };
+  // the sitting Chancellor's bloc takes offence
+  SW.storyAffront = function (Q, n) {
+    var cb = Q.chancellor_bloc;
+    if (cb && cb !== 'rc' && typeof Q[cb + '_relation'] === 'number') Q[cb + '_relation'] -= n;
   };
   // arcs that need a particular moment. Breemu's committee chair, Mothma's closed council and Amidala's invitation all
   // belong to another bloc's government, so they wait while we hold the Chancellery; Orto Plutonia is a wartime crisis.
@@ -5383,7 +5388,7 @@
   SW.storyStep = function (Q, id, n) {
     Q['ls_' + id] = n; Q.ls_ready = '';
     Q.ls_office = Q.rc_chancellor && Q.rc_chancellor_id === id ? 1 : 0; Q.ls_title = Q.ls_office ? 'Chancellor' : 'Senator';
-    Q['ls_' + id + '_next'] = Q.date + ((SW.LEADERS[id] || {}).gap || 9);
+    Q['ls_' + id + '_next'] = Q.date + ((SW.LEADERS[id] || {}).gap || 6);
     var S = SW.STORIES[id], r = Q['ls_' + id + '_road'];
     if (n === 3) { Q.ls_done = (Q.ls_done || 0) + 1; if (S && S['r' + r]) S['r' + r](Q); }
   };

@@ -1,0 +1,38 @@
+title: An Answer for the Chancellor
+subtitle: Amidala must accept the seat in the Chancellor's study, or refuse it.
+tags: event
+view-if: ls_ready = "amidala_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: {! SW.storyStep(Q, 'amidala', 2); !}
+
+= An Answer for the Chancellor
+
+**Padmé Amidala**'s apartment in 500 Republica, past midnight. The council's terms lie on the table, and they are short. Members may not repeat what is said in the study. Members will be consulted before the Chancellery announces its decisions, and will be named when the Chancellery thanks its advisors.
+
+[? if advok_organa : **Bail Organa** has come up from the Caucus offices. He thinks she should refuse, and gather an opposition instead: senators from every wing who will say in public what the Chancellor's council hears in private. ?][? if not advok_organa : Her chief of staff thinks she should refuse, and gather an opposition instead: senators from every wing who will say in public what the Chancellor's council hears in private. ?][? if advok_mothma : **Mon Mothma** has already promised to join it. ?]
+
+Our Pacifists are divided. Some think a voice in the Chancellor's study is worth more than any speech. Others think the Chancellor wants Naboo's former Queen in the photographs, standing behind the desk.
+
+- @accept: Accept the seat in the Chancellor's study.
+- @oppose: Refuse, and gather an opposition in the open.
+
+@accept
+subtitle: Our Pacifists will think she has been taken in.
+on-arrival: {! SW.storyRoad(Q, 'amidala', 'a'); !}
+
+Amidala's name appears on the council's list the following week, between a Kuati shipbuilder and a senator from the Colonies. The study is warm and lined with old books, and the Chancellor does most of the listening.
+
+After each meeting Amidala reports to the Caucus in a few careful sentences. Our Pacifists notice how few they are, and they say so at the wing's next meeting.
+
+@oppose
+subtitle: −1 political capital. The Chancellor's allies will take it as an insult.
+choose-if: capital >= 1
+unavailable-subtitle: Needs 1 political capital.
+on-arrival: {! SW.storyRoad(Q, 'amidala', 'b'); !}
+
+Amidala sends her refusal by hand, in a courteous letter of a single page. Within the month the opposition meets for the first time, in a committee room on the Caucus's floor, and its first statement asks the Chancellor to publish what the council decides.
+
+The Chancellor's allies in the Senate call the statement a stunt. Caucus senators stop receiving invitations to the Chancellery's receptions.
