@@ -1,0 +1,83 @@
+// One flat record per simulated game, for tools/balance.js.
+// Every field is a number or a short string, so that runs can be summed, compared and stored as JSON.
+'use strict';
+
+const WINGS = ['inst', 'rimward', 'pacifist', 'hawk'];
+
+// which way through the crisis a game took
+function route(Q, visits) {
+  if (Q.gambit_kind === 'exposed') return 'unmasked in the Senate';
+  if (Q.gambit_kind === 'coup') return 'coup from outside office';
+  if (Q.gambit_kind === 'decree') return Q.peace_achieved ? 'decree after peace' : 'decree after victory';
+  if (visits && visits.fin_coruscant) return 'Jedi arrest (' + (Q.known_by || 'none') + ')';
+  return 'lost before the finale';
+}
+
+const num = v => (typeof v === 'number' && isFinite(v) ? Math.round(v * 100) / 100 : 0);
+const flag = v => (v ? 1 : 0);
+
+// SW: the game's script module; Q: the final qualities; r: what the simulator returned for the game;
+// extra: the simulator's per-game counters (failures, road steps tried and taken)
+function gameRow(SW, Q, r, extra) {
+  const t = r.trace || {};
+  const visits = r.visits || {};
+  const chancellors = (t.chancellors || []).filter(c => !c.startsWith('33:'));
+  const path = SW.pathDone ? (SW.pathDone(Q) || '') : '';
+  const good = flag(SW.goodEnding(Q));
+  const row = {
+    g: extra.g,
+    ending: Q.ending || (r.stuck ? 'STUCK' : 'none'),
+    good,
+    path,
+    path_done: flag(path),
+    good_without_path: flag(good && !path),
+    beaten: flag(Q.sidious_defeated),
+    restored: flag(Q.restoration_passed),
+    finale: flag(Q.finale),
+    route: route(Q, visits),
+    first_win: flag(chancellors.length && chancellors[0].endsWith(':rc')),
+    rc_chancellor_ever: flag(Q.rc_was_chancellor),
+    rc_chancellor_end: flag(Q.chancellor_bloc === 'rc'),
+    pal_chancellor: flag(Q.pal_was_chancellor),
+    war: flag(Q.geonosis_seen),
+    debt: num(Q.debt || 0),
+    crises_bacta: num(Q.bacta_crises || 0),
+    crises_tibanna: num(Q.tibanna_crises || 0),
+    crises_spice: num(Q.spice_crises || 0),
+    worlds_lost: num(Q.worlds_lost || 0),
+    budget_defeats: num(Q.budget_defeats_total || 0),
+    budget_falls: num(Q.budget_falls || 0),
+    core_revolts: num(Q.core_revolts || 0),
+    faith: num(Q.faith),
+    fear: num(Q.fear),
+    corruption: num(Q.corruption),
+    emergency_powers: num(Q.emergency_powers),
+    evidence: num(Q.evidence),
+    turns: num(Q.time),
+    capital: num(Q.capital),
+    rc_seats: num(Q.rc_r || 0),
+    safeguards: num(SW.safeguardCount ? SW.safeguardCount(Q) : 0),
+    charges_laid: num((Q.premature_accusations || 0) + (Q.charges_ok ? 1 : 0)),
+    charges_ok: flag(Q.charges_ok),
+    case_ready_seen: flag(visits.rec_case_ready),
+    // failures, counted for this game alone
+    errors: extra.errors || 0,
+    stuck: flag(r.stuck),
+    nan: extra.nan || 0,
+    premise: extra.premise || 0,
+    text: extra.text || 0
+  };
+  // each wing's road: whether the wing ever led the Caucus, how often its card was played, the steps tried and the level reached
+  for (const f of WINGS) {
+    row['led_' + f] = flag(t.led && t.led[f]);
+    row['card_' + f] = num(visits['ca_road_' + f] || 0);
+    row['road_' + f] = num(Q['road_' + f] || 0);
+    for (let s = 1; s <= 3; s++) {
+      row['try_' + f + s] = num((extra.roadTry || {})[f + s] || 0);
+      row['fail_' + f + s] = num((extra.roadFail || {})[f + s] || 0);
+    }
+  }
+  return row;
+}
+
+module.exports = {gameRow, route, WINGS};

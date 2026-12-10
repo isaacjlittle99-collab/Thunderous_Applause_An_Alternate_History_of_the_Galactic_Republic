@@ -1,15 +1,24 @@
 // Headless playthrough harness for Thunderous Applause.
-// Usage: node sim.js <repo> [games=200] [policy=random|reform|passive] [seed=1] [verbose]
+// Usage: node sim.js <repo> [games=200] [policy=random|reform|passive] [seed=1] [verbose] [--from n] [--json file]
+//   --from n     start at game n, so that a long run can be split into shards that play the same games
+//   --json file  also write one record per game (tools/balance/metrics.js) for tools/balance.js
 const path = require('path');
 const fs = require('fs');
-const repo = process.argv[2];
-const GAMES = +(process.argv[3] || 200);
+const ARGV = process.argv.slice();
+const option = name => { const i = ARGV.indexOf(name); if (i < 0) return undefined; const v = ARGV[i + 1]; ARGV.splice(i, 2); return v; };
+const JSON_OUT = option('--json');
+const FROM = +(option('--from') || 0);
+const repo = ARGV[2];
+const GAMES = +(ARGV[3] || 200);
 // a policy is random, reform, passive or smart; smart:<route> is a careful player committed to one way through the crisis
-const POLICY_ARG = process.argv[4] || 'random';
+const POLICY_ARG = ARGV[4] || 'random';
 const POLICY = POLICY_ARG.split(':')[0];
 const STRAT = POLICY_ARG.split(':')[1] || '';
-let SEED = +(process.argv[5] || 1);
-const VERBOSE = process.argv[6] === 'verbose';
+let SEED = +(ARGV[5] || 1);
+const VERBOSE = ARGV[6] === 'verbose';
+const METRICS = require('./balance/metrics.js');
+// the steps of each wing's road tried and failed in the current game
+let ROAD_TRIES = {}, ROAD_FAILS = {};
 
 globalThis.window = undefined;
 // seeded Math.random (mulberry32)
@@ -24,6 +33,11 @@ const MIN_PORK_KINDS = {};
 // whether the Jedi were with us when the Caucus moved to arrest the Chancellor
 const JEDI_ARREST = [0, 0];
 { const ca = SW.chancellorArrest; SW.chancellorArrest = function (Q) { JEDI_ARREST[(Q.senate_jedi_pact || Q.jedi_relation >= 60) ? 1 : 0]++; return ca.apply(this, arguments); }; }
+{ const rs = SW.roadStep; SW.roadStep = function (Q, f, step) {
+  const open = Q['road_' + f] === step - 1, r = rs.apply(this, arguments);
+  if (open && !Q.in_history) { ROAD_TRIES[f + step] = (ROAD_TRIES[f + step] || 0) + 1; if (!Q.road_ok) ROAD_FAILS[f + step] = (ROAD_FAILS[f + step] || 0) + 1; }
+  return r;
+}; }
 // BUDTRACE=1 logs every budget year: who wrote it, the standing lines, the forecast and the books
 if (process.env.BUDTRACE) {
   const by = SW.budgetYear, traceLog = console.log;
@@ -639,6 +653,8 @@ function checkPremises(id, Q, game, out) {
 
 function playOne(gameIndex) {
   globalThis.SIM_GAME = gameIndex;
+  // nothing carries over from the game before, so that a game plays the same alone or in a longer run
+  lastGovt = []; ROAD_TRIES = {}; ROAD_FAILS = {};
   return new Promise((resolve) => {
     engineLib.convertJSONToGame(json, function (err, game) {
       if (err) throw err;
@@ -764,14 +780,20 @@ function playOne(gameIndex) {
   const stats = {pal_chancellor_32: 0, war: 0, finale: 0, turns: 0, empire_powers: 0, kamino_early: 0, chips: 0, rc_chancellor: 0, reforms: 0, beaten: 0, restoration_votes: 0, restored: 0, faith55: 0};
   const seen = {}; const paths = {};
   const audit = {cap20: [], cap40: [], capEnd: [], rcWon32: 0, rcWon32ThenPal: 0, rcHeldToEnd: 0, enf: 0, enfSeceded: [], enfWar: 0, maxDissent: [], repeatCards: {}, contests: [], changes: [], endLeaders: {}, refused: 0, radicalRim: 0, radicalRimWar: 0, radicalRimSep: [], softRimSep: [], schemes: [], foiled: 0, purges: 0, purgeGames: 0, gavels: 0, minBureau: [], schemeKinds: {}, early: {}, reformsBy: {}, splits: {}, rcEnd: [], accessTurns: [], maxDiss: [], faithEnd: [], fearEnd: [], corrEnd: [], faithBeaten: []};
-  for (let g = 0; g < GAMES; g++) {
+  const rows = [];
+  const hitCount = text => Object.keys(PREMISE_HITS).filter(k => k.startsWith('text:') === text).reduce((a, k) => a + PREMISE_HITS[k], 0);
+  for (let g = FROM; g < FROM + GAMES; g++) {
     rng = mulberry(SEED * 1000 + g);
+    const before = {errors: errors.length, premise: hitCount(false), text: hitCount(true)};
     const r = await playOne(g);
     const Q = r.Q;
     if (r.stuck) { stucks[r.stuck] = (stucks[r.stuck] || 0) + 1; }
     const e = Q.ending || (r.stuck ? 'STUCK' : 'none');
     endings[e] = (endings[e] || 0) + 1;
-    for (const k in Q) { const v = Q[k]; if (typeof v === 'number' && isNaN(v)) nanKeys[k] = (nanKeys[k] || 0) + 1; }
+    let nanHere = 0;
+    for (const k in Q) { const v = Q[k]; if (typeof v === 'number' && isNaN(v)) { nanKeys[k] = (nanKeys[k] || 0) + 1; nanHere++; } }
+    // a victory is only won by carrying one path through
+    if (SW.pathDone && SW.goodEnding(Q) && !SW.pathDone(Q)) premHit('a good ending without a completed path');
     if (Q.pal_was_chancellor) stats.pal_chancellor_32++;
     if (Q.geonosis_seen) stats.war++;
     if (Q.finale) stats.finale++;
@@ -889,11 +911,10 @@ function playOne(gameIndex) {
       ar.blocked += Q.coal_blocked_games || 0; ar.delivered += Q.delivered || 0; ar.kept += Q.pledges_kept || 0; ar.size.push((Q.govt_blocs || []).length);
       ar.modRim.push(SW.rel(Q, 'mod', 'rim')); ar.guildMod.push(SW.rel(Q, 'guild', 'mod')); ar.rimSec.push(SW.rel(Q, 'rim', 'sec')); ar.palSec.push(SW.rel(Q, 'pal', 'sec'));
       // which way through the crisis did this game take, and did it work?
-      const route = Q.gambit_kind === 'exposed' ? 'unmasked in the Senate' : (Q.gambit_kind === 'coup' ? 'coup from outside office' : (Q.gambit_kind === 'decree' ? (Q.peace_achieved ? 'decree after peace' : 'decree after victory') :
-        (r.visits && r.visits.fin_coruscant ? 'Jedi arrest (' + (Q.known_by || 'none') + ')' : 'lost before the finale')));
+      const route = METRICS.route(Q, r.visits);
       audit.routes = audit.routes || {};
       const ra = audit.routes[route] = audit.routes[route] || {n: 0, beaten: 0, good: 0};
-      ra.n++; if (Q.sidious_defeated) ra.beaten++; if (['reborn', 'endures', 'second_reformation', 'republic_whole', 'long_peace', 'senate_sword'].indexOf(Q.ending) >= 0) ra.good++;
+      ra.n++; if (Q.sidious_defeated) ra.beaten++; if (SW.goodEnding(Q)) ra.good++;
       audit.routeFlags = audit.routeFlags || {charges: 0, chargesOk: 0, compact: 0, peace: 0, dooku: 0, palOut: 0};
       const rf = audit.routeFlags; if (Q.premature_accusations >= 1 || Q.gambit_kind === 'exposed') rf.charges++; if (Q.gambit_kind === 'exposed') rf.chargesOk++;
       if (Q.fc_vote) rf.compact++; if (Q.peace_achieved) rf.peace++; if (Q.dooku_turned) rf.dooku++; if (!Q.pal_was_chancellor || (Q.pal_office_months || 0) < 24) rf.palOut++;
@@ -952,6 +973,9 @@ function playOne(gameIndex) {
       if (Q.rim_was_radical) { audit.radicalRim++; if (Q.geonosis_seen) audit.radicalRimWar++; audit.radicalRimSep.push(rimSep); }
       else audit.softRimSep.push(rimSep);
     }
+    // the game's record, once every check on it has run
+    if (JSON_OUT) rows.push(METRICS.gameRow(SW, Q, r, {g, errors: errors.length - before.errors, nan: nanHere,
+      premise: hitCount(false) - before.premise, text: hitCount(true) - before.text, roadTry: ROAD_TRIES, roadFail: ROAD_FAILS}));
     if (VERBOSE) origLog(g, e, Q.date_label, 'steps', r.steps, r.stuck || '', 'ep', Q.emergency_powers, 'ev', (Q.evidence || 0).toFixed(1), 'gp', Math.round(Q.grand_plan), 'rc', Q.rc_r, 'pal', Q.pal_r, 'ch', Q.chancellor);
   }
   origLog('policy', POLICY_ARG, 'games', GAMES);
@@ -1046,5 +1070,7 @@ function playOne(gameIndex) {
   origLog('paths:'); Object.keys(paths).sort((a, b) => paths[b] - paths[a]).slice(0, 18).forEach(k => origLog('  ' + paths[k] + 'x ' + k));
   origLog('errors', Object.keys(errCount).length);
   for (const k of Object.keys(errCount).slice(0, 25)) origLog('  ' + errCount[k] + 'x ' + k);
-  
+  if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify({policy: POLICY_ARG, episode: EPISODE, seed: SEED, from: FROM, games: GAMES,
+    premises: PREMISE_HITS, errors: errCount, stuck: stucks, nan: nanKeys, rows}));
+
 })();
