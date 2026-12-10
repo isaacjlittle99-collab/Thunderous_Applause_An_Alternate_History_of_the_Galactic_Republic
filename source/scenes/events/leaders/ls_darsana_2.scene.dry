@@ -1,0 +1,34 @@
+title: Protection for the Mid Rim
+subtitle: Darsana has two plans to protect the Mid Rim.
+tags: event
+view-if: ls_ready = "darsana_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_war.svg
+on-arrival: {! SW.storyStep(Q, 'darsana', 2); !}
+
+= Protection for the Mid Rim
+
+**Darsana** has drafted two plans, and the Mid Rim's senators are lining up behind each.
+
+The first is a set of defence pacts between the Republic and the Mid Rim sectors, paid for from the Republic's budget. Republic cruisers would be stationed in the sectors, with crews drawn from the worlds they guard. It will cost the Caucus heavily in the Senate, and it will tie the Mid Rim to the Republic for years to come.
+
+The second is cheaper. Each sector would raise a militia of its own, with Republic money and its own officers, and our Hawks would celebrate it as the Mid Rim learning to defend itself. Darsana warns the Caucus that militias which answer to their sectors may one day decide that they answer to nobody else.
+
+- @pacts: Sign defence pacts between the Republic and the Mid Rim sectors.
+- @militias: Fund militias for the Mid Rim sectors.
+
+@pacts
+subtitle: −1 political capital. The Mid Rim will remember who protected it.
+choose-if: capital >= 1
+unavailable-subtitle: Needs 1 political capital.
+on-arrival: {! SW.storyRoad(Q, 'darsana', 'a'); !}
+
+The pacts pass the Senate after a long night of bargaining, with the Security Bloc's votes and some of the Independents'. The first Republic cruiser reaches Glee Anselm a month later, with a dozen Nautolans among its crew. The raiders do not come back that season, and the floating cities hold a festival that the HoloNet carries across the Mid Rim.
+
+@militias
+subtitle: The sectors will learn to rely on themselves.
+on-arrival: {! SW.storyRoad(Q, 'darsana', 'b'); !}
+
+The money goes out to the sectors within the month, and the militias recruit quickly. Glee Anselm raises two squadrons of its own, flown by Nautolans and commanded by an Anselmi admiral, and the raiders turn to easier targets. When the sector assemblies vote their thanks, they thank their militias by name, and the Republic not at all.

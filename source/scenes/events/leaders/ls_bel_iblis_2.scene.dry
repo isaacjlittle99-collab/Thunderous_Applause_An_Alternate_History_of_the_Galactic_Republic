@@ -1,0 +1,30 @@
+title: The Corellian Contract
+subtitle: Bel Iblis must decide who builds the patrol ships, and who commands them.
+tags: event
+view-if: ls_ready = "bel_iblis_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_war.svg
+on-arrival: {! SW.storyStep(Q, 'bel_iblis', 2); !}
+
+= The Corellian Contract
+
+The patrol ship bill is drafted in two versions. In the first, the contract goes to the Corellian Engineering Corporation, and the ships go to whichever command the Chancellery names. The Corporation's friends in the Senate will vote for it, and Corellia's yards will hire ten thousand workers.
+
+In the second, the contract is open to every yard in the Republic, and the ships answer to a patrol command under the Senate's Security Committee. It is slower, and the Corporation will not lobby for it. **Garm Bel Iblis** prefers it all the same. Ships that answer to the Senate, he tells the Caucus, can never be turned against it.
+
+- @contract: Back the Corellian contract.
+- @patrol: Put the patrol ships under the Senate's command.
+
+@contract
+subtitle: The other shipyards will call it a favour to Corellia.
+on-arrival: {! SW.storyRoad(Q, 'bel_iblis', 'a'); !}
+
+The bill passes with the Corporation's friends behind it, and the first keels are laid at Corellia within the season. The yards at Kuat and Fondor complain to the Security Committee that the contract was settled before the bill was written. The HoloNet prints the Corporation's donations to Caucus senators beside the roll call of the vote.
+
+@patrol
+subtitle: Our Hawks wanted the ships sooner.
+on-arrival: {! SW.storyRoad(Q, 'bel_iblis', 'b'); !}
+
+The bill takes three months longer than Bel Iblis hoped, and it passes with votes from the Independents and the Core Moderates. The patrol command is placed under the Security Committee, with its orders signed by the committee's chair. Our Hawks complain that the first ships will not fly for two years, and that the Senate has argued about who commands them before anyone has built one.

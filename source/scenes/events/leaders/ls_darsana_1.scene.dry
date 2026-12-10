@@ -1,0 +1,15 @@
+title: Raiders off Glee Anselm
+subtitle: Darsana's world is being raided, and the Republic has no ships to send.
+tags: event
+view-if: ls_ready = "darsana_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_war.svg
+on-arrival: {! SW.storyStep(Q, 'darsana', 1); !}
+
+= Raiders off Glee Anselm
+
+Raiders have struck the floating cities of Glee Anselm three times this season. They come from the unpoliced systems of the Mid Rim, take what cargo they can find, and are gone before the planetary militia can launch. On the last raid they took the crews of a Nautolan fishing fleet as well, and sold them on Zygerria.
+
+[+ ls_title +] **Darsana** of Glee Anselm brings both of the planet's peoples to the Caucus: a delegation of Anselmi from the coastal cities, and one of Nautolans from the deep-water settlements. The two peoples have never asked Coruscant for anything together before. This time they want protection, and they want it before the raiders come back.
