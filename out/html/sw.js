@@ -266,10 +266,13 @@
     D.radicals_steps0 = -1; D.hutt_rep_kind = ''; D.hutt_turned_why = ''; D.rc_lead = '';
     // the Caucus's leaders
     D.rc_chair_id = ''; D.rc_chancellor_id = ''; D.rfc_founder = ''; D.corvane_sway = 0;
-    for (var cli = 0; cli < SW.CAUCUS_IDS.length; cli++) { D['left_' + SW.CAUCUS_IDS[cli]] = 0; D['terms_' + SW.CAUCUS_IDS[cli]] = 0; D['ousted_n_' + SW.CAUCUS_IDS[cli]] = 0; D['stood_' + SW.CAUCUS_IDS[cli]] = 0; }
+    for (var cli = 0; cli < SW.CAUCUS_IDS.length; cli++) { D['left_' + SW.CAUCUS_IDS[cli]] = 0; D['terms_' + SW.CAUCUS_IDS[cli]] = 0; D['ousted_n_' + SW.CAUCUS_IDS[cli]] = 0; D['cp_broken_' + SW.CAUCUS_IDS[cli]] = -99; D['stood_' + SW.CAUCUS_IDS[cli]] = 0; }
     // a wing in revolt while our Chancellor sits
     D.chair_revolt_ready = 0; D.chair_revolt_f = ''; D.chair_revolts = 0; D.crv_name = ''; D.crv_label = ''; D.crv_grv = ''; D.crv_own = 0; D.crv_odds = ' ';
-    D.crv_base = 50; D.crv_for = 0; D.crv_against = 0; D.crv_won = 0; D.crv_how = ''; D.crv_walk = 0; D.cw_revolt = 0; D.crv_have = 'have'; D.crv_leader = '';
+    D.crv_base = 50; D.crv_for = 0; D.crv_against = 0; D.crv_won = 0; D.crv_how = ''; D.crv_walk = 0; D.cw_revolt = 0;
+    // the chair's congress pledge
+    D.cp_by = ''; D.cp_active = ''; D.cp_state = ''; D.cp_since = 0; D.cp_name = ''; D.cp_breaks = 0; D.cp_dec_seen = 0; D.cp_pow_seen = 0; D.cp_ept_seen = 0; D.cp_cuts_seen = 0;
+    D.cpb_ready = 0; D.cpb_who = ''; D.cpb_what = ''; D.cpb_how = ''; D.cpb_wing = ''; D.cpb_wing_label = ''; D.cpb_f = ''; D.rcg_kept = 0; D.rcg_kept_who = ''; D.crv_have = 'have'; D.crv_leader = '';
     // walkouts
     var WDS = ['walkout_ready', 'wk_wing', 'wk_wing_name', 'wk_bloc', 'wk_bloc_name', 'wk_leader', 'wk_leader_id', 'wk_winner', 'wk_winner_leader', 'wk_found', 'wk_join', 'wk_join_name', 'wk_grievance'];
     for (var wds = 0; wds < WDS.length; wds++) D[WDS[wds]] = '';
@@ -2679,7 +2682,7 @@
       if (!who) return '';
       var one = f === 'rimward';
       return 'The ' + SW.factionSpan(f) + (f === lead ? (one ? ', which leads now,' : ', who lead now,') : '') + (one ? ' puts' : ' put') + ' up <b>' + who + '</b>' +
-        (L.demand ? ' and ' + (one ? 'asks' : 'ask') + ' for ' + L.demand : '') + '.';
+        (L.demand ? ' and ' + (one ? 'asks' : 'ask') + ' for ' + L.demand : '') + '.' + (L.pledge ? ' The pledge to the congress: ' + SW.CHAIR_PLEDGES[L.pledge].name + '.' : '');
     }).filter(function (x) { return x; });
     if (standing.length > 1 && Q.rcg_intro.trim()) Q.rcg_intro = '<p>' + Q.rcg_intro + '</p><p>' + standing.join(' ') + '</p>';
     Q.rcg_lead = lead || '';
@@ -2698,9 +2701,12 @@
     Q.rcg_result = ' '; Q.rcg_round2 = ' '; Q.rcg_analysis = ' '; Q.rcg_box = ' '; Q.rcg_deadlock = 0; Q.rcg_effect = ' ';
   };
   SW.caucusTable = function (Q, sh) {
-    var h = '<table class="congress"><tr><th>Faction</th><th>Candidate</th><th>Delegates</th></tr>';
-    for (var f in sh) h += '<tr><td>' + SW.factionSpan(f, SW.FACTION_NAMES[f]) + '</td><td>' + (Q[f + '_leader'] || '') + '</td><td>' + Math.round(sh[f]) + '%</td></tr>';
-    return h + '<tr><td class="nonaff">Non-affiliated</td><td></td><td>' + SW.CAUCUS_NONAFF + '%</td></tr></table>';
+    var h = '<table class="congress"><tr><th>Faction</th><th>Candidate</th><th>Pledge</th><th>Delegates</th></tr>';
+    for (var f in sh) {
+      var L = SW.LEADERS[Q[f + '_leader_id']] || {};
+      h += '<tr><td>' + SW.factionSpan(f, SW.FACTION_NAMES[f]) + '</td><td>' + (Q[f + '_leader'] || '') + '</td><td>' + (L.pledge ? SW.CHAIR_PLEDGES[L.pledge].name : '') + '</td><td>' + Math.round(sh[f]) + '%</td></tr>';
+    }
+    return h + '<tr><td class="nonaff">Non-affiliated</td><td></td><td></td><td>' + SW.CAUCUS_NONAFF + '%</td></tr></table>';
   };
   SW.caucusChart = function (Q, sh) {
     var data = [];
@@ -2715,6 +2721,10 @@
     for (var a in SW.ADVISOR_FACTION) if (Q['adv_' + a] && sh[SW.ADVISOR_FACTION[a]] !== undefined) sh[SW.ADVISOR_FACTION[a]] += 2;
     var backed = n ? Q['rcg_c' + n + '_f'] : '';
     if (how === 'back' && backed) { sh[backed] += 6; Q.capital -= 1; }
+    // a chair who kept their congress pledge for a year or more is rewarded by their wing
+    Q.rcg_kept = 0;
+    var kc = SW.LEADERS[Q.cp_by];
+    if (SW.chairPledge(Q) && kc && sh[kc.group] !== undefined && Q.date - (Q.cp_since || 0) >= 12) { sh[kc.group] += 3; Q.rcg_kept = 1; Q.rcg_kept_who = kc.name; Q['rad_' + kc.group] = Math.max(0, (Q['rad_' + kc.group] || 0) - 6); }
     if (how === 'adv' && backed) { sh[backed] += 5; Q.advisor_action_timer = Math.max(Q.advisor_action_timer || 0, 3); }
     var tot = 0; for (f in sh) tot += sh[f];
     for (f in sh) sh[f] = (100 - SW.CAUCUS_NONAFF) * sh[f] / tot;
@@ -2773,6 +2783,9 @@
       'The ' + SW.factionSpan(winner) + (w1 ? ' keeps' : ' keep') + ' the lead of the Caucus, with ' + (Q.rc_chair || 'its leader') + ' in the chair.') +
       ' Our programme is now ' + SW.PROGRAMME_TEXT[winner] + '.' + (backed && backed !== winner ? ' The faction we backed lost, and will remember that we backed it.' : '');
     if (Q.rcg_changed) { var rp = SW.applyRipples(Q, winner); if (rp) Q.rcg_result += ' ' + rp; }
+    if (Q.rcg_kept) Q.rcg_result += ' ' + Q.rcg_kept_who + ' kept the pledge made at the last congress, and the delegates remembered it.';
+    SW.syncChair(Q); SW.renewChairPledge(Q);
+    if (Q.cp_name) Q.rcg_result += ' The chair pledges ' + Q.cp_name + '.';
     Q.rcg_effect = far ? 'The ' + SW.FACTION_LABEL[far] + ' resent' + (far === 'rimward' ? 's' : '') + ' the result, and ' + (far === 'rimward' ? 'its' : 'their') + ' delegates leave the hall before the closing speech.' : ' ';
     if (backed && backed !== winner) SW.addCaucusRad(Q, backed, 3, '');
     SW.caucusWalkoutCheck(Q, winner, backed);
@@ -2792,7 +2805,7 @@
   // what the galaxy does to them, in words (for the Senate tab, the cards and the walkout)
   SW.CAUCUS_WHY = {
     fear: 'fear in the streets', losing: 'a war being lost', weariness: 'a war without end', powers: 'the Chancellor\'s emergency powers',
-    hardship: 'the Rim\'s hardship', secession: 'the Rim worlds lost to secession', corruption: 'a corrupt Senate', scandal: 'scandal in our own ranks'
+    hardship: 'the Rim\'s hardship', pledge: 'a broken pledge to the congress', secession: 'the Rim worlds lost to secession', corruption: 'a corrupt Senate', scandal: 'scandal in our own ranks'
   };
   SW.addCaucusRad = function (Q, f, gain, why) {
     if (SW.FACTIONS.indexOf(f) < 0 || !gain) return;
@@ -2872,6 +2885,7 @@
       var L = SW.LEADERS[pool[i]], r = 0.3;
       try { r = L.rise ? L.rise(Q) : 0.3; } catch (e) { r = 0.3; }
       r += pool[i] === Q[f + '_leader_id'] ? 0.15 : 0;
+      if (Q['cp_broken_' + pool[i]] > Q.date) r -= 1;
       if (r > bs) { bs = r; best = pool[i]; }
     }
     if (best && best !== Q[f + '_leader_id']) SW.setLeader(Q, f, best);
@@ -5112,7 +5126,59 @@
     Q.pb_partner = (Q.rc_in_govt && (Q.govt_blocs || []).indexOf(b) >= 0) ? 1 : 0;
     if (Q._reactions) SW.react(Q, 'This breaks our pledge of ' + SW.PLEDGES[id].name + ' to the ' + SW.name(Q, b) + '.');
   };
+  // ---- the chair's congress pledge. Each leader makes one pledge to the congress, and it binds the Caucus while they chair.
+  // rev: a budget raising money this way breaks it; pri: a budget spending this way breaks it; need: a budget not spending
+  // this way breaks it. how: what the Caucus did, for the event.
+  SW.CHAIR_PLEDGES = {
+    no_loan: {name: 'no loans from the Banking Clan', rev: 'loan', how: 'the Caucus has backed a budget paid for with a loan from the Banking Clan'},
+    relief: {name: 'Rim relief in every budget we back', need: 'relief', how: 'the Caucus has backed a budget without Rim relief'},
+    no_levy: {name: 'no levy on the Core', rev: 'levy', how: 'the Caucus has backed a levy on the Core worlds'},
+    no_defence: {name: 'no defence spending in our budgets', pri: 'defence', how: 'the Caucus has backed a budget that spends on defence'},
+    no_print: {name: 'never to print money', rev: 'print', how: 'the Caucus has backed a budget paid for by debasing the credit'},
+    no_powers: {name: 'no new emergency powers and no rule by decree', how: ''},
+    no_bonds: {name: 'no war bonds', rev: 'bonds', how: 'the Caucus has backed a budget paid for with war bonds'},
+    defence: {name: 'defence spending in every budget we back', need: 'defence', how: 'the Caucus has backed a budget without defence spending'},
+    no_cuts: {name: 'no cuts to the fleet', how: 'the Caucus has backed cuts to the Republic\'s forces'},
+    no_tariffs: {name: 'no trade-route tariffs', rev: 'tariffs', how: 'the Caucus has backed tariffs on the trade routes'},
+    no_spice: {name: 'no spice duty', rev: 'spice', how: 'the Caucus has backed a duty on spice'},
+    no_subsidies: {name: 'no subsidies for the Core and the guilds', pri: 'subsidies', how: 'the Caucus has backed subsidies for the Core and the guilds'}
+  };
+  // the pledge in force: the chair's, unless broken
+  SW.chairPledge = function (Q) { return (Q.cp_state === 'kept' && Q.cp_by && Q.cp_by === Q.rc_chair_id) ? Q.cp_active : ''; };
+  // a new chair (or a chair renewed at the congress) pledges afresh
+  SW.renewChairPledge = function (Q) {
+    var id = Q.rc_chair_id, L = SW.LEADERS[id];
+    Q.cp_by = id || ''; Q.cp_active = L && L.pledge ? L.pledge : ''; Q.cp_state = Q.cp_active ? 'kept' : ''; Q.cp_since = Q.date;
+    Q.cp_name = Q.cp_active ? SW.CHAIR_PLEDGES[Q.cp_active].name : '';
+    Q.cp_dec_seen = Q.decrees_used || 0; Q.cp_pow_seen = Q.rc_powers_votes || 0; Q.cp_ept_seen = Q.rc_emergency_taken || 0; Q.cp_cuts_seen = Q.mil_cuts || 0;
+  };
+  SW.chairPledgeBudgetBreak = function (Q, rev, pri) {
+    var P = SW.CHAIR_PLEDGES[SW.chairPledge(Q)];
+    if (!P) return false;
+    return !!((P.rev && rev === P.rev) || (P.pri && pri === P.pri) || (P.need && pri !== null && pri !== undefined && pri !== P.need));
+  };
+  SW.breakChairPledge = function (Q, how) {
+    var id = Q.cp_by, L = SW.LEADERS[id], pid = SW.chairPledge(Q);
+    if (!pid || !L) return;
+    Q.cp_state = 'broken'; Q['cp_broken_' + id] = Q.date + 24; Q.cp_breaks = (Q.cp_breaks || 0) + 1;
+    SW.addCaucusRad(Q, L.group, 20, 'pledge');
+    Q.cpb_ready = 1; Q.cpb_who = L.name; Q.cpb_what = SW.CHAIR_PLEDGES[pid].name; Q.cpb_how = how || SW.CHAIR_PLEDGES[pid].how;
+    Q.cpb_wing = SW.factionSpan(L.group); Q.cpb_wing_label = SW.FACTION_LABEL[L.group]; Q.cpb_f = L.group;
+    if (Q._reactions) SW.react(Q, 'This breaks the chair\'s congress pledge: ' + SW.CHAIR_PLEDGES[pid].name + '.');
+  };
+  // powers, decrees and cuts to the forces, checked every visit
+  SW.chairPledgeTick = function (Q) {
+    if (Q.rc_chair_id !== Q.cp_by && !Q.finale) SW.renewChairPledge(Q);
+    var pid = SW.chairPledge(Q);
+    if (pid === 'no_powers') {
+      if ((Q.decrees_used || 0) > (Q.cp_dec_seen || 0)) SW.breakChairPledge(Q, 'our Chancellor has ruled by decree');
+      else if ((Q.rc_powers_votes || 0) > (Q.cp_pow_seen || 0) || (Q.rc_emergency_taken || 0) > (Q.cp_ept_seen || 0)) SW.breakChairPledge(Q, 'the Caucus has voted for new emergency powers');
+    }
+    if (pid === 'no_cuts' && (Q.mil_cuts || 0) > (Q.cp_cuts_seen || 0)) SW.breakChairPledge(Q, '');
+    Q.cp_dec_seen = Q.decrees_used || 0; Q.cp_pow_seen = Q.rc_powers_votes || 0; Q.cp_ept_seen = Q.rc_emergency_taken || 0; Q.cp_cuts_seen = Q.mil_cuts || 0;
+  };
   SW.checkBudgetPledges = function (Q, rev, pri) {
+    if (SW.chairPledgeBudgetBreak(Q, rev, pri)) SW.breakChairPledge(Q, '');
     if (rev === 'tariffs') SW.breakPledge(Q, 'no_tariffs', 'the Caucus backed trade-route tariffs');
     if (rev === 'levy') SW.breakPledge(Q, 'no_levy', 'the Caucus backed a levy on the Core');
     if (pri !== 'relief') SW.breakPledge(Q, 'rim_relief', 'the Caucus backed a budget without Rim relief');
@@ -5125,7 +5191,8 @@
     if (rev === 'levy' && Q.pl_no_levy) out.push('no levy on the Core');
     if (pri !== null && pri !== 'relief' && Q.pl_rim_relief) out.push('Rim relief in every budget');
     if (pri !== null && pri !== 'defence' && Q.pl_defence) out.push('defence spending in every budget');
-    return out.length ? 'Breaks our pledge of ' + out.join(' and ') + '.' : '';
+    var cp = SW.chairPledgeBudgetBreak(Q, rev, pri) ? 'Breaks the chair\'s congress pledge: ' + SW.CHAIR_PLEDGES[SW.chairPledge(Q)].name + '.' : '';
+    return (out.length ? 'Breaks our pledge of ' + out.join(' and ') + '.' : '') + (out.length && cp ? ' ' : '') + cp;
   };
   SW.pledgeTick = function (Q) {
     if (Q.pl_no_powers) {
@@ -7176,6 +7243,7 @@
     SW.leaderPressure(Q);
     SW.congressCheck(Q);
     SW.syncChair(Q);
+    SW.chairPledgeTick(Q);
     SW.caucusCongressCheck(Q);
     SW.wingState(Q);
     // a Republic made whole gives no cause for more than two emergency powers without a war; a disarmed Republic keeps no clone army

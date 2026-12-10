@@ -1,0 +1,31 @@
+title: A Pledge to the Congress Broken
+subtitle: Our own wing accuses the chair of breaking their word.
+tags: event
+view-if: cpb_ready and not finale and not game_ending
+priority: 3
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: cpb_ready = 0
+
+= A Pledge to the Congress Broken
+
+At the congress, [+ cpb_who +] stood before the delegates and pledged [+ cpb_what +]. The [+ cpb_wing +] cheered it, and many of their delegates voted for the pledge as much as for the candidate. Now [+ cpb_how +].
+
+[? if cp_breaks = 1 : The wing's whips print the congress speech and leave a copy on every desk in the Caucus offices, with the pledge underlined. ?][? if cp_breaks > 1 : It is not the first pledge to the congress the Caucus has broken, and the wing's whips no longer bother to print the speech. They read it aloud at their weekly meeting instead, to laughter that is not kind. ?] The wing's delegates say they will not put [+ cpb_who +] up at a congress again for two years, and some of them want more than that.
+
+- @apologise: Have the chair apologise to the wing's delegates.
+- @defend: Defend the decision.
+
+@apologise
+subtitle: −1 political capital. The wing's anger cools a little.
+choose-if: capital >= 1
+unavailable-subtitle: Needs 1 political capital.
+on-arrival: {! Q.capital -= 1; SW.addCaucusRad(Q, Q.cpb_f, -8, ''); !}
+
+[+ cpb_who +] meets the wing's delegates in a committee room and apologises without excuses, which few of them expected. They accept it politely. The promise to keep [+ cpb_who +] off the congress ballot stands, but the talk of anything worse dies down by the end of the week.
+
+@defend
+subtitle: The wing's anger stays where it is.
+on-arrival: {! SW.addCaucusRad(Q, Q.cpb_f, 3, ''); !}
+
+Our spokesman tells the press gallery that a pledge made at a congress cannot bind the Republic's budget in a crisis. The wing's delegates hear it as a lecture. Two of them give interviews that evening, and both use the word "betrayal".
