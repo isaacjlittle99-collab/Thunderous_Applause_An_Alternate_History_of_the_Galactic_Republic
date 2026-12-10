@@ -143,12 +143,16 @@ function smartWeight(id, Q) {
     // keep the bureaucrats on side
     [/bureau_reform$/, Q.bureau_relation < 45 ? 9 : 1], [/valorum_bureaucracy$|organa_bureau$|antilles_bureau$/, Q.bureau_relation < 35 ? 9 : 0.5],
     [/soothe$/, Q.capital >= 2 ? 5 : 1], [/truce$/, (Q.bureau_relation < 8 || Q.bureau_dossier >= 3) ? 6 : 1], [/valorum_way$/, Q.capital >= 3 ? 4 : 0.5],
+    // keep the Jedi Council on side, and answer its requests and the attacks on our ties to it
+    [/^ca_jedi$/, Q.jedi_relation < 60 ? 8 : 3], [/^ca_jedi\.visit$/, Q.jedi_relation < 62 ? 8 : 1],
+    [/^rec_jedi_ask_\w+\.grant$/, Q.jedi_relation < 68 ? 6 : 2], [/^rec_jedi_ask_\w+\.refuse$/, Q.jedi_relation < 68 ? 1 : 3],
+    [/^rec_jedi_tainted\.stand$/, Q.jedi_relation < 72 ? 5 : 2], [/^rec_jedi_tainted\.distance$/, Q.jedi_relation >= 72 ? 4 : 1], [/^rec_jedi_tainted\.inquiry$/, 0.3],
     // the arrest plan
     [/\.expose$/, 10], [/\.warrant$/, 9], [/fin_arrest_plan\.jedi$/, 0.3],
     // build the case
     [/^ca_investigate$/, Q.evidence < 10 ? 6 : 1], [/^sa_judiciary$/, 7], [/^sa_constitution$/, Q.senate_resolve >= 3 ? 7 : 3],
     [/^sa_security$/, 6], [/^sa_clones$/, 5], [/^ca_contributions$/, Q.capital <= 1 ? 7 : 1], [/^ca_routine$/, Q.capital <= 0 ? 4 : 0.5],
-    [/^ca_rim$/, Q.rim_hardship > 35 ? 5 : 2], [/^ca_jedi$/, 4], [/^ca_confront$/, 3], [/^ca_pact$/, (Q.war && (Q.war_ratio || 2) < 0.9) ? 8 : (Q.dooku_movement ? 5 : 2)],
+    [/^ca_rim$/, Q.rim_hardship > 35 ? 5 : 2], [/^ca_confront$/, 3], [/^ca_pact$/, (Q.war && (Q.war_ratio || 2) < 0.9) ? 8 : (Q.dooku_movement ? 5 : 2)],
     [/^ca_peace$/, Q.war ? 5 : 1], [/^ca_relations$/, 3], [/^ca_media$/, 3], [/^sa_rimaffairs$/, 5], [/^sa_finance$/, 4],
     [/^sa_diplomacy$/, Q.war ? 6 : 3],
     // advisors and leadership
@@ -335,6 +339,10 @@ const PREMISES = [
   [/^ld_delegation$/, Q => Q.delegation_formed, 'Delegation rallied without a Delegation'],
   [/^ld_evidence$/, Q => Q.evidence >= 3, 'evidence secured without a case'],
   [/^ld_jedi$/, Q => Q.jedi_relation >= 60, 'Jedi coordinated with without close relations'],
+  [/^rec_jedi_tainted$/, Q => Q.jedi_relation >= 60 && Q.jedi_standing < 45, 'our ties to the Jedi attacked while not close, or while the public trusted the Order'],
+  [/^rec_jedi_ask_\w+$/, Q => Q.jedi_relation >= 45, 'a request from a Council that is not our friend'],
+  [/^rec_jedi_ask_hearing$/, Q => !Q.war, 'the peacetime hearing request in wartime'],
+  [/^rec_jedi_ask_refusal$/, Q => Q.war && Q.jedi_generals, 'the Jedi general\'s court martial without Jedi generals'],
   [/^ld_anakin$/, Q => (Q.padme_alive && (Q.padme_married || Q.adv_amidala)) || Q.jedi_relation >= 60 || Q.quigon_alive, 'Anakin reached without anyone close to him'],
   [/^fin_gambit_response\.pact$/, Q => Q.pact_formed, 'Defence Pact mobilised without a Pact'],
   [/^fin_gambit_response\.army$/, Q => Q.army_oversight || Q.chips_removed || Q.senate_command, 'army called on without Senate command'],

@@ -1,0 +1,30 @@
+title: Funds for the Agricultural Corps
+subtitle: The Jedi ask the Republic to pay for their work on the Rim.
+tags: event
+view-if: jedi_ask_ready = "corps" and jedi_relation >= 45 and not finale and not game_ending
+max-visits: 1
+priority: 2
+new-page: true
+face-image: img/ev_rim.svg
+on-arrival: {! SW.jediAskOpen(Q); !}
+
+= Funds for the Agricultural Corps
+
+The Jedi Agricultural Corps has worked for centuries on the poorest worlds of the Rim, digging irrigation and breeding hardier crops. This year it cannot keep up. Harvests have failed across several sectors, and the Order's own funds will not stretch to the seed and machinery the Corps needs to replant them.
+
+The Council asks the Caucus to put a grant for the Corps into the Republic's budget. It asks quietly, through our liaison, and makes clear that it would rather the Order's name were kept out of the debate.
+
+- @grant: Find the money for the Corps.
+- @refuse: Tell the Council the budget has no room.
+
+@grant
+subtitle: A cost to the treasury. The Core Moderates will object.
+on-arrival: {! SW.jediAskResolve(Q, 'corps', 1); !}
+
+The grant goes through as a line in a supplementary budget, with no mention of the Order. By the next season the Corps has seed in the ground on a dozen worlds. The Core Moderates find the line anyway, and ask in committee why the Republic pays for the Jedi's charity.
+
+@refuse
+subtitle: The treasury is spared, and the Council will remember who refused.
+on-arrival: {! SW.jediAskResolve(Q, 'corps', 0); !}
+
+Our liaison carries the answer to the Temple. The Council accepts it politely and sells two of the Order's old retreats to pay for the seed itself. Our next request for a meeting with the Council takes three weeks to be answered.
