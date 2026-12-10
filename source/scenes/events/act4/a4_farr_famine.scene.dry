@@ -40,7 +40,7 @@ That week he opens a quiet line to Raxus, through a trader on Ryloth. He tells a
 @report
 view-if: not rc_chancellor
 subtitle: The Chancellor will be grateful, and Farr humiliated.
-on-arrival: {! Q[Q.chancellor_bloc + '_relation'] += 4; Q.rad_rimward += 10; Q.adv_farr = 0; Q.farr_relation_broken = 1; !}
+on-arrival: {! Q[Q.chancellor_bloc + '_relation'] += 4; Q.rad_rimward += 10; Q.farr_relation_broken = 1; SW.leaderLeaves(Q, 'farr', 1); !}
 
 We pass the Separatist offer to the Chancellery, with Farr's name on it. He is summoned to the Chancellor's office the next morning and kept there for three hours.
 

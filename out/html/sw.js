@@ -1199,9 +1199,34 @@
     if (fig && SW.LEADERS[fig]) Q.rc_leader = SW.LEADERS[fig].name;
     SW.syncAdvisorSeats(Q);
   };
+  // A leader leaves the story: for good (dead, or gone with a wing), or for a while (temporary: a lost seat, a broken
+  // friendship, which their own availability already reads). They leave our circle and any ministry, and the wing and
+  // the chair choose again.
+  SW.leaderLeaves = function (Q, id, temporary) {
+    if (!SW.LEADERS[id]) return;
+    if (!temporary) Q['left_' + id] = 1;
+    Q['adv_' + id] = 0;
+    if (Q.adv_away === id) Q.adv_away = '';
+    for (var c = 0; c < SW.COMMITTEES.length; c++) {
+      var mk = SW.COMMITTEES[c];
+      if (Q['minister_' + mk] === id) { Q['minister_' + mk] = ''; Q['minister_' + mk + '_name'] = ''; Q['minister_' + mk + '_bloc'] = ''; }
+    }
+    SW.countAdvisors(Q);
+    SW.syncChair(Q);
+  };
   // Our Chancellor leaves the circle of advisors and any ministry, and returns to the circle afterwards if there is room.
+  // A senator who has left the Caucus for good, or whose wing has gone, leaves the circle and any ministry.
   SW.syncAdvisorSeats = function (Q) {
-    for (var i = 0; i < SW.CAUCUS_IDS.length; i++) Q['advok_' + SW.CAUCUS_IDS[i]] = SW.advisorOk(Q, SW.CAUCUS_IDS[i]) ? 1 : 0;
+    for (var i = 0; i < SW.CAUCUS_IDS.length; i++) {
+      var ai = SW.CAUCUS_IDS[i], AL = SW.LEADERS[ai];
+      Q['advok_' + ai] = SW.advisorOk(Q, ai) ? 1 : 0;
+      if (Q['adv_' + ai] && (Q['left_' + ai] || !SW.factionActive(Q, AL.group))) Q['adv_' + ai] = 0;
+    }
+    for (var m = 0; m < SW.COMMITTEES.length; m++) {
+      var mm = SW.COMMITTEES[m], who = Q['minister_' + mm];
+      if (who && Q['minister_' + mm + '_bloc'] === 'rc' && !SW.ministerFree(Q, who)) { Q['minister_' + mm] = ''; Q['minister_' + mm + '_name'] = ''; Q['minister_' + mm + '_bloc'] = ''; }
+    }
+    SW.countAdvisors(Q);
     var cz = (Q.rc_chancellor && Q.rc_chancellor_id) || '';
     if (Q.adv_away && Q.adv_away !== cz) {
       var aw = Q.adv_away; Q.adv_away = '';
@@ -5444,7 +5469,7 @@
     var share = SW.off('splits') ? 0 : SW.clamp(Q[f + '_strength'] / 100 * 0.5, 0.04, 0.4);
     var L = SW.leader(Q, f), leaderId = Q[f + '_leader_id'];
     var dest = SW.SPLIT_DEST[f];
-    var own = L.firm >= 0.7 && !Q.rfc_formed;
+    var own = (SW.CAUCUS_IDS.indexOf(leaderId) >= 0 ? !!L.founds : L.firm >= 0.7) && !Q.rfc_formed;
     if (!own && Q.parties.indexOf(dest) < 0) dest = 'ind';
     var target = own ? 'rfc' : dest;
     if (own) {
@@ -6711,8 +6736,8 @@
       win: function (Q) { Q.midrim_rc += 1.5; Q.midrim_sep -= 5; }, lose: function (Q) { Q.midrim_sep += 5; Q.midrim_rim = (Q.midrim_rim || 0) + 1; }},
     chandrila: {name: 'Chandrila\'s senatorial mandate', world: 'Chandrila', region: 'core', from: 72, to: 92, adv: 'mothma',
       ours: 'Mon Mothma', theirs: function () { return 'a Core Moderate backed by the shipping lines'; },
-      stakes: 'Mon Mothma\'s seat. If she loses it, she is out of Caucus life for a year.', ok: function (Q) { return Q.mothma_joined || Q.date >= 36; },
-      win: function (Q) { Q.core_rc += 2; Q.rad_pacifist -= 3; }, lose: function (Q) { Q.mothma_out_until = Q.date + 12; if (Q.adv_mothma) { Q.adv_mothma = 0; Q.wv_lost_adv = 'Mon Mothma'; } Q.core_rc -= 1; }},
+      stakes: 'Mon Mothma\'s seat. If she loses it, she is out of Caucus life for a year.', ok: function (Q) { return (Q.mothma_joined || Q.date >= 36) && !(Q.rc_chancellor && Q.rc_chancellor_id === 'mothma'); },
+      win: function (Q) { Q.core_rc += 2; Q.rad_pacifist -= 3; }, lose: function (Q) { Q.mothma_out_until = Q.date + 12; if (Q.adv_mothma) Q.wv_lost_adv = 'Mon Mothma'; SW.leaderLeaves(Q, 'mothma', 1); Q.core_rc -= 1; }},
     naboo: {name: 'Naboo\'s royal election', world: 'Naboo', region: 'midrim', from: 96, to: 112, adv: 'amidala',
       ours: 'Queen Jamillia', theirs: function (Q) { return 'a loyalist of ' + ((Q && Q.pal_title) || 'Senator Palpatine'); },
       stakes: 'Palpatine\'s home world, and its delegations across the Chommell sector.', ok: function (Q) { return !Q.sidious_defeated && !Q.pal_disgraced; },
@@ -6720,10 +6745,11 @@
     corellia: {name: 'the Corellian Diet', world: 'Corellia', region: 'core', from: 100, to: 120, adv: 'bel_iblis',
       ours: 'Garm Bel Iblis\'s allies', theirs: function () { return 'hawks who want the Corellian fleet under the Navy\'s command'; },
       stakes: 'The Corellian fleet, which a friendly Diet would lend to the Republic\'s member forces.', ok: function (Q) { return Q.date >= 24; },
-      win: function (Q) { Q.member_forces += 1; Q.core_rc += 1; }, lose: function (Q) { Q.bel_iblis_out_until = Q.date + 12; if (Q.adv_bel_iblis) { Q.adv_bel_iblis = 0; Q.wv_lost_adv = 'Garm Bel Iblis'; } Q.core_sec += 1; }},
+      win: function (Q) { Q.member_forces += 1; Q.core_rc += 1; },
+      lose: function (Q) { if (!(Q.rc_chancellor && Q.rc_chancellor_id === 'bel_iblis')) { Q.bel_iblis_out_until = Q.date + 12; if (Q.adv_bel_iblis) Q.wv_lost_adv = 'Garm Bel Iblis'; SW.leaderLeaves(Q, 'bel_iblis', 1); } Q.core_sec += 1; }},
     rodia: {name: 'Rodia\'s senatorial election', world: 'Rodia', region: 'midrim', from: 118, to: 140, adv: 'farr',
       ours: 'Onaconda Farr', theirs: function () { return 'a guild-backed challenger'; },
-      stakes: 'Farr\'s mandate, and the Rim\'s trust in the Caucus.', ok: function (Q) { return !Q.farr_dead; },
+      stakes: 'Farr\'s mandate, and the Rim\'s trust in the Caucus.', ok: function (Q) { return !Q.farr_dead && !(Q.rc_chancellor && Q.rc_chancellor_id === 'farr'); },
       win: function (Q) { Q.midrim_rc += 1.5; Q.rim_relation += 4; Q.rad_rimward -= 3; }, lose: function (Q) { Q.midrim_guild = (Q.midrim_guild || 0) + 1; Q.rad_rimward += 4; }},
     kuat: {name: 'the Kuat succession', world: 'Kuat', region: 'core', from: 132, to: 152, adv: '',
       ours: 'the reform-minded heirs of Kuat of Kuat', theirs: function () { return 'an ally of Wilhuff Tarkin'; },
@@ -8524,12 +8550,12 @@
         'No Chancellor before him has held so many.' :
         'Supreme Chancellor ' + Q.chancellor + ' governs a Republic at war, with ' + SW.numWord(powers) + ' emergency powers.');
     }
-    var lead = Q.rc_lead && SW.WINGS[Q.rc_lead] ? SW.WINGS[Q.rc_lead].name : '';
+    var lead = Q.rc_lead && Q.rc_chair && SW.FACTION_NAMES[Q.rc_lead] ? Q.rc_chair + ' of the ' + SW.FACTION_NAMES[Q.rc_lead] : '';
     var blocs = (Q.parties || []).filter(function (b) { return b !== 'rc' && (Q[b + '_r'] || 0) >= 1; })
       .sort(function (a, b) { return (Q[b + '_r'] || 0) - (Q[a + '_r'] || 0); }).slice(0, 3)
       .map(function (b) { return 'the ' + SW.name(Q, b) + ' (' + Math.round(Q[b + '_r']) + '%)'; });
     p.push('The Ruusan Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
-      (lead ? ', led by its ' + lead + ' wing' : '') + '.' + (blocs.length ? ' The largest blocs are ' + (blocs.length > 1 ? blocs.slice(0, -1).join(', ') + ' and ' + blocs[blocs.length - 1] : blocs[0]) + '.' : ''));
+      (lead ? ', with ' + lead + ' in the chair' : '') + '.' + (blocs.length ? ' The largest blocs are ' + (blocs.length > 1 ? blocs.slice(0, -1).join(', ') + ' and ' + blocs[blocs.length - 1] : blocs[0]) + '.' : ''));
     p.push(Q.episode === 2 ? 'And on Coruscant, the Sith Lord who arranged all of this is waiting for the war he has prepared.' :
       'In the city below the Senate, the Sith Lord who arranged all of this is preparing his last move. No one in the Senate knows his name.');
     h += p.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>';

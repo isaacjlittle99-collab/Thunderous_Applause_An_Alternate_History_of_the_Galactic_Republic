@@ -5,7 +5,7 @@ view-if: date >= 60
 max-visits: 1
 new-page: true
 face-image: img/ev_naboo.svg
-on-arrival: {! Q.padme_senator = 1; Q.midrim_rc += 2; Q.inst_strength += 3; SW.countAdvisors(Q); Q.padme_joined = 0; if (Q.n_advisors < 3) { Q.adv_amidala = 1; Q.padme_joined = 1; } !}
+on-arrival: {! Q.padme_senator = 1; Q.midrim_rc += 2; Q.pacifist_strength += 3; SW.countAdvisors(Q); Q.padme_joined = 0; if (Q.n_advisors < 3) { Q.adv_amidala = 1; Q.padme_joined = 1; } !}
 
 = Senator Amidala
 

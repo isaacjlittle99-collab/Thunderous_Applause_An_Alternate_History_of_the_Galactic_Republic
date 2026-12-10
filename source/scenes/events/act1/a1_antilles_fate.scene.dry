@@ -9,8 +9,8 @@ face-image: img/ev_senate.svg
 on-arrival: {!
 Q.antilles_gone = 1;
 Q.antilles_chancellor = (Q.chancellor === 'Bail Antilles') ? 1 : 0;
-Q.adv_antilles = 0;
-if (!Q.antilles_chancellor) SW.setLeader(Q, 'inst', 'organa');
+if (!Q.antilles_chancellor) { SW.leaderLeaves(Q, 'antilles'); SW.setLeader(Q, 'inst', 'organa'); }
+else Q.adv_antilles = 0;
 SW.countAdvisors(Q);
 if (Q.n_advisors < 3) { Q.adv_organa = 1; Q.inst_strength += 3; }
 SW.countAdvisors(Q);
