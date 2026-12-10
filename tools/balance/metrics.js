@@ -3,6 +3,17 @@
 'use strict';
 
 const WINGS = ['inst', 'rimward', 'pacifist', 'hawk'];
+// The paths to victory: each wing's road carried to its end, or charges against him that stick.
+// The game's own list (SW.PATHS) is used when it has one.
+const PATH_IDS = ['inst', 'rimward', 'pacifist', 'hawk', 'unmask'];
+const PATHS_FALLBACK = {
+  inst: Q => Q.charter_ratified, rimward: Q => (Q.road_rimward || 0) >= 3, pacifist: Q => (Q.road_pacifist || 0) >= 3,
+  hawk: Q => (Q.road_hawk || 0) >= 3, unmask: Q => Q.charges_ok
+};
+function pathsDone(SW, Q) {
+  if (SW.PATHS) return Object.keys(SW.PATHS).filter(p => SW.PATHS[p].done(Q));
+  return PATH_IDS.filter(p => PATHS_FALLBACK[p](Q));
+}
 
 // which way through the crisis a game took
 function route(Q, visits) {
@@ -22,15 +33,15 @@ function gameRow(SW, Q, r, extra) {
   const t = r.trace || {};
   const visits = r.visits || {};
   const chancellors = (t.chancellors || []).filter(c => !c.startsWith('33:'));
-  const path = SW.pathDone ? (SW.pathDone(Q) || '') : '';
+  const done = pathsDone(SW, Q);
   const good = flag(SW.goodEnding(Q));
   const row = {
     g: extra.g,
     ending: Q.ending || (r.stuck ? 'STUCK' : 'none'),
     good,
-    path,
-    path_done: flag(path),
-    good_without_path: flag(good && !path),
+    path: done.join('+'),
+    path_done: flag(done.length),
+    good_without_path: flag(good && !done.length),
     beaten: flag(Q.sidious_defeated),
     restored: flag(Q.restoration_passed),
     finale: flag(Q.finale),
@@ -67,6 +78,7 @@ function gameRow(SW, Q, r, extra) {
     premise: extra.premise || 0,
     text: extra.text || 0
   };
+  for (const p of PATH_IDS) row['path_' + p] = flag(done.indexOf(p) >= 0);
   // each wing's road: whether the wing ever led the Caucus, how often its card was played, the steps tried and the level reached
   for (const f of WINGS) {
     row['led_' + f] = flag(t.led && t.led[f]);
@@ -80,4 +92,4 @@ function gameRow(SW, Q, r, extra) {
   return row;
 }
 
-module.exports = {gameRow, route, WINGS};
+module.exports = {gameRow, route, WINGS, PATH_IDS};
