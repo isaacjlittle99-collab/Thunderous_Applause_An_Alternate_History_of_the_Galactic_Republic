@@ -334,7 +334,7 @@
     D.cm_msg = ''; D.cm_disrupted = 0; D.cm_protect_won = 0; D.cm_disruptor = ''; D.cm_threat = 0; D.cm_local = 0; D.cm_force_note = 0; D.jf_txt = 0; D.el_mom_note = 0; D.el_mom_text = ''; D.force_uses = 0; D.disruptions = 0; D.protects_won = 0; D.protects_lost = 0;
     D.momentum_why = ''; D.momentum_why_sign = 0; D.momentum_reforms_seen = 0; D.election_season = 0;
     // the Chancellor race
-    D.el_cand_id = ''; D.el_acting = 0; D.el_acting_text = ' '; D.el_appeal_done = 0; D.rc_acting_id = ''; D.el_bought_amt = 0; D.el_exposed = 0; D.el_pledges_made = 0; D.el_deal = ''; D.el_deal_chair = ''; D.el_deal_chair_name = '';
+    D.el_cand_id = ''; D.el_acting = 0; D.acting_stood = 0; D.el_acting_text = ' '; D.el_appeal_done = 0; D.rc_acting_id = ''; D.el_bought_amt = 0; D.el_exposed = 0; D.el_pledges_made = 0; D.el_deal = ''; D.el_deal_chair = ''; D.el_deal_chair_name = '';
     D.el_deal_won = 0; D.el_done = 0; D.el_whip = ''; D.el_backing_name = ''; D.el_proj_share = 0; D.el_act_share = 0; D.el_proj_exact = 0; D.el_res1 = []; D.el_top = [];
     D.el_switch_note = ''; D.el_whip_note = ''; D.el_join_pledge = ''; D.el_join_price = ' '; D.el_text = ''; D.el_cands = [];
     D.eb_a = ''; D.eb_b = ''; D.eb_a_name = ''; D.eb_b_name = ''; D.eb_ours_in = 0; D.eb_ours_out = 0; D.eb_backing_name = ''; D.eb_out = []; D.eb_out_main = ''; D.eb_out_name = ''; D.eb_out_cand = '';
@@ -1276,7 +1276,7 @@
       }
       if (cand) {
         var C = SW.LEADERS[cand], ch = chair ? SW.LEADERS[chair].name : '';
-        Q.rc_acting_id = cand; Q.el_acting = 1;
+        Q.rc_acting_id = cand; Q.el_acting = 1; Q.acting_stood = (Q.acting_stood || 0) + 1;
         Q.el_acting_text = (ch ? ch + ((Q['terms_' + chair] || 0) >= 2 ? ' has served two terms as Chancellor and may not stand again. ' : ' cannot stand this time. ') :
           'The Caucus has no leader to put up. ') + C.name + ' of our ' + SW.FACTION_LABEL[C.group] + ' stands for the Caucus as acting leader, and will take the party\'s chair on winning.';
       }
@@ -2685,7 +2685,13 @@
   // our Chancellor chairs the Caucus: no congress can replace them while they sit
   SW.chairInOffice = function (Q) { return !!(Q.rc_chancellor && Q.rc_chancellor_id && Q.rc_chancellor_id === Q.rc_chair_id); };
   SW.chairRevoltOpen = function (Q) {
-    var f = Q.chair_revolt_f, cw = (SW.LEADERS[Q.rc_chancellor_id] || {}).group || SW.rcLead(Q);
+    var cw = (SW.LEADERS[Q.rc_chancellor_id] || {}).group || SW.rcLead(Q);
+    // the wing in revolt: the one on the brink, or else our angriest other wing
+    if (SW.FACTIONS.indexOf(Q.chair_revolt_f) < 0) {
+      var act = SW.FACTIONS.filter(function (x) { return SW.factionActive(Q, x); });
+      Q.chair_revolt_f = SW.caucusRevolt(Q) || act.filter(function (x) { return x !== cw; }).sort(function (x, y) { return (Q['rad_' + y] || 0) - (Q['rad_' + x] || 0); })[0] || act[0] || 'inst';
+    }
+    var f = Q.chair_revolt_f;
     Q.chair_revolt_ready = 0;
     Q.crv_name = SW.factionSpan(f); Q.crv_label = SW.FACTION_LABEL[f]; Q.crv_own = f === cw ? 1 : 0;
     Q.crv_have = f === 'rimward' ? 'has' : 'have'; Q.crv_leader = Q[f + '_leader'] || 'Their leader';
@@ -2737,14 +2743,17 @@
       revolt: 'The ' + SW.factionSpan(rvf) + (rvf === 'rimward' ? ' is' : ' are') + ' on the brink' + (grv ? ', ' + grv : '') + ', and ' + (rvf === 'rimward' ? 'has' : 'have') + ' forced an early congress. Their delegates arrive with a list of demands and a draft statement of resignation.',
       outgrown: 'The ' + SW.factionSpan(lead || 'inst') + ' no longer speak for most of the Caucus, and the delegates have called an early congress to say so.'
     }[Q.rcg_why] || ' ';
-    // who is standing for each faction, and what they ask of the leadership
+    // who is standing for each faction, and what they ask of the leadership (each pair of rivals named once)
+    var rivalsSaid = {};
     var standing = fs.map(function (f) {
-      var L = SW.LEADERS[Q[f + '_leader_id']] || {}, who = Q[f + '_leader'] || L.name;
+      var lid = Q[f + '_leader_id'], L = SW.LEADERS[lid] || {}, who = Q[f + '_leader'] || L.name, rid = SW.chairRival(Q, lid), rkey = [lid, rid].sort().join('|');
       if (!who) return '';
+      var rline = SW.isUnifier(Q, lid) ? ' ' + who + ' has no rival in the Caucus.' : (rid && !rivalsSaid[rkey] ? ' ' + who + ' and ' + SW.LEADERS[rid].name + ' are rivals in the Caucus.' : '');
+      if (rid) rivalsSaid[rkey] = 1;
       var one = f === 'rimward';
       return 'The ' + SW.factionSpan(f) + (f === lead ? (one ? ', which leads now,' : ', who lead now,') : '') + (one ? ' puts' : ' put') + ' up <b>' + who + '</b>' +
         (L.demand ? ' and ' + (one ? 'asks' : 'ask') + ' for ' + L.demand : '') + '.' + (L.pledge ? ' The pledge to the congress: ' + SW.CHAIR_PLEDGES[L.pledge].name + '.' : '') +
-        (SW.isUnifier(Q, Q[f + '_leader_id']) ? ' ' + who + ' has no rival in the Caucus.' : (SW.chairRival(Q, Q[f + '_leader_id']) ? ' ' + who + ' and ' + SW.LEADERS[SW.chairRival(Q, Q[f + '_leader_id'])].name + ' are rivals in the Caucus.' : ''));
+        rline;
     }).filter(function (x) { return x; });
     if (standing.length > 1 && Q.rcg_intro.trim()) Q.rcg_intro = '<p>' + Q.rcg_intro + '</p><p>' + standing.join(' ') + '</p>';
     Q.rcg_lead = lead || '';
