@@ -22,7 +22,7 @@ on-arrival: war_begins_seen = 1
 @generals
 view-if: not jedi_service_act
 subtitle: A better-run war, at a heavy cost to the Order.
-on-arrival: jedi_generals = 1; war_balance += 1
+on-arrival: {! Q.jedi_generals = 1; Q.war_balance += 1; SW.jediSlight(Q, -4, 'our vote to make the Jedi generals'); !}
 
 The Senate commissions the Jedi Knights as generals and the Masters as high generals. The first of them are at the front within the month.
 
@@ -60,7 +60,7 @@ else { Q.ws_held = 1; Q.jedi_generals = 0; Q.war_balance -= 1; Q.jedi_relation +
 @suspend
 view-if: jedi_service_act
 subtitle: A better-run war. The Order will pay for it, and remember who let it happen.
-on-arrival: {! SW.suspendServiceAct(Q); Q.jedi_relation -= 6; Q.rad_hawk -= 2; !}
+on-arrival: {! SW.suspendServiceAct(Q); SW.jediSlight(Q, -6, 'our consent to suspend the Jedi Service Act'); Q.rad_hawk -= 2; !}
 
 We let the motion pass without a fight. The Act is suspended for the duration of the war, and the Jedi Knights are commissioned as generals. Our Hawks are pleased.
 

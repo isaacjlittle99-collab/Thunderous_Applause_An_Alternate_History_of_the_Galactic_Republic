@@ -22,7 +22,7 @@ on-arrival: padme_married = 1; anakin_fall += 0.5; knows_wedding = 1 if adv_amid
 subtitle: [? if jedi_reform >= 1 : After our reform campaign, the Council may be more understanding. ?][? if jedi_reform < 1 : The Council's rules are strict. ?]
 on-arrival: {!
 if (Q.jedi_reform >= 1 || Q.jedi_relation >= 70) { Q.anakin_fall -= 2; Q.wedding_accepted = 1; Q.jedi_reformed = 1; }
-else { Q.anakin_fall += 1; Q.wedding_accepted = 0; Q.jedi_relation -= 4; }
+else { Q.anakin_fall += 1; Q.wedding_accepted = 0; SW.jediSlight(Q, -4, 'the trouble we brought them over a secret marriage'); }
 !}
 
 [? if wedding_accepted : They go to the Council together. After a long deliberation, the Masters do something the Order has not done in living memory: they allow Skywalker to remain a Jedi, and married, provided he keeps nothing from them. For the first time in years Anakin has nothing to hide, and his master says he has not seen him so at ease. ?][? if not wedding_accepted : The Council is appalled. Skywalker is put on probation and kept from the front, and Padmé's name is not to be spoken at the Temple. He goes to [+ pal_title +] for comfort, as he always does, and stays late. ?]

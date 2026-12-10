@@ -11,6 +11,11 @@ Q.order66_seen = 1;
 if (Q.clones >= 3 && !Q.chips_removed) {
     var survive = (Q.army_oversight ? 0.25 : 0) + (Q.senate_command ? 0.25 : 0) + (Q.new_jedi_order ? 0.2 : 0);
     Q.order66 = 1; Q.jedi_strength = 1 + survive * 6 + Q.clone_trust * 0.2; Q.jedi_standing -= 30;
+    // the Order's friends in the Senate are named with it
+    if (Q.sidious_free && !Q.contingency && Q.jedi_relation >= 60) {
+        Q.o66_friends = 1; Q.rc_r = SW.round1(Math.max(0, (Q.rc_r || 0) - 1)); Q.fear += 2;
+        Q.petition_signatures = Math.max(0, (Q.petition_signatures || 0) - 2);
+    }
 } else {
     Q.order66_failed = 1;
 }
@@ -26,6 +31,8 @@ if (Q.contingency) Q.civil_war_pending = 1;
 [? if order66 : On Kashyyyk, on Felucia, on Mygeeto and on a hundred other worlds, clone troopers turn their weapons on the Jedi [? if jedi_generals : generals they have served beside since the war began?][? if not jedi_generals : they have guarded and worked beside, as scouts and peacekeepers, since the war began?]. Most of the Jedi are shot from behind. ?]
 
 [? if order66 and anakin_fallen : On Coruscant, Darth Vader leads the 501st Legion up the steps of the Jedi Temple. The Temple burns through the night. ?][? if order66 and not anakin_fallen : A few escape: Obi-Wan Kenobi, Master Yoda and a handful of others, who go to ground and wait. ?]
+
+[? if o66_friends : Within a day, [+ pal_office +] publishes a list of senators who "kept close company with the traitors". The Caucus is on it, near the top. Our years of friendship with the Order are now read out as evidence against us. Some of our senators stop answering their doors, and a few of them stop voting with us. ?]
 
 [? if order66 and army_oversight : The Senate's oversight committee sees the first reports come in and raises the alarm within minutes. On some worlds the commanders hesitate, and their Jedi have time to run. ?]
 

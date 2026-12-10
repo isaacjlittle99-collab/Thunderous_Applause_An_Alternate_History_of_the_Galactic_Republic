@@ -1,0 +1,37 @@
+title: Our Ties to the Jedi
+subtitle: The HoloNet asks whether the Caucus answers to the voters or to the Temple.
+tags: event
+view-if: jedi_taint_ready and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_holonet.svg
+on-arrival: {! SW.jediTaintOpen(Q); !}
+
+= Our Ties to the Jedi
+
+[? if jedi_taints <= 1 : Public trust in the Jedi Order is falling, and the HoloNet has noticed who still defends it. [? if war : One newsfeed runs pictures of our senators on the Temple steps beside footage from a lost battle. ?][? if not war : One newsfeed runs pictures of our senators on the Temple steps beside a list of the Order's recent failures. ?] A commentator calls the Caucus "the Temple's party" and asks whether our senators answer to the voters or to the Jedi Council. ?][? if jedi_taints > 1 : The HoloNet has found its old name for us again. Public trust in the Order has fallen since the last time, and a newsfeed calls the Caucus "the Temple's party" in a headline before any of our senators has said a word. ?]
+
+By the end of the week the phrase is in a dozen speeches on the Senate floor, most of them from senators who never trusted the Order. In the committee rooms, [+ pal_people +] repeat it to anyone who will listen. Our whips report that some of our own members have started to leave the Temple's invitations unanswered.
+
+- @stand: Stand by the Order in public.
+- @distance: Keep our distance from the Temple in public.
+- @inquiry: Call for an inquiry into the Jedi command.
+
+@stand
+subtitle: Closer ties with the Council, at a cost with the voters and the hawks.
+on-arrival: {! SW.jediTaintResolve(Q, 'stand'); !}
+
+Our leaders walk up the Temple steps in front of the cameras and come out an hour later with a Jedi Master beside them. The newsfeeds run the pictures all week. The Council sends a short note of thanks, written by hand. Two of our committee partners ask, less warmly, whether the Caucus has thought about how this looks.
+
+@distance
+subtitle: The attacks fade, and the Council loses faith in us.
+on-arrival: {! SW.jediTaintResolve(Q, 'distance'); !}
+
+Our liaison to the Temple is moved to other work, and our senators stop accepting the Council's invitations. The phrase drops out of the newsfeeds within a month. At the Temple, the Masters who argued for trusting the Senate find they have less to say at the Council's meetings.
+
+@inquiry
+view-if: jedi_generals
+subtitle: The hawks approve, and the Council will not forgive it soon.
+on-arrival: {! SW.jediTaintResolve(Q, 'inquiry'); !}
+
+Our senators table a motion for an inquiry into the conduct of the war's Jedi commanders. The hawks vote for it with real pleasure, and the newsfeeds call it brave. The Council makes no answer in public. In private, its liaison returns our latest invitation to the Temple unopened.

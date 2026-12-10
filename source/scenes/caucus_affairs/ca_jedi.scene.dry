@@ -33,7 +33,7 @@ subtitle: [? if jedi_relation >= 45 : They may listen. ?][? if jedi_relation < 4
 choose-if: jedi_relation >= 45
 unavailable-subtitle: Our relations with the Jedi are too weak.
 count-visits-max: 9
-on-arrival: jedi_suspicion += 1; jedi_relation -= 2; evidence += 0.2
+on-arrival: {! Q.jedi_suspicion += 1; SW.jediSlight(Q, -2, 'our pressure to widen the hunt for the Sith'); Q.evidence += 0.2; !}
 
 [? if @ca_jedi.hunt <= 1 : The Council agrees to widen its search, quietly. Master Yoda hears our envoy's account to the end with his eyes closed. "Clouded, this is," he says when it is over, and nothing more. ?][? if @ca_jedi.hunt > 1 : The Council agrees to widen its search again. Master Windu asks what, exactly, the Caucus has found since the last time, and our envoy has less to tell him than either of them would like. ?]
 
@@ -47,7 +47,7 @@ The Caucus reminds the Senate that the Jedi kept the peace for a thousand years 
 @reform
 view-if: (date >= 108 or war) and jedi_reform < 3 and not jedi_reformed
 subtitle: The Order will resent it, and a less rigid Order might keep its troubled Knights.
-on-arrival: jedi_reform += 1; jedi_relation -= 4; anakin_fall -= 0.7; jedi_standing += 1; jedi_timer = 1
+on-arrival: {! Q.jedi_reform += 1; SW.jediSlight(Q, -4, 'our campaign to reform the Jedi Code'); Q.anakin_fall -= 0.7; Q.jedi_standing += 1; Q.jedi_timer = 1; !}
 
 [? if jedi_reform < 2 : The Caucus argues in the Senate that the Order's rules on attachment, and on taking infants from their families, belong to a calmer age. [? if war : So does the rule that makes its Knights generals at the Chancellor's word. ?] Some of the younger Jedi agree, quietly. ?][? if jedi_reform >= 2 and jedi_reform < 3 : The argument for reform reaches the Temple itself. A few Knights write to the Council asking for the rule on attachment to be reconsidered, and the Council does not answer them in public. ?][? if jedi_reform >= 3 : The debate over the Order's rules is now open, in the Senate and inside the Temple. The Council agrees to hear the case for reform at a full session. ?]
 
