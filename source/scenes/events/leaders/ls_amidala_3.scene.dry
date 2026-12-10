@@ -1,0 +1,23 @@
+title: Amidala and the Chancellor's Council
+subtitle: Amidala's answer to the Chancellor has had its consequences.
+tags: event
+view-if: ls_ready = "amidala_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: {! SW.storyStep(Q, 'amidala', 3); !}
+
+= Amidala and the Chancellor's Council
+
+[? if ls_amidala_road = "a" : The Chancellor's study, the ninth meeting of the council. The other members have gone, and the Chancellor has asked Amidala to stay a moment. ?]
+
+[? if ls_amidala_road = "a" and pal_chancellor and anakin_found : He talks about Naboo, and then about a young Jedi he has followed with interest since the blockade, whom he thinks the Jedi Council holds back. He asks whether she has seen the boy lately. Amidala says that she has not, and the Chancellor smiles and lets her go. ?][? if ls_amidala_road = "a" and not (pal_chancellor and anakin_found) : The Chancellor talks about the Senate's failures, and asks what the Caucus would accept if the council proposed a new emergency power. Amidala says she cannot answer for the Caucus. The Chancellor thanks her and lets her go. ?]
+
+[? if ls_amidala_road = "a" : In the anteroom a Jedi Master is waiting for an appointment. He asks her, quite casually, how often the council meets and who attends. She tells him. He thanks her and writes nothing down. ?]
+
+[? if ls_amidala_road = "a" : From then on, a Jedi waits in the anteroom on the council's evenings, for an appointment that is never kept. ?]
+
+[? if ls_amidala_road = "b" : Zhellday, the committee room on the Caucus's floor. The opposition that began with a handful of senators no longer fits in it, and the overflow stands in the corridor and listens through the open door. [? if advok_organa : Organa chairs the meeting when Amidala is called to the floor. ?] ?]
+
+[? if ls_amidala_road = "b" : The opposition's statements are read in the chamber each week, and the HoloNet carries them. Senators who used to sit with other wings of the Caucus come to the Zhellday meetings and stay on for the Pacifists' own meeting afterwards, and several have asked to join the wing. ?]

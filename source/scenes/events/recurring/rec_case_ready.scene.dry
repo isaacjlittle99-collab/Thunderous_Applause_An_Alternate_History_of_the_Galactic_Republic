@@ -10,7 +10,7 @@ on-arrival: {! Q.case_ready = 0; Q.case_timer = 2; Q.case_odds = Math.round(100 
 
 = The Case Is Ready
 
-[? if @rec_case_ready <= 1 : Our investigators have been working on this for years. Tonight they lay it all out on Bail Organa's table, page by page: the ledgers from Muunilinst, the transmission logs, the testimony, the dates that fit together and the ones that were made to. When they have finished, they tell him that the man behind it can be named before the full Senate. ?][? if @rec_case_ready > 1 : The investigators are back at Bail Organa's table with what they have found since the last time. The file is thicker, and the gaps in it are smaller. They tell him again that the man behind it can be named before the full Senate. ?]
+[? if @rec_case_ready <= 1 : Our investigators have been working on this for years. Tonight they lay it all out on Bail Organa's table, page by page: the bank records from Muunilinst, the transmission logs, the testimony, the dates that fit together and the ones that were made to. When they have finished, they tell him that the man behind it can be named before the full Senate. ?][? if @rec_case_ready > 1 : The investigators are back at Bail Organa's table with what they have found since the last time. The file is thicker, and the gaps in it are smaller. They tell him again that the man behind it can be named before the full Senate. ?]
 
 If the charges hold, his allies will desert him, and he will have to show his hand at once, before he is ready. If they fail, the Caucus will look like a party of fantasists, and he will come out of it stronger than before.
 
@@ -27,4 +27,4 @@ go-to: fin_charges
 @wait
 subtitle: Every month gives us more proof, and gives him more time.
 
-The files go back into the safe behind Organa's desk. The investigators go back to the ledgers, and Organa stays in his office until the cleaning droids have finished the corridor outside.
+The files go back into the safe behind Organa's desk. The investigators go back to the bank records, and Organa stays in his office until the cleaning droids have finished the corridor outside.

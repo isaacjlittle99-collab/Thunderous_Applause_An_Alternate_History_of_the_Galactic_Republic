@@ -1,0 +1,45 @@
+title: A Rival in the Caucus
+subtitle: A rival of the chair has stopped keeping quiet.
+tags: event
+view-if: rival_ready and not finale and not game_ending
+priority: 2
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.rivalOpen(Q); !}
+
+= A Rival in the Caucus
+
+[? if rv_ok and rival_events = 0 : Every party has its feuds, and ours has one that the HoloNet enjoys. ?][? if rv_ok and rival_events > 0 : The feud at the top of the Caucus is back in the newsfeeds. ?][? if rv_ok : [+ rv_name +] of our [+ rv_wing +] has opposed [+ rv_chair +] on almost everything since the congress, and has stopped doing it in private. This week [+ rv_name +] voted against the leadership twice, briefed the press gallery against the chair, and took a dozen of the wing's senators to dinner on the evening of the Caucus meeting. ?][? if not rv_ok : The feud at the top of the Caucus has burned itself out before anyone had to settle it. ?]
+
+[? if rv_ok : The wing's whips say they cannot answer for their own senators until the chair makes peace with [+ rv_name +], one way or another. ?]
+
+- @seat: Give [+ rv_name +] a seat among our advisors.
+- @concede: Give way to [+ rv_name +] on the point in dispute.
+- @stew: Let [+ rv_name +] carry on.
+- @calm: Carry on.
+
+@seat
+view-if: rv_ok and rv_can_seat
+subtitle: Takes a place in our circle. The feud cools while [+ rv_name +] sits there.
+on-arrival: {! SW.rivalResolve(Q, 'seat'); !}
+
+[+ rv_name +] accepts the seat with a short speech about unity that nobody believes, and then turns up to every meeting of the circle prepared. The briefings against the chair stop. The wing's senators go back to voting with the leadership, most of the time.
+
+@concede
+view-if: rv_ok
+subtitle: −2 political capital. The rival's wing calms, and the chair's own wing grumbles.
+choose-if: capital >= 2
+unavailable-subtitle: Needs 2 political capital.
+on-arrival: {! SW.rivalResolve(Q, 'concede'); !}
+
+The chair concedes the point at a meeting of the whole Caucus, which [+ rv_name +] makes sure is well attended. The wing's senators get what they wanted and stop dining out against the leadership. The chair's own wing is less pleased, and says so in private.
+
+@stew
+view-if: rv_ok
+subtitle: [+ rv_name +] will gain ground at the next congress.
+on-arrival: {! SW.rivalResolve(Q, 'stew'); !}
+
+The chair does not answer the briefings and does not invite [+ rv_name +] to anything. The dinners continue. By the end of the month the wing's delegates are counting votes for the next congress, and not in the chair's favour.
+
+@calm
+view-if: not rv_ok

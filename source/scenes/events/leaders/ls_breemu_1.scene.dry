@@ -1,0 +1,17 @@
+title: The Appropriations Chair
+subtitle: The Core Moderates make Bana Breemu an offer.
+tags: event
+view-if: ls_ready = "breemu_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.storyStep(Q, 'breemu', 1); !}
+
+= The Appropriations Chair
+
+The chair of the Senate Appropriations Committee is retiring, and the Core Moderates hold the votes to name the next one. Their whips come to Senator **Bana Breemu** of Humbarine with an offer. The chair is hers, if the Caucus stops voting against the subsidies that the Core's shipyards and banks receive in every budget.
+
+Breemu has wanted that chair for ten years. From it, she would decide which spending bills reach the floor, and in what shape. Our Rimward wing has opposed the Core subsidies for as long as the wing has existed, and its senators heard about the offer before Breemu reached her office.
+
+Breemu asks the Moderates for time. They give her until the next budget.

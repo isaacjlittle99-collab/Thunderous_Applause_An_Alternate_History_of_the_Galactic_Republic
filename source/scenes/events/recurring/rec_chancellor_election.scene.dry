@@ -6,10 +6,11 @@ view-if: not finale and not game_ending and not election_suspended and (election
 new-page: true
 face-image: img/ev_senate.svg
 on-arrival: {!
-SW.rotateRcLeader(Q);
 // an election forced by a collapsing coalition or by the bureaucrats: voters lose faith in the system itself
 Q.el_broken = 0;
 if (Q.govt_fell_now && (Q.fall_reason === 'collapse' || Q.fall_reason === 'bureaucrats')) { SW.brokenSystem(Q, Q.fall_reason === 'collapse' ? 'collapse' : 'bureau'); Q.el_broken = 1; }
+// our own Chancellor forced out: their wing pays for it
+SW.ousterPenalty(Q);
 SW.senateSession(Q);
 SW.electionOpen(Q);
 !}
@@ -17,9 +18,13 @@ on-display: {! if (typeof SW !== 'undefined' && SW.drawRegionMap) SW.drawRegionM
 
 = Election of the Supreme Chancellor
 
-[? if valorum_fallen and elections_held = 0 : With Valorum gone, the Senate must choose a new Supreme Chancellor. ?][? if govt_fell_now : The government of Chancellor [+ el_incumbent +] has fallen. [? if fall_reason = "collapse" : The [+ walkout_name +] walked out of the coalition and brought it down. ?][? if fall_reason = "bureaucrats" : A crisis manufactured by the Senate bureaucracy brought it down. ?][? if fall_reason = "vonc" : The Senate withdrew its confidence. ?][? if fall_reason = "budget" : The Senate rejected its budget twice in a row. ?][? if fall_reason = "withdrew" : The Caucus withdrew its support. ?][? if fall_reason = "confidence" : The Senate voted down the Chancellor's call for a fresh mandate. ?] The Senate must choose who will lead the Republic for the next four years. ?][? if not govt_fell_now and (elections_held > 0 or not valorum_fallen) : Supreme Chancellor [+ el_incumbent +]'s term has run its course, and the Senate must choose who will lead the Republic for the next four years. ?] Each bloc will back the candidate it trusts most. If nobody wins a majority on the first ballot, the two leading candidates go to a second, and the Senate votes again the same afternoon.
+[? if valorum_fallen and elections_held = 0 : With Valorum gone, the Senate must choose a new Supreme Chancellor. ?][? if govt_fell_now : The government of Chancellor [+ el_incumbent +] has fallen. [? if fall_reason = "collapse" : The [+ walkout_name +] walked out of the coalition and brought it down. ?][? if fall_reason = "bureaucrats" : A crisis manufactured by the Senate bureaucracy brought it down. ?][? if fall_reason = "vonc" : The Senate withdrew its confidence. ?][? if fall_reason = "budget" : The Senate rejected its budget twice in a row. ?][? if fall_reason = "withdrew" : The Caucus withdrew its support. ?][? if fall_reason = "confidence" : The Senate voted down the Chancellor's call for a fresh mandate. ?][? if fall_reason = "caucus" : Our own delegates voted against the Chancellor, who resigned. ?] The Senate must choose who will lead the Republic for the next four years. ?][? if not govt_fell_now and (elections_held > 0 or not valorum_fallen) : Supreme Chancellor [+ el_incumbent +]'s term has run its course, and the Senate must choose who will lead the Republic for the next four years. ?] Each bloc will back the candidate it trusts most. If nobody wins a majority on the first ballot, the two leading candidates go to a second, and the Senate votes again the same afternoon.
 
 [+ el_text +]
+
+[? if el_ousted : [+ el_ousted_text +] ?]
+
+[? if el_acting : [+ el_acting_text +] ?]
 
 {!<div id="el_region_map"></div>!}
 
@@ -31,7 +36,7 @@ on-display: {! if (typeof SW !== 'undefined' && SW.drawRegionMap) SW.drawRegionM
 
 [? if naboo_sympathy and el_has_pal : The Senate is moved by the plight of Naboo, and Senator Palpatine is widely seen as the sympathetic candidate. His staff make sure the pictures from Theed are on every screen in the Senate Office Building. ?]
 
-- @el_run: Run a Caucus candidate for Supreme Chancellor.
+- @el_run: Put up [+ rc_leader +] for Supreme Chancellor.
 - @el_back_mod: Endorse [+ mod_leader +] of the Core Moderates.
 - @el_back_rim: Endorse [+ rim_leader +] of the Rimward Coalition.
 - @el_back_sec: Endorse [+ el_sec_leader +] of the Security Bloc.
@@ -39,51 +44,8 @@ on-display: {! if (typeof SW !== 'undefined' && SW.drawRegionMap) SW.drawRegionM
 
 @el_run
 view-if: el_has_rc
-subtitle: Our own candidate. We will need allies from other blocs to win.
-on-arrival: {! SW.elBack(Q, 'rc'); if (Q.el_nominees < 2) SW.nominate(Q, Q.el_nominee_default); !}
-go-to: el_nominate if el_nominees >= 2; el_campaign if el_nominees < 2
-
-@el_nominate
-new-page: true
-
-= Our Nominee
-
-The Caucus has to choose who carries its banner. Each of our leading figures appeals to different blocs, and each has friends and enemies across the floor. Whoever we choose will lead the Caucus afterwards, whether they win or lose.
-
-- @nom_antilles: Bail Antilles of Alderaan.
-- @nom_organa: Bail Organa of Alderaan.
-- @nom_mothma: Mon Mothma of Chandrila.
-- @nom_amidala: Padmé Amidala of Naboo.
-- @nom_bel_iblis: Garm Bel Iblis of Corellia.
-
-@nom_antilles
-view-if: nom_ok_antilles
-subtitle: [+ nom_sub_antilles +]
-on-arrival: {! SW.nominate(Q, 'antilles'); !}
-go-to: el_campaign
-
-@nom_organa
-view-if: nom_ok_organa
-subtitle: [+ nom_sub_organa +]
-on-arrival: {! SW.nominate(Q, 'organa'); !}
-go-to: el_campaign
-
-@nom_mothma
-view-if: nom_ok_mothma
-subtitle: [+ nom_sub_mothma +]
-on-arrival: {! SW.nominate(Q, 'mothma'); !}
-go-to: el_campaign
-
-@nom_amidala
-view-if: nom_ok_amidala
-subtitle: [+ nom_sub_amidala +]
-on-arrival: {! SW.nominate(Q, 'amidala'); !}
-go-to: el_campaign
-
-@nom_bel_iblis
-view-if: nom_ok_bel_iblis
-subtitle: [+ nom_sub_bel_iblis +]
-on-arrival: {! SW.nominate(Q, 'bel_iblis'); !}
+subtitle: [? if el_acting : Our acting leader stands. ?][? if not el_acting : Our party leader stands. ?] We will need allies from other blocs to win.
+on-arrival: {! SW.elBack(Q, 'rc'); !}
 go-to: el_campaign
 
 @el_back_mod

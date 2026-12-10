@@ -1,0 +1,32 @@
+title: The Consortium's Payment Records
+subtitle: Antilles must decide what to do with what he knows.
+tags: event
+view-if: ls_ready = "antilles_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_trade.svg
+on-arrival: {! SW.storyStep(Q, 'antilles', 2); !}
+
+= The Consortium's Payment Records
+
+The week is up. [+ ls_title +] **Bail Antilles** has checked every payment against the senators' votes, and the pattern holds: a fee in the month before each trade bill, and a vote for the guilds when the bill came to the floor.
+
+Published, the records would break the guilds' hold on the trade committees for a session or two, and make Antilles the most talked-about senator on Coruscant. They would also embarrass the two Moderates, and the guilds would make the Caucus pay for every name.
+
+Kept quiet, the records may be worth more. The Trade Federation's lobby would know that the Caucus has them, and would think twice before it asked the Caucus for anything.
+
+- @publish: Publish the payment records.
+- @quiet: Keep the records, and let the guilds know we have them.
+
+@publish
+subtitle: The guilds will not forget it.
+on-arrival: {! SW.storyRoad(Q, 'antilles', 'a'); !}
+
+Antilles reads the names into the record of the Internal Activities Committee on a Primeday morning, with the payments beside them. By the afternoon the HoloNet has the story, and two of the senators have announced their retirement. The Trade Federation's lobby cancels its meetings with Caucus senators for the rest of the month, and the two Moderates stop returning our calls.
+
+@quiet
+subtitle: Our Institutionalists will call it a cover-up.
+on-arrival: {! SW.storyRoad(Q, 'antilles', 'b'); !}
+
+Antilles locks the records in his office safe and sends a short note to the Trade Federation's lobby, asking for a meeting. The meeting is brief and polite, and the lobby's tone towards the Caucus changes within the week. Our Institutionalists heard the names at the Caucus meeting, and several of them ask the press gallery why nothing has been published.

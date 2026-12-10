@@ -1,0 +1,32 @@
+title: The Chairs' Emergency Rules
+subtitle: Papanoida has two answers to the committee chairs.
+tags: event
+view-if: ls_ready = "papanoida_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_law.svg
+on-arrival: {! SW.storyStep(Q, 'papanoida', 2); !}
+
+= The Chairs' Emergency Rules
+
+**Chi Eekway Papanoida** has drafted two remedies. The first is a Charter Commission, chosen by lot from every bloc, which would review each emergency rule within ninety days and strike down any that the Senate has not voted on. It needs a vote of the whole Senate, and the committee chairs will fight it, because it takes away the power they use most.
+
+The second remedy is quieter. The Caucus could write the useful rules into the Senate's standing orders, with a proper vote on each, and let the rest lapse. The rules would then be the Senate's own, made in the open. Our Pacifists say it would make permanent what was meant to be temporary.
+
+- @commission: Propose a Charter Commission.
+- @orders: Write the rules into the standing orders, with a vote on each.
+
+@commission
+subtitle: −2 political capital. The committee chairs will resent it.
+choose-if: capital >= 2
+unavailable-subtitle: Needs 2 political capital.
+on-arrival: {! SW.storyRoad(Q, 'papanoida', 'a'); !}
+
+Papanoida takes the bill to the floor herself and has the list of extended rules read into the record. The committee chairs speak against it for two days. It passes by a narrow margin, once the Caucus has called in its favours among the Independents. The first commissioners are drawn by lot at the end of the month, in the Rotunda's antechamber, in front of the press.
+
+@orders
+subtitle: Our Pacifists will call it a surrender.
+on-arrival: {! SW.storyRoad(Q, 'papanoida', 'b'); !}
+
+The Caucus puts the emergency rules to the Senate one at a time. Most pass, a few lapse, and the rule extended nine times is voted down to applause from the galleries. The HoloNet calls it a tidy piece of housekeeping. Our Pacifists call it something else at their weekly meeting, and Papanoida sits through the whole of it.

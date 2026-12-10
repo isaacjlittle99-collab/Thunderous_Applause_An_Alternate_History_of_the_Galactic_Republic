@@ -1,0 +1,19 @@
+title: The Corellian Patrol
+subtitle: The new patrol ships are flying on the Corellian Run.
+tags: event
+view-if: ls_ready = "bel_iblis_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_war.svg
+on-arrival: {! SW.storyStep(Q, 'bel_iblis', 3); !}
+
+= The Corellian Patrol
+
+[? if ls_bel_iblis_road = "a" : The first patrol ships come out of Corellia's yards ahead of schedule, and the pirates on the Corellian Run move to other lanes. Corellian crews fly them, and the HoloNet broadcasts every boarding the patrols make. ?]
+
+[? if ls_bel_iblis_road = "a" : Our Hawks have the credit for it. Senators from other wings of the Caucus who doubted the bill now ask to be photographed beside the ships, and some of them have started to come to the Hawks' weekly meetings. ?]
+
+[? if ls_bel_iblis_road = "b" : The patrol command's first ships leave the yards at Corellia and Kuat in the same month, and they fly under orders signed in the Senate's Security Committee. When a sector governor asks for them to break up a dockworkers' strike, the committee's chair refuses, and the governor has nobody else to ask. ?]
+
+[? if ls_bel_iblis_road = "b" and kamino_army : Some senators have begun to ask whether the Grand Army should answer to the Senate in the same way, and Bel Iblis is one of them. The Navy's officers have started to ask it too, in their own wardrooms. ?][? if ls_bel_iblis_road = "b" and not kamino_army : Bel Iblis calls the patrol command a model for any force the Republic raises in future, and several members of the Security Committee have begun to say the same. ?]

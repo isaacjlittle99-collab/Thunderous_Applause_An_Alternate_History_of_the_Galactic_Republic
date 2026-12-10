@@ -1,0 +1,19 @@
+title: Darsana and the Mid Rim
+subtitle: The Mid Rim has made up its mind about who protects it.
+tags: event
+view-if: ls_ready = "darsana_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_war.svg
+on-arrival: {! SW.storyStep(Q, 'darsana', 3); !}
+
+= Darsana and the Mid Rim
+
+[? if ls_darsana_road = "a" : The pacts have held. Republic cruisers patrol eleven Mid Rim sectors now, crewed from the worlds they guard, and the raids on the Mid Rim lanes have fallen by half. In the sector assemblies, the motions to leave the Republic no longer reach the floor. ?]
+
+[? if ls_darsana_road = "a" : Darsana says in every speech that a Republic which protects its worlds needs ships to do it with, and the Mid Rim's senators stand to applaud the line. It is the case Darsana will make for any bill that builds the Republic a fleet, and the Mid Rim now believes it. ?]
+
+[? if ls_darsana_road = "b" : The militias have held the raiders off. Glee Anselm's squadrons patrol their own space, and most of the Mid Rim sectors now have squadrons of their own. Our Hawks point to them as proof that the Republic's worlds can defend themselves, and senators from other wings of the Caucus have started to come to the Hawks' meetings to say so. ?]
+
+[? if ls_darsana_road = "b" : In the sector assemblies the militia officers sit in the front row now. Some of them have begun to ask what the Republic is for, if the sectors can protect themselves. ?]

@@ -1,0 +1,19 @@
+title: Rodia's Grain
+subtitle: Rodia's grain is arriving, one way or another.
+tags: event
+view-if: ls_ready = "farr_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_rim.svg
+on-arrival: {! SW.storyStep(Q, 'farr', 3); !}
+
+= Rodia's Grain
+
+[? if ls_farr_road = "a" : Rodia's fleet has run the Savareen route for months now, with Rodian crews and Rodian colours painted fresh on old hulls. The Federation has cut its freight charge twice to win the trade back, and Rodia has not gone back. ?]
+
+[? if ls_farr_road = "a" and war : Across the Rim, Farr is the senator who stood up to the Trade Federation and kept his world fed. Other Rim worlds have begun to bring their own old freighters out of storage. If the war cuts the lanes to Rodia, Rodia at least has ships of its own. ?][? if ls_farr_road = "a" and not war : Across the Rim, Farr is the senator who stood up to the Trade Federation and kept his world fed. Other Rim worlds have begun to bring their own old freighters out of storage. If the lanes to Rodia are ever cut, Rodia at least has ships of its own. ?]
+
+[? if ls_farr_road = "b" : The Federation's freighters arrive on schedule, and Rodia eats. Farr votes with the guilds when the Federation's trade office sends word, which is not often, and the rest of the time he votes with the Caucus as before. ?]
+
+[? if ls_farr_road = "b" : Our Rimward wing knows about the arrangement now. Whenever the Caucus quarrels with the guilds, the Federation's office sends word to Farr, and Farr comes to the wing's meetings to ask for patience. The wing has less of it to give each time. ?]

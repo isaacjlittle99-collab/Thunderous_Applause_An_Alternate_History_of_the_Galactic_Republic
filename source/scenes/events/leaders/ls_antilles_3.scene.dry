@@ -1,0 +1,19 @@
+title: The Guilds after the Payment Records
+subtitle: The consortium's records have done their work.
+tags: event
+view-if: ls_ready = "antilles_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_trade.svg
+on-arrival: {! SW.storyStep(Q, 'antilles', 3); !}
+
+= The Guilds after the Payment Records
+
+[? if ls_antilles_road = "a" : Since Antilles read out the names, the trade committees have become quieter places. Three senators have gone, and their successors vote as their worlds ask them to. Cases built from the consortium's accounts are before the courts, and the Independents, who never trusted the Core's committees, have begun to trust this one. ?]
+
+[? if ls_antilles_road = "a" and ls_office : The Independents' senators vote with Chancellor Antilles more often than their own whips expected, and they say that he is the man who read out the names. The Commerce Guilds have stopped inviting him to their receptions, and their lobby gives money to anyone who stands against the Caucus. ?][? if ls_antilles_road = "a" and not ls_office : The Independents' senators say they would vote for Antilles in a Chancellor's election, and some of them have said it on the HoloNet. The Commerce Guilds have stopped inviting him to their receptions, and their lobby gives money to anyone who stands against the Caucus. ?]
+
+[? if ls_antilles_road = "b" : The consortium's payments have stopped, and the guilds' lobby has changed its manners. When the Caucus sits down to bargain, the Trade Federation's negotiators ask for less than they used to, and they settle sooner. Nobody mentions the records, although everyone in the room knows where they are. ?]
+
+[? if ls_antilles_road = "b" : Antilles keeps the case in his office safe. Our Institutionalists have stopped asking about it in public, and a few still ask in private whether the Caucus means to publish it one day. ?]

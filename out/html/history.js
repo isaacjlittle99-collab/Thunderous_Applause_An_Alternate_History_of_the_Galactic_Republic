@@ -78,6 +78,8 @@
     }
     var Q = eng.state.qualities;
     if (!Q.started) return {eng: eng, Q: Q, ok: false, missing: ['the start'], reason: 'menu'};
+    // the leaders' storylines belong to the player's own Caucus, not to the history before it
+    Q.in_history = 1;
     var steps = 0, lastTime = -1, same = 0;
     while (!eng.isGameOver() && steps++ < 8000) {
       var sc = eng.getCurrentScene();
@@ -153,6 +155,7 @@
     state.lastDrawnCard = null;
     var Q = state.qualities;
     Q.episode = ep;
+    Q.in_history = 0;
     Q.history_tries = log.length;
     Q.history_forced = forced.length ? forced.join(', ') : '';
     Q.turn_actions = 0;

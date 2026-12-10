@@ -1,0 +1,17 @@
+title: Orto Plutonia
+subtitle: A Republic outpost on Pantora's frozen moon has gone silent.
+tags: event
+view-if: ls_ready = "chuchi_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_clones.svg
+on-arrival: {! SW.storyStep(Q, 'chuchi', 1); !}
+
+= Orto Plutonia
+
+A clone outpost on Orto Plutonia, the frozen moon in Pantora's system, has stopped answering its calls. The relief patrol found the base wrecked and its troopers dead, with tracks in the snow around it that no clone made.
+
+Pantora claims the moon. **Chairman Cho** of Pantora's government has already said what he means to do: send Pantoran troops to take it, and avenge the clones on whoever lives there.
+
+[+ ls_title +] **Riyo Chuchi** of Pantora has read the patrol's report more carefully. The tracks belong to the Talz, a people who have hunted on the moon for longer than Pantora has had a government, and who were never told that anyone claimed it. Chuchi asks to go with Cho's expedition, and Cho cannot think of a reason to refuse.

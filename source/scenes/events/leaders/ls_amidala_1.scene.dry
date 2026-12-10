@@ -1,0 +1,19 @@
+title: The Chancellor's Invitation
+subtitle: The Chancellor wants Padmé Amidala close.
+tags: event
+view-if: ls_ready = "amidala_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: {! SW.storyStep(Q, 'amidala', 1); Q.ls_amidala_lc = Q.loyalist_seen ? (Q.loyalist_member ? 2 : 1) : 0; Q.loyalist_seen = 1; !}
+
+= The Chancellor's Invitation
+
+The Chancellor's private dining room, after a state reception for the Chommell sector's governors. Senator **Padmé Amidala** of Naboo finds herself seated at the Chancellor's right hand, which the protocol office did not arrange. Chancellor [+ chancellor +] waits until the second course to explain.
+
+The Chancellor is forming an advisory council: a few senators from every side of the chamber, to meet in the Chancellor's study once a week and say what the Senate will not say on the floor. Amidala is the only member of the Caucus to be asked.
+
+[? if ls_amidala_lc = 2 : Our senators already sit on the Loyalist Committee, among members from every bloc. This would be a smaller table, in a smaller room. ?][? if ls_amidala_lc = 1 : The Caucus refused the Loyalist Committee. This time the Chancellor has asked for one of us alone. ?]
+
+Amidala thanks the Chancellor and asks for a few days. On her way out, an aide from the Chancellery hands her a datacard with the council's terms, already printed with her name.

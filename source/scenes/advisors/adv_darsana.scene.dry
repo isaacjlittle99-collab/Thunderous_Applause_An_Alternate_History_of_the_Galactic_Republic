@@ -1,0 +1,43 @@
+title: Darsana
+subtitle: Hawk advisor
+is-pinned-card: true
+tags: advisor
+card-image: img/adv_darsana.svg
+view-if: adv_darsana = 1
+new-page: true
+
+= Senator Darsana of Glee Anselm
+
+Glee Anselm's senator is a Nautolan who has watched raiders work the Mid Rim's trade lanes while the Judicial Forces patrol the Core. Darsana speaks rarely in the chamber, and almost always about ships: which worlds have them, and which are still waiting.
+
+[? if advisor_action_timer = 1 : Our advisors can act again next turn. ?][? if advisor_action_timer > 1 : Our advisors can act again in [+ advisor_action_timer +] turns. ?]
+
+- @darsana_patrols: Organise patrols along the Mid Rim's trade lanes.
+- @darsana_security: Put the Mid Rim's case to the Security Bloc.
+- @darsana_crews: Visit the crews of the Mid Rim squadrons.
+- @go_back: Back.
+
+@darsana_patrols
+subtitle: Cooler separatism in the Mid Rim, and more support there.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
+on-arrival: midrim_sep -= 2; midrim_rc += 1; advisor_action_timer = 5
+
+Darsana persuades the Mid Rim worlds along the busiest trade lanes to pool their patrol ships under one roster. The raids fall off for a season, and the worlds that took part give the Caucus the credit.
+
+@darsana_security
+subtitle: Warmer relations with the Security Bloc, and calmer Hawks.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
+on-arrival: sec_relation += 6; rad_hawk -= 4; advisor_action_timer = 5
+
+Darsana takes the Security Bloc's senators through the Mid Rim's losses to raiders, world by world. The Bloc's leaders agree to back the Mid Rim's claims for ships, and the Hawks are glad to have been heard.
+
+@darsana_crews
+view-if: war
+subtitle: The Navy trusts the Senate a little more.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
+on-arrival: navy_loyalty += 3; advisor_action_timer = 5
+
+Darsana spends a week aboard the Mid Rim squadrons' cruisers, listening to their crews and carrying their complaints back to the Senate. The officers are surprised that a senator came, and say so in their reports.

@@ -132,7 +132,7 @@ function smartWeight(id, Q) {
     [/^rec_hutt_deal\.deal$/, (Q.war_ratio || 2) < 0.6 ? 4 : 0.5], [/^rec_hutt_deal\.refuse$/, (Q.war_ratio || 2) < 0.6 ? 1 : 4],
     // the Chancellery: decree sometimes, hand powers back sometimes
     [/^chancellery\.reform$/, 6], [/^chancellery\.dr_/, 5], [/^chancellery\.d_/, 2], [/^chancellery\.rv_/, 1],
-    [/^chancellery\.giveback$/, 3], [/^chancellery\.gb_/, 1], [/^chancellery\.go_back_page$/, 0.2],
+    [/^chancellery\.giveback$/, 3], [/^chancellery\.gb_/, 1], [/^chancellery\.go_back_page$/, 0.2], [/^chancellery\.ability$/, 5],
     [/^rec_war_in_shadows\.(purge|back|leave)$/, 2],
     // never waste a foreseen scheme or a warning
     [/counter_adv$/, Q.advisor_action_timer <= 0 ? 9 : 0], [/counter$/, Q.capital >= 2 ? 8 : 3],
@@ -193,8 +193,7 @@ function smartWeight(id, Q) {
     [/^ca_campaign\.msg_\w+$/, ({strong: 6, solid: 4, weak: 1.5, poor: 0.5, 'may backfire': 0.05})[Q['cm_word_' + id.split('_').pop()]] || 1],
     [/\.protect_judicials$/, (Q.judicial_forces || 0) * 0.9 >= Q.cm_threat ? 6 : 1], [/\.protect_guard$/, 4.5 >= Q.cm_threat ? 7 : 1],
     [/\.protect_local$/, Q.cm_local * 0.9 >= Q.cm_threat ? 5 : 1], [/\.(protect_cancel|cancel)$/, 1.5],
-    // the Chancellor race: the nominee who appeals to the biggest blocs; pledges we can keep; expose the money; deal with the non-Palpatine finalist
-    [/^rec_chancellor_election\.nom_\w+$/, nomineeWeight(id.replace(/^.*\.nom_/, ''), Q)],
+    // the Chancellor race: pledges we can keep; expose the money; deal with the non-Palpatine finalist
     [/^rec_chancellor_election\.el_pledge$/, 3], [/\.pl_no_powers$/, 5], [/\.pl_no_tariffs$/, (Q.guild_r || 0) >= 8 ? 3 : 1], [/\.pl_no_levy$/, 3],
     [/\.pl_rim_relief$/, Q.rim_hardship > 40 ? 3 : 1], [/\.pl_defence$/, Q.war ? 3 : 0.5], [/\.el_expose$/, 9],
     [/\.eb_court$/, Q.capital >= 1 ? 5 : 0.5], [/\.eb_pledge$/, 4], [/\.eb_deal_a$/, Q.eb_a === 'pal' ? 0.2 : 6], [/\.eb_deal_b$/, Q.eb_b === 'pal' ? 0.2 : 6], [/\.eb_firm$/, 1],
@@ -225,14 +224,6 @@ function smartWeight(id, Q) {
     return w;
   }
   return null;
-}
-// a nominee's appeal, weighted by the size of each bloc
-function nomineeWeight(nid, Q) {
-  const N = SW.NOMINEES[nid];
-  if (!N) return 1;
-  let score = 0;
-  for (const b in N.appeal) score += N.appeal[b] * (Q[b + '_r'] || 0);
-  return Math.max(0.3, 2 + score / 25);
 }
 function weightFor(id) {
   if (POLICY === 'smart' && curEngine) {
@@ -291,6 +282,13 @@ const PREMISES = [
   [/^chancellery\.w_review$/, Q => Q.rc_lead === 'inst', 'a wing\'s Chancellery option under another wing'],
   [/^chancellery\.w_councillors$/, Q => Q.rc_lead === 'rimward', 'a wing\'s Chancellery option under another wing'],
   [/^chancellery\.w_navy$/, Q => Q.rc_lead === 'hawk', 'a wing\'s Chancellery option under another wing'],
+  [/^chancellery\.ability$/, Q => Q.rc_chancellor && !!SW.ABILITIES[Q.rc_chancellor_id], 'a Chancellor\'s ability with no Chancellor of ours'],
+  // the Caucus's leaders: a storyline only for the chair, our candidate the chair or an acting leader, no congress
+  // while our Chancellor sits, and no advisor card for the sitting Chancellor
+  [/^ls_\w+_[123]$/, Q => { const m = /^ls_(\w+)_([123])$/.exec(Q._sim_scene || ''); return !m || (Q.rc_chair_id === m[1] && Q['ls_' + m[1]] === +m[2]); }, 'a storyline step for a leader who is not the chair'],
+  [/^rec_chancellor_election$/, Q => !Q.el_cand_id || Q.el_cand_id === Q.rc_chair_id || Q.el_cand_id === Q.rc_acting_id, 'a Caucus candidate who is neither the chair nor an acting leader'],
+  [/^rec_caucus_congress$/, Q => !SW.chairInOffice(Q), 'a Caucus congress while our Chancellor sits'],
+  [/^adv_\w+$/, Q => { const m = /^adv_(\w+)$/.exec(Q._sim_scene || ''); return !m || !(Q.rc_chancellor && Q.rc_chancellor_id === m[1]); }, 'an advisor card for our sitting Chancellor'],
   [/^(sa_clones|a4_fives)$/, Q => Q.kamino_army, 'clone scene without a clone army'],
   [/^a2_tf_sanctions$/, Q => !Q.tf_broken_up, 'sanctions after the Trade Federation was broken up'],
   [/^a2_hutt_report$/, Q => !Q.slavery_abolished, 'slavery report after abolition'],
@@ -572,6 +570,9 @@ function playOne(gameIndex) {
         if (Q.rim_enfranchised && trace.enfranchisedAt === null) trace.enfranchisedAt = Q.date;
         if (Q.time !== trace._lt) { trace._lt = Q.time; if (Q.rc_has_access) trace.access = (trace.access || 0) + 1; }
         if (Q.time !== trace._lt2) { trace._lt2 = Q.time; trace.chairs = trace.chairs || {}; for (const c of SW.COMMITTEES) if (Q['chair_' + c] === 'rc') trace.chairs[c] = (trace.chairs[c] || 0) + 1; if (Q.rc_in_govt) trace.govt = (trace.govt || 0) + 1; }
+        if (Q.time !== trace._lt4 && Q.started) { trace._lt4 = Q.time; const ct = trace.ct = trace.ct || {chair: {}, wing: {}, wl: {}};
+          if (Q.rc_chair_id) ct.chair[Q.rc_chair_id] = (ct.chair[Q.rc_chair_id] || 0) + 1; if (Q.rc_lead) ct.wing[Q.rc_lead] = (ct.wing[Q.rc_lead] || 0) + 1;
+          for (const f of SW.FACTIONS) if (Q[f + '_leader_id']) { ct.wl[f] = ct.wl[f] || {}; ct.wl[f][Q[f + '_leader_id']] = 1; } }
         if (Q.finale && trace.csfFinale === undefined) trace.csfFinale = Q.csf_loyalty;
         if (Q.finale && trace.circleFinale === undefined) trace.circleFinale = Q.circle_formed ? SW.circleForces(Q) : null;
         if (Q.finale && trace.afFinale === undefined) { trace.afFinale = Q.anakin_fall; trace.forces = SW.forces(Q); trace.navy = Q.navy_loyalty; trace.palV = Q.pal_r; trace.corr = Q.corruption; }
@@ -777,7 +778,22 @@ function playOne(gameIndex) {
       const rf = audit.routeFlags; if (Q.premature_accusations >= 1 || Q.gambit_kind === 'exposed') rf.charges++; if (Q.gambit_kind === 'exposed') rf.chargesOk++;
       if (Q.fc_vote) rf.compact++; if (Q.peace_achieved) rf.peace++; if (Q.dooku_turned) rf.dooku++; if (!Q.pal_was_chancellor || (Q.pal_office_months || 0) < 24) rf.palOut++;
       audit.el = audit.el || {noms: {}, second: 0, deals: 0, pledges: 0, broken: 0, wins: 0, losses: 0, refWon: 0, refLost: 0, disrupt: 0, protWon: 0, protLost: 0, recalls: 0, mandWon: 0, mandLost: 0, campaigns: 0, debates: 0, endorse: 0, momEnd: []};
-      for (const n in SW.NOMINEES) if (Q['nominated_' + n]) audit.el.noms[n] = (audit.el.noms[n] || 0) + Q['nominated_' + n];
+      for (const n of SW.CAUCUS_IDS) if (Q['stood_' + n]) audit.el.noms[n] = (audit.el.noms[n] || 0) + Q['stood_' + n];
+      // who chaired the Caucus, which wing led it, and who held each wing for the whole game
+      audit.ct = audit.ct || {games: 0, chairG: {}, chairT: {}, wingG: {}, sole: {}};
+      { const a = audit.ct, ct = t.ct || {chair: {}, wing: {}, wl: {}}; a.games++;
+        for (const k in ct.chair) { a.chairG[k] = (a.chairG[k] || 0) + 1; a.chairT[k] = (a.chairT[k] || 0) + ct.chair[k]; }
+        for (const k in ct.wing) a.wingG[k] = (a.wingG[k] || 0) + 1;
+        for (const f in ct.wl) { const ids = Object.keys(ct.wl[f]); if (ids.length === 1) a.sole[ids[0]] = (a.sole[ids[0]] || 0) + 1; } }
+      // the leaders' storylines: how far each got, and which road each took
+      audit.ls = audit.ls || {started: {}, done: {}, roads: {}, ab: {}, ousters: 0, revolts: 0, pledgesBroken: 0, rivalEvents: 0, acting: 0};
+      audit.ls.ousters += Q.ousters || 0; audit.ls.revolts += Q.chair_revolts || 0; audit.ls.pledgesBroken += Q.cp_breaks || 0; audit.ls.rivalEvents += Q.rival_events || 0; audit.ls.acting += Q.acting_stood || 0;
+      for (const n of SW.CAUCUS_IDS) {
+        if (Q['ab_n_' + n]) audit.ls.ab[n] = (audit.ls.ab[n] || 0) + Q['ab_n_' + n];
+        const st = Q['ls_' + n] || 0;
+        if (st >= 1) audit.ls.started[n] = (audit.ls.started[n] || 0) + 1;
+        if (st >= 3) { audit.ls.done[n] = (audit.ls.done[n] || 0) + 1; const rk = n + '_' + Q['ls_' + n + '_road']; audit.ls.roads[rk] = (audit.ls.roads[rk] || 0) + 1; }
+      }
       audit.el.second += Q.second_ballots || 0; audit.el.deals += Q.kingmaker_deals || 0; audit.el.pledges += Q.pledges_made || 0; audit.el.broken += Q.pledges_broken || 0;
       audit.el.wins += Q.world_wins || 0; audit.el.losses += Q.world_losses || 0; audit.el.refWon += Q.referendums_won || 0; audit.el.refLost += Q.referendums_lost || 0;
       audit.el.disrupt += Q.disruptions || 0; audit.el.protWon += Q.protects_won || 0; audit.el.protLost += Q.protects_lost || 0; audit.el.recalls += Q.recalls || 0;
@@ -849,7 +865,10 @@ function playOne(gameIndex) {
     origLog('audit: guild pressure steps reached ' + JSON.stringify(e.gsteps || {}) + ' (1 lobbying, 2 slowdown, 3 credit strike, 4 blockade, 5 defection); our budgets defeated ' + (e.bdef || 0) + ', governments brought down by budgets ' + (e.bfall || 0) + '; Core revolts ' + (e.revolts || 0) + '; credits refused ' + (e.credits || 0));
     origLog('audit: leaders ultimatums met ' + e.met + ' refused ' + e.refused + '; war aims ' + JSON.stringify(e.aims) + ', war dilemmas decided ' + e.dilemmas + ', front breakpoints ' + e.collapses); }
   if (audit.el) { const e = audit.el;
-    origLog('audit: elections nominees ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
+    if (audit.ls) origLog('audit: storylines started ' + JSON.stringify(audit.ls.started) + '; completed ' + JSON.stringify(audit.ls.done) + '; roads ' + JSON.stringify(audit.ls.roads) + '; abilities used ' + JSON.stringify(audit.ls.ab));
+    if (audit.ls) origLog('audit: ousters ' + audit.ls.ousters + ', revolts against our Chancellor ' + audit.ls.revolts + ', chair pledges broken ' + audit.ls.pledgesBroken + ', rival events ' + audit.ls.rivalEvents + ', acting leaders who stood ' + audit.ls.acting);
+    if (audit.ct) { const a = audit.ct; origLog('audit: chair games ' + JSON.stringify(a.chairG) + '; chair turns ' + JSON.stringify(a.chairT) + '; leading-wing games ' + JSON.stringify(a.wingG) + '; held their wing all game ' + JSON.stringify(a.sole) + ' (of ' + a.games + ')'); }
+    origLog('audit: elections candidates ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
     origLog('audit: campaigns run ' + e.campaigns + ', debates won ' + e.debates + ', endorsements ' + e.endorse + ', rallies disrupted ' + e.disrupt + ' (protected ' + e.protWon + ', broken up ' + e.protLost + '); world elections won ' + e.wins + ' lost ' + e.losses + '; referendums stayed ' + e.refWon + ' left ' + e.refLost + '; recalls ' + e.recalls + '; momentum at end avg ' + avg(e.momEnd)); }
   if (audit.routes) {
     const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '-';

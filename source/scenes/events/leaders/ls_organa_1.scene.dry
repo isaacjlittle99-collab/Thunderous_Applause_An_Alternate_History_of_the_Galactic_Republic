@@ -1,0 +1,21 @@
+title: Relief for the Lower Levels
+subtitle: Refugees from the Rim are living in Coruscant's maintenance halls.
+tags: event
+view-if: ls_ready = "organa_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_rim.svg
+on-arrival: {! SW.storyStep(Q, 'organa', 1); !}
+
+= Relief for the Lower Levels
+
+Level 1312, below the Uscru District. The CSF has closed a maintenance hall to traffic, and four thousand people from the Outer Rim are living in it. They came on the cheap transports that carry passengers in cargo holds, after the harvests failed on their worlds. Coruscant gives them no papers, so no landlord rents to them and no clinic will see them.
+
+[+ ls_title +] **Bail Organa** of Alderaan walks the hall on a Taungsday evening with an aide from his delegation and a CSF sergeant, who has asked them not to stay past the lighting change. A woman from Ord Mantell shows Organa a ration card stamped by the relief office on her homeworld. On Coruscant it buys nothing.
+
+"How many halls like this?" Organa asks.
+
+"Forty I know of," the sergeant says. "More below, probably. We stopped going below."
+
+On the shuttle back, Organa asks his aide to find out who owns the transports.

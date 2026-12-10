@@ -11,6 +11,8 @@ on-arrival: farr_famine_seen = 1
 
 The war has cut Rodia off from the grain worlds that feed it. Separatist frigates hold the hyperlanes into the Savareen sector, and the Republic's convoys go elsewhere. On Rodia, the ration has been cut twice.
 
+[? if ls_farr_defiant : Rodia's own freighters, the old ships Farr brought out of storage at Iskaayuma, still slip a little grain through the blockade, and without them the ration would be lower still. ?][? if ls_farr_deal : The Trade Federation's freighters stopped coming to Rodia when the war began, and Farr's arrangement with the Federation's trade office ended with them. ?]
+
 Senator **Onaconda Farr** comes to the Caucus's offices after midnight. He has not slept, and he does not sit down. The Separatists have offered to feed Rodia, he tells us, if Rodia changes sides. He has not said yes.
 
 "Not yet," he says. "Ask me again in a month, when the children are hungrier."
@@ -20,12 +22,12 @@ Senator **Onaconda Farr** comes to the Caucus's offices after midnight. He has n
 - @report: Report the Separatist approach to the Chancellor.
 
 @aid
-subtitle: −2 political capital. Rodia will be fed, and Farr will be grateful.
-choose-if: capital >= 2
-unavailable-subtitle: Needs 2 political capital.
-on-arrival: capital -= 2; farr_protected = 1; rad_rimward -= 6; rim_relation += 5
+subtitle: [? if ls_farr_defiant : −1 political capital. ?][? if not ls_farr_defiant : −2 political capital. ?] Rodia will be fed, and Farr will be grateful.
+choose-if: capital >= 2 or (ls_farr_defiant and capital >= 1)
+unavailable-subtitle: [? if ls_farr_defiant : Needs 1 political capital. ?][? if not ls_farr_defiant : Needs 2 political capital. ?]
+on-arrival: {! Q.capital -= Q.ls_farr_defiant ? 1 : 2; Q.farr_protected = 1; Q.rad_rimward -= 6; Q.rim_relation += 5; !}
 
-We charter grain ships from Alderaan and Chandrila and send them through with a Judicial escort. They break the blockade around Rodia in the second week.
+We charter grain ships from Alderaan and Chandrila and send them through with a Judicial escort. [? if ls_farr_defiant : Rodia's own freighters sail in the same convoy. ?]They break the blockade around Rodia in the second week.
 
 When the first ship lands, Farr thanks the Senate from his pod. He weeps while he does it and does not try to hide it. The Rimward Coalition's senators stand for him.
 
@@ -40,7 +42,7 @@ That week he opens a quiet line to Raxus, through a trader on Ryloth. He tells a
 @report
 view-if: not rc_chancellor
 subtitle: The Chancellor will be grateful, and Farr humiliated.
-on-arrival: {! Q[Q.chancellor_bloc + '_relation'] += 4; Q.rad_rimward += 10; Q.adv_farr = 0; Q.farr_relation_broken = 1; !}
+on-arrival: {! Q[Q.chancellor_bloc + '_relation'] += 4; Q.rad_rimward += 10; Q.farr_relation_broken = 1; SW.leaderLeaves(Q, 'farr', 1); !}
 
 We pass the Separatist offer to the Chancellery, with Farr's name on it. He is summoned to the Chancellor's office the next morning and kept there for three hours.
 

@@ -1,0 +1,30 @@
+title: The Moderates' Offer
+subtitle: The Moderates want Breemu's answer.
+tags: event
+view-if: ls_ready = "breemu_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.storyStep(Q, 'breemu', 2); !}
+
+= The Moderates' Offer
+
+The budget is a month away, and the Core Moderates want their answer. **Bana Breemu** has counted the committee's votes. With the Moderates behind her, the Appropriations chair is hers by a wide margin. Without them, she would have to run against their own candidate, a senator from Brentaal who has sat on the committee for twenty years, and she would need every Caucus vote and some of the Independents' as well.
+
+Our Rimward wing has sent the chair a letter, signed by most of its senators. It says that the Caucus chose Breemu to defend its opposition to the Core subsidies, and that she has no right to trade it for a chair.
+
+- @accept: Take the chair on the Moderates' terms.
+- @run: Run against the Moderates' candidate.
+
+@accept
+subtitle: Our Rimward wing will call it a betrayal.
+on-arrival: {! SW.storyRoad(Q, 'breemu', 'a'); !}
+
+Breemu takes the chair at the committee's first sitting, unopposed. In her first week she sends two Rim relief bills back to subcommittee and lets the Core subsidies through without a separate vote. The Rim senators on the committee walk out together, and our own Rimward wing reads its letter aloud at the next Caucus meeting.
+
+@run
+subtitle: The Core Moderates will not forget it.
+on-arrival: {! SW.storyRoad(Q, 'breemu', 'b'); !}
+
+Breemu stands against the Brentaal senator in an open vote of the committee, and wins it by two votes with the Independents' help. The Moderates' whips pass her in the corridor afterwards without a word. Our Institutionalists had expected her to take the easy chair, and they give her a dinner at the Caucus's expense instead.

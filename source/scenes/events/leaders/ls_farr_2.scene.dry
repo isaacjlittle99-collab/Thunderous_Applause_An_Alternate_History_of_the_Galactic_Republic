@@ -1,0 +1,30 @@
+title: Rodia's Freighters
+subtitle: Farr can defy the Trade Federation, or make terms with it.
+tags: event
+view-if: ls_ready = "farr_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_rim.svg
+on-arrival: {! SW.storyStep(Q, 'farr', 2); !}
+
+= Rodia's Freighters
+
+**Onaconda Farr** has costed both answers. Rodia's own fleet could carry the grain if its ships were repaired and escorted, and the Caucus could find the money for the escorts. The Federation would take it as an attack on its contract, and the Commerce Guilds would treat the Caucus accordingly.
+
+The Federation's terms are kinder than its prices. It would restore the old freight charge for Rodia alone, in return for Farr's vote on the trade committees whenever the Federation needs it. Nobody would sign anything. Farr says he dislikes the offer, and that Rodia has to eat all the same.
+
+- @defy: Help Farr send Rodia's own fleet.
+- @deal: Let Farr make terms with the Federation.
+
+@defy
+subtitle: The Commerce Guilds will not forgive it.
+on-arrival: {! SW.storyRoad(Q, 'farr', 'a'); !}
+
+Rodia's freighters leave Iskaayuma under a Judicial escort that the Caucus has paid for, with Farr aboard the first of them, and they come back loaded. The Trade Federation's lobby files a complaint of unfair competition with the Commerce Committee. The Commerce Guilds' senators stop co-sponsoring our bills, and say so in a joint statement.
+
+@deal
+subtitle: Farr will owe the Federation his vote.
+on-arrival: {! SW.storyRoad(Q, 'farr', 'b'); !}
+
+Farr spends an hour in the Federation's trade office and comes out with the old freight charge restored. The freighters return to Rodia that month, as many as before. On the trade committee the following week, Farr votes with the guilds on a shipping bill that the Caucus opposed, and he does not mention it at the next Caucus meeting.

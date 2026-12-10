@@ -27,7 +27,7 @@ on-arrival: evidence += 0.5; senate_resolve += 0.5
 
 The proposal is withdrawn the same afternoon. Two days later, Rush Clovis leaves Coruscant on a private ship and is not seen again.
 
-Before he goes, he sends the Caucus a datacard by courier. It holds the Clan's ledger of loans to both sides of the war, with the guarantors. Several of the loans to the Confederacy are guaranteed by an account in the Chancellor's own office.
+Before he goes, he sends the Caucus a datacard by courier. It holds the Clan's records of loans to both sides of the war, with the guarantors. Several of the loans to the Confederacy are guaranteed by an account in the Chancellor's own office.
 
 @oppose
 view-if: not banking_independent

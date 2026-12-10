@@ -1,0 +1,17 @@
+title: Emergency Rules without a Vote
+subtitle: Committee chairs have been extending emergency rules on their own authority.
+tags: event
+view-if: ls_ready = "papanoida_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_law.svg
+on-arrival: {! SW.storyStep(Q, 'papanoida', 1); !}
+
+= Emergency Rules without a Vote
+
+[+ ls_title +] **Chi Eekway Papanoida** of Pantora reads the Senate's standing orders for pleasure, and she has found something in them. Under a rule left over from the Stark Hyperspace War, a committee chair may extend an emergency regulation for ninety days without a vote, and then for ninety more. Eleven chairs have used it this session, on matters from customs inspections to the licensing of HoloNet stations. One regulation has been extended nine times.
+
+Every extension is lawful, and the Senate has debated none of them. Papanoida has drawn up a list of the rules extended in this way, with the name of the chair who signed each one.
+
+She brings the list to the Caucus's weekly meeting and asks what we mean to do about it.

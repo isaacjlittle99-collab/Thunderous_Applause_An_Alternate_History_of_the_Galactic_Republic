@@ -1,0 +1,23 @@
+title: The Council's Business
+subtitle: What the Chancellor's council decides is no longer entirely private.
+tags: event
+view-if: ls_ready = "mothma_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_chancellery.svg
+on-arrival: {! SW.storyStep(Q, 'mothma', 3); !}
+
+= The Council's Business
+
+[? if ls_mothma_road = "a" : The first minutes of the Chancellor's council appear on the HoloNet thirty days after its first meeting under the new law. They are dull. Most of the business is spending and appointments, and a debate about tolls on the Mid Rim lanes takes up four pages. The newsfeeds stop reporting the minutes after the second month. ?]
+
+[? if ls_mothma_road = "a" : In a café on the Senate plaza, two junior clerks from the Rules Committee read the latest minutes aloud to each other over lunch, and laugh at the debate about tolls. ?]
+
+[? if ls_mothma_road = "a" : The calm the minutes bring has lasted. When a rumour runs through the Senate about what the Chancellery is planning, the clerks point to the minutes, and the senators who read them find the rumour untrue more often than not. On Coruscant's streets, fear eases a little with every month the minutes appear. ?]
+
+[? if ls_mothma_road = "b" : A committee room under the Chancellery, the third hour of a closed session. One of our senators sits at the end of the table, as she has every week since the Caucus took its seats, and writes in a notebook she keeps inside her robe. ?]
+
+[? if ls_mothma_road = "b" : The business is a transfer of 2 billion credits from the Republic's reserve for disaster relief to an account at the Banking Clan's branch on Coruscant, for security arrangements that the papers do not describe. The Chancellor's aide who presents it answers every question with the same sentence. The committee approves the transfer without a vote, because nobody asks for one. ?]
+
+[? if ls_mothma_road = "b" : That evening our senator brings the notebook to Mothma's office. Mothma copies the account number onto a datapad of her own, which she keeps in her safe, and asks the senator to go back next week. ?]

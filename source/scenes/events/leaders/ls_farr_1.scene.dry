@@ -1,0 +1,17 @@
+title: Food Ships for Rodia
+subtitle: Rodia eats what the Trade Federation's freighters bring.
+tags: event
+view-if: ls_ready = "farr_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_rim.svg
+on-arrival: {! SW.storyStep(Q, 'farr', 1); !}
+
+= Food Ships for Rodia
+
+Rodia grows little of its own food. For decades its grain has come from the farm worlds of the Savareen sector on Trade Federation freighters, under a contract the Federation renews each year on its own terms. This year the Federation has doubled the freight charge and halved the number of ships.
+
+[+ ls_title +] **Onaconda Farr** of Rodia tells the Caucus about it over lunch, in the tone he uses for bad weather. Rodia has a merchant fleet of its own, he says, old ships but sound, laid up at Iskaayuma since the Federation's contract made them unprofitable. He has been to look at them.
+
+He has also been to see the Federation's trade office on Coruscant, which received him warmly and offered him terms.

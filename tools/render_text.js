@@ -115,6 +115,9 @@ E.convertJSONToGame(fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8'), (
       const Q = eng.state.qualities;
       SW.newGame(Q, 0); Q.started = 1; Q.time = 40; Q.months_per_turn = 3;
       STATES[sk](Q); SW.everyVisit(Q);
+      // a leader's storyline ends on the road chosen at its second event: states A and C take the first road, B and D the second
+      const road = /^ls_(\w+)_3$/.exec(top);
+      if (road) Q['ls_' + road[1] + '_road'] = (sk === 'A' || sk === 'C') ? 'a' : 'b';
       let text = '', choices = [];
       if (id !== top) try { eng.goToScene(top); } catch (e) { /* reported when the scene itself is rendered */ }
       const prior = eng.state.currentContent || [], before = prior.length, first = prior[0];

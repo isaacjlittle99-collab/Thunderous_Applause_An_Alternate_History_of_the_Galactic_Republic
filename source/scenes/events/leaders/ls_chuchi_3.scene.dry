@@ -1,0 +1,19 @@
+title: Pantora and the Talz
+subtitle: The settlement on Orto Plutonia has had its effect.
+tags: event
+view-if: ls_ready = "chuchi_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_clones.svg
+on-arrival: {! SW.storyStep(Q, 'chuchi', 3); !}
+
+= Pantora and the Talz
+
+[? if ls_chuchi_road = "a" : The treaty of Orto Plutonia has held. The Talz send a delegate to the Senate, who sits in the gallery wrapped in furs and has nothing yet to vote on, and the HoloNet has made the delegate famous on a hundred worlds. Worlds that wondered what the Republic stands for have been given one answer. ?]
+
+[? if ls_chuchi_road = "a" and ls_office : The Independents admire Chuchi now. They vote with Chancellor Chuchi more readily than with any Chancellor before her, and their senators have started to use her name in their own speeches. ?][? if ls_chuchi_road = "a" and not ls_office : The Independents admire Chuchi now. Their senators say they would vote for her as Chancellor, and some of them have said it on the floor. ?]
+
+[? if ls_chuchi_road = "b" : Pantora holds Orto Plutonia, and the Talz have gone where Pantora's troops do not follow. Chairman Cho has given Chuchi a medal in front of Pantora's assembly, and the Rim worlds with claims of their own have written to thank her. ?]
+
+[? if ls_chuchi_road = "b" : Our Rimward wing is calmer than it has been for years. Its senators say that the Caucus has backed a Rim world's government when it mattered, and the wing's delegates speak warmly of the chair. ?]

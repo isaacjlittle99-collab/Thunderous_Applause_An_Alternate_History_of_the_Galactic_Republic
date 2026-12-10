@@ -49,6 +49,7 @@ The thread of the Sith, his circle, the evidence and the arrests reads as a lite
   - `a2_damask_trail`, `a2_archive_gap`, `a2_quigon_hunt`, `a2_kamino_found`, `a2_gunray_trial`;
   - `a3_false_flag`, `a3_kamino_discovered`, `a3_padme_attack`;
   - `a4_labyrinth`, `a4_sifo_dyas`, `a4_fives`, `a4_farr_murder`, `a4_temple_bombing`, `a4_dooku_doubt`;
+  - the leaders' storylines of Organa, Mothma and Amidala: `ls_organa_*`, `ls_mothma_*`, `ls_amidala_*`;
   - the recurring `rec_sith_named`, `rec_sidious_alarm`, `rec_sidious_flees`, `rec_scheme`, `rec_scheme_foreseen`, `rec_amedda_files`, `rec_case_ready`, `rec_leak`, `rec_circle_*`, `rec_bureau_moves`, `rec_assassination`, `rec_arrests_warning`, `rec_senatorial_arrests`, `rec_chancellor_arrest`, `rec_war_in_shadows`, `rec_anakin_choice`;
   - the finale's `fin_arrest*`, `fin_charges`, `fin_truth`, `fin_gambit*`, `fin_order66`, `fin_purge`, `fin_new_order`, `fin_jedi_regency`, `fin_restoration`.
 - **Script text:** `SW.SCHEMES`, `SW.SUSPECTS`, the Shadow tab and the evidence display.
@@ -57,7 +58,7 @@ The thread of the Sith, his circle, the evidence and the arrests reads as a lite
 - **A scene, not a summary.** Put the reader in one place at one hour: the records annexe of the Senate Office Building after the late session; a box at the Galaxies Opera House; a CSF interview room in the lower levels. One or two physical details, chosen because they matter, such as a datapad's timestamp or a door that should have been locked.
 - **People act and speak.** Aides, investigators, informants, Jedi and clone troopers say short things to each other. What they leave out tells as much as what they say. Speech goes in double quotation marks, with the speaker named or clear.
 - **Evidence is shown, not labelled.**
-  - Show the ledger, the gap in the transmission log, the requisition with a name blacked out, a poison that harms only Rodians.
+  - Show the payment records, the gap in the transmission log, the requisition with a name blacked out, a poison that harms only Rodians.
   - Don't write "a sinister clue" or "a dark secret".
   - The player knows who Palpatine is. The characters don't. Let that do the work.
 - **Understatement.** Facts carry the dread: no adjectives of menace, no mood words.
@@ -137,6 +138,10 @@ Each entry opens with one sentence saying what it is.
 | emergency powers | special powers |
 | the Ruusan Caucus; the Caucus | the party, the RC |
 | our wings: the Institutionalists, the Rimward wing, the Pacifists, the Hawks | factions (except in the Holocron's explanation) |
+| the chair (the leader of our leading wing, who chairs the Caucus) | the party leader, the head of the Caucus |
+| an acting leader (who stands for Chancellor when the chair cannot) | a stand-in, a deputy |
+| a pledge to the congress; the chair's pledge | a promise, a campaign pledge (that is an election pledge) |
+| our Chancellor's ability (one per leader, on the Chancellery card) | a power (the Chancellery's powers are the emergency ones) |
 | the Senate's blocs: Core Moderates, the Commerce Guilds, the Chommell Circle, the Rimward Coalition, the Security Bloc, the Independents, the Rim Freedom Caucus, the Separatist Caucus | parties |
 | the Chancellery (the Chancellor's office and staff) | the executive |
 | the Vice Chair (Mas Amedda's office) | the Speaker |
@@ -155,8 +160,9 @@ These make text sound generated. `tools/style_lint.js` catches what it can; the 
 - **Stock words:**
   - delve, tapestry, testament, pivotal, navigate (except ships), landscape (except land);
   - beacon, echo(es), whisper(s), looming, shadows used as a metaphor;
-  - palpable, stark, unwavering, underscore, amid;
+  - palpable, stark, unwavering, underscore, amid, ledger(s);
   - "a chill", "the walls have ears", "the weight of", "hangs in the air", "sends shockwaves".
+- **Stock idioms**, above all in titles and labels: "by the book", "honest broker", "open the books", "cook the books", "paper trail", "smoking gun", "nerves of steel", "iron grip", and images such as "sunlight" for openness or "steel" for resolve. A title names the business plainly: *Closed Sessions*, not *Sunlight*. Records are "accounts", "bank records" or "payment records".
 - **Abstractions with feelings:** "Fear grips the Senate", "the galaxy holds its breath". Name who is afraid and what they do.
 - **Rhetorical questions in narration.** Questions belong to characters.
 - **Openers:** "Somewhere,", "For now,", "And yet,", "In the end,", "Something has changed.", "It is worth noting".

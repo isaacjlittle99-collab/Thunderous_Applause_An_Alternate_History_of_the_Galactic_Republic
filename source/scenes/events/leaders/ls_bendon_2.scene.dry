@@ -1,0 +1,32 @@
+title: Invitations to the Tafanda Bay
+subtitle: Bendon must decide who comes to the conference.
+tags: event
+view-if: ls_ready = "bendon_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_peace.svg
+on-arrival: {! SW.storyStep(Q, 'bendon', 2); !}
+
+= Invitations to the Tafanda Bay
+
+The guest list has split the Caucus. [? if dooku_movement : A dozen of the worlds with the worst tolls have sent observers to Count Dooku's meetings on Raxus. ?][? if not dooku_movement : A dozen of the worlds with the worst tolls have assemblies that debate secession every session. ?] **Tendau Bendon** wants them at the conference. A settlement they help to write, he says, is one they might keep.
+
+Our Hawks and the Security Bloc say that inviting them rewards the worlds that threaten to leave, and that the loyal worlds will learn the lesson. They want a conference for loyal worlds only, with a settlement that the wavering worlds can take or leave.
+
+The *Tafanda Bay* reaches the Mid Rim next month, and the invitations must go out before it does.
+
+- @wavering: Invite the wavering worlds as well.
+- @loyal: Invite the loyal worlds only.
+
+@wavering
+subtitle: The Security Bloc will call it appeasement.
+on-arrival: {! SW.storyRoad(Q, 'bendon', 'a'); !}
+
+The invitations go out under the Caucus's seal to every world on the Mid Rim lanes, loyal or not. [? if dooku_movement : Two of the worlds that sent observers to Raxus accept within the week. ?][? if not dooku_movement : Two of the worlds whose assemblies debate secession accept within the week. ?] The Security Bloc's senators call the conference a reward for disloyalty, in a debate that runs until the chamber's lights are dimmed for the night.
+
+@loyal
+subtitle: The wavering worlds will take it as a snub.
+on-arrival: {! SW.storyRoad(Q, 'bendon', 'b'); !}
+
+The invitations go out to the worlds that have never threatened to leave. The wavering worlds read the guest list on the HoloNet, and their assemblies spend an evening each on the names that are missing from it. Our Hawks say the Pacifists have learned something at last, and Bendon lets the remark pass.

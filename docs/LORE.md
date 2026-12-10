@@ -107,19 +107,28 @@ Page names are Wookieepedia titles (`starwars.fandom.com/wiki/<title>`; add `/Le
 - **The main hyperlanes:** the **Hydian Way**, the **Corellian Run**, the **Perlemian Trade Route**, the **Rimma Trade Route** and the **Triellus Trade Route**.
 
 ## People in the game
-**The Ruusan Caucus** (our bloc; the bloc is G, the people are C unless marked):
-- **Bail Organa** of Alderaan;
-- **Padmé Amidala** of Naboo;
-- **Mon Mothma** of Chandrila;
-- **Riyo Chuchi** of Pantora;
-- **Garm Bel Iblis** of Corellia (C: barely mentioned; L: a fierce, independent senator who kept Corellia out of the war);
-- **Bana Breemu** of Humbarine (C);
-- **Darsana** of Glee Anselm (C). **Known divergence:** canon makes Darsana a strong *supporter* of the Military Creation Act, but the game places Darsana with the Pacifists. Either explain the change in the text or move Darsana to the Hawks; moving is a mechanics change.
-- **Onaconda Farr** of Rodia;
+**The Ruusan Caucus** (our bloc; the bloc and its wings are G, the people are C unless marked). Each wing has two or more leaders; which wing each senator belongs to is G.
+- **The Institutionalists:**
+  - **Bail Antilles** of Alderaan (C; L: a prince of the House of Antilles, against corruption). He leads the Caucus at the start, and leaves the story in Act I.
+  - **Bail Organa** of Alderaan, who can lead once Antilles has gone (Alderaan has one senator).
+  - **Bana Breemu** of Humbarine (C, of the Delegation of 2,000).
+- **The Pacifists:**
+  - **Tendau Bendon** of Ithor (C, an Ithorian senator). His pacifism follows the Ithorians' ways and is otherwise G.
+  - **Chi Eekway Papanoida** of Pantora (C, of the Delegation of 2,000). Her defence of the constitution is G.
+  - **Mon Mothma** of Chandrila.
+  - **Padmé Amidala** of Naboo, who led the opposition to the Military Creation Act (C).
+- **The Hawks:**
+  - **Garm Bel Iblis** of Corellia (C: barely mentioned; L: a fierce, independent senator who kept Corellia out of the war).
+  - **Darsana** of Glee Anselm (C), a Nautolan who backed the Military Creation Act, which is why the game places Darsana with the Hawks. Canon gives no gender, so the text never uses a pronoun for Darsana.
+- **The Rimward wing:**
+  - **Onaconda Farr** of Rodia.
+  - **Meena Tills** of Mon Cala (C, a Mon Calamari senator of the Delegation of 2,000).
+  - **Riyo Chuchi** of Pantora, who can lead from 22 BBY. Her dealings with the Talz of Orto Plutonia are C.
+- **Jessa Corvane** (G) speaks for the radicals of our Rimward wing. She never leads it, and the Confederacy's envoys come to her.
 - **Raymus Antilles** (C: an Alderaanian captain in Organa's service; the game uses him as an aide).
 - Invented: **Jorin Ashe** and **Aren Holt** (G).
 
-**Bail Antilles** (C; L: a prince of the House of Antilles, against corruption) leads the Caucus at the start.
+The leaders' storylines (the guild payments, the lower levels below Uscru, the Tafanda Bay settlement, the Quarren seats and the rest) are G. Each is built on its leader's world and canon interests, and none contradicts what canon says of them.
 
 **The other blocs:**
 - **Core Moderates** (G): Finis Valorum, Fang Zar of Sern Prime (C), and the invented Tessane, Bastel and Marchant (G).

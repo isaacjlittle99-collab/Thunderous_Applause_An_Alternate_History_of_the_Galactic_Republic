@@ -1,0 +1,17 @@
+title: Patrol Ships for Corellia
+subtitle: Pirates are working the Corellian Run, and Bel Iblis wants ships to stop them.
+tags: event
+view-if: ls_ready = "bel_iblis_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_war.svg
+on-arrival: {! SW.storyStep(Q, 'bel_iblis', 1); !}
+
+= Patrol Ships for Corellia
+
+Pirates have taken four freighters on the Corellian Run this session, two of them within a day's flight of Corellia itself. The Judicial Forces have a handful of cruisers for the whole of the Core, and none of them is free to chase pirates.
+
+[+ ls_title +] **Garm Bel Iblis** of Corellia has an answer ready. The Corellian Engineering Corporation has a patrol ship on its drawing boards, small and fast, and its yards could build forty of them in two years if the Republic pays. Bel Iblis wants a Senate bill to buy them.
+
+The Corporation's lobbyists have already called at the Caucus offices. They would like the contract to name their yards, and nobody else's.

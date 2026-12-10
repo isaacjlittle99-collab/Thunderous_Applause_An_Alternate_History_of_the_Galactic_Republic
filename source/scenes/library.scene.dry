@@ -126,13 +126,13 @@ Each wing's share of the delegates drifts every season towards where these thing
 
 The Senate tab marks a radical wing as *restless*, then *furious* (when *A Divided Caucus* appears), then *on the brink*, when it forces our congress to meet. Making one of the wing's senators a committee minister calms it, and making one of our advisors a minister calms it more. The Caucus's unity, the average calm of its delegates, sets the yearly bonus to our political capital, our natural size and the reach of our campaigns.
 
-**Walkouts.** After our congress, a defeated wing that has turned radical, is far from the winner and is angry may walk out, if it is large enough: a fifth of our delegates, or an eighth if it is furious. The Hawks go to the Security Bloc, the Pacifists to the Independents, the Institutionalists (rarely) to the Core Moderates, and the Rimward wing to the Rimward Coalition. Under a firm leader a wing founds a party of its own instead, if no other breakaway party exists. Under Jessa Corvane, the Rimward wing founds the Rim Freedom Caucus.
+**Walkouts.** After our congress, a defeated wing that has turned radical, is far from the winner and is angry may walk out, if it is large enough: a fifth of our delegates, or an eighth if it is furious. The Hawks go to the Security Bloc, the Pacifists to the Independents, the Institutionalists (rarely) to the Core Moderates, and the Rimward wing to the Rimward Coalition. A wing led by Bail Organa, Mon Mothma, Garm Bel Iblis or Onaconda Farr founds a party of its own instead, if no other breakaway party exists. The Rimward wing founds the Rim Freedom Caucus, and the others the Ruusan Loyalists, the Peace Caucus or the Free Worlds League.
 
 **The leading wing and our programme**
 
-The Caucus meets in congress after each Senate election, early when another wing grows well past the leading one, and whenever a wing is on the brink. Each wing's strength is its share of the delegates, every advisor rallies their own wing, and each wing puts up its strongest figure. The leadership can put its weight behind a wing for 1 political capital, or have an advisor rally their wing as the advisor's action.
+The Caucus meets in congress after each Senate election, early when another wing grows well past the leading one, and whenever a wing is on the brink. Each wing's strength is its share of the delegates, every advisor rallies their own wing, and each wing puts up its leader, who makes a pledge to the congress. The leadership can put its weight behind a wing for 1 political capital, or have an advisor rally their wing as the advisor's action.
 
-A wing with a majority wins at once. Otherwise the two largest bargain for the rest. The other wings side with whichever of the two is nearer to their views, though the angrier a wing is with the leadership, the more it leans to the challenger. The delegates with no wing follow the larger of the two, or the one that led before if the two are close. The winner's leader chairs the Caucus, the winning wing's radicalism drops sharply, and the wing furthest from it grows restless.
+A wing with a majority wins at once. Otherwise the two largest bargain for the rest. The other wings side with whichever of the two is nearer to their views, though the angrier a wing is with the leadership, the more it leans to the challenger. The delegates with no wing follow the larger of the two, or the one that led before if the two are close. The winner's leader chairs the Caucus and is our only candidate for Chancellor. The winning wing's radicalism drops sharply, and the wing furthest from it grows restless. While a leader of ours holds the Chancellery, no congress can replace them (see *Leaders and their views*).
 
 • *Institutionalists:* our bills on oversight and the constitution do better, and those on the Rim worse. The bureaucrats warm to us faster.
 
@@ -169,7 +169,7 @@ While a wing leads, its own card offers a road of three steps, each needing the 
 @lib_leaders
 is-special: true
 go-to: menu
-on-arrival: {! Q.leaders_html = (typeof SW.leadersHTML === 'function') ? SW.leadersHTML(Q) : ''; !}
+on-arrival: {! Q.leaders_html = (typeof SW.leadersHTML === 'function') ? SW.leadersHTML(Q) : ''; Q.caucus_leaders_html = (typeof SW.caucusLeadersHTML === 'function') ? SW.caucusLeadersHTML(Q) : ''; !}
 
 = Leaders and their views
 
@@ -205,7 +205,27 @@ Every bloc in the Senate and every wing of the Caucus has a leader, and leaders 
 
 • *The Senate's blocs.* Each bloc's leader comes from its ruling wing. *Parties and their wings* lists every wing, what makes it grow and who leads it. Tal Ardana of the Rim Radicals, for one, will not govern with the Core Moderates, the guilds or the Security Bloc, and stirs up separatism wherever she can.
 
-• *Our wings.* Each wing starts under a mainstream leader, and at each congress puts up whichever of its figures the times favour. Corruption and emergency powers raise a firm Institutionalist, Chi Eekway Papanoida. Hardship on the Rim raises a radical Rimward leader, Jessa Corvane. War weariness raises an absolutist among the Pacifists, Tamra Shen. Fear and defeats raise a militarist Hawk, Darra Voss. When a wing's cause is going well, its pragmatists rise: Terr Taneel, Hollin Rusk, Orrin Dask and Talia Morn.
+• *Our wings.* Each wing has two or more leaders of its own, and at each congress puts up whichever of them the times favour. Corruption and emergency powers raise Chi Eekway Papanoida among the Pacifists. War and growing emergency powers raise Mon Mothma and Padmé Amidala. Raids on the Mid Rim and losses at the front raise Darsana among the Hawks, and the war and reform of the Rim raise Meena Tills and Riyo Chuchi. A leader who has led a wing for eight years tires, and an advisor of ours is more likely to be put up.
+
+**Our leaders**
+
+The leader of our leading wing chairs the Caucus, and is our only candidate for Chancellor. If the chair cannot stand, after two terms as Chancellor or a lost seat at home, an acting leader stands instead: the best of the chair's own wing, or else the leader of our largest other wing. An acting leader who wins takes the chair. Every leader can also sit among our advisors, except while they are our Chancellor.
+
+• *Appeal.* Each bloc likes some of our leaders and dislikes others. A chair's appeal counts in every bloc's vote for us, and half of it counts in coalition talks.
+
+• *Pledges.* At each congress every candidate makes a pledge, and the chair's pledge binds the Caucus. Budget options and decrees warn when a choice would break it. A broken pledge sets the chair's own wing against them, in *A Pledge to the Congress Broken*, and the wing will not put them up for two years. A pledge kept until the next congress calms the wing and brings it extra votes.
+
+• *Rivals.* Most leaders have a rival in another wing. While a leader chairs, the rival's wing grows more radical each season, half as fast while the rival sits among our advisors or chairs a committee for us, and in time the rival stops keeping quiet, in *A Rival in the Caucus*. Bail Organa and Riyo Chuchi have no rival. While either chairs, our other wings calm a little each season, and a wing needs a larger lead before it can force a congress.
+
+• *Storylines.* Each leader has a storyline of three events, which come only while that leader chairs the Caucus, about six months apart (a turn apart in *Revenge of the Sith*). A storyline pauses when its leader loses the chair, and resumes if they win it back. The second event asks for a choice, and the third settles what it leaves behind.
+
+• *Abilities.* While a leader is our Chancellor, the Chancellery card offers that leader's own ability. Each costs political capital and takes the turn.
+
+• *In office.* No congress can replace our sitting Chancellor. A wing on the brink revolts instead, in *A Wing in Revolt*, and we can concede its case, call a confidence vote or ride it out.
+
+• *Forced out.* If our Chancellor falls mid-term, through a collapse of the government, a lost budget, the bureaucrats or a vote of no confidence, that leader's wing loses a third of its strength to our other wings. The loss fades over about two years. Leaving a government of our own accord, or losing an election, costs the wing nothing of the kind.
+
+[+ caucus_leaders_html +]
 
 @lib_wings
 is-special: true
@@ -629,7 +649,7 @@ Each option shows how well it is expected to do. What a campaign wins in a regio
 
 **Election season.** In the last year before a scheduled election for Chancellor, the Caucus can campaign every turn. From the second election on, the campaign trail brings HoloNet debates, endorsements (from Duchess Satine, the Mon Calamari or Kuat Drive Yards; the Jedi Order stays out of politics), opposition research, gaffes and smears. The Polls tab shows our whip count.
 
-**The race for Chancellor.** If the Caucus has the seats to stand, it chooses its **nominee**. Each of our leading figures appeals to different blocs, and Padmé Amidala takes Naboo's sympathy vote away from Palpatine. The rival candidates have strengths and weaknesses of their own. The Rim's populists are distrusted in the Core, the Security Bloc gains when the galaxy is afraid, and when the Senate is corrupt, Palpatine's backers quietly buy votes. With evidence well into *suspicions*, the Caucus can **expose the money**.
+**The race for Chancellor.** If the Caucus has the seats to stand, the chair stands for it, or an acting leader if the chair cannot (see *Leaders and their views*). Each of our leaders appeals to different blocs, and Padmé Amidala takes Naboo's sympathy vote away from Palpatine. The rival candidates have strengths and weaknesses of their own. The Rim's populists are distrusted in the Core, the Security Bloc gains when the galaxy is afraid, and when the Senate is corrupt, Palpatine's backers quietly buy votes. With evidence well into *suspicions*, the Caucus can **expose the money**.
 
 **The whip count** shows how each bloc is leaning, and why. It is reliable with the Judiciary chair, with evidence well into *suspicions*, or with Bail Organa or Finis Valorum as an advisor. Otherwise it can be well off the mark. After the vote, the Caucus learns how far off it was, and which blocs broke away.
 
@@ -802,7 +822,7 @@ Hardship on the Rim, the guilds' quarrel with the Republic and the drift to sece
 
 • First they lose patience. Our Rimward wing grows restless, and the Rimward Coalition cools towards us.
 
-• Then the radicals take over. Jessa Corvane leads our wing and Tal Ardana the Coalition (and Mira Tandeth the Rim Freedom Caucus, if our wing has broken away), and the moderates struggle to unseat them.
+• Then the radicals take over. Jessa Corvane wins over the radicals of our wing, Tal Ardana leads the Coalition (and Mira Tandeth the Rim Freedom Caucus, if our wing has broken away), and the moderates struggle to unseat them.
 
 • Last, they look for a way out. Once Dooku declares, they are ready to go over to him whatever the Rim's separatism, and only the usual remedies stop it (see *Shifting blocs and defections*).
 
@@ -926,7 +946,7 @@ This entry explains where the Caucus's political capital comes from, and how its
 
 **Political capital** arrives each January: 2 a year (3 in a Story save from an older version, 1 in an old Jedi Master save). There is 1 more while the Caucus mood is *united* or barely *murmuring*, 1 more while the Caucus sits in the government, and 1 less once the mood is *quarrelsome* or worse. *Patron Contributions*, some advisors and *Routine Senate Business* (only when we are nearly out) add a little more. Courting blocs at elections, the Defence Pact, the Rim's enfranchisement, the Federal Compact and laying charges cost the most.
 
-**Our wings** each have a strength, a radicalism and a leader (see *The wings of the Ruusan Caucus*). A divided Caucus loses much of what it would otherwise gain: its natural size, the reach of its campaigns and the yearly bonus to its political capital. A wing is calmed by committee chairs for its senators, by progress on its cause, or with *A Divided Caucus*. A radical wing that loses our congress may walk out with its senators.
+**Our wings** each have a strength, a radicalism and a leader (see *The wings of the Ruusan Caucus*). A divided Caucus loses much of what it would otherwise gain: its natural size, the reach of its campaigns and the yearly bonus to its political capital. A wing is calmed by committee chairs for its senators, by progress on its cause, or with *A Divided Caucus*. A radical wing that loses our congress may walk out with its senators. If our Chancellor is forced from office mid-term, that leader's wing loses a third of its strength.
 
 @lib_sys_war
 is-special: true
@@ -959,6 +979,7 @@ Once something holds him, he can be kept in the light, and an Anakin who chooses
 is-special: true
 new-page: true
 go-to: menu
+on-arrival: {! Q.chancellery_abilities_html = (typeof SW.abilitiesHTML === 'function') ? SW.abilitiesHTML(Q) : ''; !}
 
 = The Chancellery and its powers
 
@@ -1025,6 +1046,10 @@ Either way, the Bureau is ours to use afterwards.
 **The price of decrees.** Each decree adds to the office's precedent. While the precedent stands, faith wears away every quarter, and the Restoration Act loses support in the Senate. If Palpatine or his man later takes the office, every decree we issued speeds his plan. If, when the game ends, our Chancellor holds the office with a precedent of five decrees or more, and six or more powers still held, the ending is *The Hollow Crown*.
 
 **Returning a power.** Our Chancellor can hand any power the office holds back to the Senate, which takes the turn. The reform that checks it takes effect as if passed, faith rises, and the precedent of one decree is undone.
+
+**Our Chancellor's ability.** Each leader of ours, as Chancellor, has one ability of their own on the Chancellery card. Each takes the turn, and costs political capital.
+
+[+ chancellery_abilities_html +]
 
 **Other Chancellors** who hold emergency decrees rule by decree about once a year, drawing on the powers the office holds. The Guard detains a Caucus senator, the HoloNet campaigns for the Chancellor's bloc, a governor breaks up a protest on the Rim, the Bureau watches the Caucus, or a decree takes one more emergency power. Each decree advances the Sith's plan, more under Palpatine or his man than under anyone else.
 
@@ -1159,7 +1184,7 @@ Blocs lose support to one another over the years, and some can change sides alto
 
 • *The Rim Freedom Caucus*, if our Rimward wing has broken away, goes over to the Separatists under Tandeth or Corvane once separatism is late in *disaffected*, or at the last stage of radicalism.
 
-• *Our own Rimward wing* goes over to the Separatists when Corvane leads it and either it is *restless* or worse with separatism *seceding*, or the Rim's politicians have reached the last stage of radicalism. Farr and Chuchi leave with it.
+• *Our own Rimward wing* goes over to the Separatists, once Dooku has declared, when Corvane has won over its radicals and either it is *restless* or worse with separatism *seceding*, or the Rim's politicians have reached the last stage of radicalism. Its leaders leave the Caucus with it.
 
 • *The Security Bloc* folds into Palpatine's bloc when Tarkin leads it, its relations with us are cold, and one of these holds: Palpatine is in power, fear fills nearly half its bar, or his plan is well advanced. The Navy's loyalty to the Senate falls with it.
 
@@ -1303,4 +1328,4 @@ This entry says where the game's material comes from.
 
 The game draws on canon first: the films, *The Clone Wars* and the recent novels. Where canon is thin, it borrows from **Legends**: the Eriadu summit and the Nebula Front (*Cloak of Deception*), Hego Damask (*Darth Plagueis*), the Yinchorri Uprising, Gunray's four trials, the Sector Governance Decree, and the Delegation of 2,000 and its Petition.
 
-The **Ruusan Caucus**, the bloc structure of the Senate, the Free Worlds Defence Pact and the Federal Compact are the game's own inventions, as are Davan Quill, Orvos Hask, Tamsar Vell, Tal Ardana, Corwin Shale, Mira Tandeth, Jessa Corvane, Hollin Rusk, Aya Venn, Tamra Shen, Orrin Dask, Varo Kelt, Darra Voss and Talia Morn. Their rivals, from Orn Free Taa and Rush Clovis to Fang Zar and Giddean Danu, come from canon and Legends, though their careers here do not. Nor, from the first turn, does anything that happens next.
+The **Ruusan Caucus**, the bloc structure of the Senate, the Free Worlds Defence Pact and the Federal Compact are the game's own inventions, as are Davan Quill, Orvos Hask, Tamsar Vell, Tal Ardana, Corwin Shale, Mira Tandeth and Jessa Corvane. Their rivals, from Orn Free Taa and Rush Clovis to Fang Zar and Giddean Danu, come from canon and Legends, though their careers here do not. Nor, from the first turn, does anything that happens next.

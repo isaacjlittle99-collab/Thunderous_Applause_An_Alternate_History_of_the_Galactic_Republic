@@ -1,0 +1,27 @@
+title: The Halls below Uscru
+subtitle: Organa's relief work in the lower levels goes on.
+tags: event
+view-if: ls_ready = "organa_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_rim.svg
+on-arrival: {! SW.storyStep(Q, 'organa', 3); !}
+
+= The Halls below Uscru
+
+[? if ls_organa_road = "a" : The clinics open in the halls below Uscru at the start of the session. Refugees with papers can rent rooms now, and the halls empty slowly, level by level, as families move up into housing the relief office pays for. One morning the CSF reopens the first maintenance hall to traffic, and the sergeant goes back to his old beat. ?]
+
+[? if ls_organa_road = "a" : In the Senate, the Core Moderates find they like the bill more than they did when they voted for it. Their worlds' newsfeeds report that Coruscant's streets are cleaner, and the Moderates take the credit with Organa standing beside them. On the Rim, the relief offices start to issue papers for Coruscant before the transports leave. ?]
+
+[? if ls_organa_road = "a" and ls_office : When the Moderates' senators talk about the Caucus now, they talk about Chancellor Organa first. ?][? if ls_organa_road = "a" and not ls_office : When the Moderates' senators talk about the Caucus now, they talk about Organa first. ?]
+
+[? if ls_organa_road = "b" : The Alderaanian volunteers have been in the halls for months now, and the refugees talk to them. On a Benduday night a volunteer from Aldera brings Organa a list of names. ?]
+
+[? if ls_organa_road = "b" : Eleven men from the halls were hired by night last month to carry crates into a building in the Works, near the old LiMerge power plant, which has stood empty for as long as anyone in the halls remembers. They were paid in cash. None of them was asked to sign anything, and two of them have not come back. ?]
+
+[? if ls_organa_road = "b" : "Who hired them?" Organa asks. ?]
+
+[? if ls_organa_road = "b" : "A man in a grey tunic," the volunteer says. "He spoke like a clerk, and he knew which hall to come to." ?]
+
+[? if ls_organa_road = "b" : Organa has the list copied, and sends the copy to Alderaan in the next diplomatic pouch. He asks the volunteers to stay in the halls and keep listening. ?]

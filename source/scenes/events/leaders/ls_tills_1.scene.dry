@@ -1,0 +1,17 @@
+title: The Quarren Seats
+subtitle: Mon Cala's Quarren want an equal share of the planet's seats in the Senate.
+tags: event
+view-if: ls_ready = "tills_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.storyStep(Q, 'tills', 1); !}
+
+= The Quarren Seats
+
+Mon Cala sends eight senators to Coruscant. The Mon Calamari cities choose six of them, and the Quarren, who share the planet and work its deep-sea mines, choose two. This session the Quarren chieftains have walked out of the planetary council over it, and [? if dooku_movement : two of them have gone to Raxus to talk to Count Dooku's people. ?][? if not dooku_movement : they have begun to talk openly of secession. ?]
+
+[+ ls_title +] **Meena Tills** of Mon Cala leads the delegation, and she has had letters from both sides. King **Yos Kolina** wants her to tell the Senate that Mon Cala's seats are Mon Cala's own business. The Quarren chieftains want the delegation shared equally, and they want Tills to propose it.
+
+Tills asks the Caucus to let her take a few weeks over the answer.

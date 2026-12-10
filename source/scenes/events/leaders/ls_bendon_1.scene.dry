@@ -1,0 +1,17 @@
+title: A Conference on Hyperlane Tolls
+subtitle: Tendau Bendon wants the Mid Rim's tolls settled aboard an Ithorian herd ship.
+tags: event
+view-if: ls_ready = "bendon_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_peace.svg
+on-arrival: {! SW.storyStep(Q, 'bendon', 1); !}
+
+= A Conference on Hyperlane Tolls
+
+The tolls on the Mid Rim's hyperlanes have doubled in five years. Every sector charges for passage through its space, and the Trade Federation charges again for the convoys that make the passage safe. A freighter from the Colonies to the Outer Rim can pay four times on a single cargo, and the assemblies of the Mid Rim blame Coruscant for every credit of it.
+
+[+ ls_title +] **Tendau Bendon** of Ithor proposes a conference to settle the tolls aboard the *Tafanda Bay*, an Ithorian herd ship that has carried neutral talks for three centuries. Ithor will host the delegations and keep the press away. Bendon asks the Caucus to put its name to the invitations, and the Caucus agrees.
+
+The herd ship sets course for the Mid Rim while our aides draft the guest list.

@@ -43,6 +43,56 @@
     return h;
   };
 
+  // Holocron: the Caucus's twelve leaders, from their data
+  var andList = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : (a[0] || ''); };
+  SW.abilityLine = function (Q, id) {
+    var A = SW.ABILITIES && SW.ABILITIES[id];
+    if (!A) return '';
+    var hint = typeof A.hint === 'function' ? A.hint(Q) : A.hint;
+    return A.label.charAt(0).toLowerCase() + A.label.slice(1, -1) + ' (\u2212' + A.cost + ' political capital, ' + (A.every ? 'then ' + A.every + ' turns before it can be used again' : 'once a term') + '). ' + hint;
+  };
+  SW.caucusLeadersHTML = function (Q) {
+    var h = '';
+    for (var i = 0; i < SW.FACTIONS.length; i++) {
+      var f = SW.FACTIONS[i], ids = SW.CAUCUS_IDS.filter(function (x) { return SW.LEADERS[x].group === f && !Q['left_' + x] && !(x === 'farr' && Q.farr_dead); });
+      if (!ids.length || (SW.factionActive && !SW.factionActive(Q, f))) continue;
+      h += '<p><b>The ' + SW.FACTION_NAMES[f] + '</b></p>';
+      for (var j = 0; j < ids.length; j++) {
+        var id = ids[j], L = SW.LEADERS[id], now;
+        if (Q.rc_chancellor && Q.rc_chancellor_id === id) now = 'Our Chancellor.';
+        else if (Q.rc_chair_id === id) now = 'Chairs the Caucus.';
+        else if (Q[f + '_leader_id'] === id) now = 'Leads the wing.';
+        else if ((Q['terms_' + id] || 0) >= 2) now = 'Has served two terms as Chancellor.';
+        else if (SW.caucusLeaderOk(Q, id)) now = 'Could lead the wing.';
+        else now = 'Not free to lead the wing at present.';
+        var plus = [], minus = [];
+        for (var b in (L.appeal || {})) { if ((Q.parties || []).indexOf(b) < 0) continue; (L.appeal[b] > 0 ? plus : minus).push('the ' + SW.name(Q, b)); }
+        var t = '<p><b>' + L.name + '</b> of ' + L.world + '. ' + now + ' ' + (L.blurb || '');
+        if (plus.length) t += ' <i>Liked by</i> ' + andList(plus) + '.';
+        if (minus.length) t += ' <i>Disliked by</i> ' + andList(minus) + '.';
+        if (SW.isUnifier(Q, id)) t += ' <i>Holds our wings together</i>, with no rival.';
+        else {
+          // the rival is the first of them still free to lead in another wing
+          var rv = SW.chairRival(Q, id) || (L.rivals || []).filter(function (r) { return !Q['left_' + r] && !(r === 'farr' && Q.farr_dead); })[0];
+          if (rv) t += ' <i>Rival:</i> ' + SW.LEADERS[rv].name + '.';
+        }
+        if (L.pledge && SW.CHAIR_PLEDGES[L.pledge]) t += ' <i>Pledge to the congress:</i> ' + SW.CHAIR_PLEDGES[L.pledge].name + '.';
+        if (SW.abilityLine(Q, id)) t += ' <i>As Chancellor:</i> ' + SW.abilityLine(Q, id);
+        h += t + '</p>';
+      }
+    }
+    return h;
+  };
+  SW.abilitiesHTML = function (Q) {
+    var h = '';
+    for (var i = 0; i < SW.CAUCUS_IDS.length; i++) {
+      var id = SW.CAUCUS_IDS[i];
+      if (Q['left_' + id] || (id === 'farr' && Q.farr_dead) || !SW.ABILITIES[id]) continue;
+      h += '<p>\u2022 <i>' + SW.LEADERS[id].name + ':</i> ' + SW.abilityLine(Q, id) + '</p>';
+    }
+    return h;
+  };
+
   SW.label = function (type, v) {
     var t = LABELS[type];
     v = +v || 0;
@@ -108,6 +158,14 @@
     if (SW.rcLead && SW.rcLead(Q)) {
       h += row('Leading faction', SW.factionSpan(SW.rcLead(Q), SW.FACTION_NAMES[SW.rcLead(Q)]) + (Q.rc_chair ? ' <span class="sb-tag">chaired by ' + Q.rc_chair + '</span>' : ''));
       h += '<div class="sb-note">Our programme: ' + SW.PROGRAMME_TEXT[SW.rcLead(Q)] + '.</div>';
+      var cid = Q.rc_chair_id, CL = SW.LEADERS[cid];
+      if (Q.rc_acting_id && Q.rc_acting_id !== cid && SW.LEADERS[Q.rc_acting_id]) h += '<div class="sb-note warn">Standing for Chancellor in the chair\'s place: ' + SW.LEADERS[Q.rc_acting_id].name + '.</div>';
+      if (SW.chairPledge && SW.chairPledge(Q)) h += '<div class="sb-note">The chair\'s pledge: ' + Q.cp_name + '.</div>';
+      else if (Q.cp_state === 'broken' && Q.cp_by === cid && Q.cp_name) h += '<div class="sb-note bad">The chair has broken the pledge: ' + Q.cp_name + '.</div>';
+      if (CL && SW.isUnifier && SW.isUnifier(Q, cid)) h += '<div class="sb-note">' + CL.name + ' holds our wings together.</div>';
+      else if (Q.rival_id && SW.LEADERS[Q.rival_id]) h += '<div class="sb-note' + ((Q.rival_heat || 0) >= 3 ? ' warn' : '') + '">The chair\'s rival: ' + Q.rival_name + ', of the ' + SW.FACTION_NAMES[SW.LEADERS[Q.rival_id].group] +
+        (SW.rivalSeated && SW.rivalSeated(Q, Q.rival_id) ? ', who sits in our circle' : '') + '.</div>';
+      if (CL && SW.STORIES && SW.STORIES[cid]) { var lst = Q['ls_' + cid] || 0; h += row('The chair\'s storyline', lst >= 3 ? 'complete' : lst + ' of 3 events'); }
     }
     for (var j = 0; j < SW.FACTIONS.length; j++) {
       var f = SW.FACTIONS[j];
@@ -115,6 +173,9 @@
       h += row(SW.factionSpan ? SW.factionSpan(f, SW.FACTION_NAMES[f]) : SW.FACTION_NAMES[f], Math.round(Q[f + '_strength']) + '% of delegates' +
         (rt && !gone ? ' <span class="sb-tag rad' + rt + '">' + SW.RAD_WORDS[rt - 1] + '</span>' : '') + (SW.roadWord && SW.roadWord(Q, f) ? ' · ' + SW.roadWord(Q, f) : ''));
       var led = (Q[f + '_leader'] && SW.firmLabel && !gone) ? 'Led by ' + Q[f + '_leader'] + ' (' + SW.firmLabel(Q, f) + ').' : '';
+      var also = !gone && SW.leaderPool ? SW.leaderPool(Q, f).filter(function (x) { return x !== Q[f + '_leader_id'] && !(Q.rc_chancellor && Q.rc_chancellor_id === x); }).map(function (x) { return SW.LEADERS[x].name; }) : [];
+      if (led && also.length) led += ' Also in the wing: ' + (also.length > 1 ? also.slice(0, -1).join(', ') + ' and ' + also[also.length - 1] : also[0]) + '.';
+      if (!gone && (Q['ousted_' + f] || 0) >= 1) led += (led ? ' ' : '') + 'Still weakened since our Chancellor was forced from office.';
       var gr = rt && SW.caucusGrievance ? SW.caucusGrievance(Q, f) : '';
       if (rt >= 2 && !gone) h += '<div class="sb-note warn">' + led + (gr ? ' Furious ' + gr + '.' : '') + '</div>';
       else if (rt && !gone) h += '<div class="sb-note">' + led + (gr ? ' Restless ' + gr + '.' : '') + '</div>';
@@ -410,6 +471,12 @@
     h += '<div class="figure"><div class="figure-name" style="color:' + SW.textColor(Q.chancellor_bloc) + '">' + Q.chancellor_title + ' ' + Q.chancellor + '</div>';
     h += '<div class="figure-sub">' + SW.name(Q, Q.chancellor_bloc) + '</div></div>';
     h += row('Vice Chair', Q.vice_chair);
+    var AB = Q.rc_chancellor && SW.ABILITIES ? SW.ABILITIES[Q.rc_chancellor_id] : null;
+    if (AB) {
+      SW.abilityStrings(Q);
+      h += row('Our Chancellor\'s ability', AB.label.replace(/\.$/, ''));
+      h += '<div class="sb-note' + (Q.ab_can ? ' good' : '') + '">' + (Q.ab_can ? 'Ready, on the Chancellery card. ' + Q.ab_sub : Q.ab_locked) + '</div>';
+    }
     h += head('Bloc leaders');
     for (var i = 0; i < Q.parties.length; i++) {
       var b = Q.parties[i];

@@ -1,0 +1,34 @@
+title: Mon Cala's Delegation
+subtitle: Tills must choose between the King and the Quarren.
+tags: event
+view-if: ls_ready = "tills_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.storyStep(Q, 'tills', 2); !}
+
+= Mon Cala's Delegation
+
+The King's envoy and the Quarren chieftains are both on Coruscant, in hotels at opposite ends of the Senate district. **Meena Tills** meets each of them in turn.
+
+An equal share of the delegation would cost the Mon Calamari cities two of their seats, and the King says he will not forgive it. It would also show the Rim's smaller peoples that the Caucus means what it says about them, and senators across the Caucus would see Tills as someone who can make two sides agree.
+
+Standing with the King would keep Mon Cala's government on our side, and the King's shipyards, among the largest on the Rim, would remember the favour. The Quarren senators sit with the Independents, and the Independents would remember it too.
+
+- @share: Propose an equal share of the delegation for the Quarren.
+- @king: Stand with the King.
+
+@share
+subtitle: −1 political capital. The King will not forgive it.
+choose-if: capital >= 1
+unavailable-subtitle: Needs 1 political capital.
+on-arrival: {! SW.storyRoad(Q, 'tills', 'a'); !}
+
+Tills puts the change to Mon Cala's planetary council by holo from her office on Coruscant, and the council passes it by a single vote. The King's envoy leaves Coruscant the same evening. The Quarren chieftains return to the council chamber the following week, and one of them stops at the Caucus offices on the way to thank Tills in person.
+
+@king
+subtitle: The Independents will take it as a betrayal.
+on-arrival: {! SW.storyRoad(Q, 'tills', 'b'); !}
+
+Tills tells the Senate that Mon Cala's seats are a matter for Mon Cala, with the King's envoy in the gallery to hear it. The Quarren chieftains go home without another meeting. The Independents count the Quarren among their own, and that week they vote against two Caucus bills they had promised to support.

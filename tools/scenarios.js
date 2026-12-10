@@ -1,7 +1,7 @@
 // Scenario checks: crafted states and short real playthroughs that check the rules do what the
 // How to play and the Holocron say they do. Covers the wings' ideas, the three episodes (with the
 // history that plays before the later two), the epilogues and old saves, with a short regression set
-// for the politics between blocs, Coruscant's government and Palpatine's circle.
+// for the politics between blocs, Coruscant's government and Palpatine's circle, and the Caucus's leaders.
 // Usage: node tools/scenarios.js [repo]   (build first: npm run build). Exits 1 if any check fails.
 const fs = require('fs');
 const path = require('path');
@@ -320,6 +320,89 @@ E.convertJSONToGame(json, (err, G) => {
     expect('the achievements are listed', ['episode_aotc', 'episode_rots'].map(x => SW.ACHIEVEMENTS.some(y => y[0] === x)), [true, true]);
   }
 
+  // ------------------------------------------------------------------ the Caucus's leaders
+  section('Leaders: the chair stands, and acting leaders');
+  {
+    const {Q} = fresh();
+    const lead = SW.rcLead(Q), chair = Q.rc_chair_id;
+    expect('the chair leads the leading wing', [!!chair, SW.LEADERS[chair].group === lead, Q.rc_chair === SW.LEADERS[chair].name], [true, true, true]);
+    SW.ensureStandingChair(Q);
+    expect('the chair is our candidate', [Q.el_cand_id === chair, Q.el_acting], [true, 0]);
+    SW.installChancellor(Q, 'rc'); SW.everyVisit(Q);
+    Q['terms_' + chair] = 2; SW.ensureStandingChair(Q);
+    const act = Q.rc_acting_id;
+    expect('after two terms our Chancellor gives way to an acting leader, and the page says why', [!!act && act !== chair, Q.el_cand_id === act, /two terms/.test(Q.el_acting_text)], [true, true, true]);
+    SW.installChancellor(Q, 'rc'); SW.everyVisit(Q);
+    expect('an acting leader who wins takes the chair', [Q.rc_chancellor_id, Q.rc_chair_id, SW.rcLead(Q)], [act, act, SW.LEADERS[act] && SW.LEADERS[act].group]);
+  }
+  section('Leaders: in office, the ouster');
+  {
+    const {Q} = fresh();
+    const chair = Q.rc_chair_id, f = SW.LEADERS[chair].group;
+    SW.installChancellor(Q, 'rc'); SW.everyVisit(Q);
+    expect('our Chancellor is the chair', [Q.rc_chancellor_id, SW.chairInOffice(Q)], [chair, true]);
+    Q.elections_held = (Q.rc_congress_elections || 0) + 1; SW.caucusCongressCheck(Q);
+    expect('no congress after an election while our Chancellor sits', Q.rc_congress_ready, 0);
+    const other = SW.FACTIONS.find(x => x !== f && SW.factionActive(Q, x));
+    Q['rad_' + other] = 95; Q.rc_congress_hold = -99; SW.caucusCongressCheck(Q);
+    expect('a wing on the brink revolts instead', [Q.rc_congress_ready, Q.chair_revolt_ready, Q.chair_revolt_f], [0, 1, other]);
+    const s0 = Q[f + '_strength'];
+    Q.govt_fell_now = 1; Q.chancellor_bloc = 'rc'; Q.fall_reason = 'budget';
+    SW.ousterPenalty(Q);
+    expect('a Chancellor forced out costs the wing a third of its strength', [r1(Q[f + '_strength']), Q['ousted_' + f] > 0], [r1(s0 * 2 / 3), true]);
+    const cut = Q['ousted_' + f];
+    for (let i = 0; i < 4; i++) SW.caucusWingTick(Q, 1);
+    expect('the loss lingers and fades a tenth a quarter', [r1(Q['ousted_' + f]), Q[f + '_strength'] < s0 - cut / 3], [r1(cut * Math.pow(0.9, 4)), true]);
+    const q2 = fresh().Q; SW.installChancellor(q2, 'rc'); q2.govt_fell_now = 1; q2.chancellor_bloc = 'rc'; q2.fall_reason = 'election';
+    const s2 = q2[f + '_strength']; SW.ousterPenalty(q2);
+    expect('losing an election costs nothing of the kind', r1(q2[f + '_strength']), r1(s2));
+  }
+  section('Leaders: pledges and rivals');
+  {
+    const {Q} = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; });
+    SW.renewChairPledge(Q);
+    expect('Antilles pledges no loans from the Banking Clan', [SW.chairPledge(Q), Q.cp_state], ['no_loan', 'kept']);
+    expect('a loan budget warns that it breaks the pledge', /chair's congress pledge: no loans/.test(SW.pledgesBrokenBy(Q, 'loan', 'relief')), true);
+    const r0 = Q.rad_inst || 0; SW.checkBudgetPledges(Q, 'loan', 'relief');
+    expect('backing it turns his own wing on him', [Q.cp_state, Q.cpb_ready, Q.rad_inst >= r0 + 15, Q.cp_broken_antilles > Q.date], ['broken', 1, true, true]);
+    const k = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; }).Q;
+    const rv = SW.chairRival(k), rg = SW.LEADERS[rv].group, rr0 = k['rad_' + rg] || 0;
+    for (let i = 0; i < 4; i++) SW.rivalTick(k, 1);
+    expect('the chair\'s rival is in another wing, which grows restless', [rv !== '' && rg !== 'inst', k['rad_' + rg] > rr0, k.rival_ready], [true, true, 1]);
+    const u = fresh(Q => { Q.antilles_gone = 1; SW.leaderLeaves(Q, 'antilles'); SW.setLeader(Q, 'inst', 'organa'); Q.rc_lead = 'inst'; Q.rad_hawk = 40; }).Q;
+    SW.rivalTick(u, 1);
+    expect('a unifier has no rival and calms the other wings', [u.rc_chair_id, u.rival_id, u.rad_hawk < 40], ['organa', '', true]);
+  }
+  section('Leaders: storylines and abilities');
+  {
+    const {eng, Q} = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; Q.ls_antilles_next = -99; Q.ls_chair_prev = 'antilles'; });
+    expect('a storyline step comes for the chair, and its event can be seen', [Q.ls_ready, viewable(eng, 'ls_antilles_1'), viewable(eng, 'ls_organa_1')], ['antilles_1', true, false]);
+    Q.rc_lead = Q.rc_lead === 'inst' ? 'hawk' : 'inst'; SW.syncChair(Q); SW.everyVisit(Q);
+    expect('and lapses when the chair changes', Q.ls_ready, '');
+    SW.chancelleryStrings(Q);
+    expect('no ability without a Chancellor of ours', Q.ab_ok, 0);
+    const c = fresh().Q; SW.installChancellor(c, 'rc'); c.capital = 5; SW.everyVisit(c); SW.chancelleryStrings(c);
+    const id = c.rc_chancellor_id, A = SW.ABILITIES[id];
+    expect('our Chancellor has an ability of their own', [c.ab_ok, c.ab_can, c.ab_label], [1, 1, A.label]);
+    if (A.ok && !A.ok(c)) c.govt_blocs = ['rc', 'mod'];
+    SW.useAbility(c);
+    expect('it costs political capital and takes the turn', [c.capital, c.turn_actions >= 1, c.ab_can], [5 - A.cost, true, 0]);
+  }
+  section('Leaders: advisors and departures');
+  {
+    const {Q} = fresh(Q => { Q.antilles_gone = 1; SW.leaderLeaves(Q, 'antilles'); SW.setLeader(Q, 'inst', 'organa'); Q.rc_lead = 'inst'; Q.adv_organa = 1; });
+    SW.installChancellor(Q, 'rc'); SW.everyVisit(Q);
+    expect('a leader who becomes Chancellor leaves the advisors', [Q.rc_chancellor_id, Q.adv_organa, Q.adv_away], ['organa', 0, 'organa']);
+    Q.rc_chancellor = 0; Q.chancellor_bloc = 'mod'; SW.everyVisit(Q);
+    expect('and returns afterwards', Q.adv_organa, 1);
+    const d = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; }).Q;
+    d.antilles_gone = 1; SW.leaderLeaves(d, 'antilles'); SW.everyVisit(d);
+    expect('Antilles leaves, and another Institutionalist takes the chair', [d.left_antilles, d.inst_leader_id !== 'antilles' && !!d.inst_leader_id, d.rc_chair_id === d.inst_leader_id], [1, true, true]);
+    const fr = fresh(Q => { SW.setLeader(Q, 'rimward', 'farr'); }).Q;
+    fr.farr_dead = 1; SW.leaderLeaves(fr, 'farr'); SW.everyVisit(fr);
+    expect('Farr dies, and the Rimward wing has a new leader', [fr.rimward_leader_id !== 'farr' && !!fr.rimward_leader_id, SW.caucusLeaderOk(fr, 'farr')], [true, false]);
+  }
+
   // ------------------------------------------------------------------ old saves
   section('Old saves');
   for (const diff of [-1, 1]) {
@@ -329,13 +412,16 @@ E.convertJSONToGame(json, (err, G) => {
     playOn(eng, 40, mulberry(5));
     const st = JSON.parse(JSON.stringify(eng.getExportableState()));
     const Q0 = st.qualities;
-    for (const k of Object.keys(Q0)) if (/^idea|^ideas_|^devbank|^epilogue_|^crawl_html$|^history_|^episode$|^war_began$|^chancellor_since$|^open_senate$|^scandals_n$/.test(k)) delete Q0[k];
+    for (const k of Object.keys(Q0)) if (/^idea|^ideas_|^devbank|^epilogue_|^crawl_html$|^history_|^episode$|^war_began$|^chancellor_since$|^open_senate$|^scandals_n$|^ls_|^lsg_|^apx_|^cp_|^terms_|^left_|^ousted_|^rival_|^ab_|^advok_|^rc_chair_id$|^rc_chancellor_id$|^rc_acting_id$|^corvane_sway$|^in_history$/.test(k)) delete Q0[k];
+    // an old save's Rimward wing led by Corvane, who no longer leads it
+    Q0.rimward_leader_id = 'corvane'; Q0.rimward_leader = 'Jessa Corvane';
     Q0.difficulty = diff;
     const e2 = new E.DendryEngine(new UI(), GAME); e2.achieve = () => {}; e2._loadAchievements = () => {};
     e2.beginGame([1]); e2.setState(st); e2.goToScene('post_event');
     const Q = e2.state.qualities;
     expect('a save from before the episodes (difficulty ' + diff + ') becomes The Phantom Menace', [Q.episode, Q.idea_recovery_pool >= 0, Q.idea_recovery_stage, Q.war_began], [1, true, 0, -1]);
     expect('its undo follows its old difficulty', viewable(e2, 'easy_discard'), diff <= 0);
+    expect('Corvane gives way to a leader of the wing, and speaks for its radicals', [SW.LEADERS[Q.rimward_leader_id].group, Q.corvane_sway, Q.rc_chair_id === Q[SW.rcLead(Q) + '_leader_id']], ['rimward', 1, true]);
     const why = playOn(e2, 120, mulberry(6));
     expect('and plays on', [why, nanIn(e2.state.qualities)], ['', []]);
     fixed();
