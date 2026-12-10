@@ -40,7 +40,7 @@ on-departure: bd_first = 0
 
 [+ bd_lines_html +]
 
-[? if bd_waste >= 5 : Corruption wastes about [+ bd_waste +]% of what the Republic spends on its programmes. ?]
+[? if bd_notes_n : [+ bd_notes +] ?]
 
 [? if bd_draft and bd_dem_n : **Our partners' demands.** [+ bd_demands +] ?]
 

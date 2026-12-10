@@ -151,6 +151,12 @@ Each entry opens with one sentence saying what it is.
 | the Judicial Forces; the Senate Guard; the Coruscant Guard | the police (except the CSF) |
 | the Grand Army; the Republic Navy | the military (as a proper name) |
 | Takes the turn. (an action that uses the quarter's turn) | Ends turn |
+| the standing budget (the programmes and taxes that run on until a budget changes them) | the baseline, the budget lines |
+| the appropriations bill; the budget (the yearly bill that changes the standing budget) | the finance bill |
+| a programme (Rim relief, defence, subsidies, repaying the Banking Clan) | a priority |
+| the forecast (next year's surplus or deficit if nothing changes) | the projection, the outlook |
+| a project for a bloc's worlds; a project | an earmark, pork |
+| an emergency budget; a supplementary appropriation | a second budget, a mid-year budget |
 
 ## 6. Signs of machine writing to avoid
 

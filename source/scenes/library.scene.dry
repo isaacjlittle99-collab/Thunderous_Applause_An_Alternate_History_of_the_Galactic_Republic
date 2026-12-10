@@ -119,7 +119,7 @@ The Caucus is a coalition of four wings. Like every bloc's wings, they hold its 
 
 **The Pacifists** believe in law over arms. They grow with good relations with the Jedi, with peace talks and contact with Dooku, with cuts to the military, and with the outbreak of war. War weariness and emergency powers turn them radical.
 
-**The Hawks** would defend the Republic by force if need be. They grow with investment in the military (a Caucus budget that puts defence first counts, and calms them), with our holding the Security & Defence chair, with each Caucus vote for emergency powers (a gain that lasts), and with the outbreak of war. Real fear and a war being lost turn them radical.
+**The Hawks** would defend the Republic by force if need be. They grow with investment in the military (raising defence in a budget of ours counts, and calms them), with our holding the Security & Defence chair, with each Caucus vote for emergency powers (a gain that lasts), and with the outbreak of war. Real fear and a war being lost turn them radical.
 
 Each wing's share of the delegates drifts every season towards where these things push it, and what our cards do to a wing's strength lingers for a while. The outbreak of war lifts the Hawks and the Pacifists alike.
 
@@ -312,7 +312,7 @@ Every bloc votes by its ruling wing's views as well as its leader's. The wings d
 
 • *Rim Radicals.* They vote against the government's business except on the Rim, slavery and the Rights of Sentience, and every other government bill loses ground. Each reform on the Rim, on slavery or against the High Human Culture eases the obstruction and costs them delegates. While they rule, averting the Rimward Coalition's defection to the Separatists needs warm relations, two new reforms, or a congress that removes them.
 
-• *Law and Order Moderates.* Each step against the pirates and the syndicates, and each defence budget, wins them over. Unchecked raids lose them.
+• *Law and Order Moderates.* Each step against the pirates and the syndicates wins them over, and so does a standing budget that funds defence. Unchecked raids lose them.
 
 • *Human-Firsters.* In the Last Days the Security Bloc's forces stand with Palpatine, and the bloc votes for his New Order as one.
 
@@ -556,27 +556,49 @@ go-to: menu
 
 The Republic's purse is the treasury, the debt and the trade that pays for both. The Economy tab shows the treasury, the Republic's debt to the InterGalactic Banking Clan, the health of hyperlane trade, and three markets.
 
-**The budget.** Once a year, after the Senate's new session, the Republic passes a budget. Whoever holds the Chancellery or the Finance & Commerce chair writes it. Otherwise the Caucus can support the government's budget or vote against it, or, if it sits in the government, pay to change its priority. **Every budget must pass the Senate.** Each bloc judges what it costs its own worlds: the guilds vote against tariffs, the Core Moderates against the levy, the Rim against cuts. Partners in a coalition object to lines that cross their own, which strains the coalition. A defeated budget means a stopgap, with no new revenue and no priority. If two of our budgets are defeated in a row, a Caucus Chancellor falls, unless the constructive vote of no confidence protects them.
+**The standing budget.** The Republic runs on a standing budget: spending programmes and taxes that carry on from year to year until a budget changes them. Each runs at one of three levels: none, modest or generous for a programme, and none, low or high for a tax. Once a year, after the Senate's new session, the Finance & Commerce Committee brings the appropriations bill to the floor, and the bill can make **two changes**. It can raise or cut a programme, raise or lower a tax, add a one-off measure or fund a project for a bloc. Whoever holds the Chancellery or the Finance & Commerce chair drafts it. Otherwise the Caucus can support the government's bill or vote against it. If it sits in the government, it can pay to amend the bill, keeping the government's first change and choosing the other.
 
-**Every tax has a price.** A budget raises money in one way: tariffs on the trade routes, a levy on the Core Worlds, a loan from the Banking Clan, war bonds, a debased Republic credit or, once it is legal, a duty on spice. Each has people who pay for it, and they push back **harder every year it is used in a row**.
+**The forecast.** The budget screen and the Economy tab show next year's surplus or deficit if nothing changes, and every option shows how it would move the forecast and the vote. Trade and the standing taxes bring money in. The programmes, the upkeep of the Republic and its forces, and the interest on the debt take it out, and in wartime the war costs more again, paid month by month. Costs rise with the war, with hardship on the Rim and with the debt, while income falls with trade. Last year's budget rarely balances this year.
 
-• *Tariffs* wear down the guilds' patience, and the shippers pass the cost on to the Rim.
+**Every bill must pass the Senate.** Each bloc judges what a bill does to its own worlds: the guilds vote against tariffs, the Core Moderates against the levy, the Rim against cuts to relief. A defeated bill leaves last year's budget in force. If two of our budgets are defeated in a row, a Caucus Chancellor falls, unless the constructive vote of no confidence protects them.
+
+**Programmes are hard to unwind.** Raising a programme in a budget we write earns its bloc's gratitude once. Cutting one angers the people who relied on it, and the longer it has run, the angrier they are. While the Rim Relief Act stands, relief cannot fall below a modest level, and while the Military Creation Act stands, neither can defence. The committees' own cards add to the standing budget too: the Rim Relief Programme raises relief, expanding the Judicial Forces raises defence, and standing forces down cuts it.
+
+• *Rim relief* pays for grain ships and bacta on the Outer Rim, and for Judicial patrols on the Rimma Trade Route and the Hydian Way. It eases hardship and revives trade, and it brings the Caucus small donations from the Rim. The Core resents paying for it.
+
+• *Defence* pays for the Judicial Department's cruisers and, once the Grand Army exists, for contracts with Kuat Drive Yards and Kamino. It strengthens the forces and helps the weakest front. Our Pacifists object, and Tibanna gas grows dearer.
+
+• *Subsidies* go to the Core's shipyards and the trade guilds. They keep the guilds patient and the Core's patrons generous, and they feed corruption and anger our Rimward wing.
+
+• *Repayments* to the Muun bankers of Muunilinst shrink the debt, and the Banking Clan's leverage with it.
+
+**Every tax has a price.** A tax brings in money every year, and the people who pay it resent it every year, most of all in the year it arrives.
+
+• *Tariffs* on the trade routes wear down the guilds' patience and slow trade, and the shippers pass the cost on to the Rim. The Trade Federation once blockaded Naboo over a tax like this one.
 
 • *The Core levy* falls on the Caucus's own patrons on Alderaan, Chandrila and Corellia. Their goodwill sets how much political capital we raise each year, and if it collapses, the Core revolts.
 
-• *Loans* please the guilds, and grow the debt.
+• *The spice duty*, once spice is legal, takes a share of the Kessel trade and feeds corruption.
+
+**One-off measures.** War bonds and a debased credit bring in money for one year and count as one of the bill's changes. The public tires of each a little more every year it comes back.
 
 • *War bonds* sell only while faith in the Republic is high, and a failed bond drive is a public humiliation.
 
-• *Debasing the credit* raises the most money and causes inflation. Prices rise, the Rim suffers first, savers in the Core turn on us, and in the end Rim worlds stop taking Republic credits at all.
+• *Debasing the credit* raises the most money and causes inflation. Prices rise and the Rim suffers first. Savers in the Core turn on us, and in the end Rim worlds stop taking Republic credits at all.
 
-• *Spending* has losers too. Relief annoys the Core, subsidies anger the Rimward wing, and defence the Pacifists, and cutting relief after paying for it makes the Rim feel betrayed. Relief also brings the Caucus small donations from the Rim.
+**Projects for the blocs.** A budget we write can fund a project for one bloc's worlds, such as a medcenter on Ryloth for the Rimward Coalition or a cruiser contract at Kuat for the Security Bloc. A project wins that bloc's votes for the bill and its goodwill after. It costs money every year and adds a little corruption. No more than three projects stand at once, and cancelling one angers the bloc that had it.
+
+**Partners' demands.** While the Caucus governs, each partner in the coalition insists on one thing in our budgets, and its leader says so. The Rim's blocs want relief kept, the Security Bloc wants defence, the Core Moderates want no levy, the guilds want no tariffs and the Independents want no new taxes. The Chommell Circle wants defence in wartime and subsidies in peace. A draft that breaks a demand costs that partner's goodwill and strains the coalition, and the partner is quicker to vote against it.
+
+**Waste and debt.** When corruption runs high, part of what the Republic spends is wasted: programmes achieve less and cost the same. In wartime, while nobody investigates the profiteers, much of the waste goes to the shipyards. A heavy debt breeds corruption in turn, because the Banking Clan's money buys officials.
+
+**Emergency budgets.** A Chancellor can bring a supplementary appropriation to the Senate between budgets, once in any twelve months. Its two changes take effect at once, but senators resent being asked twice in a year, and every bloc is harder to win. A defeat counts towards the two that bring a Caucus Chancellor down. Other Chancellors call one when the treasury is empty and the deficit is deep.
 
 **The guilds' patience.** The Trade Federation once blockaded Naboo over a tax on the trade routes, and the guilds still know how to fight. Tariffs, regulation, audits, seizures and the break-up of the Federation wear their patience down. Subsidies, loans, lifted sanctions and concessions rebuild it, and it comes back slowly once the pressure stops. As it falls they go further, one step at a time: lobbying against our bills, a shipping slowdown, a credit strike, a blockade of a world friendly to the Caucus, and at last defection to the Separatists. The Economy tab shows what angered them and what comes next.
 
 **Money is politics.** Angry guilds, and creditors who are owed a fortune, pay for our rivals in elections for Chancellor and for HoloNet campaigns that wear down our support. Pleased guilds pay for us instead, at a price. Angry patrons in the Core keep their purses shut.
 
-**Debt.** The Banking Clan lends whatever the Republic is short, in the budget or during the year, and the interest grows with the debt. A heavy debt lets the Clan name its price. A crushing one forces a choice between austerity and a bailout that makes the banks stronger, and whoever stands behind them. It also gives a Chancellor who wants the banks an excuse to seize them. The war is expensive, and wars are how republics fall into debt.
+**Debt.** The Banking Clan lends whatever the Republic is short, in the budget or during the year, and the interest grows with the debt. Once the Senate deregulates the banks, they lend more cheaply and without limit, and the debt breeds corruption faster. Once the Chancellery controls the banks, every loan adds to its hold on the Republic. A heavy debt lets the Clan name its price. A crushing one forces a choice between austerity and a bailout that makes the banks stronger, and whoever stands behind them. It also gives a Chancellor who wants the banks an excuse to seize them. The war is expensive, and wars are how republics fall into debt.
 
 **Trade.** Hyperlane trade feeds the budget. Piracy, the guilds' embargo, hardship on the Rim and the war on the Hydian Way choke it, and patrols, the Rim's representation and peace revive it. When trade is strangled, hardship on the Rim grows.
 
@@ -937,13 +959,13 @@ This entry explains how the blocs' support moves, how the Senate votes, and how 
 
 **A Senate that cannot govern.** If no coalition can reach a majority, or a government falls apart (a coalition collapses, or the bureaucrats bring it down), the voters lose faith in the system itself. Palpatine's bloc gains across the galaxy, separatism rises on the Rim and the corporate worlds, and faith falls.
 
-**Mending relations.** The *Inter-bloc Relations* card courts one bloc, brokers talks between two blocs whose coldness blocks a coalition we could lead, or hosts a summit for a whole coalition. Better still is to **deliver**: meet a bloc leader's demand, pass a budget that pays for what a bloc wants (relief for the Rim, defence for the Security Bloc, subsidies for the guilds and the Core, repayment for the Moderates and the Independents), or keep a pledge for a full term. Any of these earns far more goodwill than courtesy can.
+**Mending relations.** The *Inter-bloc Relations* card courts one bloc, brokers talks between two blocs whose coldness blocks a coalition we could lead, or hosts a summit for a whole coalition. Better still is to **deliver**: meet a bloc leader's demand, raise what a bloc wants in a budget we write (relief for the Rim, defence for the Security Bloc, subsidies for the guilds and the Core, repayment for the Moderates and the Independents), or keep a pledge for a full term. Any of these earns far more goodwill than courtesy can.
 
 **Partners' terms.** A bloc from the edges of the Senate (the Rimward Coalition, the Rim Freedom Caucus, the Security Bloc, the guilds or Palpatine's bloc) that joins a government of ours while it is less than friendly, or under a firm or hardline leader, sets a demand, or two if it is cold or led by a hardliner.
 
-• The Rim wants the Relief Act or a relief budget within a year, and a step towards its rights within eighteen months.
+• The Rim wants the Relief Act or more for Rim relief in the standing budget within a year, and a step towards its rights within eighteen months.
 
-• The Security Bloc wants a defence budget or stronger Judicial Forces within a year, and the hyperlanes cleared within eighteen months.
+• The Security Bloc wants more for defence in the standing budget or stronger Judicial Forces within a year, and the hyperlanes cleared within eighteen months.
 
 • The guilds want no new regulation or taxes on trade for eighteen months, and a regulation cut.
 
@@ -1167,7 +1189,7 @@ go-to: menu
 
 The Separatist threat is the Rim's drift towards leaving the Republic, and the war that follows. This entry explains how it grows and how the war is weighed.
 
-**The cause grows every year.** From 31 BBY the Separatist cause gathers pace each year, unless the Caucus deals with what the Rim resents. What counts is progress on the Rim's path (above all a Rim Assembly, which halts the growth), on slavery and on the syndicates, an Ethics Commission, budgets that put relief for the Rim first, relief sent to the Rim, the campaign against slavery, and warm relations with the Rimward Coalition. A Federal Compact, or peace, stops it. As the cause grows, separatism rises in the Outer Rim, the Mid Rim and (when the guilds are unhappy) the corporate holdings, the Separatist Caucus swells, and in wartime the droid armies grow. The High Human Culture adds to it. The Forces tab shows whether the cause is gaining or held in check.
+**The cause grows every year.** From 31 BBY the Separatist cause gathers pace each year, unless the Caucus deals with what the Rim resents. What counts is progress on the Rim's path (above all a Rim Assembly, which halts the growth), on slavery and on the syndicates, an Ethics Commission, relief for the Rim funded in the standing budget, relief sent to the Rim, the campaign against slavery, and warm relations with the Rimward Coalition. A Federal Compact, or peace, stops it. As the cause grows, separatism rises in the Outer Rim, the Mid Rim and (when the guilds are unhappy) the corporate holdings, the Separatist Caucus swells, and in wartime the droid armies grow. The High Human Culture adds to it. The Forces tab shows whether the cause is gaining or held in check.
 
 **Palpatine grows too,** fastest where power lies: the Core and the Colonies, then the Mid Rim and the corporate holdings, and slowest on the Outer Rim.
 
@@ -1273,7 +1295,7 @@ Each form buys political capital and support in its region, at a cost in corrupt
 
 • **Slavery** (the Rim office). First, a **Senate report on slavery**. Then abolition. Then the **enforcement of abolition**, once the syndicates are broken, which frees Shmi Skywalker if she is still alive. Every step raises the Caucus's support, most of all on the Rim, and draws Anakin back from the dark.
 
-• **The syndicates** (the military office, then the investigation office). First, **patrol fleets** for the Rim, once the Republic has invested in its military at least once (by raising the Judicial Forces, by work on the Navy's loyalty, by training or exercising the Defence Pact, or with a defence budget of our own); the pirate raids stop. Then a **campaign against the pirate fleets**, which ends in a humiliating defeat with fewer than two such investments. Then the **break-up of the syndicates**: a raid that may fail, likelier to succeed with stronger Judicial Forces, more evidence and the integrity office, and with each attempt. Corruption falls sharply and the Caucus's support rises.
+• **The syndicates** (the military office, then the investigation office). First, **patrol fleets** for the Rim, once the Republic has invested in its military at least once (by raising the Judicial Forces, by work on the Navy's loyalty, by training or exercising the Defence Pact, or by raising defence in a budget of our own); the pirate raids stop. Then a **campaign against the pirate fleets**, which ends in a humiliating defeat with fewer than two such investments. Then the **break-up of the syndicates**: a raid that may fail, likelier to succeed with stronger Judicial Forces, more evidence and the integrity office, and with each attempt. Corruption falls sharply and the Caucus's support rises.
 
 • **The High Human Culture.** The **Rights of Sentience** (the Rim office), a **diverse officer corps** (the military office) and an **investigation of the human-first groups** (the investigation office), in any order. Once all three are done, the movement is exposed and discredited.
 

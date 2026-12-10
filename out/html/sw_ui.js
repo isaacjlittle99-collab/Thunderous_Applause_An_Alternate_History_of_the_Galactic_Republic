@@ -142,7 +142,7 @@
     if (Q.rc_in_govt) h += row(SW.isCaucusMinority(Q) ? 'Supporters\u2019 patience' : 'Coalition mood', SW.label('cdissent', Q.coalition_mood_v !== undefined ? Q.coalition_mood_v : Q.coalition_dissent));
     if (SW.isCaucusMinority(Q)) h += '<div class="sb-note">' + (Q.minority_support_n ? 'Relying on ' + Q.minority_support_names + '.' : 'No bloc has promised its support.') + '</div>';
     if (Q.rc_in_govt && SW.termsOpen && SW.termsOpen(Q).length) h += '<div class="sb-note">Partners’ terms: ' + SW.termsHTML(Q) + '</div>';
-    if (Q.rc_in_govt) h += row('Republic treasury', SW.round1(Q.treasury) + ' · debt ' + SW.round1(Q.debt || 0));
+    if (Q.rc_in_govt) h += row('Republic treasury', SW.round1(Q.treasury) + ' · debt ' + SW.round1(Q.debt || 0) + ' · next year ' + SW.forecastText(SW.budgetForecast(Q)));
     var chairs = [];
     for (var i = 0; i < SW.COMMITTEES.length; i++) if (Q['chair_' + SW.COMMITTEES[i]] === 'rc') chairs.push(SW.COMMITTEE_NAMES[SW.COMMITTEES[i]]);
     if (chairs.length) h += row('Our chairs', chairs.join(', '));
@@ -413,6 +413,14 @@
     h += row('Debt to the Banking Clan', SW.round1(Q.debt || 0) + ' · ' + SW.debtLabel(Q.debt || 0));
     h += row('Interest a year', SW.interestDue(Q));
     h += row('Hyperlane trade', SW.tradeLabel(Q.trade || 60)) + bar(Q.trade || 60, 100, 'good-fill');
+    h += head('The standing budget');
+    h += SW.budgetLinesHtml(Q);
+    var bf = SW.budgetForecast(Q);
+    h += row('Next year', '<span class="' + (bf.net < -0.3 ? 'warn' : 'good') + '">' + SW.cap(SW.forecastText(bf)) + '</span>');
+    var bn = SW.budgetNotes(Q);
+    if (bn) h += '<div class="sb-note">' + bn + '</div>';
+    if (SW.budgetPartners(Q).length) h += '<div class="sb-note">Our partners\u2019 demands: ' + SW.demandsText(Q, SW.budgetPlan(Q, ''), 'The standing budget') + '</div>';
+    if (Q.rc_chancellor && !Q.finale && !SW.emergencyWhy(Q)) h += '<div class="sb-note good">Our Chancellor can call an emergency budget from the Chancellery.</div>';
     if ((Q.inflation || 0) >= 5) h += row('Inflation', SW.inflationLabel(Q.inflation)) + bar(Q.inflation, 100, 'bad-fill');
     h += head('Who pays, and who pays back');
     var gp = Q.guild_patience === undefined ? 60 : Q.guild_patience;

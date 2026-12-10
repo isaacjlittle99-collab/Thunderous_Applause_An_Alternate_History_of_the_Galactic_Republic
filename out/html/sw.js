@@ -353,6 +353,7 @@
     for (var bde = 0; bde < SW.BL_EM.length; bde++) { D['bl_' + SW.BL_EM[bde]] = 0; D['bly_' + SW.BL_EM[bde]] = 0; D['bd_bname_' + SW.EM_BLOCS[bde]] = ''; D['bd_em_name_' + SW.EM_BLOCS[bde]] = ''; }
     D.bd_emerg_date = -99; D.bd_emerg_due = 0; D.bd_emerg_n = 0; D.bd_emerg_ok = 0; D.bd_emerg_ai = 0; D.bd_emerg_can = 0; D.bd_emerg_why = ' ';
     D.aus_cuts = 0; D.aus_cut_text = ''; D.card_line_raised = 0; D.card_line_cut = 0;
+    D.bd_notes = ''; D.bd_notes_n = 0; D.profiteering_unchecked = 0;
     D.em_count = 0; D.debt_corruption = 0; D.bd_waste = 0; D.bd_demands = ''; D.bd_dem_n = 0;
     var bdk = [];
     for (var bdr = 0; bdr < SW.BL_IDS.length; bdr++) D['blr_' + SW.BL_IDS[bdr]] = 0;
@@ -4509,7 +4510,7 @@
         fx: function (Q) { Q.army_oversight = 1; Q.navy_loyalty += 10; }},
       {id: 'expand', text: 'expanded the army', vec: {army: 1, powers: 0.5}, fx: function (Q, b) { Q.fear += 1.5; if (b === 'pal') Q.grand_plan += 1; }},
       {id: 'navy', text: 'built up the Navy', vec: {army: 0.8, peace: -0.3}, fx: function (Q) { Q.mil_invest = (Q.mil_invest || 0) + 1; Q.navy_loyalty -= 2; }},
-      {id: 'cut', text: 'cut the defence budget', vec: {peace: 1, army: -1}, fx: function (Q) { Q.treasury += 1; if (Q.war) Q.war_balance -= 0.3; }},
+      {id: 'cut', text: 'cut the defence budget', vec: {peace: 1, army: -1}, fx: function (Q) { if (!SW.budgetCard(Q, 'defence-', 1)) Q.treasury += 1; if (Q.war) Q.war_balance -= 0.3; }},
       {id: 'pork_security', text: SW.PORK.security[0].act, said: function (Q) { return Q.pork_said; }, pork: 1, vec: {}, ok: function (Q) { return SW.porkOk(Q); }, score: function (Q, ideo) { return SW.porkScore(Q, ideo); }, fx: function (Q, b) { SW.porkBarrel(Q, 'security', b); }}
     ],
     rimaffairs: [
@@ -5339,13 +5340,13 @@
     if (Q._reactions) SW.react(Q, 'This breaks our pledge of ' + SW.PLEDGES[id].name + ' to the ' + SW.name(Q, b) + '.');
   };
   // ---- the chair's congress pledge. Each leader makes one pledge to the congress, and it binds the Caucus while they chair.
-  // rev: a budget raising money this way breaks it; pri: a budget spending this way breaks it; need: a budget not spending
-  // this way breaks it. how: what the Caucus did, for the event.
+  // rev: a budget raising money this way breaks it; pri: a budget raising this programme breaks it; need: a budget that
+  // leaves this programme unfunded breaks it. how: what the Caucus did, for the event.
   SW.CHAIR_PLEDGES = {
-    no_loan: {name: 'no loans from the Banking Clan', rev: 'loan', how: 'the Caucus has backed a budget paid for with a loan from the Banking Clan'},
+    no_loan: {name: 'no loans from the Banking Clan', rev: 'loan', how: 'the Caucus has backed a budget that leaves the Republic borrowing from the Banking Clan'},
     relief: {name: 'Rim relief in every budget we back', need: 'relief', how: 'the Caucus has backed a budget without Rim relief'},
     no_levy: {name: 'no levy on the Core', rev: 'levy', how: 'the Caucus has backed a levy on the Core worlds'},
-    no_defence: {name: 'no defence spending in our budgets', pri: 'defence', how: 'the Caucus has backed a budget that spends on defence'},
+    no_defence: {name: 'no new defence spending in our budgets', pri: 'defence', how: 'the Caucus has backed a budget that spends more on defence'},
     no_print: {name: 'never to print money', rev: 'print', how: 'the Caucus has backed a budget paid for by debasing the credit'},
     no_powers: {name: 'no new emergency powers and no rule by decree', how: ''},
     no_bonds: {name: 'no war bonds', rev: 'bonds', how: 'the Caucus has backed a budget paid for with war bonds'},
@@ -5552,7 +5553,7 @@
     if (!P) return false;
     if (P.rev === 'loan') return Q.treasury + SW.budgetForecast(Q, plan).money < 0;
     if (P.rev) return SW.BUDGET_MEASURES[P.rev] ? plan.m.indexOf(P.rev) >= 0 : (plan.lv[P.rev] || 0) >= 1;
-    if (P.pri) return (plan.lv[P.pri] || 0) >= 1;
+    if (P.pri) return plan.up.indexOf(P.pri) >= 0;
     if (P.need) return !((plan.lv[P.need] || 0) >= 1);
     return false;
   };
@@ -6865,7 +6866,25 @@
   };
   SW.lineOn = function (Q, id) { return (Q['bl_' + id] || 0) >= 1; };
   // the lowest level a law allows a line to fall to
-  SW.lineFloor = function (Q, id) { return (id === 'relief' && Q.rim_relief_act) ? 1 : 0; };
+  SW.mcaStands = function (Q) { return Q.mca_result === 'passed' || Q.mca_result === 'oversight'; };
+  SW.lineFloor = function (Q, id) { return ((id === 'relief' && Q.rim_relief_act) || (id === 'defence' && SW.mcaStands(Q))) ? 1 : 0; };
+  // a shortfall the Banking Clan lends; once the Chancellery controls the banks, the Chancellor's hold grows with every loan
+  SW.borrow = function (Q) {
+    if (!(Q.treasury < 0)) return;
+    var amt = -Q.treasury;
+    Q.debt += amt; Q.treasury = 0;
+    if (Q.banks_seized && !Q.rc_chancellor) Q.grand_plan += 0.05 * amt;
+  };
+  // what the budget screens say about the Banking Clan, the Military Creation Act and waste
+  SW.budgetNotes = function (Q) {
+    var n = [], w = Math.round(100 * (1 - SW.budgetEff(Q)));
+    if (w >= 5) n.push('Corruption wastes about ' + w + '% of what the Republic spends on its programmes' +
+      (Q.war && Q.profiteering_unchecked ? ', and much of it goes to Kuat Drive Yards and Rothana Heavy Engineering on contracts nobody has investigated' : '') + '.');
+    if (SW.mcaStands(Q)) n.push('The Military Creation Act keeps defence funded' + (Q.army_oversight ? ', and the Senate oversees the army it pays for.' : '.'));
+    if (Q.banking_dereg) n.push('Since the banks were deregulated, the Banking Clan lends the Republic whatever it asks, at a lower rate.');
+    if (Q.banks_seized && !Q.rc_chancellor) n.push('The Republic now borrows from a Banking Clan that answers to the Chancellery.');
+    return n.join(' ');
+  };
   // a committee card or an event that moves a standing line: the new level stands, and the rest of the year's money is paid now.
   // quiet: no backlash from the cut (the event has its own)
   SW.budgetCard = function (Q, tok, quiet) {
@@ -6929,8 +6948,9 @@
       var L = SW.BUDGET_LINES[id], lv = plan.lv[id], was = Q['bl_' + id] || 0, yrs = Q['bly_' + id] || 0;
       if (!lv && !was) return;
       var amt = L.kind === 'spend' ? SW.round1(SW.lineCost(Q, id, lv)) : SW.round1(lv * L.yield(Q));
+      var nm = id === 'defence' && (Q.clones || 0) > 0 ? (Q.army_oversight ? 'defence and the Senate\'s army' : 'defence and the Grand Army') : L.name;
       var s = L.em ? '<b>' + SW.cap(L.name) + '</b>, for the ' + SW.name(Q, L.em) + (lv ? ' (costs ' + amt + ' a year)' : '') :
-        '<b>' + SW.cap(L.name) + '</b>: ' + SW.LEVEL_WORDS[L.kind][lv] + (lv ? ' (' + (L.kind === 'spend' ? 'costs ' : 'raises ') + amt + ' a year' + (yrs >= 2 && was ? ', ' + yrs + ' years running' : '') + ')' : '');
+        '<b>' + SW.cap(nm) + '</b>: ' + SW.LEVEL_WORDS[L.kind][lv] + (lv ? ' (' + (L.kind === 'spend' ? 'costs ' : 'raises ') + amt + ' a year' + (yrs >= 2 && was ? ', ' + yrs + ' years running' : '') + ')' : '');
       if (lv !== was) s += ' <span class="warn">' + (lv > was ? 'raised' : 'cut') + '</span>';
       rows.push(s);
     };
@@ -6939,7 +6959,7 @@
     for (var k = 0; k < SW.BL_EM.length; k++) row(SW.BL_EM[k]);
     out.push('<ul class="reactions"><li>' + (rows.length ? rows.join('</li><li>') : 'No programmes and no new taxes.') + '</li></ul>');
     out.push('<p class="sb-note">Trade and the old taxes bring in ' + SW.round1(f.income) + '. Running the Republic and its forces costs ' + f.upkeep + ', and the interest comes to ' + f.interest + '.' +
-      (f.war ? ' The war costs about ' + SW.round1(f.war) + ' more over the year.' : '') + '</p>');
+      (f.war ? ' The war' + ((Q.clones || 0) > 0 ? ' and the Grand Army' : '') + ' cost about ' + SW.round1(f.war) + ' more over the year, paid month by month.' : '') + '</p>');
     return out.join('');
   };
 
@@ -7046,10 +7066,10 @@
   SW.demandsBroken = function (Q, plan) {
     return SW.budgetPartners(Q).filter(function (b) { return !SW.BUDGET_DEMANDS[b](Q, plan).ok; });
   };
-  SW.demandsText = function (Q, plan) {
+  SW.demandsText = function (Q, plan, what) {
     return SW.budgetPartners(Q).map(function (b) {
       var d = SW.BUDGET_DEMANDS[b](Q, plan);
-      return SW.demandSpeaker(Q, b) + ' wants ' + d.want + (d.ok ? '.' : '. <span class="warn">This draft breaks it.</span>');
+      return SW.demandSpeaker(Q, b) + ' wants ' + d.want + (d.ok ? '.' : '. <span class="warn">' + (what || 'This draft') + ' breaks it.</span>');
     }).join(' ');
   };
   // what a plan breaks: our pledges, and our partners' demands
@@ -7678,7 +7698,7 @@
     Q.el_warchest = notes.length ? 1 : 0;
   };
   SW.interestRate = function (Q) {
-    return (0.05 + (Q.debt || 0) / 600) * (Q.banking_independent ? 0.5 : 1) * (Q.debt_refinanced ? 0.8 : 1) * (Q.republic_bonds ? 0.7 : 1) * (Q.debt_premium_until > Q.date ? 1.3 : 1);
+    return (0.05 + (Q.debt || 0) / 600) * (Q.banking_independent ? 0.5 : 1) * (Q.banking_dereg ? 0.85 : 1) * (Q.debt_refinanced ? 0.8 : 1) * (Q.republic_bonds ? 0.7 : 1) * (Q.debt_premium_until > Q.date ? 1.3 : 1);
   };
   SW.interestDue = function (Q) { return SW.round1((Q.debt || 0) * SW.interestRate(Q)); };
   // the fixed cost of running the Republic and keeping its forces
@@ -7714,6 +7734,7 @@
       if (id === 'tariffs' && up && Q.guild_hold > 0) return 'The guilds whose money we took will not allow it.';
       if (id === 'levy' && up && Q.date < Q.levy_ban_until) return 'We promised the Core no new levy for now.';
       if (id === 'relief' && !up && lv <= SW.lineFloor(Q, id)) return 'The Rim Relief Act requires it.';
+      if (id === 'defence' && !up && lv <= SW.lineFloor(Q, id)) return 'The Military Creation Act requires it.';
       if (L.em && up) {
         if ((Q.parties || []).indexOf(L.em) < 0) return 'The bloc is gone.';
         if ((Q[L.em + '_relation'] || 0) < 10) return 'Our relations with the ' + SW.name(Q, L.em) + ' are too poor.';
@@ -7798,6 +7819,7 @@
     Q.bd_pend_breaks = SW.budgetBreaks(Q, plan); Q.bd_pend_breaks_n = Q.bd_pend_breaks ? 1 : 0;
     Q.bd_demands = SW.demandsText(Q, plan); Q.bd_dem_n = Q.bd_demands ? 1 : 0;
     Q.bd_waste = Math.round(100 * (1 - SW.budgetEff(Q)));
+    Q.bd_notes = SW.budgetNotes(Q); Q.bd_notes_n = Q.bd_notes ? 1 : 0;
     for (var eb = 0; eb < SW.EM_BLOCS.length; eb++) { var emb = SW.EM_BLOCS[eb]; Q['bd_bname_' + emb] = SW.name(Q, emb); Q['bd_em_name_' + emb] = SW.EARMARKS[emb]; }
     Q.bd_spend = SW.round1(f.spend); Q.bd_upkeep = f.upkeep; Q.bd_interest = f.interest; Q.bd_income_base = SW.round1(f.income); Q.bd_taxes = SW.round1(f.taxes);
     var opt = function (key, tok) {
@@ -7833,7 +7855,7 @@
       if (L.kind === 'spend') L.year(Q, frac, e, id === 'repay' ? Math.min(1.5, Math.max(0, Q.debt || 0)) * frac : 0); else L.keep(Q, frac, own);
     }
     Q.bd_borrowed = 0;
-    if (Q.treasury < 0) { Q.bd_borrowed = SW.round1(-Q.treasury); Q.debt += -Q.treasury; Q.treasury = 0; SW.react(Q, 'The Banking Clan lends the shortfall of ' + Q.bd_borrowed + '.'); }
+    if (Q.treasury < 0) { Q.bd_borrowed = SW.round1(-Q.treasury); SW.borrow(Q); SW.react(Q, 'The Banking Clan lends the shortfall of ' + Q.bd_borrowed + '.'); }
     Q.trade_tax = Q.bl_tariffs >= 1 ? 1 : 0;
     Q.bd_summary = 'With ' + months + ' months to the next budget, the changes ' + (dm >= 0 ? 'bring in about ' + dm : 'cost about ' + SW.round1(-dm)) + ' before then';
     SW.econStrings(Q);
@@ -7870,7 +7892,7 @@
     if (SW.lineOn(Q, 'defence')) Q.pri_n_defence = (Q.pri_n_defence || 0) + 1;
     Q.treasury += f.money;
     Q.bd_borrowed = 0;
-    if (Q.treasury < 0) { Q.bd_borrowed = SW.round1(-Q.treasury); Q.debt += -Q.treasury; Q.treasury = 0; SW.react(Q, 'The Banking Clan lends the shortfall of ' + Q.bd_borrowed + '.'); }
+    if (Q.treasury < 0) { Q.bd_borrowed = SW.round1(-Q.treasury); SW.borrow(Q); SW.react(Q, 'The Banking Clan lends the shortfall of ' + Q.bd_borrowed + '.'); }
     Q.trade_tax = Q.bl_tariffs >= 1 ? 1 : 0;
     Q.bd_income = SW.round1(f.income + f.taxes); Q.bd_cost = SW.round1(f.spend + f.upkeep); Q.bd_interest = f.interest; Q.bd_net = f.money;
     Q.bd_summary = 'Income ' + Q.bd_income + ' · spending ' + Q.bd_cost + ' (upkeep ' + f.upkeep + ') · interest ' + f.interest + ' · ' +
@@ -7898,8 +7920,9 @@
     Q.spice += f * ((Q.rim_hardship - 38) / 14 + (Q.corruption - 62) / 30 - (Q.spice_legal ? 1.5 : 0));
     if (Q.debt > 28) { Q.faith -= 0.06 * f; Q.corporate_sep += 0.1 * f; }
     // the Banking Clan's money buys officials: heavy debt breeds corruption
-    if (Q.debt > 20) { var dcor = f * (Q.debt - 20) / 100; Q.corruption += dcor; Q.debt_corruption = (Q.debt_corruption || 0) + dcor; }
-    if (Q.treasury < 0) { Q.debt += -Q.treasury; Q.treasury = 0; }
+    // once the banks are deregulated, it buys them half as fast again
+    if (Q.debt > 20) { var dcor = f * (Q.debt - 20) / 100 * (Q.banking_dereg ? 1.5 : 1); Q.corruption += dcor; Q.debt_corruption = (Q.debt_corruption || 0) + dcor; }
+    SW.borrow(Q);
     SW.guildTick(Q, f);
     // a debased credit: prices rise, the Rim suffers first, Core savers lose faith
     Q.inflation = Math.max(0, (Q.inflation || 0) - 2 * f);
