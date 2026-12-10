@@ -1,7 +1,7 @@
 title: Our Ties to the Jedi
 subtitle: The HoloNet asks whether the Caucus answers to the voters or to the Temple.
 tags: event
-view-if: jedi_taint_ready and not finale and not game_ending
+view-if: jedi_taint_ready and jedi_relation >= 60 and jedi_standing < 45 and not finale and not game_ending
 priority: 2
 new-page: true
 face-image: img/ev_holonet.svg
