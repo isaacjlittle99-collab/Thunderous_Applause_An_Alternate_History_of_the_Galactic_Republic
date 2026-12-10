@@ -6798,7 +6798,9 @@
         Q.sec_relation += lv; Q.rad_pacifist += lv;
         if (lv >= 2) { if (Q.war) SW.pushFront(Q, SW.weakestFront(Q), 0.5 * e); else Q.judicial_forces += 0.3 * e; }
       },
+      // in peacetime a raise buys cruisers at once; in wartime it buys the Grand Army's contracts, felt at the front over the year
       up: function (Q) {
+        if (Q.war) { SW.react(Q, 'The hawks approve and our Pacifists do not. The money goes to the Grand Army\'s contracts.'); return; }
         Q.judicial_forces += 0.35; Q.tibanna += 3;
         SW.react(Q, 'The hawks approve and our Pacifists do not. Tibanna gas grows dearer.');
       },

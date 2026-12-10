@@ -511,6 +511,9 @@ E.convertJSONToGame(json, (err, G) => {
     const du = fresh(standing).Q, jf0 = du.judicial_forces, tb0 = du.tibanna;
     SW.budgetEnact(du, SW.budgetPlan(du, 'defence+'), 1, 1);
     expect('raising defence strengthens the forces once, and Tibanna grows dearer', [du.bl_defence, Math.round(100 * (du.judicial_forces - jf0)) / 100, r1(du.tibanna - tb0)], [2, 0.35, 3]);
+    const dwr = fresh(standing).Q; dwr.war = 1; const jw0 = dwr.judicial_forces, tw0 = dwr.tibanna;
+    SW.budgetEnact(dwr, SW.budgetPlan(dwr, 'defence+'), 1, 1);
+    expect('in wartime the raise goes to the Grand Army\'s contracts, and the war sets the price of Tibanna', [dwr.bl_defence, dwr.judicial_forces - jw0, dwr.tibanna - tw0], [2, 0, 0]);
     const ra = fresh(standing).Q; ra.rim_relief_act = 1; ra.bd_write = 1; ra.bd_pend = '';
     expect('the Rim Relief Act keeps relief funded', [SW.budgetBlock(ra, 'relief-'), SW.budgetCard(ra, 'relief-'), ra.bl_relief], ['The Rim Relief Act requires it.', 0, 1]);
   }
