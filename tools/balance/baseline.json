@@ -1,0 +1,10127 @@
+{
+ "about": "Summaries of a full balance run, for tools/balance.js to compare with. Regenerate with npm run balance:baseline.",
+ "made": "2026-12-10T22:19:06.820Z",
+ "commit": "a994400",
+ "dirty": false,
+ "seed": 41,
+ "configs": {
+  "ep1:random": {
+   "full": {
+    "n": 500,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.934,
+      "sd": 0.24853
+     },
+     "first_win": {
+      "mean": 0.286,
+      "sd": 0.45234
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.55,
+      "sd": 0.49799
+     },
+     "rc_chancellor_end": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "pal_chancellor": {
+      "mean": 0.99,
+      "sd": 0.0996
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 20.57516,
+      "sd": 11.32673
+     },
+     "crises_bacta": {
+      "mean": 0.532,
+      "sd": 0.49947
+     },
+     "crises_tibanna": {
+      "mean": 0.08,
+      "sd": 0.27156
+     },
+     "crises_spice": {
+      "mean": 0.62,
+      "sd": 0.76732
+     },
+     "worlds_lost": {
+      "mean": 2.69,
+      "sd": 1.98236
+     },
+     "budget_defeats": {
+      "mean": 0.076,
+      "sd": 0.27271
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.028,
+      "sd": 0.16514
+     },
+     "faith": {
+      "mean": 21.44886,
+      "sd": 8.41841
+     },
+     "fear": {
+      "mean": 59.20636,
+      "sd": 6.08888
+     },
+     "corruption": {
+      "mean": 94.31246,
+      "sd": 9.64656
+     },
+     "emergency_powers": {
+      "mean": 7.644,
+      "sd": 1.43016
+     },
+     "evidence": {
+      "mean": 5.7531,
+      "sd": 2.64245
+     },
+     "turns": {
+      "mean": 56.974,
+      "sd": 3.07705
+     },
+     "capital": {
+      "mean": 1.564,
+      "sd": 1.55265
+     },
+     "rc_seats": {
+      "mean": 11.5648,
+      "sd": 3.23574
+     },
+     "safeguards": {
+      "mean": 0.32,
+      "sd": 0.58505
+     },
+     "sith_named": {
+      "mean": 0.024,
+      "sd": 0.1532
+     },
+     "case_briefed": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "investigations": {
+      "mean": 3.462,
+      "sd": 1.4659
+     },
+     "case_ready_seen": {
+      "mean": 0.02,
+      "sd": 0.14014
+     },
+     "charges_laid": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "charges_ok": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 3.274,
+      "sd": 1.55427
+     },
+     "road_inst": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "locked_inst1": {
+      "mean": 3.272,
+      "sd": 1.55655
+     },
+     "try_inst1": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.452,
+      "sd": 0.49819
+     },
+     "card_rimward": {
+      "mean": 0.352,
+      "sd": 0.7022
+     },
+     "road_rimward": {
+      "mean": 0.146,
+      "sd": 0.35346
+     },
+     "locked_rimward1": {
+      "mean": 0.146,
+      "sd": 0.40126
+     },
+     "try_rimward1": {
+      "mean": 0.146,
+      "sd": 0.35346
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.06,
+      "sd": 0.31718
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.626,
+      "sd": 0.48435
+     },
+     "card_pacifist": {
+      "mean": 0.206,
+      "sd": 0.46042
+     },
+     "road_pacifist": {
+      "mean": 0.048,
+      "sd": 0.24864
+     },
+     "locked_pacifist1": {
+      "mean": 0.156,
+      "sd": 0.37941
+     },
+     "try_pacifist1": {
+      "mean": 0.04,
+      "sd": 0.19616
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.008,
+      "sd": 0.08917
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.24,
+      "sd": 0.42751
+     },
+     "card_hawk": {
+      "mean": 0.038,
+      "sd": 0.19139
+     },
+     "road_hawk": {
+      "mean": 0.008,
+      "sd": 0.08917
+     },
+     "locked_hawk1": {
+      "mean": 0.03,
+      "sd": 0.17076
+     },
+     "try_hawk1": {
+      "mean": 0.008,
+      "sd": 0.08917
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.916,
+      "sd": 0.27767
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.886,
+      "sd": 0.31813
+     },
+     "ending:divided": {
+      "mean": 0.04,
+      "sd": 0.19616
+     },
+     "ending:admirals": {
+      "mean": 0.014,
+      "sd": 0.11761
+     },
+     "route:lost before the finale": {
+      "mean": 0.066,
+      "sd": 0.24853
+     },
+     "ending:republic_falls": {
+      "mean": 0.022,
+      "sd": 0.14683
+     },
+     "route:coup from outside office": {
+      "mean": 0.026,
+      "sd": 0.15929
+     },
+     "ending:protectorate": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01,
+      "sd": 0.0996
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.004,
+      "sd": 0.06318
+     }
+    }
+   },
+   "quick": {
+    "n": 150,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.02667,
+      "sd": 0.16165
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.91333,
+      "sd": 0.28229
+     },
+     "first_win": {
+      "mean": 0.28667,
+      "sd": 0.45372
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.56667,
+      "sd": 0.4972
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 0.98,
+      "sd": 0.14047
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 20.3856,
+      "sd": 11.70475
+     },
+     "crises_bacta": {
+      "mean": 0.49333,
+      "sd": 0.50163
+     },
+     "crises_tibanna": {
+      "mean": 0.06667,
+      "sd": 0.25028
+     },
+     "crises_spice": {
+      "mean": 0.65333,
+      "sd": 0.79416
+     },
+     "worlds_lost": {
+      "mean": 2.51333,
+      "sd": 1.95155
+     },
+     "budget_defeats": {
+      "mean": 0.08667,
+      "sd": 0.30514
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.03333,
+      "sd": 0.18011
+     },
+     "faith": {
+      "mean": 20.77647,
+      "sd": 8.32604
+     },
+     "fear": {
+      "mean": 58.83773,
+      "sd": 5.89121
+     },
+     "corruption": {
+      "mean": 95.7364,
+      "sd": 8.70448
+     },
+     "emergency_powers": {
+      "mean": 7.54667,
+      "sd": 1.51762
+     },
+     "evidence": {
+      "mean": 5.84193,
+      "sd": 2.66407
+     },
+     "turns": {
+      "mean": 56.69333,
+      "sd": 3.51401
+     },
+     "capital": {
+      "mean": 1.55333,
+      "sd": 1.45416
+     },
+     "rc_seats": {
+      "mean": 11.43467,
+      "sd": 3.14265
+     },
+     "safeguards": {
+      "mean": 0.28,
+      "sd": 0.53244
+     },
+     "sith_named": {
+      "mean": 0.03333,
+      "sd": 0.18011
+     },
+     "case_briefed": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "investigations": {
+      "mean": 3.47333,
+      "sd": 1.41277
+     },
+     "case_ready_seen": {
+      "mean": 0.03333,
+      "sd": 0.18011
+     },
+     "charges_laid": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "charges_ok": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 3.44,
+      "sd": 1.53474
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 3.44,
+      "sd": 1.53474
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.48667,
+      "sd": 0.5015
+     },
+     "card_rimward": {
+      "mean": 0.35333,
+      "sd": 0.63602
+     },
+     "road_rimward": {
+      "mean": 0.16,
+      "sd": 0.36783
+     },
+     "locked_rimward1": {
+      "mean": 0.15333,
+      "sd": 0.44476
+     },
+     "try_rimward1": {
+      "mean": 0.16,
+      "sd": 0.36783
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.04,
+      "sd": 0.22821
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.58667,
+      "sd": 0.49408
+     },
+     "card_pacifist": {
+      "mean": 0.17333,
+      "sd": 0.39708
+     },
+     "road_pacifist": {
+      "mean": 0.02667,
+      "sd": 0.16165
+     },
+     "locked_pacifist1": {
+      "mean": 0.14667,
+      "sd": 0.37339
+     },
+     "try_pacifist1": {
+      "mean": 0.02667,
+      "sd": 0.16165
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.20667,
+      "sd": 0.40627
+     },
+     "card_hawk": {
+      "mean": 0.02667,
+      "sd": 0.16165
+     },
+     "road_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk1": {
+      "mean": 0.02667,
+      "sd": 0.16165
+     },
+     "try_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.9,
+      "sd": 0.30101
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.86,
+      "sd": 0.34815
+     },
+     "ending:divided": {
+      "mean": 0.04667,
+      "sd": 0.21163
+     },
+     "ending:admirals": {
+      "mean": 0.02,
+      "sd": 0.14047
+     },
+     "route:lost before the finale": {
+      "mean": 0.08667,
+      "sd": 0.28229
+     },
+     "ending:republic_falls": {
+      "mean": 0.02,
+      "sd": 0.14047
+     },
+     "route:coup from outside office": {
+      "mean": 0.02667,
+      "sd": 0.16165
+     },
+     "ending:protectorate": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     }
+    }
+   }
+  },
+  "ep1:passive": {
+   "full": {
+    "n": 500,
+    "metrics": {
+     "good": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "path_done": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "restored": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "finale": {
+      "mean": 0.958,
+      "sd": 0.20079
+     },
+     "first_win": {
+      "mean": 0.392,
+      "sd": 0.48869
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.58,
+      "sd": 0.49405
+     },
+     "rc_chancellor_end": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "pal_chancellor": {
+      "mean": 0.976,
+      "sd": 0.1532
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 17.5656,
+      "sd": 9.06773
+     },
+     "crises_bacta": {
+      "mean": 0.494,
+      "sd": 0.50046
+     },
+     "crises_tibanna": {
+      "mean": 0.07,
+      "sd": 0.2554
+     },
+     "crises_spice": {
+      "mean": 0.504,
+      "sd": 0.68331
+     },
+     "worlds_lost": {
+      "mean": 2.708,
+      "sd": 1.95201
+     },
+     "budget_defeats": {
+      "mean": 0.01,
+      "sd": 0.11802
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.07,
+      "sd": 0.31192
+     },
+     "faith": {
+      "mean": 23.43916,
+      "sd": 9.17943
+     },
+     "fear": {
+      "mean": 59.32912,
+      "sd": 5.75822
+     },
+     "corruption": {
+      "mean": 91.24274,
+      "sd": 12.31849
+     },
+     "emergency_powers": {
+      "mean": 7.618,
+      "sd": 1.60413
+     },
+     "evidence": {
+      "mean": 5.9057,
+      "sd": 2.67132
+     },
+     "turns": {
+      "mean": 57.114,
+      "sd": 2.83568
+     },
+     "capital": {
+      "mean": 1.41,
+      "sd": 1.90609
+     },
+     "rc_seats": {
+      "mean": 12.5658,
+      "sd": 3.16672
+     },
+     "safeguards": {
+      "mean": 0.294,
+      "sd": 0.56231
+     },
+     "sith_named": {
+      "mean": 0.024,
+      "sd": 0.1532
+     },
+     "case_briefed": {
+      "mean": 0.03,
+      "sd": 0.17076
+     },
+     "investigations": {
+      "mean": 3.494,
+      "sd": 1.40353
+     },
+     "case_ready_seen": {
+      "mean": 0.02,
+      "sd": 0.14014
+     },
+     "charges_laid": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "charges_ok": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 3.192,
+      "sd": 1.34266
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 3.192,
+      "sd": 1.34266
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.464,
+      "sd": 0.4992
+     },
+     "card_rimward": {
+      "mean": 0.326,
+      "sd": 0.61683
+     },
+     "road_rimward": {
+      "mean": 0.2,
+      "sd": 0.4004
+     },
+     "locked_rimward1": {
+      "mean": 0.064,
+      "sd": 0.27578
+     },
+     "try_rimward1": {
+      "mean": 0.2,
+      "sd": 0.4004
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.062,
+      "sd": 0.26514
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.588,
+      "sd": 0.49269
+     },
+     "card_pacifist": {
+      "mean": 0.13,
+      "sd": 0.35405
+     },
+     "road_pacifist": {
+      "mean": 0.038,
+      "sd": 0.20159
+     },
+     "locked_pacifist1": {
+      "mean": 0.092,
+      "sd": 0.29616
+     },
+     "try_pacifist1": {
+      "mean": 0.036,
+      "sd": 0.18648
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.17,
+      "sd": 0.37601
+     },
+     "card_hawk": {
+      "mean": 0.01,
+      "sd": 0.0996
+     },
+     "road_hawk": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "locked_hawk1": {
+      "mean": 0.008,
+      "sd": 0.08917
+     },
+     "try_hawk1": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.912,
+      "sd": 0.28358
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.906,
+      "sd": 0.29212
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01,
+      "sd": 0.0996
+     },
+     "ending:admirals": {
+      "mean": 0.014,
+      "sd": 0.11761
+     },
+     "ending:divided": {
+      "mean": 0.048,
+      "sd": 0.21398
+     },
+     "ending:republic_falls": {
+      "mean": 0.014,
+      "sd": 0.11761
+     },
+     "route:lost before the finale": {
+      "mean": 0.042,
+      "sd": 0.20079
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.006,
+      "sd": 0.0773
+     },
+     "route:coup from outside office": {
+      "mean": 0.03,
+      "sd": 0.17076
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "ending:dissolved": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "ending:reborn": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "ending:endures": {
+      "mean": 0.002,
+      "sd": 0.04472
+     }
+    }
+   },
+   "quick": {
+    "n": 100,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0,
+      "sd": 0
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.02,
+      "sd": 0.14071
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.97,
+      "sd": 0.17145
+     },
+     "first_win": {
+      "mean": 0.35,
+      "sd": 0.47937
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.57,
+      "sd": 0.49757
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 1,
+      "sd": 0
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 16.8884,
+      "sd": 8.18961
+     },
+     "crises_bacta": {
+      "mean": 0.51,
+      "sd": 0.50242
+     },
+     "crises_tibanna": {
+      "mean": 0.08,
+      "sd": 0.27266
+     },
+     "crises_spice": {
+      "mean": 0.71,
+      "sd": 0.79512
+     },
+     "worlds_lost": {
+      "mean": 2.69,
+      "sd": 1.98324
+     },
+     "budget_defeats": {
+      "mean": 0.02,
+      "sd": 0.2
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.06,
+      "sd": 0.23868
+     },
+     "faith": {
+      "mean": 22.4421,
+      "sd": 7.45309
+     },
+     "fear": {
+      "mean": 59.0628,
+      "sd": 5.05099
+     },
+     "corruption": {
+      "mean": 92.5391,
+      "sd": 11.41664
+     },
+     "emergency_powers": {
+      "mean": 7.8,
+      "sd": 1.01504
+     },
+     "evidence": {
+      "mean": 5.7761,
+      "sd": 2.81243
+     },
+     "turns": {
+      "mean": 57.53,
+      "sd": 1.96667
+     },
+     "capital": {
+      "mean": 1.25,
+      "sd": 1.60413
+     },
+     "rc_seats": {
+      "mean": 12.092,
+      "sd": 2.84888
+     },
+     "safeguards": {
+      "mean": 0.27,
+      "sd": 0.54781
+     },
+     "sith_named": {
+      "mean": 0.02,
+      "sd": 0.14071
+     },
+     "case_briefed": {
+      "mean": 0.03,
+      "sd": 0.17145
+     },
+     "investigations": {
+      "mean": 3.42,
+      "sd": 1.36463
+     },
+     "case_ready_seen": {
+      "mean": 0.02,
+      "sd": 0.14071
+     },
+     "charges_laid": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_ok": {
+      "mean": 0,
+      "sd": 0
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 3.26,
+      "sd": 1.23599
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 3.26,
+      "sd": 1.23599
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.47,
+      "sd": 0.50161
+     },
+     "card_rimward": {
+      "mean": 0.34,
+      "sd": 0.66999
+     },
+     "road_rimward": {
+      "mean": 0.19,
+      "sd": 0.39428
+     },
+     "locked_rimward1": {
+      "mean": 0.07,
+      "sd": 0.29319
+     },
+     "try_rimward1": {
+      "mean": 0.19,
+      "sd": 0.39428
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.08,
+      "sd": 0.33874
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.6,
+      "sd": 0.49237
+     },
+     "card_pacifist": {
+      "mean": 0.14,
+      "sd": 0.40252
+     },
+     "road_pacifist": {
+      "mean": 0.04,
+      "sd": 0.19695
+     },
+     "locked_pacifist1": {
+      "mean": 0.1,
+      "sd": 0.33333
+     },
+     "try_pacifist1": {
+      "mean": 0.04,
+      "sd": 0.19695
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.12,
+      "sd": 0.3266
+     },
+     "card_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "road_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.95,
+      "sd": 0.21904
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.95,
+      "sd": 0.21904
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.02,
+      "sd": 0.14071
+     },
+     "ending:admirals": {
+      "mean": 0.01,
+      "sd": 0.1
+     },
+     "ending:divided": {
+      "mean": 0.03,
+      "sd": 0.17145
+     },
+     "ending:republic_falls": {
+      "mean": 0.01,
+      "sd": 0.1
+     },
+     "route:lost before the finale": {
+      "mean": 0.03,
+      "sd": 0.17145
+     }
+    }
+   }
+  },
+  "ep1:reform": {
+   "full": {
+    "n": 500,
+    "metrics": {
+     "good": {
+      "mean": 0.006,
+      "sd": 0.0773
+     },
+     "path_done": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "good_without_path": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "beaten": {
+      "mean": 0.072,
+      "sd": 0.25875
+     },
+     "restored": {
+      "mean": 0.008,
+      "sd": 0.08917
+     },
+     "finale": {
+      "mean": 0.976,
+      "sd": 0.1532
+     },
+     "first_win": {
+      "mean": 0.394,
+      "sd": 0.48912
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.662,
+      "sd": 0.4735
+     },
+     "rc_chancellor_end": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "pal_chancellor": {
+      "mean": 0.982,
+      "sd": 0.13308
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 25.3333,
+      "sd": 12.69104
+     },
+     "crises_bacta": {
+      "mean": 0.502,
+      "sd": 0.5005
+     },
+     "crises_tibanna": {
+      "mean": 0.112,
+      "sd": 0.31568
+     },
+     "crises_spice": {
+      "mean": 0.434,
+      "sd": 0.70615
+     },
+     "worlds_lost": {
+      "mean": 2.346,
+      "sd": 1.89353
+     },
+     "budget_defeats": {
+      "mean": 0.116,
+      "sd": 0.33878
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.01,
+      "sd": 0.0996
+     },
+     "faith": {
+      "mean": 24.87332,
+      "sd": 9.28673
+     },
+     "fear": {
+      "mean": 58.6398,
+      "sd": 6.16294
+     },
+     "corruption": {
+      "mean": 91.27234,
+      "sd": 12.61584
+     },
+     "emergency_powers": {
+      "mean": 7.464,
+      "sd": 1.61056
+     },
+     "evidence": {
+      "mean": 6.84708,
+      "sd": 2.75215
+     },
+     "turns": {
+      "mean": 57.26,
+      "sd": 2.39664
+     },
+     "capital": {
+      "mean": 1.548,
+      "sd": 1.61645
+     },
+     "rc_seats": {
+      "mean": 12.4546,
+      "sd": 3.37274
+     },
+     "safeguards": {
+      "mean": 0.766,
+      "sd": 0.87451
+     },
+     "sith_named": {
+      "mean": 0.042,
+      "sd": 0.20079
+     },
+     "case_briefed": {
+      "mean": 0.022,
+      "sd": 0.14683
+     },
+     "investigations": {
+      "mean": 3.678,
+      "sd": 1.65402
+     },
+     "case_ready_seen": {
+      "mean": 0.038,
+      "sd": 0.19139
+     },
+     "charges_laid": {
+      "mean": 0.022,
+      "sd": 0.1599
+     },
+     "charges_ok": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.896,
+      "sd": 1.59193
+     },
+     "road_inst": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "locked_inst1": {
+      "mean": 2.89,
+      "sd": 1.58964
+     },
+     "try_inst1": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "fail_inst2": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.562,
+      "sd": 0.49664
+     },
+     "card_rimward": {
+      "mean": 0.516,
+      "sd": 0.85276
+     },
+     "road_rimward": {
+      "mean": 0.186,
+      "sd": 0.39461
+     },
+     "locked_rimward1": {
+      "mean": 0.24,
+      "sd": 0.59926
+     },
+     "try_rimward1": {
+      "mean": 0.184,
+      "sd": 0.38787
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.086,
+      "sd": 0.36175
+     },
+     "try_rimward2": {
+      "mean": 0.006,
+      "sd": 0.0773
+     },
+     "fail_rimward2": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.488,
+      "sd": 0.50036
+     },
+     "card_pacifist": {
+      "mean": 0.19,
+      "sd": 0.47577
+     },
+     "road_pacifist": {
+      "mean": 0.054,
+      "sd": 0.26688
+     },
+     "locked_pacifist1": {
+      "mean": 0.132,
+      "sd": 0.38324
+     },
+     "try_pacifist1": {
+      "mean": 0.044,
+      "sd": 0.2053
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.01,
+      "sd": 0.0996
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.094,
+      "sd": 0.29212
+     },
+     "card_hawk": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "road_hawk": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "locked_hawk1": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "try_hawk1": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.152,
+      "sd": 0.35938
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.908,
+      "sd": 0.28932
+     },
+     "ending:empire": {
+      "mean": 0.748,
+      "sd": 0.4346
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.018,
+      "sd": 0.13308
+     },
+     "route:coup from outside office": {
+      "mean": 0.028,
+      "sd": 0.16514
+     },
+     "ending:protectorate": {
+      "mean": 0.01,
+      "sd": 0.0996
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.024,
+      "sd": 0.1532
+     },
+     "ending:admirals": {
+      "mean": 0.034,
+      "sd": 0.18141
+     },
+     "route:lost before the finale": {
+      "mean": 0.024,
+      "sd": 0.1532
+     },
+     "ending:republic_falls": {
+      "mean": 0.032,
+      "sd": 0.17618
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "ending:endures": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "ending:reborn": {
+      "mean": 0.002,
+      "sd": 0.04472
+     }
+    }
+   },
+   "quick": {
+    "n": 100,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0,
+      "sd": 0
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.05,
+      "sd": 0.21904
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.96,
+      "sd": 0.19695
+     },
+     "first_win": {
+      "mean": 0.4,
+      "sd": 0.49237
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.62,
+      "sd": 0.48783
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 0.98,
+      "sd": 0.14071
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 25.0954,
+      "sd": 14.10526
+     },
+     "crises_bacta": {
+      "mean": 0.52,
+      "sd": 0.50212
+     },
+     "crises_tibanna": {
+      "mean": 0.13,
+      "sd": 0.338
+     },
+     "crises_spice": {
+      "mean": 0.39,
+      "sd": 0.73711
+     },
+     "worlds_lost": {
+      "mean": 2.28,
+      "sd": 1.93886
+     },
+     "budget_defeats": {
+      "mean": 0.08,
+      "sd": 0.27266
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.01,
+      "sd": 0.1
+     },
+     "faith": {
+      "mean": 24.2724,
+      "sd": 9.20642
+     },
+     "fear": {
+      "mean": 59.5874,
+      "sd": 7.59042
+     },
+     "corruption": {
+      "mean": 91.788,
+      "sd": 12.79856
+     },
+     "emergency_powers": {
+      "mean": 7.48,
+      "sd": 1.56657
+     },
+     "evidence": {
+      "mean": 6.9127,
+      "sd": 2.72942
+     },
+     "turns": {
+      "mean": 57.22,
+      "sd": 2.8305
+     },
+     "capital": {
+      "mean": 1.52,
+      "sd": 1.76085
+     },
+     "rc_seats": {
+      "mean": 12.515,
+      "sd": 3.7614
+     },
+     "safeguards": {
+      "mean": 0.72,
+      "sd": 0.81749
+     },
+     "sith_named": {
+      "mean": 0.04,
+      "sd": 0.19695
+     },
+     "case_briefed": {
+      "mean": 0,
+      "sd": 0
+     },
+     "investigations": {
+      "mean": 3.67,
+      "sd": 1.75841
+     },
+     "case_ready_seen": {
+      "mean": 0.03,
+      "sd": 0.17145
+     },
+     "charges_laid": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_ok": {
+      "mean": 0,
+      "sd": 0
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 3.04,
+      "sd": 1.58222
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 3.04,
+      "sd": 1.58222
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.43,
+      "sd": 0.49757
+     },
+     "card_rimward": {
+      "mean": 0.47,
+      "sd": 0.8343
+     },
+     "road_rimward": {
+      "mean": 0.22,
+      "sd": 0.41633
+     },
+     "locked_rimward1": {
+      "mean": 0.16,
+      "sd": 0.41972
+     },
+     "try_rimward1": {
+      "mean": 0.22,
+      "sd": 0.41633
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.09,
+      "sd": 0.3509
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.46,
+      "sd": 0.50091
+     },
+     "card_pacifist": {
+      "mean": 0.16,
+      "sd": 0.50692
+     },
+     "road_pacifist": {
+      "mean": 0.04,
+      "sd": 0.24288
+     },
+     "locked_pacifist1": {
+      "mean": 0.11,
+      "sd": 0.39937
+     },
+     "try_pacifist1": {
+      "mean": 0.03,
+      "sd": 0.17145
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.01,
+      "sd": 0.1
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.01,
+      "sd": 0.1
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.14,
+      "sd": 0.34874
+     },
+     "card_hawk": {
+      "mean": 0.05,
+      "sd": 0.21904
+     },
+     "road_hawk": {
+      "mean": 0.02,
+      "sd": 0.14071
+     },
+     "locked_hawk1": {
+      "mean": 0.03,
+      "sd": 0.17145
+     },
+     "try_hawk1": {
+      "mean": 0.02,
+      "sd": 0.14071
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.18,
+      "sd": 0.38612
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.9,
+      "sd": 0.30151
+     },
+     "ending:empire": {
+      "mean": 0.71,
+      "sd": 0.45605
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.01,
+      "sd": 0.1
+     },
+     "route:coup from outside office": {
+      "mean": 0.02,
+      "sd": 0.14071
+     },
+     "ending:protectorate": {
+      "mean": 0.01,
+      "sd": 0.1
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.04,
+      "sd": 0.19695
+     },
+     "ending:admirals": {
+      "mean": 0.04,
+      "sd": 0.19695
+     },
+     "route:lost before the finale": {
+      "mean": 0.04,
+      "sd": 0.19695
+     },
+     "ending:republic_falls": {
+      "mean": 0.05,
+      "sd": 0.21904
+     }
+    }
+   }
+  },
+  "ep1:smart": {
+   "full": {
+    "n": 500,
+    "metrics": {
+     "good": {
+      "mean": 0.132,
+      "sd": 0.33883
+     },
+     "path_done": {
+      "mean": 0.052,
+      "sd": 0.22225
+     },
+     "good_without_path": {
+      "mean": 0.11,
+      "sd": 0.3132
+     },
+     "beaten": {
+      "mean": 0.31,
+      "sd": 0.46296
+     },
+     "restored": {
+      "mean": 0.154,
+      "sd": 0.36131
+     },
+     "finale": {
+      "mean": 0.974,
+      "sd": 0.15929
+     },
+     "first_win": {
+      "mean": 0.45,
+      "sd": 0.49799
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.72,
+      "sd": 0.44945
+     },
+     "rc_chancellor_end": {
+      "mean": 0.024,
+      "sd": 0.1532
+     },
+     "pal_chancellor": {
+      "mean": 0.93,
+      "sd": 0.2554
+     },
+     "war": {
+      "mean": 0.998,
+      "sd": 0.04472
+     },
+     "debt": {
+      "mean": 27.33032,
+      "sd": 13.05284
+     },
+     "crises_bacta": {
+      "mean": 0.314,
+      "sd": 0.46458
+     },
+     "crises_tibanna": {
+      "mean": 0.154,
+      "sd": 0.36131
+     },
+     "crises_spice": {
+      "mean": 0.166,
+      "sd": 0.45482
+     },
+     "worlds_lost": {
+      "mean": 2.212,
+      "sd": 2.15135
+     },
+     "budget_defeats": {
+      "mean": 0.07,
+      "sd": 0.2988
+     },
+     "budget_falls": {
+      "mean": 0.008,
+      "sd": 0.08917
+     },
+     "core_revolts": {
+      "mean": 0.026,
+      "sd": 0.18273
+     },
+     "faith": {
+      "mean": 37.16218,
+      "sd": 14.13357
+     },
+     "fear": {
+      "mean": 59.19312,
+      "sd": 9.22
+     },
+     "corruption": {
+      "mean": 78.11528,
+      "sd": 19.13482
+     },
+     "emergency_powers": {
+      "mean": 5.956,
+      "sd": 3.2004
+     },
+     "evidence": {
+      "mean": 8.23912,
+      "sd": 2.59544
+     },
+     "turns": {
+      "mean": 56.278,
+      "sd": 3.24434
+     },
+     "capital": {
+      "mean": 1.378,
+      "sd": 1.4992
+     },
+     "rc_seats": {
+      "mean": 15.5436,
+      "sd": 4.67006
+     },
+     "safeguards": {
+      "mean": 1.726,
+      "sd": 1.34705
+     },
+     "sith_named": {
+      "mean": 0.07,
+      "sd": 0.2554
+     },
+     "case_briefed": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "investigations": {
+      "mean": 3.264,
+      "sd": 1.67568
+     },
+     "case_ready_seen": {
+      "mean": 0.066,
+      "sd": 0.24853
+     },
+     "charges_laid": {
+      "mean": 0.062,
+      "sd": 0.25747
+     },
+     "charges_ok": {
+      "mean": 0.052,
+      "sd": 0.22225
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.052,
+      "sd": 0.22225
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.284,
+      "sd": 1.42527
+     },
+     "road_inst": {
+      "mean": 0.096,
+      "sd": 0.31461
+     },
+     "locked_inst1": {
+      "mean": 2.148,
+      "sd": 1.43744
+     },
+     "try_inst1": {
+      "mean": 0.09,
+      "sd": 0.28647
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.034,
+      "sd": 0.19214
+     },
+     "try_inst2": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "fail_inst2": {
+      "mean": 0.006,
+      "sd": 0.0773
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.622,
+      "sd": 0.48537
+     },
+     "card_rimward": {
+      "mean": 0.53,
+      "sd": 0.84292
+     },
+     "road_rimward": {
+      "mean": 0.214,
+      "sd": 0.42019
+     },
+     "locked_rimward1": {
+      "mean": 0.206,
+      "sd": 0.50206
+     },
+     "try_rimward1": {
+      "mean": 0.21,
+      "sd": 0.40772
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.102,
+      "sd": 0.37932
+     },
+     "try_rimward2": {
+      "mean": 0.004,
+      "sd": 0.06318
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0.008,
+      "sd": 0.17889
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.618,
+      "sd": 0.48636
+     },
+     "card_pacifist": {
+      "mean": 0.236,
+      "sd": 0.54488
+     },
+     "road_pacifist": {
+      "mean": 0.086,
+      "sd": 0.32064
+     },
+     "locked_pacifist1": {
+      "mean": 0.144,
+      "sd": 0.40939
+     },
+     "try_pacifist1": {
+      "mean": 0.074,
+      "sd": 0.26203
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.012,
+      "sd": 0.10899
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.006,
+      "sd": 0.13416
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.104,
+      "sd": 0.30557
+     },
+     "card_hawk": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "road_hawk": {
+      "mean": 0.006,
+      "sd": 0.0773
+     },
+     "locked_hawk1": {
+      "mean": 0.01,
+      "sd": 0.0996
+     },
+     "try_hawk1": {
+      "mean": 0.006,
+      "sd": 0.0773
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.172,
+      "sd": 0.37776
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.016,
+      "sd": 0.1256
+     },
+     "ending:empire": {
+      "mean": 0.444,
+      "sd": 0.49735
+     },
+     "route:lost before the finale": {
+      "mean": 0.026,
+      "sd": 0.15929
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.84,
+      "sd": 0.36697
+     },
+     "ending:admirals": {
+      "mean": 0.066,
+      "sd": 0.24853
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.058,
+      "sd": 0.23398
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.052,
+      "sd": 0.22225
+     },
+     "ending:reborn": {
+      "mean": 0.094,
+      "sd": 0.29212
+     },
+     "ending:republic_falls": {
+      "mean": 0.11,
+      "sd": 0.3132
+     },
+     "route:coup from outside office": {
+      "mean": 0.064,
+      "sd": 0.245
+     },
+     "ending:endures": {
+      "mean": 0.038,
+      "sd": 0.19139
+     },
+     "route:decree after peace": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "ending:blood": {
+      "mean": 0.006,
+      "sd": 0.0773
+     },
+     "ending:protectorate": {
+      "mean": 0.008,
+      "sd": 0.08917
+     },
+     "ending:dissolved": {
+      "mean": 0.002,
+      "sd": 0.04472
+     },
+     "ending:hollow_crown": {
+      "mean": 0.002,
+      "sd": 0.04472
+     }
+    }
+   },
+   "quick": {
+    "n": 150,
+    "metrics": {
+     "good": {
+      "mean": 0.13333,
+      "sd": 0.34107
+     },
+     "path_done": {
+      "mean": 0.06667,
+      "sd": 0.25028
+     },
+     "good_without_path": {
+      "mean": 0.11333,
+      "sd": 0.31806
+     },
+     "beaten": {
+      "mean": 0.32667,
+      "sd": 0.47057
+     },
+     "restored": {
+      "mean": 0.16667,
+      "sd": 0.37393
+     },
+     "finale": {
+      "mean": 0.96,
+      "sd": 0.19662
+     },
+     "first_win": {
+      "mean": 0.42667,
+      "sd": 0.49625
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.72,
+      "sd": 0.4505
+     },
+     "rc_chancellor_end": {
+      "mean": 0.02,
+      "sd": 0.14047
+     },
+     "pal_chancellor": {
+      "mean": 0.92667,
+      "sd": 0.26156
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 25.97887,
+      "sd": 13.30741
+     },
+     "crises_bacta": {
+      "mean": 0.29333,
+      "sd": 0.45682
+     },
+     "crises_tibanna": {
+      "mean": 0.22667,
+      "sd": 0.42008
+     },
+     "crises_spice": {
+      "mean": 0.18667,
+      "sd": 0.48309
+     },
+     "worlds_lost": {
+      "mean": 2.24,
+      "sd": 2.06173
+     },
+     "budget_defeats": {
+      "mean": 0.05333,
+      "sd": 0.2787
+     },
+     "budget_falls": {
+      "mean": 0.00667,
+      "sd": 0.08165
+     },
+     "core_revolts": {
+      "mean": 0.04,
+      "sd": 0.25594
+     },
+     "faith": {
+      "mean": 37.76833,
+      "sd": 14.58078
+     },
+     "fear": {
+      "mean": 59.4486,
+      "sd": 8.80865
+     },
+     "corruption": {
+      "mean": 76.8372,
+      "sd": 19.96287
+     },
+     "emergency_powers": {
+      "mean": 5.68,
+      "sd": 3.27143
+     },
+     "evidence": {
+      "mean": 8.26227,
+      "sd": 2.58311
+     },
+     "turns": {
+      "mean": 56.02667,
+      "sd": 3.53116
+     },
+     "capital": {
+      "mean": 1.29333,
+      "sd": 1.48164
+     },
+     "rc_seats": {
+      "mean": 15.776,
+      "sd": 4.91494
+     },
+     "safeguards": {
+      "mean": 1.76,
+      "sd": 1.21887
+     },
+     "sith_named": {
+      "mean": 0.10667,
+      "sd": 0.30972
+     },
+     "case_briefed": {
+      "mean": 0.02,
+      "sd": 0.14047
+     },
+     "investigations": {
+      "mean": 3.30667,
+      "sd": 1.75303
+     },
+     "case_ready_seen": {
+      "mean": 0.1,
+      "sd": 0.30101
+     },
+     "charges_laid": {
+      "mean": 0.08,
+      "sd": 0.2722
+     },
+     "charges_ok": {
+      "mean": 0.06667,
+      "sd": 0.25028
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.06667,
+      "sd": 0.25028
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.29333,
+      "sd": 1.3637
+     },
+     "road_inst": {
+      "mean": 0.08667,
+      "sd": 0.28229
+     },
+     "locked_inst1": {
+      "mean": 2.16,
+      "sd": 1.3315
+     },
+     "try_inst1": {
+      "mean": 0.08667,
+      "sd": 0.28229
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.04,
+      "sd": 0.19662
+     },
+     "try_inst2": {
+      "mean": 0.00667,
+      "sd": 0.08165
+     },
+     "fail_inst2": {
+      "mean": 0.00667,
+      "sd": 0.08165
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.62,
+      "sd": 0.48701
+     },
+     "card_rimward": {
+      "mean": 0.51333,
+      "sd": 0.77491
+     },
+     "road_rimward": {
+      "mean": 0.19333,
+      "sd": 0.41283
+     },
+     "locked_rimward1": {
+      "mean": 0.24667,
+      "sd": 0.50417
+     },
+     "try_rimward1": {
+      "mean": 0.18667,
+      "sd": 0.39095
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.07333,
+      "sd": 0.28607
+     },
+     "try_rimward2": {
+      "mean": 0.00667,
+      "sd": 0.08165
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.63333,
+      "sd": 0.48351
+     },
+     "card_pacifist": {
+      "mean": 0.25333,
+      "sd": 0.59287
+     },
+     "road_pacifist": {
+      "mean": 0.08667,
+      "sd": 0.32639
+     },
+     "locked_pacifist1": {
+      "mean": 0.14667,
+      "sd": 0.37339
+     },
+     "try_pacifist1": {
+      "mean": 0.07333,
+      "sd": 0.26156
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.02,
+      "sd": 0.24495
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.11333,
+      "sd": 0.31806
+     },
+     "card_hawk": {
+      "mean": 0.02667,
+      "sd": 0.16165
+     },
+     "road_hawk": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "locked_hawk1": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "try_hawk1": {
+      "mean": 0.01333,
+      "sd": 0.11508
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.16667,
+      "sd": 0.37393
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.04,
+      "sd": 0.19662
+     },
+     "ending:empire": {
+      "mean": 0.44,
+      "sd": 0.49805
+     },
+     "route:lost before the finale": {
+      "mean": 0.04,
+      "sd": 0.19662
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.79333,
+      "sd": 0.40627
+     },
+     "ending:admirals": {
+      "mean": 0.06667,
+      "sd": 0.25028
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.07333,
+      "sd": 0.26156
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.06667,
+      "sd": 0.25028
+     },
+     "ending:reborn": {
+      "mean": 0.1,
+      "sd": 0.30101
+     },
+     "ending:republic_falls": {
+      "mean": 0.11333,
+      "sd": 0.31806
+     },
+     "route:coup from outside office": {
+      "mean": 0.05333,
+      "sd": 0.22545
+     },
+     "ending:endures": {
+      "mean": 0.03333,
+      "sd": 0.18011
+     },
+     "route:decree after peace": {
+      "mean": 0.00667,
+      "sd": 0.08165
+     },
+     "ending:blood": {
+      "mean": 0.00667,
+      "sd": 0.08165
+     }
+    }
+   }
+  },
+  "ep1:smart:inst": {
+   "full": {
+    "n": 300,
+    "metrics": {
+     "good": {
+      "mean": 0.09,
+      "sd": 0.28666
+     },
+     "path_done": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "good_without_path": {
+      "mean": 0.07,
+      "sd": 0.25557
+     },
+     "beaten": {
+      "mean": 0.23,
+      "sd": 0.42154
+     },
+     "restored": {
+      "mean": 0.09667,
+      "sd": 0.296
+     },
+     "finale": {
+      "mean": 0.93667,
+      "sd": 0.24397
+     },
+     "first_win": {
+      "mean": 0.38667,
+      "sd": 0.4878
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.71333,
+      "sd": 0.45296
+     },
+     "rc_chancellor_end": {
+      "mean": 0.02,
+      "sd": 0.14023
+     },
+     "pal_chancellor": {
+      "mean": 0.91667,
+      "sd": 0.27685
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 28.55187,
+      "sd": 15.22996
+     },
+     "crises_bacta": {
+      "mean": 0.35333,
+      "sd": 0.4788
+     },
+     "crises_tibanna": {
+      "mean": 0.13,
+      "sd": 0.33687
+     },
+     "crises_spice": {
+      "mean": 0.22,
+      "sd": 0.56509
+     },
+     "worlds_lost": {
+      "mean": 2.39667,
+      "sd": 2.45072
+     },
+     "budget_defeats": {
+      "mean": 0.07333,
+      "sd": 0.29707
+     },
+     "budget_falls": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "core_revolts": {
+      "mean": 0.03,
+      "sd": 0.18944
+     },
+     "faith": {
+      "mean": 35.28677,
+      "sd": 12.80512
+     },
+     "fear": {
+      "mean": 60.0283,
+      "sd": 10.95037
+     },
+     "corruption": {
+      "mean": 78.97253,
+      "sd": 18.23779
+     },
+     "emergency_powers": {
+      "mean": 6.04667,
+      "sd": 3.07941
+     },
+     "evidence": {
+      "mean": 8.26847,
+      "sd": 2.54866
+     },
+     "turns": {
+      "mean": 55.84,
+      "sd": 3.8882
+     },
+     "capital": {
+      "mean": 1.31,
+      "sd": 1.43787
+     },
+     "rc_seats": {
+      "mean": 15.204,
+      "sd": 4.49513
+     },
+     "safeguards": {
+      "mean": 1.7,
+      "sd": 1.28667
+     },
+     "sith_named": {
+      "mean": 0.07,
+      "sd": 0.25557
+     },
+     "case_briefed": {
+      "mean": 0.01667,
+      "sd": 0.12823
+     },
+     "investigations": {
+      "mean": 3.01,
+      "sd": 1.58902
+     },
+     "case_ready_seen": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "charges_laid": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "charges_ok": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 3.08,
+      "sd": 1.60067
+     },
+     "road_inst": {
+      "mean": 0.08667,
+      "sd": 0.32585
+     },
+     "locked_inst1": {
+      "mean": 2.93667,
+      "sd": 1.64571
+     },
+     "try_inst1": {
+      "mean": 0.07667,
+      "sd": 0.26651
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.04,
+      "sd": 0.24206
+     },
+     "try_inst2": {
+      "mean": 0.01667,
+      "sd": 0.12823
+     },
+     "fail_inst2": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "locked_inst3": {
+      "mean": 0.00667,
+      "sd": 0.11547
+     },
+     "try_inst3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.48,
+      "sd": 0.50043
+     },
+     "card_rimward": {
+      "mean": 0.37333,
+      "sd": 0.75886
+     },
+     "road_rimward": {
+      "mean": 0.13667,
+      "sd": 0.36299
+     },
+     "locked_rimward1": {
+      "mean": 0.16333,
+      "sd": 0.42888
+     },
+     "try_rimward1": {
+      "mean": 0.13,
+      "sd": 0.33687
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.07,
+      "sd": 0.34472
+     },
+     "try_rimward2": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.53667,
+      "sd": 0.49949
+     },
+     "card_pacifist": {
+      "mean": 0.17,
+      "sd": 0.49184
+     },
+     "road_pacifist": {
+      "mean": 0.04333,
+      "sd": 0.21973
+     },
+     "locked_pacifist1": {
+      "mean": 0.11667,
+      "sd": 0.35138
+     },
+     "try_pacifist1": {
+      "mean": 0.04,
+      "sd": 0.19629
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.01,
+      "sd": 0.17321
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.12,
+      "sd": 0.3255
+     },
+     "card_hawk": {
+      "mean": 0.02,
+      "sd": 0.14023
+     },
+     "road_hawk": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "locked_hawk1": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "try_hawk1": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:republic_falls": {
+      "mean": 0.11667,
+      "sd": 0.32156
+     },
+     "route:coup from outside office": {
+      "mean": 0.08333,
+      "sd": 0.27685
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.46667,
+      "sd": 0.49972
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.79,
+      "sd": 0.40799
+     },
+     "ending:protectorate": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "ending:endures": {
+      "mean": 0.03667,
+      "sd": 0.18826
+     },
+     "ending:admirals": {
+      "mean": 0.07667,
+      "sd": 0.26651
+     },
+     "ending:divided": {
+      "mean": 0.16,
+      "sd": 0.36722
+     },
+     "ending:reborn": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.07667,
+      "sd": 0.26651
+     },
+     "route:lost before the finale": {
+      "mean": 0.06333,
+      "sd": 0.24397
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "ending:dissolved": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "route:decree after peace": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     }
+    }
+   },
+   "quick": {
+    "n": 60,
+    "metrics": {
+     "good": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "path_done": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "good_without_path": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "beaten": {
+      "mean": 0.25,
+      "sd": 0.43667
+     },
+     "restored": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "finale": {
+      "mean": 0.98333,
+      "sd": 0.1291
+     },
+     "first_win": {
+      "mean": 0.33333,
+      "sd": 0.47538
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.68333,
+      "sd": 0.4691
+     },
+     "rc_chancellor_end": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "pal_chancellor": {
+      "mean": 0.93333,
+      "sd": 0.25155
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 28.5565,
+      "sd": 14.78118
+     },
+     "crises_bacta": {
+      "mean": 0.33333,
+      "sd": 0.47538
+     },
+     "crises_tibanna": {
+      "mean": 0.15,
+      "sd": 0.36008
+     },
+     "crises_spice": {
+      "mean": 0.23333,
+      "sd": 0.56348
+     },
+     "worlds_lost": {
+      "mean": 2.36667,
+      "sd": 2.47678
+     },
+     "budget_defeats": {
+      "mean": 0.1,
+      "sd": 0.35415
+     },
+     "budget_falls": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "core_revolts": {
+      "mean": 0.06667,
+      "sd": 0.31173
+     },
+     "faith": {
+      "mean": 35.95783,
+      "sd": 12.85529
+     },
+     "fear": {
+      "mean": 59.20333,
+      "sd": 9.07228
+     },
+     "corruption": {
+      "mean": 77.9385,
+      "sd": 18.64152
+     },
+     "emergency_powers": {
+      "mean": 6.53333,
+      "sd": 2.69001
+     },
+     "evidence": {
+      "mean": 7.82833,
+      "sd": 2.70834
+     },
+     "turns": {
+      "mean": 56.16667,
+      "sd": 3.39075
+     },
+     "capital": {
+      "mean": 1.28333,
+      "sd": 1.42724
+     },
+     "rc_seats": {
+      "mean": 14.66,
+      "sd": 4.19868
+     },
+     "safeguards": {
+      "mean": 1.75,
+      "sd": 1.18786
+     },
+     "sith_named": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "case_briefed": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "investigations": {
+      "mean": 2.93333,
+      "sd": 1.65567
+     },
+     "case_ready_seen": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "charges_laid": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "charges_ok": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 3.1,
+      "sd": 1.73401
+     },
+     "road_inst": {
+      "mean": 0.15,
+      "sd": 0.40442
+     },
+     "locked_inst1": {
+      "mean": 2.83333,
+      "sd": 1.71895
+     },
+     "try_inst1": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "try_inst2": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "fail_inst2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "locked_inst3": {
+      "mean": 0.03333,
+      "sd": 0.2582
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.36667,
+      "sd": 0.48596
+     },
+     "card_rimward": {
+      "mean": 0.36667,
+      "sd": 0.78041
+     },
+     "road_rimward": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "locked_rimward1": {
+      "mean": 0.16667,
+      "sd": 0.49289
+     },
+     "try_rimward1": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.45,
+      "sd": 0.50169
+     },
+     "card_pacifist": {
+      "mean": 0.23333,
+      "sd": 0.72174
+     },
+     "road_pacifist": {
+      "mean": 0.05,
+      "sd": 0.28671
+     },
+     "locked_pacifist1": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "try_pacifist1": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.05,
+      "sd": 0.3873
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "card_hawk": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "road_hawk": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "locked_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk1": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:republic_falls": {
+      "mean": 0.15,
+      "sd": 0.36008
+     },
+     "route:coup from outside office": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.46667,
+      "sd": 0.5031
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.81667,
+      "sd": 0.3902
+     },
+     "ending:protectorate": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "ending:endures": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "ending:admirals": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "ending:divided": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "ending:reborn": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "route:lost before the finale": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     }
+    }
+   }
+  },
+  "ep1:smart:rimward": {
+   "full": {
+    "n": 300,
+    "metrics": {
+     "good": {
+      "mean": 0.10333,
+      "sd": 0.3049
+     },
+     "path_done": {
+      "mean": 0.04667,
+      "sd": 0.21128
+     },
+     "good_without_path": {
+      "mean": 0.08667,
+      "sd": 0.28182
+     },
+     "beaten": {
+      "mean": 0.27,
+      "sd": 0.4447
+     },
+     "restored": {
+      "mean": 0.11,
+      "sd": 0.31341
+     },
+     "finale": {
+      "mean": 0.95,
+      "sd": 0.21831
+     },
+     "first_win": {
+      "mean": 0.44333,
+      "sd": 0.49761
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.76,
+      "sd": 0.4278
+     },
+     "rc_chancellor_end": {
+      "mean": 0.02,
+      "sd": 0.14023
+     },
+     "pal_chancellor": {
+      "mean": 0.89333,
+      "sd": 0.3092
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 32.06263,
+      "sd": 16.43846
+     },
+     "crises_bacta": {
+      "mean": 0.37,
+      "sd": 0.48361
+     },
+     "crises_tibanna": {
+      "mean": 0.12,
+      "sd": 0.3255
+     },
+     "crises_spice": {
+      "mean": 0.16667,
+      "sd": 0.46145
+     },
+     "worlds_lost": {
+      "mean": 2.21667,
+      "sd": 2.24943
+     },
+     "budget_defeats": {
+      "mean": 0.06333,
+      "sd": 0.28211
+     },
+     "budget_falls": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "core_revolts": {
+      "mean": 0.04,
+      "sd": 0.19629
+     },
+     "faith": {
+      "mean": 35.3435,
+      "sd": 13.87714
+     },
+     "fear": {
+      "mean": 59.37417,
+      "sd": 9.65611
+     },
+     "corruption": {
+      "mean": 79.90843,
+      "sd": 18.28565
+     },
+     "emergency_powers": {
+      "mean": 6.18333,
+      "sd": 3.11589
+     },
+     "evidence": {
+      "mean": 8.37557,
+      "sd": 2.78199
+     },
+     "turns": {
+      "mean": 56.14333,
+      "sd": 3.20995
+     },
+     "capital": {
+      "mean": 1.44,
+      "sd": 1.61713
+     },
+     "rc_seats": {
+      "mean": 14.75733,
+      "sd": 4.66032
+     },
+     "safeguards": {
+      "mean": 1.68333,
+      "sd": 1.3275
+     },
+     "sith_named": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "case_briefed": {
+      "mean": 0.02333,
+      "sd": 0.15121
+     },
+     "investigations": {
+      "mean": 3.13667,
+      "sd": 1.60413
+     },
+     "case_ready_seen": {
+      "mean": 0.06,
+      "sd": 0.23788
+     },
+     "charges_laid": {
+      "mean": 0.04667,
+      "sd": 0.21128
+     },
+     "charges_ok": {
+      "mean": 0.04333,
+      "sd": 0.20395
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.04333,
+      "sd": 0.20395
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.25333,
+      "sd": 1.35472
+     },
+     "road_inst": {
+      "mean": 0.09667,
+      "sd": 0.32815
+     },
+     "locked_inst1": {
+      "mean": 2.11667,
+      "sd": 1.3123
+     },
+     "try_inst1": {
+      "mean": 0.09,
+      "sd": 0.28666
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.03,
+      "sd": 0.17087
+     },
+     "try_inst2": {
+      "mean": 0.01333,
+      "sd": 0.11489
+     },
+     "fail_inst2": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.65,
+      "sd": 0.47777
+     },
+     "card_rimward": {
+      "mean": 0.66667,
+      "sd": 1.00278
+     },
+     "road_rimward": {
+      "mean": 0.25,
+      "sd": 0.44889
+     },
+     "locked_rimward1": {
+      "mean": 0.25,
+      "sd": 0.54328
+     },
+     "try_rimward1": {
+      "mean": 0.24333,
+      "sd": 0.42981
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.16,
+      "sd": 0.52471
+     },
+     "try_rimward2": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0.00667,
+      "sd": 0.11547
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.56,
+      "sd": 0.49722
+     },
+     "card_pacifist": {
+      "mean": 0.19,
+      "sd": 0.46327
+     },
+     "road_pacifist": {
+      "mean": 0.08333,
+      "sd": 0.32156
+     },
+     "locked_pacifist1": {
+      "mean": 0.10333,
+      "sd": 0.3362
+     },
+     "try_pacifist1": {
+      "mean": 0.07,
+      "sd": 0.25557
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.01333,
+      "sd": 0.11489
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.14333,
+      "sd": 0.351
+     },
+     "card_hawk": {
+      "mean": 0.03667,
+      "sd": 0.2356
+     },
+     "road_hawk": {
+      "mean": 0.02333,
+      "sd": 0.17191
+     },
+     "locked_hawk1": {
+      "mean": 0.01333,
+      "sd": 0.11489
+     },
+     "try_hawk1": {
+      "mean": 0.02,
+      "sd": 0.14023
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:admirals": {
+      "mean": 0.08,
+      "sd": 0.27175
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.8,
+      "sd": 0.40067
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.44667,
+      "sd": 0.49798
+     },
+     "ending:republic_falls": {
+      "mean": 0.10667,
+      "sd": 0.3092
+     },
+     "route:coup from outside office": {
+      "mean": 0.08667,
+      "sd": 0.28182
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.02,
+      "sd": 0.14023
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.08,
+      "sd": 0.27175
+     },
+     "route:lost before the finale": {
+      "mean": 0.05,
+      "sd": 0.21831
+     },
+     "ending:reborn": {
+      "mean": 0.06,
+      "sd": 0.23788
+     },
+     "ending:divided": {
+      "mean": 0.17,
+      "sd": 0.37626
+     },
+     "ending:protectorate": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "ending:dissolved": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.04333,
+      "sd": 0.20395
+     },
+     "ending:endures": {
+      "mean": 0.04333,
+      "sd": 0.20395
+     }
+    }
+   },
+   "quick": {
+    "n": 60,
+    "metrics": {
+     "good": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "path_done": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "good_without_path": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "beaten": {
+      "mean": 0.21667,
+      "sd": 0.41545
+     },
+     "restored": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "finale": {
+      "mean": 0.93333,
+      "sd": 0.25155
+     },
+     "first_win": {
+      "mean": 0.43333,
+      "sd": 0.49972
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.78333,
+      "sd": 0.41545
+     },
+     "rc_chancellor_end": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "pal_chancellor": {
+      "mean": 0.86667,
+      "sd": 0.3428
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 31.11367,
+      "sd": 17.27306
+     },
+     "crises_bacta": {
+      "mean": 0.43333,
+      "sd": 0.49972
+     },
+     "crises_tibanna": {
+      "mean": 0.21667,
+      "sd": 0.41545
+     },
+     "crises_spice": {
+      "mean": 0.23333,
+      "sd": 0.56348
+     },
+     "worlds_lost": {
+      "mean": 2.63333,
+      "sd": 2.46306
+     },
+     "budget_defeats": {
+      "mean": 0.06667,
+      "sd": 0.31173
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "faith": {
+      "mean": 33.986,
+      "sd": 13.81599
+     },
+     "fear": {
+      "mean": 61.888,
+      "sd": 9.45961
+     },
+     "corruption": {
+      "mean": 80.23083,
+      "sd": 18.3523
+     },
+     "emergency_powers": {
+      "mean": 6.41667,
+      "sd": 2.93021
+     },
+     "evidence": {
+      "mean": 8.335,
+      "sd": 3.00581
+     },
+     "turns": {
+      "mean": 56.21667,
+      "sd": 3.09232
+     },
+     "capital": {
+      "mean": 1.38333,
+      "sd": 1.47397
+     },
+     "rc_seats": {
+      "mean": 15.04333,
+      "sd": 4.81644
+     },
+     "safeguards": {
+      "mean": 1.63333,
+      "sd": 1.23462
+     },
+     "sith_named": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "case_briefed": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "investigations": {
+      "mean": 3.13333,
+      "sd": 1.75119
+     },
+     "case_ready_seen": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "charges_laid": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "charges_ok": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.51667,
+      "sd": 1.20016
+     },
+     "road_inst": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "locked_inst1": {
+      "mean": 2.38333,
+      "sd": 1.18023
+     },
+     "try_inst1": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "try_inst2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_inst2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.66667,
+      "sd": 0.47538
+     },
+     "card_rimward": {
+      "mean": 0.76667,
+      "sd": 1.1103
+     },
+     "road_rimward": {
+      "mean": 0.25,
+      "sd": 0.47389
+     },
+     "locked_rimward1": {
+      "mean": 0.31667,
+      "sd": 0.53652
+     },
+     "try_rimward1": {
+      "mean": 0.23333,
+      "sd": 0.42652
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.16667,
+      "sd": 0.49289
+     },
+     "try_rimward2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0.03333,
+      "sd": 0.2582
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.58333,
+      "sd": 0.49717
+     },
+     "card_pacifist": {
+      "mean": 0.23333,
+      "sd": 0.49972
+     },
+     "road_pacifist": {
+      "mean": 0.16667,
+      "sd": 0.45721
+     },
+     "locked_pacifist1": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "try_pacifist1": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.18333,
+      "sd": 0.3902
+     },
+     "card_hawk": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "road_hawk": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "locked_hawk1": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "try_hawk1": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:admirals": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.76667,
+      "sd": 0.42652
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.41667,
+      "sd": 0.49717
+     },
+     "ending:republic_falls": {
+      "mean": 0.15,
+      "sd": 0.36008
+     },
+     "route:coup from outside office": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "route:lost before the finale": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "ending:reborn": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "ending:divided": {
+      "mean": 0.16667,
+      "sd": 0.37582
+     },
+     "ending:protectorate": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "ending:dissolved": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     }
+    }
+   }
+  },
+  "ep1:smart:pacifist": {
+   "full": {
+    "n": 300,
+    "metrics": {
+     "good": {
+      "mean": 0.12333,
+      "sd": 0.32937
+     },
+     "path_done": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "good_without_path": {
+      "mean": 0.09333,
+      "sd": 0.29139
+     },
+     "beaten": {
+      "mean": 0.24,
+      "sd": 0.4278
+     },
+     "restored": {
+      "mean": 0.14667,
+      "sd": 0.35436
+     },
+     "finale": {
+      "mean": 0.97667,
+      "sd": 0.15121
+     },
+     "first_win": {
+      "mean": 0.45,
+      "sd": 0.49832
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.75667,
+      "sd": 0.42981
+     },
+     "rc_chancellor_end": {
+      "mean": 0.01667,
+      "sd": 0.12823
+     },
+     "pal_chancellor": {
+      "mean": 0.90667,
+      "sd": 0.29139
+     },
+     "war": {
+      "mean": 0.99667,
+      "sd": 0.05774
+     },
+     "debt": {
+      "mean": 26.80483,
+      "sd": 12.86947
+     },
+     "crises_bacta": {
+      "mean": 0.33667,
+      "sd": 0.47336
+     },
+     "crises_tibanna": {
+      "mean": 0.13,
+      "sd": 0.33687
+     },
+     "crises_spice": {
+      "mean": 0.24,
+      "sd": 0.53855
+     },
+     "worlds_lost": {
+      "mean": 2.31667,
+      "sd": 2.24496
+     },
+     "budget_defeats": {
+      "mean": 0.05667,
+      "sd": 0.27148
+     },
+     "budget_falls": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "core_revolts": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "faith": {
+      "mean": 36.1288,
+      "sd": 14.80062
+     },
+     "fear": {
+      "mean": 58.54023,
+      "sd": 8.49654
+     },
+     "corruption": {
+      "mean": 79.05037,
+      "sd": 19.26615
+     },
+     "emergency_powers": {
+      "mean": 6.03,
+      "sd": 3.20468
+     },
+     "evidence": {
+      "mean": 7.9682,
+      "sd": 2.83445
+     },
+     "turns": {
+      "mean": 56.30333,
+      "sd": 3.26499
+     },
+     "capital": {
+      "mean": 1.27,
+      "sd": 1.41318
+     },
+     "rc_seats": {
+      "mean": 14.99233,
+      "sd": 4.56781
+     },
+     "safeguards": {
+      "mean": 1.67333,
+      "sd": 1.41656
+     },
+     "sith_named": {
+      "mean": 0.08333,
+      "sd": 0.27685
+     },
+     "case_briefed": {
+      "mean": 0.01667,
+      "sd": 0.12823
+     },
+     "investigations": {
+      "mean": 3.27667,
+      "sd": 1.62138
+     },
+     "case_ready_seen": {
+      "mean": 0.07667,
+      "sd": 0.26651
+     },
+     "charges_laid": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "charges_ok": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.14667,
+      "sd": 1.30544
+     },
+     "road_inst": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "locked_inst1": {
+      "mean": 2.05667,
+      "sd": 1.2932
+     },
+     "try_inst1": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.02,
+      "sd": 0.21546
+     },
+     "try_inst2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_inst2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.66667,
+      "sd": 0.47219
+     },
+     "card_rimward": {
+      "mean": 0.56,
+      "sd": 0.84584
+     },
+     "road_rimward": {
+      "mean": 0.25,
+      "sd": 0.44138
+     },
+     "locked_rimward1": {
+      "mean": 0.19667,
+      "sd": 0.49545
+     },
+     "try_rimward1": {
+      "mean": 0.24667,
+      "sd": 0.43179
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.1,
+      "sd": 0.3703
+     },
+     "try_rimward2": {
+      "mean": 0.01333,
+      "sd": 0.11489
+     },
+     "fail_rimward2": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "locked_rimward3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.62667,
+      "sd": 0.4845
+     },
+     "card_pacifist": {
+      "mean": 0.33667,
+      "sd": 0.64657
+     },
+     "road_pacifist": {
+      "mean": 0.11333,
+      "sd": 0.38425
+     },
+     "locked_pacifist1": {
+      "mean": 0.22,
+      "sd": 0.50905
+     },
+     "try_pacifist1": {
+      "mean": 0.09,
+      "sd": 0.28666
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.02333,
+      "sd": 0.15121
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.16667,
+      "sd": 0.3733
+     },
+     "card_hawk": {
+      "mean": 0.03333,
+      "sd": 0.21379
+     },
+     "road_hawk": {
+      "mean": 0.01,
+      "sd": 0.12893
+     },
+     "locked_hawk1": {
+      "mean": 0.02333,
+      "sd": 0.15121
+     },
+     "try_hawk1": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.47667,
+      "sd": 0.50029
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.81,
+      "sd": 0.39296
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.17667,
+      "sd": 0.38202
+     },
+     "route:coup from outside office": {
+      "mean": 0.08,
+      "sd": 0.27175
+     },
+     "ending:reborn": {
+      "mean": 0.09,
+      "sd": 0.28666
+     },
+     "ending:admirals": {
+      "mean": 0.03,
+      "sd": 0.17087
+     },
+     "ending:republic_falls": {
+      "mean": 0.12667,
+      "sd": 0.33315
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "ending:endures": {
+      "mean": 0.03333,
+      "sd": 0.17981
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01667,
+      "sd": 0.12823
+     },
+     "ending:protectorate": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "route:decree after peace": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "ending:blood": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "route:lost before the finale": {
+      "mean": 0.02333,
+      "sd": 0.15121
+     },
+     "ending:hollow_crown": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     }
+    }
+   },
+   "quick": {
+    "n": 60,
+    "metrics": {
+     "good": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "path_done": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "good_without_path": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "beaten": {
+      "mean": 0.21667,
+      "sd": 0.41545
+     },
+     "restored": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "finale": {
+      "mean": 1,
+      "sd": 0
+     },
+     "first_win": {
+      "mean": 0.41667,
+      "sd": 0.49717
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.81667,
+      "sd": 0.3902
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 0.88333,
+      "sd": 0.32373
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 26.4345,
+      "sd": 12.02584
+     },
+     "crises_bacta": {
+      "mean": 0.33333,
+      "sd": 0.47538
+     },
+     "crises_tibanna": {
+      "mean": 0.15,
+      "sd": 0.36008
+     },
+     "crises_spice": {
+      "mean": 0.21667,
+      "sd": 0.52373
+     },
+     "worlds_lost": {
+      "mean": 2.33333,
+      "sd": 2.21449
+     },
+     "budget_defeats": {
+      "mean": 0.05,
+      "sd": 0.28671
+     },
+     "budget_falls": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "core_revolts": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "faith": {
+      "mean": 37.9285,
+      "sd": 15.29539
+     },
+     "fear": {
+      "mean": 58.33817,
+      "sd": 6.60471
+     },
+     "corruption": {
+      "mean": 75.68483,
+      "sd": 19.2161
+     },
+     "emergency_powers": {
+      "mean": 6.43333,
+      "sd": 2.98792
+     },
+     "evidence": {
+      "mean": 7.7545,
+      "sd": 3.06726
+     },
+     "turns": {
+      "mean": 56.25,
+      "sd": 3.38804
+     },
+     "capital": {
+      "mean": 1.06667,
+      "sd": 1.17699
+     },
+     "rc_seats": {
+      "mean": 15.37333,
+      "sd": 4.14867
+     },
+     "safeguards": {
+      "mean": 1.8,
+      "sd": 1.41181
+     },
+     "sith_named": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "case_briefed": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "investigations": {
+      "mean": 3.18333,
+      "sd": 1.72216
+     },
+     "case_ready_seen": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "charges_laid": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "charges_ok": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.18333,
+      "sd": 1.30827
+     },
+     "road_inst": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "locked_inst1": {
+      "mean": 2.08333,
+      "sd": 1.27946
+     },
+     "try_inst1": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.65,
+      "sd": 0.48099
+     },
+     "card_rimward": {
+      "mean": 0.53333,
+      "sd": 0.76947
+     },
+     "road_rimward": {
+      "mean": 0.25,
+      "sd": 0.43667
+     },
+     "locked_rimward1": {
+      "mean": 0.2,
+      "sd": 0.44341
+     },
+     "try_rimward1": {
+      "mean": 0.25,
+      "sd": 0.43667
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "try_rimward2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "fail_rimward2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.56667,
+      "sd": 0.49972
+     },
+     "card_pacifist": {
+      "mean": 0.4,
+      "sd": 0.71781
+     },
+     "road_pacifist": {
+      "mean": 0.15,
+      "sd": 0.48099
+     },
+     "locked_pacifist1": {
+      "mean": 0.23333,
+      "sd": 0.53256
+     },
+     "try_pacifist1": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "card_hawk": {
+      "mean": 0.03333,
+      "sd": 0.2582
+     },
+     "road_hawk": {
+      "mean": 0.03333,
+      "sd": 0.2582
+     },
+     "locked_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk1": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.51667,
+      "sd": 0.50394
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.81667,
+      "sd": 0.3902
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "route:coup from outside office": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "ending:reborn": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "ending:admirals": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "ending:republic_falls": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "ending:endures": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "ending:protectorate": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     }
+    }
+   }
+  },
+  "ep1:smart:hawk": {
+   "full": {
+    "n": 300,
+    "metrics": {
+     "good": {
+      "mean": 0.15,
+      "sd": 0.35767
+     },
+     "path_done": {
+      "mean": 0.03667,
+      "sd": 0.18826
+     },
+     "good_without_path": {
+      "mean": 0.12667,
+      "sd": 0.33315
+     },
+     "beaten": {
+      "mean": 0.31667,
+      "sd": 0.46595
+     },
+     "restored": {
+      "mean": 0.18,
+      "sd": 0.38483
+     },
+     "finale": {
+      "mean": 0.95333,
+      "sd": 0.21128
+     },
+     "first_win": {
+      "mean": 0.43333,
+      "sd": 0.49636
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.74,
+      "sd": 0.43937
+     },
+     "rc_chancellor_end": {
+      "mean": 0.03667,
+      "sd": 0.18826
+     },
+     "pal_chancellor": {
+      "mean": 0.89,
+      "sd": 0.31341
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 37.533,
+      "sd": 19.469
+     },
+     "crises_bacta": {
+      "mean": 0.36333,
+      "sd": 0.48176
+     },
+     "crises_tibanna": {
+      "mean": 0.68667,
+      "sd": 0.4788
+     },
+     "crises_spice": {
+      "mean": 0.22333,
+      "sd": 0.53015
+     },
+     "worlds_lost": {
+      "mean": 1.9,
+      "sd": 2.06013
+     },
+     "budget_defeats": {
+      "mean": 0.07333,
+      "sd": 0.28559
+     },
+     "budget_falls": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "core_revolts": {
+      "mean": 0.04667,
+      "sd": 0.24086
+     },
+     "faith": {
+      "mean": 36.94807,
+      "sd": 14.77504
+     },
+     "fear": {
+      "mean": 57.90713,
+      "sd": 8.83837
+     },
+     "corruption": {
+      "mean": 78.88093,
+      "sd": 19.0863
+     },
+     "emergency_powers": {
+      "mean": 5.83667,
+      "sd": 3.33873
+     },
+     "evidence": {
+      "mean": 8.16137,
+      "sd": 2.5369
+     },
+     "turns": {
+      "mean": 56.13667,
+      "sd": 3.21129
+     },
+     "capital": {
+      "mean": 1.36,
+      "sd": 1.53348
+     },
+     "rc_seats": {
+      "mean": 15.34133,
+      "sd": 4.85053
+     },
+     "safeguards": {
+      "mean": 1.75667,
+      "sd": 1.51165
+     },
+     "sith_named": {
+      "mean": 0.04667,
+      "sd": 0.21128
+     },
+     "case_briefed": {
+      "mean": 0.01667,
+      "sd": 0.12823
+     },
+     "investigations": {
+      "mean": 3.07667,
+      "sd": 1.58086
+     },
+     "case_ready_seen": {
+      "mean": 0.04667,
+      "sd": 0.21128
+     },
+     "charges_laid": {
+      "mean": 0.04,
+      "sd": 0.21264
+     },
+     "charges_ok": {
+      "mean": 0.03667,
+      "sd": 0.18826
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.03667,
+      "sd": 0.18826
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.17667,
+      "sd": 1.27968
+     },
+     "road_inst": {
+      "mean": 0.08333,
+      "sd": 0.28868
+     },
+     "locked_inst1": {
+      "mean": 2.06333,
+      "sd": 1.2851
+     },
+     "try_inst1": {
+      "mean": 0.08,
+      "sd": 0.27175
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.02333,
+      "sd": 0.17191
+     },
+     "try_inst2": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_inst2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "locked_inst3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.57,
+      "sd": 0.4959
+     },
+     "card_rimward": {
+      "mean": 0.46,
+      "sd": 0.81071
+     },
+     "road_rimward": {
+      "mean": 0.16667,
+      "sd": 0.39081
+     },
+     "locked_rimward1": {
+      "mean": 0.21667,
+      "sd": 0.50719
+     },
+     "try_rimward1": {
+      "mean": 0.16,
+      "sd": 0.36722
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.07,
+      "sd": 0.29221
+     },
+     "try_rimward2": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "fail_rimward2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "locked_rimward3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.65333,
+      "sd": 0.4767
+     },
+     "card_pacifist": {
+      "mean": 0.21667,
+      "sd": 0.50056
+     },
+     "road_pacifist": {
+      "mean": 0.07667,
+      "sd": 0.30182
+     },
+     "locked_pacifist1": {
+      "mean": 0.13667,
+      "sd": 0.38097
+     },
+     "try_pacifist1": {
+      "mean": 0.06667,
+      "sd": 0.24986
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.35667,
+      "sd": 0.47982
+     },
+     "card_hawk": {
+      "mean": 0.12667,
+      "sd": 0.38005
+     },
+     "road_hawk": {
+      "mean": 0.04,
+      "sd": 0.22783
+     },
+     "locked_hawk1": {
+      "mean": 0.08333,
+      "sd": 0.28868
+     },
+     "try_hawk1": {
+      "mean": 0.03333,
+      "sd": 0.17981
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.36667,
+      "sd": 0.4827
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.81,
+      "sd": 0.39296
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.22667,
+      "sd": 0.41937
+     },
+     "ending:reborn": {
+      "mean": 0.1,
+      "sd": 0.3005
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "ending:endures": {
+      "mean": 0.05,
+      "sd": 0.21831
+     },
+     "ending:republic_falls": {
+      "mean": 0.08667,
+      "sd": 0.28182
+     },
+     "route:coup from outside office": {
+      "mean": 0.09,
+      "sd": 0.28666
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "route:lost before the finale": {
+      "mean": 0.04667,
+      "sd": 0.21128
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.03667,
+      "sd": 0.18826
+     },
+     "ending:admirals": {
+      "mean": 0.08333,
+      "sd": 0.27685
+     },
+     "ending:protectorate": {
+      "mean": 0.01667,
+      "sd": 0.12823
+     },
+     "ending:blood": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "ending:dissolved": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "route:decree after peace": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     }
+    }
+   },
+   "quick": {
+    "n": 60,
+    "metrics": {
+     "good": {
+      "mean": 0.26667,
+      "sd": 0.44595
+     },
+     "path_done": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "good_without_path": {
+      "mean": 0.21667,
+      "sd": 0.41545
+     },
+     "beaten": {
+      "mean": 0.41667,
+      "sd": 0.49717
+     },
+     "restored": {
+      "mean": 0.31667,
+      "sd": 0.4691
+     },
+     "finale": {
+      "mean": 0.96667,
+      "sd": 0.18102
+     },
+     "first_win": {
+      "mean": 0.43333,
+      "sd": 0.49972
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.73333,
+      "sd": 0.44595
+     },
+     "rc_chancellor_end": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "pal_chancellor": {
+      "mean": 0.85,
+      "sd": 0.36008
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 36.78917,
+      "sd": 18.18678
+     },
+     "crises_bacta": {
+      "mean": 0.36667,
+      "sd": 0.48596
+     },
+     "crises_tibanna": {
+      "mean": 0.7,
+      "sd": 0.49745
+     },
+     "crises_spice": {
+      "mean": 0.31667,
+      "sd": 0.67627
+     },
+     "worlds_lost": {
+      "mean": 2.13333,
+      "sd": 2.37549
+     },
+     "budget_defeats": {
+      "mean": 0.06667,
+      "sd": 0.31173
+     },
+     "budget_falls": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "core_revolts": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "faith": {
+      "mean": 39.927,
+      "sd": 16.49879
+     },
+     "fear": {
+      "mean": 58.2505,
+      "sd": 9.3294
+     },
+     "corruption": {
+      "mean": 75.16783,
+      "sd": 18.64803
+     },
+     "emergency_powers": {
+      "mean": 4.73333,
+      "sd": 3.80395
+     },
+     "evidence": {
+      "mean": 8.3795,
+      "sd": 2.81009
+     },
+     "turns": {
+      "mean": 55.88333,
+      "sd": 3.18945
+     },
+     "capital": {
+      "mean": 1.25,
+      "sd": 1.40971
+     },
+     "rc_seats": {
+      "mean": 16.18333,
+      "sd": 4.49049
+     },
+     "safeguards": {
+      "mean": 1.91667,
+      "sd": 1.66001
+     },
+     "sith_named": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "case_briefed": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "investigations": {
+      "mean": 3.15,
+      "sd": 1.62423
+     },
+     "case_ready_seen": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "charges_laid": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "charges_ok": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.36667,
+      "sd": 1.36502
+     },
+     "road_inst": {
+      "mean": 0.13333,
+      "sd": 0.38912
+     },
+     "locked_inst1": {
+      "mean": 2.2,
+      "sd": 1.37533
+     },
+     "try_inst1": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "try_inst2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.5,
+      "sd": 0.50422
+     },
+     "card_rimward": {
+      "mean": 0.38333,
+      "sd": 0.69115
+     },
+     "road_rimward": {
+      "mean": 0.11667,
+      "sd": 0.37243
+     },
+     "locked_rimward1": {
+      "mean": 0.23333,
+      "sd": 0.53256
+     },
+     "try_rimward1": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "try_rimward2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "fail_rimward2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.65,
+      "sd": 0.48099
+     },
+     "card_pacifist": {
+      "mean": 0.23333,
+      "sd": 0.5928
+     },
+     "road_pacifist": {
+      "mean": 0.08333,
+      "sd": 0.38142
+     },
+     "locked_pacifist1": {
+      "mean": 0.13333,
+      "sd": 0.38912
+     },
+     "try_pacifist1": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.45,
+      "sd": 0.50169
+     },
+     "card_hawk": {
+      "mean": 0.16667,
+      "sd": 0.4185
+     },
+     "road_hawk": {
+      "mean": 0.08333,
+      "sd": 0.33404
+     },
+     "locked_hawk1": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "try_hawk1": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.31667,
+      "sd": 0.4691
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.76667,
+      "sd": 0.42652
+     },
+     "good_own_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:divided": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "ending:reborn": {
+      "mean": 0.18333,
+      "sd": 0.3902
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "ending:endures": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "ending:republic_falls": {
+      "mean": 0.15,
+      "sd": 0.36008
+     },
+     "route:coup from outside office": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "route:lost before the finale": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "ending:admirals": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     }
+    }
+   }
+  },
+  "ep1:smart:unmask": {
+   "full": {
+    "n": 300,
+    "metrics": {
+     "good": {
+      "mean": 0.09667,
+      "sd": 0.296
+     },
+     "path_done": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "good_without_path": {
+      "mean": 0.07,
+      "sd": 0.25557
+     },
+     "beaten": {
+      "mean": 0.25667,
+      "sd": 0.43752
+     },
+     "restored": {
+      "mean": 0.10333,
+      "sd": 0.3049
+     },
+     "finale": {
+      "mean": 0.96333,
+      "sd": 0.18826
+     },
+     "first_win": {
+      "mean": 0.44333,
+      "sd": 0.49761
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.73,
+      "sd": 0.4447
+     },
+     "rc_chancellor_end": {
+      "mean": 0.02333,
+      "sd": 0.15121
+     },
+     "pal_chancellor": {
+      "mean": 0.91,
+      "sd": 0.28666
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 26.71647,
+      "sd": 12.79417
+     },
+     "crises_bacta": {
+      "mean": 0.34,
+      "sd": 0.4745
+     },
+     "crises_tibanna": {
+      "mean": 0.17,
+      "sd": 0.37626
+     },
+     "crises_spice": {
+      "mean": 0.19667,
+      "sd": 0.50877
+     },
+     "worlds_lost": {
+      "mean": 2.4,
+      "sd": 2.30166
+     },
+     "budget_defeats": {
+      "mean": 0.04333,
+      "sd": 0.23446
+     },
+     "budget_falls": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "core_revolts": {
+      "mean": 0.01667,
+      "sd": 0.15209
+     },
+     "faith": {
+      "mean": 36.326,
+      "sd": 13.79492
+     },
+     "fear": {
+      "mean": 59.9098,
+      "sd": 9.48657
+     },
+     "corruption": {
+      "mean": 78.06873,
+      "sd": 19.41785
+     },
+     "emergency_powers": {
+      "mean": 6.14333,
+      "sd": 2.98986
+     },
+     "evidence": {
+      "mean": 8.22297,
+      "sd": 2.65582
+     },
+     "turns": {
+      "mean": 56.26,
+      "sd": 3.22185
+     },
+     "capital": {
+      "mean": 1.36333,
+      "sd": 1.51403
+     },
+     "rc_seats": {
+      "mean": 15.406,
+      "sd": 4.60494
+     },
+     "safeguards": {
+      "mean": 1.72333,
+      "sd": 1.2802
+     },
+     "sith_named": {
+      "mean": 0.06333,
+      "sd": 0.24397
+     },
+     "case_briefed": {
+      "mean": 0.06,
+      "sd": 0.23788
+     },
+     "investigations": {
+      "mean": 3.45,
+      "sd": 1.64413
+     },
+     "case_ready_seen": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "charges_laid": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "charges_ok": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.30667,
+      "sd": 1.41159
+     },
+     "road_inst": {
+      "mean": 0.07667,
+      "sd": 0.30182
+     },
+     "locked_inst1": {
+      "mean": 2.2,
+      "sd": 1.41185
+     },
+     "try_inst1": {
+      "mean": 0.07,
+      "sd": 0.25557
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.03,
+      "sd": 0.17087
+     },
+     "try_inst2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.59667,
+      "sd": 0.49139
+     },
+     "card_rimward": {
+      "mean": 0.5,
+      "sd": 0.85191
+     },
+     "road_rimward": {
+      "mean": 0.17333,
+      "sd": 0.38789
+     },
+     "locked_rimward1": {
+      "mean": 0.23667,
+      "sd": 0.57308
+     },
+     "try_rimward1": {
+      "mean": 0.17,
+      "sd": 0.37626
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.07333,
+      "sd": 0.31879
+     },
+     "try_rimward2": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_rimward2": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "locked_rimward3": {
+      "mean": 0.01333,
+      "sd": 0.23094
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.59667,
+      "sd": 0.49139
+     },
+     "card_pacifist": {
+      "mean": 0.21,
+      "sd": 0.52295
+     },
+     "road_pacifist": {
+      "mean": 0.06333,
+      "sd": 0.27
+     },
+     "locked_pacifist1": {
+      "mean": 0.14333,
+      "sd": 0.4436
+     },
+     "try_pacifist1": {
+      "mean": 0.05667,
+      "sd": 0.23159
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.14,
+      "sd": 0.34757
+     },
+     "card_hawk": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "road_hawk": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "locked_hawk1": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "try_hawk1": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:admirals": {
+      "mean": 0.09,
+      "sd": 0.28666
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.81667,
+      "sd": 0.38759
+     },
+     "good_own_path": {
+      "mean": 0.02667,
+      "sd": 0.16138
+     },
+     "ending:reborn": {
+      "mean": 0.07667,
+      "sd": 0.26651
+     },
+     "route:coup from outside office": {
+      "mean": 0.08333,
+      "sd": 0.27685
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.08333,
+      "sd": 0.27685
+     },
+     "ending:endures": {
+      "mean": 0.02,
+      "sd": 0.14023
+     },
+     "ending:empire": {
+      "mean": 0.47,
+      "sd": 0.49993
+     },
+     "ending:divided": {
+      "mean": 0.13667,
+      "sd": 0.34407
+     },
+     "ending:republic_falls": {
+      "mean": 0.11,
+      "sd": 0.31341
+     },
+     "route:lost before the finale": {
+      "mean": 0.03667,
+      "sd": 0.18826
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.05333,
+      "sd": 0.22507
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.00667,
+      "sd": 0.08151
+     },
+     "route:decree after peace": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     },
+     "ending:protectorate": {
+      "mean": 0.01,
+      "sd": 0.09966
+     },
+     "ending:blood": {
+      "mean": 0.00333,
+      "sd": 0.05774
+     }
+    }
+   },
+   "quick": {
+    "n": 60,
+    "metrics": {
+     "good": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "path_done": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "good_without_path": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "beaten": {
+      "mean": 0.31667,
+      "sd": 0.4691
+     },
+     "restored": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "finale": {
+      "mean": 0.96667,
+      "sd": 0.18102
+     },
+     "first_win": {
+      "mean": 0.48333,
+      "sd": 0.50394
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.76667,
+      "sd": 0.42652
+     },
+     "rc_chancellor_end": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "pal_chancellor": {
+      "mean": 0.88333,
+      "sd": 0.32373
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 27.92367,
+      "sd": 13.60269
+     },
+     "crises_bacta": {
+      "mean": 0.35,
+      "sd": 0.48099
+     },
+     "crises_tibanna": {
+      "mean": 0.16667,
+      "sd": 0.37582
+     },
+     "crises_spice": {
+      "mean": 0.23333,
+      "sd": 0.5928
+     },
+     "worlds_lost": {
+      "mean": 3,
+      "sd": 2.42165
+     },
+     "budget_defeats": {
+      "mean": 0.08333,
+      "sd": 0.38142
+     },
+     "budget_falls": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "core_revolts": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "faith": {
+      "mean": 38.25367,
+      "sd": 14.49947
+     },
+     "fear": {
+      "mean": 61.075,
+      "sd": 9.20693
+     },
+     "corruption": {
+      "mean": 74.16383,
+      "sd": 21.43781
+     },
+     "emergency_powers": {
+      "mean": 6.01667,
+      "sd": 3.40235
+     },
+     "evidence": {
+      "mean": 8.43983,
+      "sd": 2.66361
+     },
+     "turns": {
+      "mean": 55.9,
+      "sd": 3.52088
+     },
+     "capital": {
+      "mean": 1.51667,
+      "sd": 1.45546
+     },
+     "rc_seats": {
+      "mean": 15.97667,
+      "sd": 4.73008
+     },
+     "safeguards": {
+      "mean": 1.86667,
+      "sd": 1.34626
+     },
+     "sith_named": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "case_briefed": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "investigations": {
+      "mean": 3.35,
+      "sd": 1.69571
+     },
+     "case_ready_seen": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "charges_laid": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "charges_ok": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "led_inst": {
+      "mean": 1,
+      "sd": 0
+     },
+     "card_inst": {
+      "mean": 2.33333,
+      "sd": 1.42218
+     },
+     "road_inst": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "locked_inst1": {
+      "mean": 2.18333,
+      "sd": 1.34658
+     },
+     "try_inst1": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0.05,
+      "sd": 0.21978
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.61667,
+      "sd": 0.4903
+     },
+     "card_rimward": {
+      "mean": 0.46667,
+      "sd": 0.74712
+     },
+     "road_rimward": {
+      "mean": 0.16667,
+      "sd": 0.37582
+     },
+     "locked_rimward1": {
+      "mean": 0.26667,
+      "sd": 0.60693
+     },
+     "try_rimward1": {
+      "mean": 0.16667,
+      "sd": 0.37582
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.63333,
+      "sd": 0.48596
+     },
+     "card_pacifist": {
+      "mean": 0.25,
+      "sd": 0.5712
+     },
+     "road_pacifist": {
+      "mean": 0.16667,
+      "sd": 0.45721
+     },
+     "locked_pacifist1": {
+      "mean": 0.06667,
+      "sd": 0.25155
+     },
+     "try_pacifist1": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.2,
+      "sd": 0.40338
+     },
+     "card_hawk": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "road_hawk": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "locked_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk1": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:admirals": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.78333,
+      "sd": 0.41545
+     },
+     "good_own_path": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "ending:reborn": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "route:coup from outside office": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.13333,
+      "sd": 0.3428
+     },
+     "ending:endures": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     },
+     "ending:empire": {
+      "mean": 0.4,
+      "sd": 0.49403
+     },
+     "ending:divided": {
+      "mean": 0.1,
+      "sd": 0.30253
+     },
+     "ending:republic_falls": {
+      "mean": 0.11667,
+      "sd": 0.32373
+     },
+     "route:lost before the finale": {
+      "mean": 0.03333,
+      "sd": 0.18102
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.08333,
+      "sd": 0.27872
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.01667,
+      "sd": 0.1291
+     }
+    }
+   }
+  },
+  "ep2:random": {
+   "full": {
+    "n": 200,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0,
+      "sd": 0
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.93,
+      "sd": 0.25579
+     },
+     "first_win": {
+      "mean": 0,
+      "sd": 0
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.42,
+      "sd": 0.4948
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 1,
+      "sd": 0
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 14.49755,
+      "sd": 7.62674
+     },
+     "crises_bacta": {
+      "mean": 0.52,
+      "sd": 0.50085
+     },
+     "crises_tibanna": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "crises_spice": {
+      "mean": 0.73,
+      "sd": 0.72784
+     },
+     "worlds_lost": {
+      "mean": 2.655,
+      "sd": 1.77248
+     },
+     "budget_defeats": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.065,
+      "sd": 0.30204
+     },
+     "faith": {
+      "mean": 21.646,
+      "sd": 7.58509
+     },
+     "fear": {
+      "mean": 58.15635,
+      "sd": 4.72785
+     },
+     "corruption": {
+      "mean": 93.0947,
+      "sd": 10.92158
+     },
+     "emergency_powers": {
+      "mean": 7.865,
+      "sd": 0.94936
+     },
+     "evidence": {
+      "mean": 5.28055,
+      "sd": 2.5449
+     },
+     "turns": {
+      "mean": 57.085,
+      "sd": 2.89997
+     },
+     "capital": {
+      "mean": 1.545,
+      "sd": 1.6558
+     },
+     "rc_seats": {
+      "mean": 11.613,
+      "sd": 2.80775
+     },
+     "safeguards": {
+      "mean": 0.15,
+      "sd": 0.39786
+     },
+     "sith_named": {
+      "mean": 0.035,
+      "sd": 0.18424
+     },
+     "case_briefed": {
+      "mean": 0.01,
+      "sd": 0.09975
+     },
+     "investigations": {
+      "mean": 1.745,
+      "sd": 1.18617
+     },
+     "case_ready_seen": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "charges_laid": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_ok": {
+      "mean": 0,
+      "sd": 0
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_inst": {
+      "mean": 0.935,
+      "sd": 0.24714
+     },
+     "card_inst": {
+      "mean": 0.89,
+      "sd": 0.90665
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 0.89,
+      "sd": 0.90665
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.43,
+      "sd": 0.49632
+     },
+     "card_rimward": {
+      "mean": 0.21,
+      "sd": 0.54533
+     },
+     "road_rimward": {
+      "mean": 0.15,
+      "sd": 0.35797
+     },
+     "locked_rimward1": {
+      "mean": 0.11,
+      "sd": 0.35853
+     },
+     "try_rimward1": {
+      "mean": 0.05,
+      "sd": 0.21849
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.05,
+      "sd": 0.26046
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.655,
+      "sd": 0.47656
+     },
+     "card_pacifist": {
+      "mean": 0.2,
+      "sd": 0.41335
+     },
+     "road_pacifist": {
+      "mean": 0.03,
+      "sd": 0.17102
+     },
+     "locked_pacifist1": {
+      "mean": 0.17,
+      "sd": 0.38969
+     },
+     "try_pacifist1": {
+      "mean": 0.03,
+      "sd": 0.17102
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.2,
+      "sd": 0.401
+     },
+     "card_hawk": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "road_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk1": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "try_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.97,
+      "sd": 0.17102
+     },
+     "route:lost before the finale": {
+      "mean": 0.07,
+      "sd": 0.25579
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.895,
+      "sd": 0.30732
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.035,
+      "sd": 0.18424
+     },
+     "ending:divided": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "ending:republic_falls": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "ending:admirals": {
+      "mean": 0.005,
+      "sd": 0.07071
+     }
+    }
+   }
+  },
+  "ep2:smart": {
+   "full": {
+    "n": 200,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.05,
+      "sd": 0.21849
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.985,
+      "sd": 0.12186
+     },
+     "first_win": {
+      "mean": 0,
+      "sd": 0
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.4,
+      "sd": 0.49113
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 1,
+      "sd": 0
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 17.28495,
+      "sd": 8.33764
+     },
+     "crises_bacta": {
+      "mean": 0.345,
+      "sd": 0.47656
+     },
+     "crises_tibanna": {
+      "mean": 0.045,
+      "sd": 0.20782
+     },
+     "crises_spice": {
+      "mean": 0.69,
+      "sd": 0.74611
+     },
+     "worlds_lost": {
+      "mean": 2.815,
+      "sd": 2.04737
+     },
+     "budget_defeats": {
+      "mean": 0,
+      "sd": 0
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.04,
+      "sd": 0.24227
+     },
+     "faith": {
+      "mean": 25.62535,
+      "sd": 8.66859
+     },
+     "fear": {
+      "mean": 59.30195,
+      "sd": 5.75289
+     },
+     "corruption": {
+      "mean": 87.649,
+      "sd": 14.38036
+     },
+     "emergency_powers": {
+      "mean": 7.6,
+      "sd": 1.11184
+     },
+     "evidence": {
+      "mean": 6.8376,
+      "sd": 2.38579
+     },
+     "turns": {
+      "mean": 57.45,
+      "sd": 2.28552
+     },
+     "capital": {
+      "mean": 0.88,
+      "sd": 1.20951
+     },
+     "rc_seats": {
+      "mean": 11.6185,
+      "sd": 2.93487
+     },
+     "safeguards": {
+      "mean": 0.32,
+      "sd": 0.55601
+     },
+     "sith_named": {
+      "mean": 0.035,
+      "sd": 0.18424
+     },
+     "case_briefed": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "investigations": {
+      "mean": 1.765,
+      "sd": 1.16039
+     },
+     "case_ready_seen": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "charges_laid": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "charges_ok": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "led_inst": {
+      "mean": 0.915,
+      "sd": 0.27958
+     },
+     "card_inst": {
+      "mean": 0.755,
+      "sd": 0.86529
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 0.755,
+      "sd": 0.86529
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.48,
+      "sd": 0.50085
+     },
+     "card_rimward": {
+      "mean": 0.27,
+      "sd": 0.54644
+     },
+     "road_rimward": {
+      "mean": 0.12,
+      "sd": 0.32578
+     },
+     "locked_rimward1": {
+      "mean": 0.205,
+      "sd": 0.50423
+     },
+     "try_rimward1": {
+      "mean": 0.04,
+      "sd": 0.19645
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.695,
+      "sd": 0.46156
+     },
+     "card_pacifist": {
+      "mean": 0.265,
+      "sd": 0.53498
+     },
+     "road_pacifist": {
+      "mean": 0.075,
+      "sd": 0.33155
+     },
+     "locked_pacifist1": {
+      "mean": 0.19,
+      "sd": 0.45269
+     },
+     "try_pacifist1": {
+      "mean": 0.055,
+      "sd": 0.22855
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.13,
+      "sd": 0.33715
+     },
+     "card_hawk": {
+      "mean": 0.01,
+      "sd": 0.09975
+     },
+     "road_hawk": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "locked_hawk1": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "try_hawk1": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.89,
+      "sd": 0.31367
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.945,
+      "sd": 0.22855
+     },
+     "route:lost before the finale": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "ending:republic_falls": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "ending:divided": {
+      "mean": 0.065,
+      "sd": 0.24714
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "ending:admirals": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "route:unmasked in the Senate": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "route:coup from outside office": {
+      "mean": 0.005,
+      "sd": 0.07071
+     }
+    }
+   },
+   "quick": {
+    "n": 50,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0,
+      "sd": 0
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.98,
+      "sd": 0.14142
+     },
+     "first_win": {
+      "mean": 0,
+      "sd": 0
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.4,
+      "sd": 0.49487
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 1,
+      "sd": 0
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 16.5106,
+      "sd": 7.35112
+     },
+     "crises_bacta": {
+      "mean": 0.44,
+      "sd": 0.50143
+     },
+     "crises_tibanna": {
+      "mean": 0.08,
+      "sd": 0.27405
+     },
+     "crises_spice": {
+      "mean": 0.72,
+      "sd": 0.70102
+     },
+     "worlds_lost": {
+      "mean": 2.94,
+      "sd": 1.89962
+     },
+     "budget_defeats": {
+      "mean": 0,
+      "sd": 0
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "faith": {
+      "mean": 25.8344,
+      "sd": 9.04625
+     },
+     "fear": {
+      "mean": 60.236,
+      "sd": 5.18584
+     },
+     "corruption": {
+      "mean": 85.6382,
+      "sd": 16.19244
+     },
+     "emergency_powers": {
+      "mean": 7.7,
+      "sd": 0.93131
+     },
+     "evidence": {
+      "mean": 6.2478,
+      "sd": 2.33079
+     },
+     "turns": {
+      "mean": 57.62,
+      "sd": 1.79444
+     },
+     "capital": {
+      "mean": 0.96,
+      "sd": 1.24474
+     },
+     "rc_seats": {
+      "mean": 11.644,
+      "sd": 3.02595
+     },
+     "safeguards": {
+      "mean": 0.4,
+      "sd": 0.57143
+     },
+     "sith_named": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "case_briefed": {
+      "mean": 0,
+      "sd": 0
+     },
+     "investigations": {
+      "mean": 1.88,
+      "sd": 1.22291
+     },
+     "case_ready_seen": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_laid": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_ok": {
+      "mean": 0,
+      "sd": 0
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_inst": {
+      "mean": 0.94,
+      "sd": 0.2399
+     },
+     "card_inst": {
+      "mean": 0.7,
+      "sd": 0.86307
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 0.7,
+      "sd": 0.86307
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.52,
+      "sd": 0.50467
+     },
+     "card_rimward": {
+      "mean": 0.28,
+      "sd": 0.45356
+     },
+     "road_rimward": {
+      "mean": 0.18,
+      "sd": 0.38809
+     },
+     "locked_rimward1": {
+      "mean": 0.2,
+      "sd": 0.40406
+     },
+     "try_rimward1": {
+      "mean": 0.06,
+      "sd": 0.2399
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.66,
+      "sd": 0.47852
+     },
+     "card_pacifist": {
+      "mean": 0.18,
+      "sd": 0.43753
+     },
+     "road_pacifist": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "locked_pacifist1": {
+      "mean": 0.14,
+      "sd": 0.40457
+     },
+     "try_pacifist1": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.14,
+      "sd": 0.35051
+     },
+     "card_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "road_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.92,
+      "sd": 0.27405
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.96,
+      "sd": 0.19795
+     },
+     "route:lost before the finale": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "ending:sith_confederacy": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "ending:republic_falls": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "ending:divided": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.02,
+      "sd": 0.14142
+     }
+    }
+   }
+  },
+  "ep3:random": {
+   "full": {
+    "n": 200,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0,
+      "sd": 0
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0,
+      "sd": 0
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.965,
+      "sd": 0.18424
+     },
+     "first_win": {
+      "mean": 0,
+      "sd": 0
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.465,
+      "sd": 0.50003
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 1,
+      "sd": 0
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 15.61155,
+      "sd": 7.53083
+     },
+     "crises_bacta": {
+      "mean": 0.49,
+      "sd": 0.50115
+     },
+     "crises_tibanna": {
+      "mean": 0.035,
+      "sd": 0.18424
+     },
+     "crises_spice": {
+      "mean": 0.68,
+      "sd": 0.75528
+     },
+     "worlds_lost": {
+      "mean": 2.53,
+      "sd": 1.77337
+     },
+     "budget_defeats": {
+      "mean": 0,
+      "sd": 0
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.065,
+      "sd": 0.30204
+     },
+     "faith": {
+      "mean": 22.428,
+      "sd": 7.59002
+     },
+     "fear": {
+      "mean": 58.9745,
+      "sd": 5.492
+     },
+     "corruption": {
+      "mean": 92.3428,
+      "sd": 10.80265
+     },
+     "emergency_powers": {
+      "mean": 7.845,
+      "sd": 0.8916
+     },
+     "evidence": {
+      "mean": 5.267,
+      "sd": 2.54895
+     },
+     "turns": {
+      "mean": 57.55,
+      "sd": 1.78703
+     },
+     "capital": {
+      "mean": 1.45,
+      "sd": 1.47594
+     },
+     "rc_seats": {
+      "mean": 12.2275,
+      "sd": 3.03162
+     },
+     "safeguards": {
+      "mean": 0.18,
+      "sd": 0.44564
+     },
+     "sith_named": {
+      "mean": 0.03,
+      "sd": 0.17102
+     },
+     "case_briefed": {
+      "mean": 0.02,
+      "sd": 0.14035
+     },
+     "investigations": {
+      "mean": 0.495,
+      "sd": 0.59307
+     },
+     "case_ready_seen": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "charges_laid": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_ok": {
+      "mean": 0,
+      "sd": 0
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_inst": {
+      "mean": 0.435,
+      "sd": 0.497
+     },
+     "card_inst": {
+      "mean": 0.125,
+      "sd": 0.34637
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 0.125,
+      "sd": 0.34637
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.095,
+      "sd": 0.29395
+     },
+     "card_rimward": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "road_rimward": {
+      "mean": 0.175,
+      "sd": 0.38092
+     },
+     "locked_rimward1": {
+      "mean": 0.01,
+      "sd": 0.09975
+     },
+     "try_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.64,
+      "sd": 0.4812
+     },
+     "card_pacifist": {
+      "mean": 0.16,
+      "sd": 0.38095
+     },
+     "road_pacifist": {
+      "mean": 0.04,
+      "sd": 0.19645
+     },
+     "locked_pacifist1": {
+      "mean": 0.125,
+      "sd": 0.34637
+     },
+     "try_pacifist1": {
+      "mean": 0.035,
+      "sd": 0.18424
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.16,
+      "sd": 0.36753
+     },
+     "card_hawk": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "road_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk1": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "try_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.965,
+      "sd": 0.18424
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.93,
+      "sd": 0.25579
+     },
+     "route:lost before the finale": {
+      "mean": 0.035,
+      "sd": 0.18424
+     },
+     "ending:divided": {
+      "mean": 0.03,
+      "sd": 0.17102
+     },
+     "ending:republic_falls": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "route:Jedi arrest (none)": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.03,
+      "sd": 0.17102
+     }
+    }
+   }
+  },
+  "ep3:smart": {
+   "full": {
+    "n": 200,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0,
+      "sd": 0
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.985,
+      "sd": 0.12186
+     },
+     "first_win": {
+      "mean": 0,
+      "sd": 0
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.45,
+      "sd": 0.49874
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 1,
+      "sd": 0
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 16.2678,
+      "sd": 7.62833
+     },
+     "crises_bacta": {
+      "mean": 0.46,
+      "sd": 0.49965
+     },
+     "crises_tibanna": {
+      "mean": 0.035,
+      "sd": 0.18424
+     },
+     "crises_spice": {
+      "mean": 0.715,
+      "sd": 0.7854
+     },
+     "worlds_lost": {
+      "mean": 2.79,
+      "sd": 1.80616
+     },
+     "budget_defeats": {
+      "mean": 0,
+      "sd": 0
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.055,
+      "sd": 0.28703
+     },
+     "faith": {
+      "mean": 23.5758,
+      "sd": 7.50865
+     },
+     "fear": {
+      "mean": 59.3162,
+      "sd": 4.55872
+     },
+     "corruption": {
+      "mean": 91.3848,
+      "sd": 10.95987
+     },
+     "emergency_powers": {
+      "mean": 7.855,
+      "sd": 0.8989
+     },
+     "evidence": {
+      "mean": 5.37245,
+      "sd": 2.43943
+     },
+     "turns": {
+      "mean": 57.75,
+      "sd": 1.23902
+     },
+     "capital": {
+      "mean": 1.105,
+      "sd": 1.38331
+     },
+     "rc_seats": {
+      "mean": 12.1685,
+      "sd": 2.81906
+     },
+     "safeguards": {
+      "mean": 0.185,
+      "sd": 0.4492
+     },
+     "sith_named": {
+      "mean": 0.03,
+      "sd": 0.17102
+     },
+     "case_briefed": {
+      "mean": 0.01,
+      "sd": 0.09975
+     },
+     "investigations": {
+      "mean": 0.41,
+      "sd": 0.58619
+     },
+     "case_ready_seen": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "charges_laid": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_ok": {
+      "mean": 0,
+      "sd": 0
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_inst": {
+      "mean": 0.44,
+      "sd": 0.49763
+     },
+     "card_inst": {
+      "mean": 0.085,
+      "sd": 0.29701
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 0.085,
+      "sd": 0.29701
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.115,
+      "sd": 0.31982
+     },
+     "card_rimward": {
+      "mean": 0.03,
+      "sd": 0.17102
+     },
+     "road_rimward": {
+      "mean": 0.165,
+      "sd": 0.37211
+     },
+     "locked_rimward1": {
+      "mean": 0.01,
+      "sd": 0.09975
+     },
+     "try_rimward1": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.655,
+      "sd": 0.47656
+     },
+     "card_pacifist": {
+      "mean": 0.12,
+      "sd": 0.34085
+     },
+     "road_pacifist": {
+      "mean": 0.06,
+      "sd": 0.25833
+     },
+     "locked_pacifist1": {
+      "mean": 0.065,
+      "sd": 0.24714
+     },
+     "try_pacifist1": {
+      "mean": 0.05,
+      "sd": 0.21849
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.155,
+      "sd": 0.36281
+     },
+     "card_hawk": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "road_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk1": {
+      "mean": 0.005,
+      "sd": 0.07071
+     },
+     "try_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.895,
+      "sd": 0.30732
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.955,
+      "sd": 0.20782
+     },
+     "ending:divided": {
+      "mean": 0.065,
+      "sd": 0.24714
+     },
+     "route:lost before the finale": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "ending:republic_falls": {
+      "mean": 0.025,
+      "sd": 0.15652
+     },
+     "ending:admirals": {
+      "mean": 0.015,
+      "sd": 0.12186
+     },
+     "route:Jedi arrest (caucus)": {
+      "mean": 0.03,
+      "sd": 0.17102
+     }
+    }
+   },
+   "quick": {
+    "n": 50,
+    "metrics": {
+     "good": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_done": {
+      "mean": 0,
+      "sd": 0
+     },
+     "good_without_path": {
+      "mean": 0,
+      "sd": 0
+     },
+     "beaten": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "restored": {
+      "mean": 0,
+      "sd": 0
+     },
+     "finale": {
+      "mean": 0.96,
+      "sd": 0.19795
+     },
+     "first_win": {
+      "mean": 0,
+      "sd": 0
+     },
+     "rc_chancellor_ever": {
+      "mean": 0.46,
+      "sd": 0.50346
+     },
+     "rc_chancellor_end": {
+      "mean": 0,
+      "sd": 0
+     },
+     "pal_chancellor": {
+      "mean": 1,
+      "sd": 0
+     },
+     "war": {
+      "mean": 1,
+      "sd": 0
+     },
+     "debt": {
+      "mean": 16.4372,
+      "sd": 7.74387
+     },
+     "crises_bacta": {
+      "mean": 0.44,
+      "sd": 0.50143
+     },
+     "crises_tibanna": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "crises_spice": {
+      "mean": 0.64,
+      "sd": 0.69282
+     },
+     "worlds_lost": {
+      "mean": 2.8,
+      "sd": 1.78429
+     },
+     "budget_defeats": {
+      "mean": 0,
+      "sd": 0
+     },
+     "budget_falls": {
+      "mean": 0,
+      "sd": 0
+     },
+     "core_revolts": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "faith": {
+      "mean": 24.9922,
+      "sd": 8.77452
+     },
+     "fear": {
+      "mean": 59.2912,
+      "sd": 4.38218
+     },
+     "corruption": {
+      "mean": 88.7784,
+      "sd": 14.05574
+     },
+     "emergency_powers": {
+      "mean": 7.66,
+      "sd": 0.74533
+     },
+     "evidence": {
+      "mean": 5.319,
+      "sd": 2.60864
+     },
+     "turns": {
+      "mean": 57.46,
+      "sd": 1.91886
+     },
+     "capital": {
+      "mean": 1.34,
+      "sd": 1.2056
+     },
+     "rc_seats": {
+      "mean": 12.386,
+      "sd": 3.02621
+     },
+     "safeguards": {
+      "mean": 0.26,
+      "sd": 0.52722
+     },
+     "sith_named": {
+      "mean": 0,
+      "sd": 0
+     },
+     "case_briefed": {
+      "mean": 0,
+      "sd": 0
+     },
+     "investigations": {
+      "mean": 0.44,
+      "sd": 0.57711
+     },
+     "case_ready_seen": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_laid": {
+      "mean": 0,
+      "sd": 0
+     },
+     "charges_ok": {
+      "mean": 0,
+      "sd": 0
+     },
+     "errors": {
+      "mean": 0,
+      "sd": 0
+     },
+     "stuck": {
+      "mean": 0,
+      "sd": 0
+     },
+     "nan": {
+      "mean": 0,
+      "sd": 0
+     },
+     "premise": {
+      "mean": 0,
+      "sd": 0
+     },
+     "text": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_rimward": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_pacifist": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "path_unmask": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_inst": {
+      "mean": 0.46,
+      "sd": 0.50346
+     },
+     "card_inst": {
+      "mean": 0.08,
+      "sd": 0.27405
+     },
+     "road_inst": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst1": {
+      "mean": 0.08,
+      "sd": 0.27405
+     },
+     "try_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_inst3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_rimward": {
+      "mean": 0.14,
+      "sd": 0.35051
+     },
+     "card_rimward": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "road_rimward": {
+      "mean": 0.22,
+      "sd": 0.41845
+     },
+     "locked_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward1": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "fail_rimward1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_rimward3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_pacifist": {
+      "mean": 0.66,
+      "sd": 0.47852
+     },
+     "card_pacifist": {
+      "mean": 0.1,
+      "sd": 0.30305
+     },
+     "road_pacifist": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "locked_pacifist1": {
+      "mean": 0.06,
+      "sd": 0.2399
+     },
+     "try_pacifist1": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "fail_pacifist1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_pacifist3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "led_hawk": {
+      "mean": 0.18,
+      "sd": 0.38809
+     },
+     "card_hawk": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "road_hawk": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk1": {
+      "mean": 0.02,
+      "sd": 0.14142
+     },
+     "try_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk1": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk2": {
+      "mean": 0,
+      "sd": 0
+     },
+     "locked_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "try_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "fail_hawk3": {
+      "mean": 0,
+      "sd": 0
+     },
+     "ending:empire": {
+      "mean": 0.92,
+      "sd": 0.27405
+     },
+     "route:Jedi arrest (anakin)": {
+      "mean": 0.96,
+      "sd": 0.19795
+     },
+     "ending:divided": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "route:lost before the finale": {
+      "mean": 0.04,
+      "sd": 0.19795
+     },
+     "ending:republic_falls": {
+      "mean": 0.04,
+      "sd": 0.19795
+     }
+    }
+   }
+  }
+ }
+}
