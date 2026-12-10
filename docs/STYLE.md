@@ -49,6 +49,7 @@ The thread of the Sith, his circle, the evidence and the arrests reads as a lite
   - `a2_damask_trail`, `a2_archive_gap`, `a2_quigon_hunt`, `a2_kamino_found`, `a2_gunray_trial`;
   - `a3_false_flag`, `a3_kamino_discovered`, `a3_padme_attack`;
   - `a4_labyrinth`, `a4_sifo_dyas`, `a4_fives`, `a4_farr_murder`, `a4_temple_bombing`, `a4_dooku_doubt`;
+  - the leaders' storylines of Organa, Mothma and Amidala: `ls_organa_*`, `ls_mothma_*`, `ls_amidala_*`;
   - the recurring `rec_sith_named`, `rec_sidious_alarm`, `rec_sidious_flees`, `rec_scheme`, `rec_scheme_foreseen`, `rec_amedda_files`, `rec_case_ready`, `rec_leak`, `rec_circle_*`, `rec_bureau_moves`, `rec_assassination`, `rec_arrests_warning`, `rec_senatorial_arrests`, `rec_chancellor_arrest`, `rec_war_in_shadows`, `rec_anakin_choice`;
   - the finale's `fin_arrest*`, `fin_charges`, `fin_truth`, `fin_gambit*`, `fin_order66`, `fin_purge`, `fin_new_order`, `fin_jedi_regency`, `fin_restoration`.
 - **Script text:** `SW.SCHEMES`, `SW.SUSPECTS`, the Shadow tab and the evidence display.
@@ -137,6 +138,10 @@ Each entry opens with one sentence saying what it is.
 | emergency powers | special powers |
 | the Ruusan Caucus; the Caucus | the party, the RC |
 | our wings: the Institutionalists, the Rimward wing, the Pacifists, the Hawks | factions (except in the Holocron's explanation) |
+| the chair (the leader of our leading wing, who chairs the Caucus) | the party leader, the head of the Caucus |
+| an acting leader (who stands for Chancellor when the chair cannot) | a stand-in, a deputy |
+| a pledge to the congress; the chair's pledge | a promise, a campaign pledge (that is an election pledge) |
+| our Chancellor's ability (one per leader, on the Chancellery card) | a power (the Chancellery's powers are the emergency ones) |
 | the Senate's blocs: Core Moderates, the Commerce Guilds, the Chommell Circle, the Rimward Coalition, the Security Bloc, the Independents, the Rim Freedom Caucus, the Separatist Caucus | parties |
 | the Chancellery (the Chancellor's office and staff) | the executive |
 | the Vice Chair (Mas Amedda's office) | the Speaker |
