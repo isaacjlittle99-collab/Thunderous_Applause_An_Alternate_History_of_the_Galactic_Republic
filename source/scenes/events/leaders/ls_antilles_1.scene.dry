@@ -1,0 +1,17 @@
+title: Guild Money in the Senate
+subtitle: Someone has been paying senators, and Antilles has the records.
+tags: event
+view-if: ls_ready = "antilles_1" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_trade.svg
+on-arrival: {! SW.storyStep(Q, 'antilles', 1); !}
+
+= Guild Money in the Senate
+
+Investigators on the staff of the Internal Activities Committee have spent the session on the accounts of a shipping consortium registered on Muunilinst. [+ ls_title +] **Bail Antilles** of Alderaan brings their findings to the Caucus's weekly meeting in a sealed case. The consortium belongs, through two holding companies, to the Trade Federation, and for three years it has paid consultancy fees to senators who sit on the trade committees.
+
+Most of the names belong to the Rimward Coalition and the Commerce Guilds, and nobody in the room is surprised by them. Two belong to the Core Moderates, whose votes the Caucus counts on.
+
+Antilles wants a week to decide what to do with the records. He asks the meeting to keep the names to itself until then.

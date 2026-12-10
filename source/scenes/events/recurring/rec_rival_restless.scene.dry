@@ -9,9 +9,9 @@ on-arrival: {! SW.rivalOpen(Q); !}
 
 = A Rival in the Caucus
 
-[? if rv_ok : [? if rival_events = 0 : Every party has its feuds, and ours has one that the HoloNet enjoys. ?][? if rival_events > 0 : The feud at the top of the Caucus is back in the newsfeeds. ?] [+ rv_name +] of our [+ rv_wing +] has opposed [+ rv_chair +] on almost everything since the congress, and has stopped doing it in private. This week [+ rv_name +] voted against the leadership twice, briefed the press gallery against the chair, and took a dozen of the wing's senators to dinner on the evening of the Caucus meeting.
+[? if rv_ok and rival_events = 0 : Every party has its feuds, and ours has one that the HoloNet enjoys. ?][? if rv_ok and rival_events > 0 : The feud at the top of the Caucus is back in the newsfeeds. ?][? if rv_ok : [+ rv_name +] of our [+ rv_wing +] has opposed [+ rv_chair +] on almost everything since the congress, and has stopped doing it in private. This week [+ rv_name +] voted against the leadership twice, briefed the press gallery against the chair, and took a dozen of the wing's senators to dinner on the evening of the Caucus meeting. ?][? if not rv_ok : The feud at the top of the Caucus has burned itself out before anyone had to settle it. ?]
 
-The wing's whips say they cannot answer for their own senators until the chair makes peace with [+ rv_name +], one way or another. ?][? if not rv_ok : The feud at the top of the Caucus has burned itself out before anyone had to settle it. ?]
+[? if rv_ok : The wing's whips say they cannot answer for their own senators until the chair makes peace with [+ rv_name +], one way or another. ?]
 
 - @seat: Give [+ rv_name +] a seat among our advisors.
 - @concede: Give way to [+ rv_name +] on the point in dispute.

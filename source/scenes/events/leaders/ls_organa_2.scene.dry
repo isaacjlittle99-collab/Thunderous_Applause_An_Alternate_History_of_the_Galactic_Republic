@@ -1,0 +1,38 @@
+title: Papers for the Refugees
+subtitle: Organa has two ways to help the lower levels.
+tags: event
+view-if: ls_ready = "organa_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_rim.svg
+on-arrival: {! SW.storyStep(Q, 'organa', 2); !}
+
+= Papers for the Refugees
+
+Organa's aide has an answer about the transports. They belong to three shipping lines, all registered on Muunilinst, and all three carry Rim passengers to Coruscant at a loss. The lines lose money on every voyage, and they have not cut a single route. The aide could not find out who makes up the difference.
+
+[+ ls_title +] **Bail Organa** has drafted two plans. The first is a Refugee Relief Bill: papers for anyone who reaches Coruscant from a world in famine, and clinics in the lower levels, paid for from the Republic's budget. It will cost the Caucus every favour it is owed in the Senate.
+
+The second needs no vote. Alderaan keeps a relief fleet, and Queen Breha will lend it. Alderaan's own volunteers would run the halls. They would know every family by name within a month, and they would hear things that no committee hears.
+
+- @bill: Put a Refugee Relief Bill before the Senate.
+- @ships: Accept Alderaan's relief fleet, and leave the Senate out of it.
+
+@bill
+subtitle: −2 political capital. The Core Moderates will think better of Organa.
+choose-if: capital >= 2
+unavailable-subtitle: Needs 2 political capital.
+on-arrival: {! SW.storyRoad(Q, 'organa', 'a'); !}
+
+The bill goes to the Senate with Organa's name on it and the Caucus's whips behind it. We spend a month trading votes for it, and promise the Core Moderates that the clinics will be built where their constituents never have to see them. It passes on the second reading.
+
+In the hall below Uscru, the relief office posts a notice about papers. It is printed in Basic only. The CSF sergeant reads it aloud, twice a day, for the people who ask.
+
+@ships
+subtitle: The Core Moderates will take it as a rebuke.
+on-arrival: {! SW.storyRoad(Q, 'organa', 'b'); !}
+
+Three Alderaanian relief ships land at the Uscru port within the fortnight, with doctors and food aboard. Alderaan's volunteers set up in the maintenance halls and start to keep lists of names, which the CSF never had.
+
+The Core Moderates complain on the floor that a member world has done the Senate's work for it, and that Organa has embarrassed them. Organa answers that he would gladly hand the halls to the Republic, whenever the Republic wants them.

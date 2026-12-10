@@ -778,6 +778,13 @@ function playOne(gameIndex) {
         for (const k in ct.chair) { a.chairG[k] = (a.chairG[k] || 0) + 1; a.chairT[k] = (a.chairT[k] || 0) + ct.chair[k]; }
         for (const k in ct.wing) a.wingG[k] = (a.wingG[k] || 0) + 1;
         for (const f in ct.wl) { const ids = Object.keys(ct.wl[f]); if (ids.length === 1) a.sole[ids[0]] = (a.sole[ids[0]] || 0) + 1; } }
+      // the leaders' storylines: how far each got, and which road each took
+      audit.ls = audit.ls || {started: {}, done: {}, roads: {}};
+      for (const n of SW.CAUCUS_IDS) {
+        const st = Q['ls_' + n] || 0;
+        if (st >= 1) audit.ls.started[n] = (audit.ls.started[n] || 0) + 1;
+        if (st >= 3) { audit.ls.done[n] = (audit.ls.done[n] || 0) + 1; const rk = n + '_' + Q['ls_' + n + '_road']; audit.ls.roads[rk] = (audit.ls.roads[rk] || 0) + 1; }
+      }
       audit.el.second += Q.second_ballots || 0; audit.el.deals += Q.kingmaker_deals || 0; audit.el.pledges += Q.pledges_made || 0; audit.el.broken += Q.pledges_broken || 0;
       audit.el.wins += Q.world_wins || 0; audit.el.losses += Q.world_losses || 0; audit.el.refWon += Q.referendums_won || 0; audit.el.refLost += Q.referendums_lost || 0;
       audit.el.disrupt += Q.disruptions || 0; audit.el.protWon += Q.protects_won || 0; audit.el.protLost += Q.protects_lost || 0; audit.el.recalls += Q.recalls || 0;
@@ -849,6 +856,7 @@ function playOne(gameIndex) {
     origLog('audit: guild pressure steps reached ' + JSON.stringify(e.gsteps || {}) + ' (1 lobbying, 2 slowdown, 3 credit strike, 4 blockade, 5 defection); our budgets defeated ' + (e.bdef || 0) + ', governments brought down by budgets ' + (e.bfall || 0) + '; Core revolts ' + (e.revolts || 0) + '; credits refused ' + (e.credits || 0));
     origLog('audit: leaders ultimatums met ' + e.met + ' refused ' + e.refused + '; war aims ' + JSON.stringify(e.aims) + ', war dilemmas decided ' + e.dilemmas + ', front breakpoints ' + e.collapses); }
   if (audit.el) { const e = audit.el;
+    if (audit.ls) origLog('audit: storylines started ' + JSON.stringify(audit.ls.started) + '; completed ' + JSON.stringify(audit.ls.done) + '; roads ' + JSON.stringify(audit.ls.roads));
     if (audit.ct) { const a = audit.ct; origLog('audit: chair games ' + JSON.stringify(a.chairG) + '; chair turns ' + JSON.stringify(a.chairT) + '; leading-wing games ' + JSON.stringify(a.wingG) + '; held their wing all game ' + JSON.stringify(a.sole) + ' (of ' + a.games + ')'); }
     origLog('audit: elections candidates ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
     origLog('audit: campaigns run ' + e.campaigns + ', debates won ' + e.debates + ', endorsements ' + e.endorse + ', rallies disrupted ' + e.disrupt + ' (protected ' + e.protWon + ', broken up ' + e.protLost + '); world elections won ' + e.wins + ' lost ' + e.losses + '; referendums stayed ' + e.refWon + ' left ' + e.refLost + '; recalls ' + e.recalls + '; momentum at end avg ' + avg(e.momEnd)); }
