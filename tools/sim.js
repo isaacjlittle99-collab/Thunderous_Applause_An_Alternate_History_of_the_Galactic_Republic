@@ -593,6 +593,16 @@ function playOne(gameIndex) {
           jd.turns[hi]++; const ns = Q.schemes_total || 0; if (ns > jd.sc) jd.schemes[hi] += ns - jd.sc; jd.sc = ns;
           if (Q.rc_in_govt && (Q.govt_blocs || []).indexOf('pal') >= 0) jd.palGov[hi]++;
           if ((Q.jedi_exposure || 0) > 0) jd.exp++; }
+        // the budget: debt by date, and how each year's budget differs from the last
+        if (Q.started && !Q.in_history) { const bd = trace.bd = trace.bd || {at: {}, tr: {}, n: 0, w: 0, same: 0, shapes: {}, last: null, seen: Q.budgets || 0, ch: 0, chW: 0, cuts: {}, fcWar: null, fc108: null};
+          for (const d of [48, 108, 156]) if (Q.date >= d && bd.at[d] === undefined) { bd.at[d] = Q.debt || 0; bd.tr[d] = Q.treasury; }
+          const fc = SW.budgetForecast ? SW.budgetForecast(Q) : null;
+          if (fc && Q.war && bd.fcWar === null) bd.fcWar = fc.net; if (fc && Q.date >= 108 && bd.fc108 === null) bd.fc108 = fc.net;
+          if ((Q.budgets || 0) > bd.seen) { bd.seen = Q.budgets; bd.n++;
+            const shape = SW.budgetShape ? SW.budgetShape(Q) : (Q.budget_rev || '-') + '/' + (Q.budget_pri || '-');
+            if (shape === bd.last) bd.same++; bd.last = shape; bd.shapes[shape] = 1;
+            if (Q.bd_write) { bd.w++; if (Q.bd_last_n !== undefined) { bd.chW += Q.bd_last_n > 0 ? 1 : 0; bd.ch += Q.bd_last_n; } }
+            for (const c of String(Q.bd_last_cuts || '').split(',').filter(Boolean)) bd.cuts[c] = (bd.cuts[c] || 0) + 1; } }
         if (Q.finale && trace.csfFinale === undefined) trace.csfFinale = Q.csf_loyalty;
         if (Q.finale && trace.circleFinale === undefined) trace.circleFinale = Q.circle_formed ? SW.circleForces(Q) : null;
         if (Q.finale && trace.afFinale === undefined) { trace.afFinale = Q.anakin_fall; trace.forces = SW.forces(Q); trace.navy = Q.navy_loyalty; trace.palV = Q.pal_r; trace.corr = Q.corruption; }
@@ -807,6 +817,12 @@ function playOne(gameIndex) {
         if (Q.geonosis_seen) a.warGames++;
         const tn = v['rec_jedi_tainted'] || 0; a.tainted += tn; if (tn) a.taintedGames++;
         for (const k in v) { const m = /^rec_jedi_ask_(\w+)\.(grant|refuse)$/.exec(k); if (m) a.asks[m[1] + ':' + m[2]] = (a.asks[m[1] + ':' + m[2]] || 0) + 1; } }
+      audit.bd = audit.bd || {at: {48: [], 108: [], 156: []}, tr: {48: [], 108: [], 156: []}, games: 0, n: 0, w: 0, same: 0, shapes: [], ch: 0, chW: 0, cuts: {}, fcWar: [], fc108: [], emerg: 0, emergOk: 0, emergAi: 0, em: [], waste: [], corr: [], debtCorr: []};
+      { const a = audit.bd, bd = t.bd;
+        if (bd) { a.games++; for (const d in bd.at) { a.at[d].push(bd.at[d]); a.tr[d].push(bd.tr[d]); } a.n += bd.n; a.w += bd.w; a.same += bd.same; a.shapes.push(Object.keys(bd.shapes).length); a.ch += bd.ch; a.chW += bd.chW;
+          for (const c in bd.cuts) a.cuts[c] = (a.cuts[c] || 0) + bd.cuts[c]; if (bd.fcWar !== null) a.fcWar.push(bd.fcWar); if (bd.fc108 !== null) a.fc108.push(bd.fc108); }
+        a.emerg += Q.bd_emerg_n || 0; a.emergOk += Q.bd_emerg_ok || 0; a.emergAi += Q.bd_emerg_ai || 0; a.em.push(Q.em_count || 0); a.corr.push(Q.corruption || 0); a.debtCorr.push(Q.debt_corruption || 0);
+        if (SW.budgetEff) a.waste.push(1 - SW.budgetEff(Q)); }
       audit.ct = audit.ct || {games: 0, chairG: {}, chairT: {}, wingG: {}, sole: {}};
       { const a = audit.ct, ct = t.ct || {chair: {}, wing: {}, wl: {}}; a.games++;
         for (const k in ct.chair) { a.chairG[k] = (a.chairG[k] || 0) + 1; a.chairT[k] = (a.chairT[k] || 0) + ct.chair[k]; }
@@ -901,6 +917,11 @@ function playOne(gameIndex) {
       origLog('audit: Jedi ties, turns close ' + a.turns[1] + ' of ' + (a.turns[0] + a.turns[1]) + '; schemes per 10 turns ' + per(a.schemes[0], a.turns[0]) + ' (not close) / ' + per(a.schemes[1], a.turns[1]) + ' (close)' +
         '; turns governing with Palpatine\'s bloc per 10 ' + per(a.palGov[0], a.turns[0]) + ' / ' + per(a.palGov[1], a.turns[1]) + '; games with exposure ' + a.expGames +
         '; tainted events ' + a.tainted + ' in ' + a.taintedGames + ' games (' + a.warGames + ' reached the war); requests ' + JSON.stringify(a.asks)); }
+    if (audit.bd) { const a = audit.bd, pc = (arr, p) => { const x = arr.slice().sort((m, n) => m - n); return x.length ? (Math.round(x[Math.floor(p * (x.length - 1))] * 10) / 10) : '-'; }, avg = arr => arr.length ? (arr.reduce((m, n) => m + n, 0) / arr.length).toFixed(2) : '-';
+      origLog('audit: budget debt p10/50/90 ' + [48, 108, 156].map(d => 'date ' + d + ' ' + pc(a.at[d], 0.1) + '/' + pc(a.at[d], 0.5) + '/' + pc(a.at[d], 0.9)).join(', ') + '; treasury p50 ' + [48, 108, 156].map(d => pc(a.tr[d], 0.5)).join('/') +
+        '; budgets per game ' + (a.games ? (a.n / a.games).toFixed(1) : '-') + ', written by us ' + a.w + ' of ' + a.n + ', same as the year before ' + a.same + ', distinct budgets per game ' + avg(a.shapes));
+      origLog('audit: budget changes in our budgets ' + a.ch + ' (budgets with a change ' + a.chW + ' of ' + a.w + '); cuts ' + JSON.stringify(a.cuts) + '; forecast net at the war p10/50/90 ' + pc(a.fcWar, 0.1) + '/' + pc(a.fcWar, 0.5) + '/' + pc(a.fcWar, 0.9) +
+        ', at date 108 p50 ' + pc(a.fc108, 0.5) + '; emergency budgets ours ' + a.emerg + ' passed ' + a.emergOk + ', theirs ' + a.emergAi + '; earmarks at end avg ' + avg(a.em) + '; waste at end avg ' + avg(a.waste) + '; corruption at end avg ' + avg(a.corr) + ', from debt avg ' + avg(a.debtCorr)); }
     if (audit.ct) { const a = audit.ct; origLog('audit: chair games ' + JSON.stringify(a.chairG) + '; chair turns ' + JSON.stringify(a.chairT) + '; leading-wing games ' + JSON.stringify(a.wingG) + '; held their wing all game ' + JSON.stringify(a.sole) + ' (of ' + a.games + ')'); }
     origLog('audit: elections candidates ' + JSON.stringify(e.noms) + ', second ballots ' + e.second + ', kingmaker deals ' + e.deals + ', pledges made ' + e.pledges + ' broken ' + e.broken + ', confidence votes won ' + e.mandWon + ' lost ' + e.mandLost);
     origLog('audit: campaigns run ' + e.campaigns + ', debates won ' + e.debates + ', endorsements ' + e.endorse + ', rallies disrupted ' + e.disrupt + ' (protected ' + e.protWon + ', broken up ' + e.protLost + '); world elections won ' + e.wins + ' lost ' + e.losses + '; referendums stayed ' + e.refWon + ' left ' + e.refLost + '; recalls ' + e.recalls + '; momentum at end avg ' + avg(e.momEnd)); }
