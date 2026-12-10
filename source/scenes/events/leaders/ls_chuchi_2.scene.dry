@@ -1,0 +1,30 @@
+title: The Talz and Pantora's Claim
+subtitle: Chuchi has met the Talz, and Pantora wants their moon.
+tags: event
+view-if: ls_ready = "chuchi_2" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_clones.svg
+on-arrival: {! SW.storyStep(Q, 'chuchi', 2); !}
+
+= The Talz and Pantora's Claim
+
+**Riyo Chuchi** has come back from Orto Plutonia with frostbite and a translation. Through a protocol droid, the Talz chieftain told her that the clones built their base on the Talz's hunting grounds, and fired first when the hunters came to see who they were.
+
+Chairman Cho wants the Republic to confirm Pantora's claim and leave the rest to Pantora's troops. Chuchi wants the Senate to recognise the Talz as the moon's people, with a treaty with Pantora and a delegate of their own in the Senate. Pantora's government is furious with her, and so are the Rim worlds that hold claims of their own to moons where someone else already lives.
+
+- @talz: Recognise the Talz as the people of Orto Plutonia.
+- @pantora: Back Pantora's claim to the moon.
+
+@talz
+subtitle: Pantora's friends in our Rimward wing will be angry.
+on-arrival: {! SW.storyRoad(Q, 'chuchi', 'a'); !}
+
+The Senate recognises the Talz as the people of Orto Plutonia, on a motion Chuchi introduces in person. Chairman Cho, wounded in a skirmish on the ice, dies before he can be made to sign the treaty that follows, and his successor signs it instead. The Pantoran senators in our Rimward wing vote against Chuchi on every bill that week, and tell the press gallery why.
+
+@pantora
+subtitle: The Independents will call it a land grab.
+on-arrival: {! SW.storyRoad(Q, 'chuchi', 'b'); !}
+
+The Senate confirms Pantora's claim, and Pantoran troops land on Orto Plutonia within the month. The Talz withdraw to the high ice, and Cho declares the moon pacified. The Independents' senators call it a land grab in a war that the Republic says it is fighting for the Rim's peoples, and the Separatist newsfeeds broadcast their speeches across the Outer Rim.

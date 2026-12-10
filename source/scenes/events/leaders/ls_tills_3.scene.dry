@@ -1,0 +1,19 @@
+title: Mon Cala after the Quarren Seats
+subtitle: The quarrel on Mon Cala is settled, one way or the other.
+tags: event
+view-if: ls_ready = "tills_3" and not finale and not game_ending
+max-visits: 1
+priority: 3
+new-page: true
+face-image: img/ev_senate.svg
+on-arrival: {! SW.storyStep(Q, 'tills', 3); !}
+
+= Mon Cala after the Quarren Seats
+
+[? if ls_tills_road = "a" : Mon Cala's delegation sits as four and four now, and the Quarren senators vote with the Mon Calamari more often than either side expected. The Quarren chieftains have stopped talking about leaving the Republic, at least in public. ?]
+
+[? if ls_tills_road = "a" : Across the Caucus, Tills has a new name. The Rimward wing was always hers, and now the other wings bring her their quarrels with each other, because the Quarren settlement showed the Senate that she can make two sides agree. While she leads the Caucus, its wings quarrel less, and no rival can make much of a feud with her. ?]
+
+[? if ls_tills_road = "b" : The King has kept his word. Mon Cala's shipyards have offered the Republic their slips for any ships the Caucus wants built on the Rim, and the King's engineers have sent Tills a list of the yards that could start work within a month. ?]
+
+[? if ls_tills_road = "b" and ls_office : As Chancellor, Tills can put the list to use whenever she chooses. The Quarren have not forgotten, and the Independents vote as if the Caucus owes them an apology. ?][? if ls_tills_road = "b" and not ls_office : If Tills ever holds the Chancellery, the list will be waiting for her. The Quarren have not forgotten, and the Independents vote as if the Caucus owes them an apology. ?]

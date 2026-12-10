@@ -5359,7 +5359,7 @@
   var notOurs = function (Q) { return !Q.rc_chancellor && !!Q.chancellor; };
   SW.STORY_OK = {
     breemu: notOurs, mothma: notOurs, amidala: notOurs,
-    chuchi: function (Q) { return !!Q.war; }
+    chuchi: function (Q) { return !!Q.war || (Q.ls_chuchi || 0) >= 1; }
   };
   SW.storyOk = function (Q, id) {
     var ok = SW.STORY_OK[id];
@@ -5406,7 +5406,7 @@
     if (shadows && Q.ls_mothma_seats) Q.evidence += 0.08 * rf;
     if (shadows && Q.ls_amidala_inside && Q.pal_chancellor) Q.jedi_suspicion += 0.1 * rf;
     if (Q.ls_bel_iblis_patrol && (Q.clones || 0) > 0) Q.navy_loyalty = Math.min(100, (Q.navy_loyalty || 50) + 0.25 * rf);
-    if (Q.ls_farr_deal && !Q.farr_dead && Q.rimward_leader_id === 'farr' && (Q.guild_relation || 0) < 30) SW.addCaucusRad(Q, 'rimward', 1.5 * rf, 'guildfeud');
+    if (Q.ls_farr_deal && !Q.farr_dead && Q.rimward_leader_id === 'farr' && (Q.guild_relation || 0) < 15) SW.addCaucusRad(Q, 'rimward', 2 * rf, 'guildfeud');
   };
   // the pledge in force: the chair's, unless broken
   SW.chairPledge = function (Q) { return (Q.cp_state === 'kept' && Q.cp_by && Q.cp_by === Q.rc_chair_id) ? Q.cp_active : ''; };
