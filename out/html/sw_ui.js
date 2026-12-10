@@ -423,12 +423,12 @@
     h += row('Our Core patrons', SW.patronsLabel(pg) + (Q.patron_adj ? ' · ' + (Q.patron_adj > 0 ? '+' : '') + Q.patron_adj + ' capital a year' : ''));
     if ((Q.rim_donors || 0) >= 1) h += row('Rim grassroots donors', '+' + Math.floor(Q.rim_donors) + ' capital a year');
     var tired = [];
-    for (var src in SW.REVENUE) if (src !== 'none' && (Q['rev_streak_' + src] || 0) >= 2) tired.push(SW.REVENUE[src].name + ' (' + Q['rev_streak_' + src] + ' years running)');
+    for (var mi = 0; mi < SW.BL_MEASURE_IDS.length; mi++) { var src = SW.BL_MEASURE_IDS[mi]; if ((Q['rev_streak_' + src] || 0) >= 2) tired.push(SW.BUDGET_MEASURES[src].name + ' (' + Q['rev_streak_' + src] + ' years running)'); }
     if (tired.length) h += '<div class="sb-note warn">Tax fatigue: ' + tired.join(', ') + '.</div>';
     if (Q.budget_defeats) h += '<div class="sb-note bad">Our last budget was defeated. Another defeat ' + (Q.rc_chancellor && !Q.constructive_vonc ? 'would bring the government down.' : 'would shake the coalition again.') + '</div>';
     if (Q.budgets) {
       h += head('Last budget');
-      h += '<div class="sb-note">Raised through ' + Q.bd_rev_name + '; spent on ' + Q.bd_pri_name + '. ' + Q.bd_summary + '.</div>';
+      h += '<div class="sb-note">' + SW.cap(Q.bd_last_text || '') + '. ' + Q.bd_summary + '.</div>';
     }
     h += '<div class="sb-note">' + (SW.budgetWriter(Q) ? '<span class="good">The Caucus writes the next budget.</span>' : 'The government writes the next budget. The Caucus can support it or oppose it, and can amend it if we are in government.') + '</div>';
     h += head('Markets');

@@ -78,13 +78,13 @@ const STRATEGIES = {
   inst: wingStrat('inst', 'convene|charter|ratify', 'w_review', [[/^sa_judiciary$/, () => 12], [/^sa_judiciary\.(ethics|integrity|expel|oversight_act|prosecute)$/, () => 14],
     [/^sa_constitution$/, () => 12], [/^sa_constitution\.(sunset|terms|vonc|speaker|powers_review|groundwork)$/, () => 14]]),
   rimward: wingStrat('rimward', 'congress|charter|homecoming', 'w_councillors', [[/^ca_rim$/, () => 14], [/^ca_rim\.(relief|slavery|listen|moderates)$/, () => 6],
-    [/^sa_rimaffairs$/, () => 14], [/^sa_rimaffairs\.(relief_act|enfranchise|sentience|abolition|enforce|slavery_report|assembly)$/, () => 16], [/^sa_constitution\.rim$/, () => 14], [/\.db_rim$/, () => 10], [/^rec_budget\.pri_relief$/, () => 12]]),
+    [/^sa_rimaffairs$/, () => 14], [/^sa_rimaffairs\.(relief_act|enfranchise|sentience|abolition|enforce|slavery_report|assembly)$/, () => 16], [/^sa_constitution\.rim$/, () => 14], [/\.db_rim$/, () => 10], [/^rec_budget\.relief_up$/, () => 12]]),
   pacifist: wingStrat('pacifist', 'movement|mediation|accord', 'ceasefire', [[/^ca_jedi$/, () => 12], [/^ca_jedi\.(visit|defend)$/, () => 6], [/^ca_peace$/, () => 12],
     [/^ca_peace\.(channel|corridors|rallies)$/, () => 6], [/^sa_diplomacy$/, () => 12], [/^sa_diplomacy\.(talks|neutrals)$/, () => 10], [/^sa_diplomacy\.recognise$/, () => 0.01],
     [/^sa_security\.demobilise$/, Q => (Q.judicial_forces || 0) > 0 ? 8 : null], [/^a2_satine\.welcome$/, () => 20], [/^a4_war_aims\.peace$/, () => 9]]),
   hawk: wingStrat('hawk', 'raise|oath|seize', 'w_navy', [[/^sa_security$/, () => 14], [/^sa_security\.(judicials|navy|charter|command|patrols|pirate_campaign)$/, () => 12],
     [/^sa_security\.demobilise$/, () => 0.01], [/^ca_pact$/, () => 12], [/^ca_pact\.(form|train|exercise|talks)$/, () => 6], [/\.db_security$/, () => 12], [/^sa_emergency\.request$/, () => 4],
-    [/powers_yes$/, () => 8], [/^rec_budget\.pri_defence$/, () => 14]]),
+    [/powers_yes$/, () => 8], [/^rec_budget\.defence_up$/, () => 14]]),
   // a player who campaigns whenever the card comes up, and raises the capital to do it
   campaign: [[/^ca_campaign$/, () => 25], [/^ca_contributions$/, Q => Q.capital <= 1 ? 12 : 2], [/^ca_campaign\.shoestring$/, Q => Q.capital < 1 ? 5 : 0.2]],
   keep: [[/el_back_pal$/, () => 0.01], [/\.el_run$/, () => 12], [/\.el_court_\w+$/, () => 6], [/\.el_pledge$/, () => 5], [/\.el_expose$/, () => 12],
@@ -103,6 +103,45 @@ function strategyWeight(id, Q) {
 }
 // the careful player's choice in each war dilemma
 const SMART_DILEMMA = {umbara: 'b', ryloth: 'a', blockade: 'b', mandalore: 'a', levy: 'a', clone_surge: 'b', refugees: 'a', zygerria: 'a', jedi_stretch: 'a', citadel: 'b', bacta: 'a', hydian: 'a'};
+// the careful player's budget: up to two changes, in order: the debt, the Rim, the war, then the books
+const BUDGET_PAGE = {relief: 'spending', defence: 'spending', subsidies: 'spending', repay: 'spending', tariffs: 'taxes', levy: 'taxes', spice: 'taxes'};
+function budgetWants(Q) {
+  const w = [], lv = k => Q['bl_' + k] || 0;
+  const ok = tok => { const l = w.concat([tok]); return !SW.budgetBlock(Q, tok, w.join(',')) && !SW.pledgesBrokenBy(Q, SW.budgetPlan(Q, l.join(','))); };
+  const add = tok => { if (w.length < SW.BUDGET_LIMIT && w.indexOf(tok) < 0 && ok(tok)) w.push(tok); };
+  if (STRAT === 'rimward' && lv('relief') < 2) add('relief+');
+  if (STRAT === 'hawk' && lv('defence') < 2) add('defence+');
+  if ((Q.debt || 0) >= 22 && Q.treasury >= 4 && lv('repay') < 1) add('repay+');
+  if (Q.rim_hardship > 40 && lv('relief') < (Q.rim_hardship > 55 ? 2 : 1)) add('relief+');
+  if (Q.war && lv('defence') < 2 && (Q.war_ratio || 2) < 1.2) add('defence+');
+  // keep the guilds and our patrons from running out of patience
+  if (Q.guild_patience < 40 && lv('tariffs') >= 1) add('tariffs-');
+  else if (Q.guild_patience < 40 && lv('subsidies') < 2) add('subsidies+');
+  if (Q.patrons_goodwill < 35 && lv('levy') >= 1) add('levy-');
+  const net = () => SW.budgetForecast(Q, SW.budgetPlan(Q, w.join(','))).net;
+  if (net() <= (Q.treasury < 4 ? -0.6 : -2) && Q.treasury < 8) {
+    if (Q.patrons_goodwill >= 45 && lv('levy') < 2) add('levy+');
+    else if (Q.guild_patience >= 55 && lv('tariffs') < 2) add('tariffs+');
+    else if (lv('subsidies') >= 1 && Q.guild_patience >= 50) add('subsidies-');
+    else if (Q.war && Q.faith >= 50) add('m:bonds');
+  } else if (net() >= 1.5 && Q.treasury >= 5) {
+    if (lv('tariffs') >= 1) add('tariffs-'); else if (lv('levy') >= 1) add('levy-');
+  }
+  // a peacetime surplus of fleet: wind down the second level of defence
+  if (!Q.war && lv('defence') >= 2 && STRAT !== 'hawk') add('defence-');
+  return w;
+}
+function budgetWeight(id, Q) {
+  const k = id.split('.').pop(), pend = SW.pendList(Q.bd_pend), want = budgetWants(Q).filter(t => pend.indexOf(t) < 0);
+  const next = want.find(t => !SW.budgetBlock(Q, t));
+  const page = next ? (next.indexOf('m:') === 0 ? 'measures' : BUDGET_PAGE[next.slice(0, -1)]) : '';
+  const tokOf = x => x.indexOf('m_') === 0 ? 'm:' + x.slice(2) : x.replace(/_up$/, '+').replace(/_down$/, '-');
+  if (k === 'table') return next ? 0.05 : 50;
+  if (k === 'restart') return 0.01;
+  if (k === 'spending' || k === 'taxes' || k === 'measures') return k === page ? 50 : 0.05;
+  if (k === 'back') return next ? 0.05 : 50;
+  return tokOf(k) === next ? 50 : 0.05;
+}
 // "smart": a careful player who reads the state of the game (used to tune difficulty)
 function smartWeight(id, Q) {
   const has = (k) => id === k || id.endsWith('.' + k);
@@ -174,14 +213,8 @@ function smartWeight(id, Q) {
     [/^a4_war_aims\.rim$/, Q.rim_enfranchised ? 6 : 2], [/^a4_war_aims\.peace$/, 4], [/^a4_war_aims\.victory$/, 2],
     [/^war_dilemma\.opt_[ab]$/, (SMART_DILEMMA[Q.wd_id] === id.slice(-1)) ? 6 : 1],
     // the budget
-    // vary the revenue to avoid tax fatigue; never let the guilds' patience or our patrons collapse; avoid debasing the credit
-    [/^rec_budget\.rev_none$/, Q.treasury >= 4 ? 6 : 0.5],
-    [/^rec_budget\.rev_levy$/, (Q.treasury < 4 && !Q.rev_streak_levy && Q.patrons_goodwill >= 40) ? 5 : 0.5],
-    [/^rec_budget\.rev_loan$/, (Q.treasury < 2 && Q.debt < 18) ? 4 : 0.3],
-    [/^rec_budget\.rev_print$/, Q.treasury < 0.5 && Q.debt >= 25 ? 1 : 0.05],
-    [/^rec_budget\.rev_tariffs$/, (!Q.rev_streak_tariffs && Q.guild_patience >= 55 && Q.treasury < 4) ? 4 : 0.5], [/^rec_budget\.rev_bonds$/, Q.faith > 55 ? 4 : 1], [/^rec_budget\.rev_spice$/, 0.5],
-    [/^rec_budget\.pri_repay$/, Q.debt > 18 ? 7 : 0.5], [/^rec_budget\.pri_relief$/, Q.rim_hardship > 38 ? 6 : 2], [/^rec_budget\.pri_defence$/, Q.war ? 4 : 1],
-    [/^rec_budget\.pri_subsidies$/, 0.5], [/^rec_budget\.pri_none$/, Q.treasury < 2 ? 4 : 0.5],
+    // the careful player writes the changes budgetWants picks, then tables the bill
+    [/^rec_budget\.(spending|taxes|measures|back|restart|table|[a-z]+_(up|down)|m_[a-z]+)$/, budgetWeight(id, Q)],
     [/^rec_budget\.support$/, 4], [/^rec_budget\.oppose$/, 0.5], [/^rec_budget\.amend$/, Q.capital >= 2 ? 3 : 0.2],
     // leaders, debt and markets
     [/^rec_leader_moment\.accept$/, Q.treasury >= (Q.lm_cost || 0) + 1 ? 5 : 1], [/^rec_leader_moment\.refuse$/, 2], [/^rec_leader_moment\.vote$/, 5],
@@ -223,9 +256,7 @@ function smartWeight(id, Q) {
     [/^ca_relations$/, (Q.bk_ok || Q.sm_ok || Q.coal_all_blocked) ? 6 : 2], [/^ca_relations\.broker$/, 8], [/^ca_relations\.summit$/, Q.capital >= 3 ? 7 : 1]
   ];
   for (const [re, w] of W) if (re.test(id)) {
-    // a careful player does not break a pledge in the budget
-    const m = /^rec_budget\.(rev|pri)_(\w+)$/.exec(id);
-    if (m && (m[1] === 'rev' ? Q['bd_brkn_rev_' + m[2]] : Q['bd_brkn_' + m[2]])) return w * 0.05;
+    // a careful player does not back a budget that breaks a pledge
     if (/^rec_budget\.support$/.test(id) && Q.bd_gov_breaks_n) return w * 0.05;
     if (Q.pl_no_powers && /(powers_yes|^sa_emergency\.(request|martial))$/.test(id)) return w * 0.05;
     return w;
@@ -261,6 +292,9 @@ function pick(list, idf) {
     const cheap = list.filter(x => !/court|attack|_run$|el_run|campaign|\.hard$|\.pl_|el_pledge|eb_pledge|mandate|apologise|amends/.test(idf(x)));
     const tally = list.find(x => idf(x).indexOf('el_tally') >= 0);
     if (tally) return tally;
+    // a passive player leaves the standing budget as it is
+    const tabled = list.find(x => /^rec_budget\.(table|support|back)$/.test(idf(x)));
+    if (tabled) return tabled;
     const pool = cheap.length ? cheap : list;
     return pool[Math.floor(Math.random() * pool.length)];
   }
@@ -599,7 +633,7 @@ function playOne(gameIndex) {
           const fc = SW.budgetForecast ? SW.budgetForecast(Q) : null;
           if (fc && Q.war && bd.fcWar === null) bd.fcWar = fc.net; if (fc && Q.date >= 108 && bd.fc108 === null) bd.fc108 = fc.net;
           if ((Q.budgets || 0) > bd.seen) { bd.seen = Q.budgets; bd.n++;
-            const shape = SW.budgetShape ? SW.budgetShape(Q) : (Q.budget_rev || '-') + '/' + (Q.budget_pri || '-');
+            const shape = SW.budgetShape(Q);
             if (shape === bd.last) bd.same++; bd.last = shape; bd.shapes[shape] = 1;
             if (Q.bd_write) { bd.w++; if (Q.bd_last_n !== undefined) { bd.chW += Q.bd_last_n > 0 ? 1 : 0; bd.ch += Q.bd_last_n; } }
             for (const c of String(Q.bd_last_cuts || '').split(',').filter(Boolean)) bd.cuts[c] = (bd.cuts[c] || 0) + 1; } }

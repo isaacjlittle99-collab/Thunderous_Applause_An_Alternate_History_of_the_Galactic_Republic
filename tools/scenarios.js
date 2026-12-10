@@ -362,8 +362,9 @@ E.convertJSONToGame(json, (err, G) => {
     const {Q} = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; });
     SW.renewChairPledge(Q);
     expect('Antilles pledges no loans from the Banking Clan', [SW.chairPledge(Q), Q.cp_state], ['no_loan', 'kept']);
-    expect('a loan budget warns that it breaks the pledge', /chair's congress pledge: no loans/.test(SW.pledgesBrokenBy(Q, 'loan', 'relief')), true);
-    const r0 = Q.rad_inst || 0; SW.checkBudgetPledges(Q, 'loan', 'relief');
+    Q.treasury = 0; const lp = SW.budgetPlan(Q, 'relief+');
+    expect('a budget that needs a loan warns that it breaks the pledge', /chair's congress pledge: no loans/.test(SW.pledgesBrokenBy(Q, lp)), true);
+    const r0 = Q.rad_inst || 0; SW.checkBudgetPledges(Q, lp);
     expect('backing it turns his own wing on him', [Q.cp_state, Q.cpb_ready, Q.rad_inst >= r0 + 15, Q.cp_broken_antilles > Q.date], ['broken', 1, true, true]);
     const k = fresh(Q => { SW.setLeader(Q, 'inst', 'antilles'); Q.rc_lead = 'inst'; }).Q;
     const rv = SW.chairRival(k), rg = SW.LEADERS[rv].group, rr0 = k['rad_' + rg] || 0;
