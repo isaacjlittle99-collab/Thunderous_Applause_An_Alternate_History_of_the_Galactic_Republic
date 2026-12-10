@@ -9,7 +9,7 @@
  * mixed with files the browser kept from before (GitHub Pages lets browsers keep them 10 minutes).
  * Bump CACHE when the list of files changes.
  */
-var CACHE = 'thunderous-applause-v7';
+var CACHE = 'thunderous-applause-v8';
 var SHELL = [
   "./",
   "index.html",
@@ -36,10 +36,15 @@ var IMAGES = [
   "img/adv_amidala.svg",
   "img/adv_antilles.svg",
   "img/adv_bel_iblis.svg",
+  "img/adv_bendon.svg",
+  "img/adv_breemu.svg",
   "img/adv_chuchi.svg",
+  "img/adv_darsana.svg",
   "img/adv_farr.svg",
   "img/adv_mothma.svg",
   "img/adv_organa.svg",
+  "img/adv_papanoida.svg",
+  "img/adv_tills.svg",
   "img/adv_valorum.svg",
   "img/bg_senate.svg",
   "img/bg_stars.svg",

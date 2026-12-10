@@ -226,7 +226,7 @@
       // advisors
       n_advisors: 0, max_advisors: 3,
       adv_antilles: 0, adv_organa: 0, adv_bel_iblis: 0, adv_farr: 0, adv_mothma: 0,
-      adv_amidala: 0, adv_valorum: 0, adv_chuchi: 0,
+      adv_amidala: 0, adv_valorum: 0, adv_chuchi: 0, adv_breemu: 0, adv_bendon: 0, adv_papanoida: 0, adv_darsana: 0, adv_tills: 0, adv_away: '',
       farr_dead: 0, valorum_fallen: 0, valorum_scandal: 0, valorum_fell_date: -1, valorum_leads_mod: 0,
 
       // records
@@ -255,6 +255,7 @@
       if (SW.FACTIONS.indexOf(lg) >= 0) D[lg + '_leader_since'] = 0;
     }
     D.rc_lead_was = ''; D.rc_lead_since = 0; D.rcg_tired = '';
+    for (var ak = 0; ak < SW.CAUCUS_IDS.length; ak++) D['advok_' + SW.CAUCUS_IDS[ak]] = 0;
     // party wings and congresses
     D.wings_seeded = 0; D.congresses_quiet = 0; D.congress_go = 0; D.pork_count = 0; D.pork_said = '';
     D.pork_v_finance = 0; D.pork_v_judiciary = 0; D.pork_v_security = 0; D.pork_v_rimaffairs = 0;
@@ -853,7 +854,7 @@
     organa: {group: 'inst', name: 'Bail Organa', note: 'Trusted across the floor and in the Jedi Temple, with a modest appeal to every bloc.', world: 'Alderaan', tag: 'conciliator', firm: 0.4, founds: 1, orator: 1, unifier: 1,
       demand: 'clean government, and trust between the Senate and the Jedi',
       blurb: 'Alderaan\'s senator after Antilles. The other blocs and the Jedi Temple both trust him, and he would rather build a majority than win an argument.',
-      ok: function (Q) { return Q.antilles_gone; },
+      ok: function (Q) { return Q.antilles_gone; }, advOk: function (Q) { return Q.date >= 18 || Q.antilles_gone; },
       appeal: {mod: 3, ind: 3, rim: 2, sec: -2}, pledge: 'relief', ability: 'organa',
       rise: function (Q) { return 0.35 + 0.1 * on((Q.jedi_relation || 0) >= 58) + 0.1 * on((Q.evidence || 0) >= 2); }},
     breemu: {group: 'inst', name: 'Bana Breemu', note: 'A committee chair the Core Moderates trust with money. The Rim and its parties trust her less.', world: 'Humbarine', tag: 'dealmaker', firm: 0.25,
@@ -1196,6 +1197,21 @@
     // our candidate's name: an acting leader during an election, our Chancellor in office, otherwise the chair
     var fig = Q.rc_acting_id || SW.rcFigure(Q);
     if (fig && SW.LEADERS[fig]) Q.rc_leader = SW.LEADERS[fig].name;
+    SW.syncAdvisorSeats(Q);
+  };
+  // Our Chancellor leaves the circle of advisors and any ministry, and returns to the circle afterwards if there is room.
+  SW.syncAdvisorSeats = function (Q) {
+    for (var i = 0; i < SW.CAUCUS_IDS.length; i++) Q['advok_' + SW.CAUCUS_IDS[i]] = SW.advisorOk(Q, SW.CAUCUS_IDS[i]) ? 1 : 0;
+    var cz = (Q.rc_chancellor && Q.rc_chancellor_id) || '';
+    if (Q.adv_away && Q.adv_away !== cz) {
+      var aw = Q.adv_away; Q.adv_away = '';
+      if (Q['advok_' + aw] && SW.countAdvisors(Q) < (Q.max_advisors || 3)) { Q['adv_' + aw] = 1; SW.countAdvisors(Q); }
+    }
+    if (cz && Q['adv_' + cz]) { Q['adv_' + cz] = 0; Q.adv_away = cz; SW.countAdvisors(Q); }
+    if (cz) for (var c = 0; c < SW.COMMITTEES.length; c++) {
+      var mk = SW.COMMITTEES[c];
+      if (Q['minister_' + mk] === cz) { Q['minister_' + mk] = ''; Q['minister_' + mk + '_name'] = ''; Q['minister_' + mk + '_bloc'] = ''; }
+    }
   };
   // the Caucus's leading figure: our Chancellor while we hold the office, otherwise the chair
   SW.rcFigure = function (Q) { return (Q.rc_chancellor && Q.rc_chancellor_id) ? Q.rc_chancellor_id : (Q.rc_chair_id || ''); };
@@ -1967,7 +1983,8 @@
 
   // ------------------------------------------------------------------ a congress
   SW.ADVISOR_TIES = {antilles: ['mod', 'ind'], organa: ['mod', 'ind'], bel_iblis: ['sec', 'mod'], farr: ['rim', 'rfc'],
-    mothma: ['mod', 'ind'], amidala: ['mod', 'rim'], valorum: ['mod'], chuchi: ['rim', 'rfc', 'ind']};
+    mothma: ['mod', 'ind'], amidala: ['mod', 'rim'], valorum: ['mod'], chuchi: ['rim', 'rfc', 'ind'],
+    breemu: ['mod', 'guild'], bendon: ['ind', 'rim'], papanoida: ['ind', 'mod'], darsana: ['sec', 'rim'], tills: ['rim', 'sec']};
   SW.CONGRESS_OFFERS = {
     rim: 'Promise the Rimward Coalition our votes for Rim relief',
     guild: 'Promise the guilds we will go easy on regulation',
@@ -4241,7 +4258,7 @@
     tor: {name: 'Lissa Tor', world: 'Malastare', bloc: 'rfc'}
   };
   SW.pickMinister = function (Q, b, used, c) {
-    for (var id in SW.MINISTERS) if (SW.MINISTERS[id].bloc === b && !used[id]) return id;
+    for (var id in SW.MINISTERS) if (SW.MINISTERS[id].bloc === b && !used[id] && (b !== 'rc' || SW.ministerFree(Q, id))) return id;
     return 'gen_' + b + '_' + c;   // a bloc with more chairs than named senators
   };
   SW.ministerName = function (Q, id) {
@@ -4286,7 +4303,7 @@
     var busy = {};
     for (var i = 0; i < SW.COMMITTEES.length; i++) if (SW.COMMITTEES[i] !== c && Q['minister_' + SW.COMMITTEES[i]]) busy[Q['minister_' + SW.COMMITTEES[i]]] = 1;
     var free = [], seenFaction = {};
-    for (var id in SW.MINISTERS) if (SW.MINISTERS[id].bloc === 'rc' && !busy[id]) free.push(id);
+    for (var id in SW.MINISTERS) if (SW.MINISTERS[id].bloc === 'rc' && !busy[id] && SW.ministerFree(Q, id)) free.push(id);
     // the sitting minister first, then one of each faction, the most restless factions first, then anyone
     var order = Object.keys(SW.MINISTERS);
     var restless = function (id) { return Q['rad_' + SW.MINISTERS[id].faction] || 0; };
@@ -7442,17 +7459,32 @@
   };
 
   SW.ADVISOR_FACTION = {
-    antilles: 'inst', organa: 'inst', bel_iblis: 'hawk', farr: 'rimward', mothma: 'pacifist',
-    amidala: 'inst', valorum: 'inst', chuchi: 'rimward'
+    antilles: 'inst', organa: 'inst', breemu: 'inst', valorum: 'inst',
+    bendon: 'pacifist', papanoida: 'pacifist', mothma: 'pacifist', amidala: 'pacifist',
+    bel_iblis: 'hawk', darsana: 'hawk', farr: 'rimward', tills: 'rimward', chuchi: 'rimward'
   };
   SW.ADVISOR_NAMES = {
-    antilles: 'Bail Antilles', organa: 'Bail Organa', bel_iblis: 'Garm Bel Iblis', farr: 'Onaconda Farr',
-    mothma: 'Mon Mothma', amidala: 'Padmé Amidala', valorum: 'Finis Valorum', chuchi: 'Riyo Chuchi'
+    antilles: 'Bail Antilles', organa: 'Bail Organa', breemu: 'Bana Breemu', valorum: 'Finis Valorum',
+    bendon: 'Tendau Bendon', papanoida: 'Chi Eekway Papanoida', mothma: 'Mon Mothma', amidala: 'Padmé Amidala',
+    bel_iblis: 'Garm Bel Iblis', darsana: 'Darsana', farr: 'Onaconda Farr', tills: 'Meena Tills', chuchi: 'Riyo Chuchi'
   };
+  // a leader can join our circle while in the Senate and in the Caucus, and not while serving as our Chancellor
+  SW.advisorOk = function (Q, id) {
+    var L = SW.LEADERS[id];
+    if (!L || SW.CAUCUS_IDS.indexOf(id) < 0) return false;
+    if (!SW.factionActive(Q, L.group) || Q['left_' + id] || (Q.rc_chancellor && Q.rc_chancellor_id === id)) return false;
+    try { return L.advOk ? !!L.advOk(Q) : (!L.ok || !!L.ok(Q)); } catch (e) { return false; }
+  };
+  // one of our own senators can take a ministry while free to advise us (other Caucus senators always can)
+  SW.ministerFree = function (Q, id) { return SW.CAUCUS_IDS.indexOf(id) < 0 || SW.advisorOk(Q, id); };
   SW.advisorsOfFaction = function (Q, f) {
     var n = 0;
     for (var a in SW.ADVISOR_FACTION) if (Q['adv_' + a] && SW.ADVISOR_FACTION[a] === f) n++;
     return n;
+  };
+  SW.dropWingAdvisors = function (Q, f) {
+    for (var a in SW.ADVISOR_FACTION) if (SW.ADVISOR_FACTION[a] === f && a !== 'valorum') Q['adv_' + a] = 0;
+    SW.countAdvisors(Q);
   };
   SW.countAdvisors = function (Q) {
     var n = 0;
@@ -7708,7 +7740,7 @@
     Q.split_share_total = (Q.split_share_total || 0) + share;
     Q.rimward_split = 1; Q.rimward_defected = 1;
     Q.rimward_strength *= 0.25; Q.rad_rimward = 20;
-    Q.adv_farr = 0; Q.adv_chuchi = 0; Q.corvane_sway = 0;
+    SW.dropWingAdvisors(Q, 'rimward'); Q.corvane_sway = 0;
     // the wing's leaders go with it
     for (var wl = 0; wl < SW.CAUCUS_IDS.length; wl++) if (SW.LEADERS[SW.CAUCUS_IDS[wl]].group === 'rimward') Q['left_' + SW.CAUCUS_IDS[wl]] = 1;
     SW.countAdvisors(Q);

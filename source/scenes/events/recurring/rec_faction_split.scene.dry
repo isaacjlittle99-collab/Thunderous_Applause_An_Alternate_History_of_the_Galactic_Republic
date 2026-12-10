@@ -8,9 +8,8 @@ face-image: img/ev_senate.svg
 on-arrival: {!
 var f = Q.caucus_walkout || 'hawk';
 Q.caucus_walkout_go = 0; Q.caucus_walkouts = (Q.caucus_walkouts || 0) + 1;
-if (f === 'hawk') Q.adv_bel_iblis = 0;
-if (f === 'rimward') { Q.adv_farr = 0; Q.adv_chuchi = 0; }
-if (f === 'pacifist') { Q.adv_mothma = 0; Q.faith -= 2; }
+if (f !== 'inst') SW.dropWingAdvisors(Q, f);
+if (f === 'pacifist') Q.faith -= 2;
 if (f === 'inst') { Q.capital -= 2; Q.mod_relation -= 5; }
 SW.factionSplit(Q, f);
 SW.countAdvisors(Q);

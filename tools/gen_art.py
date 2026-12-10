@@ -372,6 +372,35 @@ def portrait(p):
         for i, y in enumerate([60, 72, 84]):
             s += f'<path d="M84 {y+20} Q78 {y+26} 80 {y+34}" fill="none" stroke="{shade}" stroke-width="3"/>'
         return s + frame_svg(w, h)
+    if species == 'ithorian':   # a long neck rising to a broad, curved head with eyes at its ends
+        s += f'<path d="M98 204 Q96 150 104 112 L136 112 Q144 150 142 204 Q120 214 98 204 Z" fill="url(#face)"/>'
+        s += f'<path d="M46 96 Q44 58 84 56 Q120 50 156 56 Q196 58 194 96 Q192 120 168 118 Q140 112 120 120 Q100 112 72 118 Q48 120 46 96 Z" fill="url(#face)"/>'
+        s += f'<path d="M84 62 Q120 52 156 62 Q120 70 84 62 Z" fill="{shade}"/>'
+        for x in (64, 176):
+            s += f'<circle cx="{x}" cy="88" r="11" fill="#2a2016"/><circle cx="{x-3}" cy="84" r="3.5" fill="#ffffff" opacity="0.5"/>'
+        for x, d in ((100, -1), (140, 1)):
+            s += f'<path d="M{x} 150 Q{x + 8 * d} 158 {x} 166" fill="none" stroke="#5a3a28" stroke-width="3" stroke-linecap="round"/>'
+        s += f'<path d="M108 132 Q120 140 132 132 M106 176 Q120 184 134 176" fill="none" stroke="{shade}" stroke-width="2.5"/>'
+        return s + frame_svg(w, h)
+    if species == 'nautolan':   # head-tails falling to the shoulders, large dark eyes
+        for x0, x1 in ((84, 52), (96, 70), (144, 170), (156, 188)):
+            s += f'<path d="M{x0} 90 Q{x1} 150 {x1 + (8 if x1 < 120 else -8)} 236" fill="none" stroke="{p["tail"]}" stroke-width="18" stroke-linecap="round"/>'
+        s += f'<ellipse cx="120" cy="112" rx="42" ry="56" fill="url(#face)"/>'
+        s += f'<path d="M80 96 Q82 54 120 52 Q158 54 160 96 Q140 74 120 72 Q100 74 80 96 Z" fill="{p["tail"]}"/>'
+        for x in (102, 138):
+            s += f'<ellipse cx="{x}" cy="112" rx="9" ry="7" fill="#0e1210"/><circle cx="{x-3}" cy="109" r="2.4" fill="#ffffff" opacity="0.55"/>'
+        s += f'<path d="M120 118 L116 138 Q120 141 124 138" fill="none" stroke="{shade}" stroke-width="3" stroke-linecap="round"/>'
+        s += f'<path d="M106 154 Q120 158 134 154" fill="none" stroke="#2c3a2c" stroke-width="3.2" stroke-linecap="round"/>'
+        return s + frame_svg(w, h)
+    if species == 'moncal':   # a high domed head with round eyes set to the sides
+        s += f'<path d="M72 128 Q66 40 120 34 Q174 40 168 128 Q166 172 120 178 Q74 172 72 128 Z" fill="url(#face)"/>'
+        for cx, cy, r in ((104, 66, 5), (134, 58, 4), (148, 80, 3.5), (92, 86, 3)):
+            s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{shade}"/>'
+        for x in (84, 156):
+            s += f'<circle cx="{x}" cy="118" r="15" fill="#f4e8d0"/><circle cx="{x}" cy="118" r="8" fill="#3a2418"/><circle cx="{x-3}" cy="114" r="2.5" fill="#ffffff" opacity="0.6"/>'
+        s += f'<path d="M100 160 Q120 166 140 160" fill="none" stroke="#7a3f36" stroke-width="3.2" stroke-linecap="round"/>'
+        s += f'<path d="M104 166 L102 178 M120 168 L120 180 M136 166 L138 178" fill="none" stroke="{shade}" stroke-width="2.5" stroke-linecap="round"/>'
+        return s + frame_svg(w, h)
     # head
     s += f'<ellipse cx="120" cy="116" rx="44" ry="56" fill="url(#face)"/>'
     s += f'<ellipse cx="76" cy="122" rx="7" ry="13" fill="{skin}"/><ellipse cx="164" cy="122" rx="7" ry="13" fill="{skin}"/>'
@@ -443,6 +472,16 @@ ADVISORS = {
                     collar='mantle', ground=('#ecebf2', '#cdd0de'), age=True, brow='#a8a39a'),
     'chuchi': dict(skin='#7fa6d8', skin_hi='#a0c0e8', hair='#2a2a3a', hair_style='hood', robe=('#d8d4e8', '#f0eef8'), trim='#e0b84a',
                    collar='high', ground=('#eef0f6', '#d2d6e6'), marks='#e8c23a', eyes='#e8c23a', brow='#2a2a3a', shade='#00000026'),
+    'breemu': dict(skin='#d7a988', skin_hi='#e6bf9f', hair='#6e6a66', hair_style='bob', robe=('#2f4a3c', '#416452'), trim='#b9a46a',
+                   collar='mantle', ground=('#ecefea', '#cdd6cc'), age=True, eyes='#3b3026', brow='#5a5652'),
+    'bendon': dict(species='ithorian', skin='#9a7a56', skin_hi='#b8956c', robe=('#5a4a2e', '#76623e'), trim='#8fae6a', collar='mantle',
+                   ground=('#eef0e4', '#d4dac2'), shade='#0000002c'),
+    'papanoida': dict(skin='#7b9fd0', skin_hi='#9cbbe2', hair='#1c1c28', hair_style='updo', robe=('#3c2a4e', '#54406a'), trim='#d8b04a',
+                      collar='v', ground=('#eeedf4', '#d3d1e2'), marks='#e0b43a', eyes='#d8b03a', brow='#1c1c28', shade='#00000026', age=True),
+    'darsana': dict(species='nautolan', skin='#4f8a6a', skin_hi='#6ea888', tail='#3f7558', robe=('#2a3a4a', '#3a5066'), trim='#9ab8c8',
+                    collar='military', ground=('#e8f0ee', '#c6d8d4'), shade='#00000030'),
+    'tills': dict(species='moncal', skin='#d8835e', skin_hi='#eaa07c', robe=('#1f4a5a', '#2c6478'), trim='#d9c27a', collar='high',
+                  ground=('#eaf1f2', '#c8dadd'), shade='#0000002a'),
 }
 for k, p in ADVISORS.items():
     write(f'adv_{k}.svg', portrait(p))

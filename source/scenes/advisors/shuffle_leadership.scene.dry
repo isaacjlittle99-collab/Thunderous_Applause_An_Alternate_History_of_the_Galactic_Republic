@@ -14,24 +14,34 @@ Advisors appointed: [+ n_advisors +] of 3.
 
 - @add_antilles: Appoint Bail Antilles (Institutionalists).
 - @add_organa: Appoint Bail Organa (Institutionalists).
-- @add_bel_iblis: Appoint Garm Bel Iblis (Hawks).
-- @add_farr: Appoint Onaconda Farr (Rimward wing).
-- @add_mothma: Appoint Mon Mothma (Pacifists).
-- @add_amidala: Appoint Padmé Amidala (Institutionalists).
+- @add_breemu: Appoint Bana Breemu (Institutionalists).
 - @add_valorum: Appoint Finis Valorum (Institutionalists).
+- @add_bendon: Appoint Tendau Bendon (Pacifists).
+- @add_papanoida: Appoint Chi Eekway Papanoida (Pacifists).
+- @add_mothma: Appoint Mon Mothma (Pacifists).
+- @add_amidala: Appoint Padmé Amidala (Pacifists).
+- @add_bel_iblis: Appoint Garm Bel Iblis (Hawks).
+- @add_darsana: Appoint Darsana (Hawks).
+- @add_farr: Appoint Onaconda Farr (Rimward wing).
+- @add_tills: Appoint Meena Tills (Rimward wing).
 - @add_chuchi: Appoint Riyo Chuchi (Rimward wing).
 - @rm_antilles: Dismiss Bail Antilles.
 - @rm_organa: Dismiss Bail Organa.
-- @rm_bel_iblis: Dismiss Garm Bel Iblis.
-- @rm_farr: Dismiss Onaconda Farr.
+- @rm_breemu: Dismiss Bana Breemu.
+- @rm_valorum: Dismiss Finis Valorum.
+- @rm_bendon: Dismiss Tendau Bendon.
+- @rm_papanoida: Dismiss Chi Eekway Papanoida.
 - @rm_mothma: Dismiss Mon Mothma.
 - @rm_amidala: Dismiss Padmé Amidala.
-- @rm_valorum: Dismiss Finis Valorum.
+- @rm_bel_iblis: Dismiss Garm Bel Iblis.
+- @rm_darsana: Dismiss Darsana.
+- @rm_farr: Dismiss Onaconda Farr.
+- @rm_tills: Dismiss Meena Tills.
 - @rm_chuchi: Dismiss Riyo Chuchi.
 - @shuffle_done: Finish.
 
 @add_antilles
-view-if: adv_antilles = 0 and not antilles_gone
+view-if: adv_antilles = 0 and advok_antilles = 1
 choose-if: n_advisors < 3
 unavailable-subtitle: We already have three advisors.
 subtitle: The Institutionalists will be pleased.
@@ -45,7 +55,7 @@ on-arrival: adv_antilles = 0; n_advisors -= 1; rad_inst += 10; shuffle_changed =
 go-to: shuffle_leadership
 
 @add_organa
-view-if: adv_organa = 0 and date >= 18 or antilles_gone
+view-if: adv_organa = 0 and advok_organa = 1
 choose-if: n_advisors < 3
 unavailable-subtitle: We already have three advisors.
 subtitle: The Institutionalists will be pleased.
@@ -58,60 +68,18 @@ subtitle: The Institutionalists will resent it.
 on-arrival: adv_organa = 0; n_advisors -= 1; rad_inst += 10; shuffle_changed = 1
 go-to: shuffle_leadership
 
-@add_bel_iblis
-view-if: adv_bel_iblis = 0 and not hawks_split
-choose-if: n_advisors < 3
-unavailable-subtitle: We already have three advisors.
-subtitle: The Hawks will be pleased.
-on-arrival: adv_bel_iblis = 1; n_advisors += 1; hawk_strength += 4; shuffle_changed = 1
-go-to: shuffle_leadership
-
-@rm_bel_iblis
-view-if: adv_bel_iblis = 1
-subtitle: The Hawks will resent it.
-on-arrival: adv_bel_iblis = 0; n_advisors -= 1; rad_hawk += 10; shuffle_changed = 1
-go-to: shuffle_leadership
-
-@add_farr
-view-if: adv_farr = 0 and not farr_dead and not rimward_split
-choose-if: n_advisors < 3
-unavailable-subtitle: We already have three advisors.
-subtitle: The Rimward wing will be pleased.
-on-arrival: adv_farr = 1; n_advisors += 1; rimward_strength += 4; shuffle_changed = 1
-go-to: shuffle_leadership
-
-@rm_farr
-view-if: adv_farr = 1
-subtitle: The Rimward wing will resent it.
-on-arrival: adv_farr = 0; n_advisors -= 1; rad_rimward += 10; shuffle_changed = 1
-go-to: shuffle_leadership
-
-@add_mothma
-view-if: adv_mothma = 0 and date >= 36 and not pacifists_resigned
-choose-if: n_advisors < 3
-unavailable-subtitle: We already have three advisors.
-subtitle: The Pacifists will be pleased.
-on-arrival: adv_mothma = 1; n_advisors += 1; pacifist_strength += 4; shuffle_changed = 1
-go-to: shuffle_leadership
-
-@rm_mothma
-view-if: adv_mothma = 1
-subtitle: The Pacifists will resent it.
-on-arrival: adv_mothma = 0; n_advisors -= 1; rad_pacifist += 10; shuffle_changed = 1
-go-to: shuffle_leadership
-
-@add_amidala
-view-if: adv_amidala = 0 and padme_senator and padme_alive
+@add_breemu
+view-if: adv_breemu = 0 and advok_breemu = 1
 choose-if: n_advisors < 3
 unavailable-subtitle: We already have three advisors.
 subtitle: The Institutionalists will be pleased.
-on-arrival: adv_amidala = 1; n_advisors += 1; inst_strength += 4; shuffle_changed = 1
+on-arrival: adv_breemu = 1; n_advisors += 1; inst_strength += 4; shuffle_changed = 1
 go-to: shuffle_leadership
 
-@rm_amidala
-view-if: adv_amidala = 1
+@rm_breemu
+view-if: adv_breemu = 1
 subtitle: The Institutionalists will resent it.
-on-arrival: adv_amidala = 0; n_advisors -= 1; rad_inst += 10; shuffle_changed = 1
+on-arrival: adv_breemu = 0; n_advisors -= 1; rad_inst += 10; shuffle_changed = 1
 go-to: shuffle_leadership
 
 @add_valorum
@@ -128,8 +96,120 @@ subtitle: The Institutionalists will resent it.
 on-arrival: adv_valorum = 0; n_advisors -= 1; rad_inst += 10; shuffle_changed = 1
 go-to: shuffle_leadership
 
+@add_bendon
+view-if: adv_bendon = 0 and advok_bendon = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Pacifists will be pleased.
+on-arrival: adv_bendon = 1; n_advisors += 1; pacifist_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_bendon
+view-if: adv_bendon = 1
+subtitle: The Pacifists will resent it.
+on-arrival: adv_bendon = 0; n_advisors -= 1; rad_pacifist += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@add_papanoida
+view-if: adv_papanoida = 0 and advok_papanoida = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Pacifists will be pleased.
+on-arrival: adv_papanoida = 1; n_advisors += 1; pacifist_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_papanoida
+view-if: adv_papanoida = 1
+subtitle: The Pacifists will resent it.
+on-arrival: adv_papanoida = 0; n_advisors -= 1; rad_pacifist += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@add_mothma
+view-if: adv_mothma = 0 and advok_mothma = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Pacifists will be pleased.
+on-arrival: adv_mothma = 1; n_advisors += 1; pacifist_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_mothma
+view-if: adv_mothma = 1
+subtitle: The Pacifists will resent it.
+on-arrival: adv_mothma = 0; n_advisors -= 1; rad_pacifist += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@add_amidala
+view-if: adv_amidala = 0 and advok_amidala = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Pacifists will be pleased.
+on-arrival: adv_amidala = 1; n_advisors += 1; pacifist_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_amidala
+view-if: adv_amidala = 1
+subtitle: The Pacifists will resent it.
+on-arrival: adv_amidala = 0; n_advisors -= 1; rad_pacifist += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@add_bel_iblis
+view-if: adv_bel_iblis = 0 and advok_bel_iblis = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Hawks will be pleased.
+on-arrival: adv_bel_iblis = 1; n_advisors += 1; hawk_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_bel_iblis
+view-if: adv_bel_iblis = 1
+subtitle: The Hawks will resent it.
+on-arrival: adv_bel_iblis = 0; n_advisors -= 1; rad_hawk += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@add_darsana
+view-if: adv_darsana = 0 and advok_darsana = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Hawks will be pleased.
+on-arrival: adv_darsana = 1; n_advisors += 1; hawk_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_darsana
+view-if: adv_darsana = 1
+subtitle: The Hawks will resent it.
+on-arrival: adv_darsana = 0; n_advisors -= 1; rad_hawk += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@add_farr
+view-if: adv_farr = 0 and advok_farr = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Rimward wing will be pleased.
+on-arrival: adv_farr = 1; n_advisors += 1; rimward_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_farr
+view-if: adv_farr = 1
+subtitle: The Rimward wing will resent it.
+on-arrival: adv_farr = 0; n_advisors -= 1; rad_rimward += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@add_tills
+view-if: adv_tills = 0 and advok_tills = 1
+choose-if: n_advisors < 3
+unavailable-subtitle: We already have three advisors.
+subtitle: The Rimward wing will be pleased.
+on-arrival: adv_tills = 1; n_advisors += 1; rimward_strength += 4; shuffle_changed = 1
+go-to: shuffle_leadership
+
+@rm_tills
+view-if: adv_tills = 1
+subtitle: The Rimward wing will resent it.
+on-arrival: adv_tills = 0; n_advisors -= 1; rad_rimward += 10; shuffle_changed = 1
+go-to: shuffle_leadership
+
 @add_chuchi
-view-if: adv_chuchi = 0 and date >= 144 and not rimward_split
+view-if: adv_chuchi = 0 and advok_chuchi = 1
 choose-if: n_advisors < 3
 unavailable-subtitle: We already have three advisors.
 subtitle: The Rimward wing will be pleased.

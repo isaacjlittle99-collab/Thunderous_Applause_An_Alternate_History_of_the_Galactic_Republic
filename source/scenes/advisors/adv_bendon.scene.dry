@@ -1,0 +1,42 @@
+title: Tendau Bendon
+subtitle: Pacifist advisor
+is-pinned-card: true
+tags: advisor
+card-image: img/adv_bendon.svg
+view-if: adv_bendon = 1
+new-page: true
+
+= Senator Tendau Bendon of Ithor
+
+Ithor's senator comes from a people who live on herd ships above their world and settle their quarrels by talking until nobody is left angry. Bendon believes the Senate could learn to do the same, and has spent a long career trying to show it.
+
+[? if advisor_action_timer = 1 : Our advisors can act again next turn. ?][? if advisor_action_timer > 1 : Our advisors can act again in [+ advisor_action_timer +] turns. ?]
+
+- @bendon_sectors: Bring the delegates of quarrelling sectors to Ithor.
+- @bendon_independents: Speak for the Independents' motions.
+- @bendon_temple: Lead a Pacifist delegation to the Jedi Temple.
+- @go_back: Back.
+
+@bendon_sectors
+subtitle: Cooler separatism in the Mid Rim and the Outer Rim.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
+on-arrival: midrim_sep -= 2; outer_sep -= 1; advisor_action_timer = 5
+
+Bendon invites the delegates of two feuding sectors to Ithor and keeps them talking for nine days. They leave with a trade agreement and a joint statement, and the separatist parties on both sides lose some of their audience.
+
+@bendon_independents
+subtitle: Warmer relations with the Independents.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
+on-arrival: ind_relation += 8; advisor_action_timer = 5
+
+Bendon rises in support of the Independents' motions in the chamber, each on its merits, whoever else is speaking against them. The Independents' leaders thank him from the floor and ask to meet the Caucus's whips.
+
+@bendon_temple
+subtitle: Warmer relations with the Jedi, and calmer Pacifists.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer = 1 : Not until next turn. ?][? if advisor_action_timer > 1 : Not for another [+ advisor_action_timer +] turns. ?]
+on-arrival: jedi_relation += 4; rad_pacifist -= 5; advisor_action_timer = 5
+
+Bendon leads a delegation of Pacifist senators to the Jedi Temple to talk about peace and the Order's part in keeping it. The Masters receive them warmly, and the Pacifists come back sure that they have friends in the Temple.
