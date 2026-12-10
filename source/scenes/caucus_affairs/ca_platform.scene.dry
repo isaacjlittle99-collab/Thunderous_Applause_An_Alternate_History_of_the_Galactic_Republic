@@ -10,7 +10,7 @@ on-display: {! SW.cardStuck(Q, this); !}
 
 = Platform Convention
 
-Every few years the Caucus holds a convention to settle what it stands for. The platform it adopts strengthens one of our wings over the others, and the other blocs will read us by it until the next convention. [? if platform != "" : We have a platform already, and changing it will unsettle every wing. ?]
+Every few years the Caucus holds a convention to settle what it stands for. The platform it adopts strengthens one of our wings over the others and puts the Caucus on that wing's road, and the other blocs will read us by it until the next convention. [? if platform != "" : We have a platform already. Changing it will unsettle every wing and lose the groundwork laid on our road. ?]
 
 - @clean: Clean government and the Ruusan constitution.
 - @rim: Justice for the Rim.

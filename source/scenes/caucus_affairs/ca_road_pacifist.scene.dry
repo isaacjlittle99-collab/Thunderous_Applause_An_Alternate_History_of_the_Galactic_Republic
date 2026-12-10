@@ -1,28 +1,32 @@
 title: Stand Down the Armies
 subtitle: Our Pacifists' road: take away the army a tyrant would need.
-is-card: true
-tags: caucus_affairs
+is-pinned-card: true
+tags: advisor
 card-image: img/card_peace.svg
-view-if: wroad_timer <= 0 and road_card_ok and rc_lead = "pacifist"
-on-arrival: turn_actions += 1; wroad_timer = 2; last_card_timer = "wroad"
+view-if: road_card_ok and road_lead = "pacifist"
 new-page: true
-on-display: {! SW.cardStuck(Q, this); !}
 
 = Stand Down the Armies
 
 [? if clones > 0 : Our Pacifists have watched the Republic acquire an army it never voted for, grown in vats on Kamino and loyal to nobody can say whom. ?][? if clones <= 0 : Our Pacifists have watched the Republic arm itself by stages, a squadron here and a levy there, with talk in the corridors of a grand army to come. ?] Ending a war is not enough for them. They mean to send the armies home, the Republic's and the guilds' droid armies alike.
 
+[? if road_gw_open_pacifist : [? if not road_laid_pacifist : The next step needs [+ road_gw_left_pacifist +] of groundwork. ?][? if road_laid_pacifist : The peace movement has prepared the next step, and [+ road_gw_togo_pacifist +] of its work would stand in for what the step still lacks. ?] If the movement is ready and we leave it without a cause, each turn costs a season of what it has built. ?]
+
+[? if road_gw_lost : The movement had nothing from us last turn, and a season of its work is lost. ?]
+
 - @movement: Campaign for disarmament.
 - @mediation: Ask the neutral worlds to mediate.
 - @accord: Put the Disarmament Accord to the Senate.
-- @easy_discard
-- @set_aside
+- @leagues: Found disarmament leagues on the member worlds.
+- @envoys: Send our own envoys to the neutral worlds.
+- @truce: Press both sides to stand down together.
+- @go_back: Back.
 
 @movement
 view-if: road_pacifist = 0
 subtitle: −1 political capital. More faith and momentum, and a channel for peace talks.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
+choose-if: wroad_timer <= 0 and road_laid_pacifist and capital >= 1
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_pacifist : Needs [+ road_gw_left_pacifist +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_pacifist : Needs 1 political capital. ?]
 on-arrival: {! SW.roadStep(Q, 'pacifist', 1); !}
 
 [+ rc_chair +] speaks from the Senate steps to a crowd that fills the plaza: "An army without a vote is a weapon without a hand." The line is replayed on every HoloNet channel for a week, and the disarmament leagues sign up members faster than they can print the cards.
@@ -30,8 +34,8 @@ on-arrival: {! SW.roadStep(Q, 'pacifist', 1); !}
 @mediation
 view-if: road_pacifist = 1
 subtitle: Another channel for talks, and the neutral worlds step back from both sides.
-choose-if: road_satine_ok
-unavailable-subtitle: Needs Duchess Satine's friendship, or the neutral systems organised.
+choose-if: wroad_timer <= 0 and road_laid_pacifist and road_satine_ok
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_pacifist : Needs [+ road_gw_left_pacifist +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_pacifist : Needs Duchess Satine's friendship, or the neutral systems organised. Our own envoys can stand in for either, given [+ road_gw_togo_pacifist +]. ?]
 on-arrival: {! SW.roadStep(Q, 'pacifist', 2); !}
 
 The neutral systems agree to carry messages that neither side will admit to sending. [? if war : Dozens of their worlds withdraw their volunteers from both armies. ?][? if not war : Dozens of their worlds close their shipyards to warship contracts from either side. ?]
@@ -39,10 +43,39 @@ The neutral systems agree to carry messages that neither side will admit to send
 @accord
 view-if: road_pacifist = 2
 subtitle: −2 political capital. If it passes, the armies stand down within a year.
-choose-if: capital >= 2 and road_accord_ok and date >= road_wait_pacifist
-unavailable-subtitle: [? if not road_accord_ok : Needs the war over, or a ceasefire. ?][? if road_accord_ok : [? if date < road_wait_pacifist : The Senate voted it down too recently. ?][? if date >= road_wait_pacifist : Needs 2 political capital. ?] ?]
+choose-if: wroad_timer <= 0 and road_laid_pacifist and capital >= 2 and road_accord_ok and date >= road_wait_pacifist
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_pacifist : Needs [+ road_gw_left_pacifist +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_pacifist : [? if not road_accord_ok : Needs the war over, or a ceasefire. Pressing both sides to stand down together can stand in for either, given [+ road_gw_togo_pacifist +]. ?][? if road_accord_ok : [? if date < road_wait_pacifist : The Senate voted it down too recently. ?][? if date >= road_wait_pacifist : Needs 2 political capital. ?] ?] ?]
 on-arrival: {! SW.roadStep(Q, 'pacifist', 3); !}
 
 [+ vote_html +]
 
-[? if road_ok : The Disarmament Accord passes. Half the clone legions stand down this year and the rest by the next, and the droid armies are broken up under neutral inspectors. Whoever governs the Republic from now on will have to do it without an army bred to obey. ?][? if not road_ok : The Accord fails, by fewer votes than our Pacifists feared. The armies stay where they are, and the Senate will not take the Accord up again for some months. ?]
+[? if road_ok : The Disarmament Accord passes. Half the clone legions stand down this year and the rest by the next, and the droid armies are broken up under neutral inspectors. Whoever governs the Republic from now on will have to do it without an army bred to obey. ?]
+
+[? if disarm_peace = 1 : The war ends with the vote. The Confederacy's councils sign the Accord on the same night, through the neutral worlds, and the fleets on both sides turn for home. ?][? if disarm_peace = 2 : The guilds' droid armies are broken up under the same inspectors, and without them no secession can be fought for. Whatever war was coming will not be fought now. ?][? if not road_ok : The Accord fails, by fewer votes than our Pacifists feared. The armies stay where they are, and the Senate will not take the Accord up again for some months. ?]
+
+@leagues
+view-if: road_gw_open_pacifist and road_pacifist = 0
+subtitle: A season of groundwork for the campaign for disarmament, which needs [+ road_gw_togo_pacifist +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'pacifist'); !}
+
+[? if road_gw_open_pacifist : Our Pacifists spend the season founding disarmament leagues on world after world, in lecture halls and in the back rooms of temples. Each league is small and noisy. It will take [+ road_gw_togo_pacifist +] of this before there are enough of them to fill a plaza on Coruscant. ?][? if not road_gw_open_pacifist : The leagues have members on a thousand worlds and a newsletter nobody can stop printing. When our Pacifists call for a campaign for disarmament, there will be a crowd to hear it, and the HoloNet will be there to film the crowd. ?]
+
+@envoys
+view-if: road_gw_open_pacifist and road_pacifist = 1
+subtitle: A season of groundwork for mediation, which needs [+ road_gw_togo_pacifist +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'pacifist'); !}
+
+[? if road_gw_open_pacifist : Our envoys spend the season in the capitals of the neutral systems, asking each of them to speak for peace. Most listen politely and promise nothing. It will take [+ road_gw_togo_pacifist +] of this before enough of them agree to mediate together. ?][? if not road_gw_open_pacifist : Enough of the neutral systems agree to mediate together[? if not satine_friend : , with or without Duchess Satine?]. Their foreign ministers will meet wherever both sides will send someone, and they have already chosen the room. Our envoys come home to wait for the call. ?]
+
+@truce
+view-if: road_gw_open_pacifist and road_pacifist = 2
+subtitle: A season of groundwork for the Disarmament Accord, which needs [+ road_gw_togo_pacifist +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'pacifist'); !}
+
+[? if road_gw_open_pacifist : Our envoys carry the same message to the Republic's admirals and to [? if war : the Separatist councils?][? if not war : the guilds' commanders?]: stand down together, or neither side will ever be safe. Neither says yes. It will take [+ road_gw_togo_pacifist +] of this before enough of them listen. ?][? if not road_gw_open_pacifist : The admirals and [? if war : the Separatist councils?][? if not war : the guilds' commanders?] agree, quietly and through the neutral worlds, to talk about standing down together. Neither side will say so in public until the Senate has voted. The Disarmament Accord can go to the Senate whenever we put it there. ?]

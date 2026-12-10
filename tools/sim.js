@@ -18,7 +18,7 @@ let SEED = +(ARGV[5] || 1);
 const VERBOSE = ARGV[6] === 'verbose';
 const METRICS = require('./balance/metrics.js');
 // the steps of each wing's road shown locked, tried and failed in the current game
-let ROAD_TRIES = {}, ROAD_FAILS = {}, ROAD_LOCKED = {};
+let ROAD_TRIES = {}, ROAD_FAILS = {}, ROAD_LOCKED = {}, ROAD_AT = {}, ROAD_MET = {};
 
 globalThis.window = undefined;
 // seeded Math.random (mulberry32)
@@ -93,12 +93,53 @@ const REFORM_PREFS = [
 //   peace: end the war through peace channels and a Federal Compact, or turn Count Dooku
 //   inst, rimward, pacifist, hawk: grow that wing of the Caucus, back it at our congress, and walk its road
 // a wing strategist: its road card and steps, its Chancellery option, backing it at our congress, and what grows it
+// (its road card is pinned while the road is ours: it lays groundwork whenever the wing is ready, takes each step as soon as
+// it can, and saves capital for it)
+const ROAD_GW = {inst: 'drafts|whips|assemblies', rimward: 'organise|petition|courts', pacifist: 'leagues|envoys|truce', hawk: 'volunteers|officers|testimony'};
 const wingStrat = (f, steps, chanc, grow) => [
-  [new RegExp('^ca_road_' + f + '$'), () => 25], [new RegExp('^ca_road_' + f + '\\.(' + steps + ')$'), () => 30],
+  [new RegExp('^ca_road_' + f + '$'), Q => roadUsable(Q, f) ? 25 : 0.01], [new RegExp('^ca_road_' + f + '\\.(' + steps + ')$'), () => 30],
+  [new RegExp('^ca_road_' + f + '\\.(' + ROAD_GW[f] + ')$'), () => 20],
   [new RegExp('^chancellery\\.' + chanc + '$'), () => 20], [/^chancellery$/, Q => Q.rc_chancellor && Q.rc_lead === f ? 8 : null],
   [/^rec_caucus_congress\.(back|adv)[1-4]$/, (Q, id) => Q['rcg_c' + id.slice(-1) + '_f'] === f ? 40 : 0.05], [/^rec_caucus_congress\.stay_out$/, () => 0.05],
-  [/^ca_contributions$/, Q => Q.capital <= 1 ? 8 : null]
+  [/^ca_contributions$/, Q => Q.capital <= 1 ? 8 : null],
+  // the wing's platform, which puts the Caucus on its road
+  [/^ca_platform$/, Q => Q.platform !== PLATFORM_OF[f] ? 40 : null], [new RegExp('^ca_platform\\.' + PLATFORM_OF[f] + '$'), () => 30]
 ].concat(grow);
+const PLATFORM_OF = {inst: 'clean', rimward: 'rim', pacifist: 'peace', hawk: 'defence'};
+// what a choice costs in political capital, read from its subtitle
+const SCENES = JSON.parse(fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8')).scenes, CAP_COST = {};
+function capCost(id) {
+  if (CAP_COST[id] === undefined) { const m = /−(\d+) political capital/.exec(String((SCENES[id] || {}).subtitle || '')); CAP_COST[id] = m ? +m[1] : 0; }
+  return CAP_COST[id];
+}
+// what the next step of each wing's road costs; a wing strategist whose wing leads saves for it
+const ROAD_COST = {inst: [1, 2, 1], rimward: [1, 2, 1], pacifist: [1, 0, 2], hawk: [1, 0, 2]};
+function roadSaving(Q, id) {
+  // the unmask strategist keeps two capital in hand for its investigators (a lookup, the brief, the slicer or the charges)
+  if (STRAT === 'unmask') return !!capCost(id) && id.indexOf('ca_investigate.') !== 0 && !/^(rec_caucus_congress|rec_case_ready)\./.test(id) && Q.capital - capCost(id) < 2;
+  const f = STRAT, n = Q['road_' + f] || 0;
+  if (!ROAD_COST[f] || Q.road_lead !== f || n >= 3 || !capCost(id)) return false;
+  if (id.indexOf('ca_road_' + f + '.') === 0 || /^rec_caucus_congress\./.test(id)) return false;
+  return Q.capital - capCost(id) < ROAD_COST[f][n];
+}
+// whether a wing's next road step can be taken now: the step's choose-if on its card
+// what each road step needs besides capital, a timer or a wait after a failed vote: the condition in its choose-if
+// (each read from the flag SW.roadConditions sets, which counts the wing's groundwork as a stand-in where one is allowed)
+const ROAD_NEEDS = {
+  inst: [Q => !!Q.road_inst_ok, () => true, () => true],
+  rimward: [() => true, Q => !!Q.road_rim_charter_ok, Q => !!Q.road_rim_home_ok],
+  pacifist: [() => true, Q => !!Q.road_satine_ok, Q => !!Q.road_accord_ok],
+  hawk: [() => true, Q => Q.judicial_forces >= 4, Q => !!Q.road_strike_ok]
+};
+// whether the road card has anything to do now: its next step, or groundwork towards it
+const roadUsable = (Q, f) => roadReady(Q, f) || (Q.road_lead === f && !!Q.road_card_ok && !(Q.wroad_timer > 0) && !!Q['road_gw_open_' + f]);
+function roadReady(Q, f) {
+  if (Q.wroad_timer > 0 || !Q.road_card_ok || Q.road_lead !== f || !Q['road_laid_' + f]) return false;
+  const n = Q['road_' + f] || 0, wait = Q.date >= (Q['road_wait_' + f] || 0);
+  if (n >= 3 || !ROAD_NEEDS[f][n](Q) || (Q.capital || 0) < ROAD_COST[f][n]) return false;
+  // the first step of each road, the Hawks' oath and the Pacifists' mediation are never voted down, so they have no wait
+  return n === 0 || wait || (f === 'hawk' && n === 1) || (f === 'pacifist' && n === 1) || (f === 'rimward' && n === 2) || (f === 'hawk' && n === 2);
+}
 const STRATEGIES = {
   inst: wingStrat('inst', 'convene|charter|ratify', 'w_review', [[/^sa_judiciary$/, () => 12], [/^sa_judiciary\.(ethics|integrity|expel|oversight_act|prosecute)$/, () => 14],
     [/^sa_constitution$/, () => 12], [/^sa_constitution\.(sunset|terms|vonc|speaker|powers_review|groundwork)$/, () => 14]]),
@@ -116,8 +157,8 @@ const STRATEGIES = {
     [/\.el_attack_pal$/, Q => Q.evidence >= 5 ? 9 : 0.1], [/\.eb_deal_[ab]$/, null], [/^ca_campaign$/, () => 8], [/^ca_contributions$/, Q => Q.capital <= 2 ? 8 : 1],
     [/^ca_confront$/, () => 7], [/^ca_confront\.vonc$/, Q => Q.pal_chancellor ? 12 : 0.5], [/^ca_confront\.(alarm|crossbloc)$/, Q => Q.senate_resolve < 3 ? 9 : 1],
     [/^sa_constitution$/, () => 9], [/^sa_constitution\.terms$/, () => 14], [/^a3_term_limit\.oppose$/, () => 12], [/^a4_indefinite_term\.oppose$/, () => 12], [/\.el_tally$/, Q => Q.capital >= 1 ? 0.3 : 5], [/\.el_join$/, Q => Q.el_pal_won ? 0.3 : null]],
-  unmask: [[/^rec_case_ready\.charges$/, Q => SW.chargesOdds(Q) >= 0.55 ? 30 : 0.5], [/^ca_investigate\.brief$/, () => 15], [/^ca_investigate$/, () => 10], [/^ca_investigate\.charges$/, Q => (Q.dooku_turned || Q.evidence >= 9) ? 60 : (Q.date >= 162 && Q.evidence >= 8 ? 15 : 0.01)],
-    [/^ca_investigate\.(money|slicer)$/, () => 6], [/^sa_judiciary$/, () => 9], [/^ca_jedi$/, () => 6]],
+  unmask: [[/^rec_case_ready\.charges$/, Q => SW.chargesOdds(Q) >= 0.55 ? 30 : 0.5], [/^ca_investigate\.brief$/, () => 30], [/^ca_investigate\.look_\w+$/, () => 25], [/^ca_investigate$/, () => 10], [/^ca_investigate\.charges$/, Q => (Q.dooku_turned || Q.evidence >= 9) ? 60 : (Q.date >= 162 && Q.evidence >= 8 ? 15 : 0.01)],
+    [/^ca_investigate\.(money|slicer)$/, (Q, id) => Q.sith_named ? (Q.case_built ? 6 : 20) : (/slicer$/.test(id) ? ((Q.sith_stage || 0) === 2 && (Q.slicer_runs || 0) < 2 ? 15 : 6) : ((Q.sith_stage || 0) <= 2 && (Q.money_trail || 0) < 2 ? 12 : 6))], [/^sa_judiciary$/, () => 9], [/^ca_jedi$/, () => 6]],
   peace: [[/^sa_diplomacy$/, () => 14], [/^sa_diplomacy\.(talks|neutrals)$/, () => 8], [/\.compact$/, () => 20], [/^sa_diplomacy\.recognise$/, () => 0.01],
     [/^ca_peace$/, () => 10], [/^ca_peace\.channel$/, Q => Q.peace_talks < 3 ? 8 : 0.5], [/^a4_war_aims\.peace$/, () => 9], [/\.dialogue$/, () => 6], [/\.grievances$/, () => 6],
     [/^a3_bonteri\.answer$/, () => 9], [/^a1_dooku_leaves\.meet$/, () => 9], [/^a4_dooku_doubt\.accept$/, () => 20], [/^ca_rim$/, () => 5]]
@@ -245,6 +286,8 @@ function smartWeight(id, Q) {
     [/^ld_hawks$/, 9],
     [/^rec_caucus_congress\.adv\d$/, 4], [/^rec_caucus_congress\.back\d$/, Q.capital >= 3 ? 1.5 : 0.2], [/^rec_caucus_congress\.stay_out$/, 3],
     [/^chancellery\.ceasefire$/, Q.war && (Q.war_ratio || 2) < 0.9 ? 6 : 2],
+    // a player with no route takes a road's first steps when offered, but never carries one through: no road's last step, no charges
+    [/^ca_road_\w+\.(ratify|homecoming|accord|seize)$/, 0], [/^ca_investigate\.charges$/, 0],
     [/^ca_road_\w+\.\w+$/, 6], [/^ca_disunity\.\w+$/, 3], [/^chancellery\.w_\w+$/, 2],
     [/^sa_coalition\.more_time$/, Q.terms_open ? 4 : 0.2], [/^rec_coruscant_council\.ours1$/, /pal/.test(Q.csc_opt1 || '') ? 1 : 6], [/^rec_coruscant_council\.ours2$/, /pal/.test(Q.csc_opt2 || '') ? 1 : 5], [/^rec_coruscant_council\.ours3$/, /pal/.test(Q.csc_opt3 || '') ? 1 : 4], [/^rec_coruscant_council\.opposition$/, 0.5], [/^ca_circle$/, 4], [/^ca_circle\.leak$/, 6], [/^ca_circle\.court$/, 8], [/^ca_circle\.expose$/, 6], [/^rec_republic_union\.encourage$/, 3], [/^rec_republic_union\.oppose$/, 0.5], [/^rec_splinter_returns\.home$/, 4], [/^rec_splinter_returns\.welcome$/, 2], [/^sa_\w+\.idea_\w+$/, 12], [/^ca_idea$/, Q => Q.capital >= 2 ? 6 : 0.5], [/^ca_idea\.floor_\w+$/, 10], [/^rec_idea_shapes\.champion$/, Q => Q.capital >= 2 ? 5 : 1], [/^rec_idea_shapes\.let_grow$/, 2],
     [/^sa_(finance|judiciary|security|rimaffairs)\.patronage_\d$/, Q.capital <= 1 ? 4 : 0.5], [/^sa_security\.demobilise$/, Q.treasury <= 0 ? 3 : 0.2], [/^shuffle_leadership$/, (Q.n_advisors || 0) < 3 ? 6 : 0.3],
@@ -295,8 +338,8 @@ function smartWeight(id, Q) {
     [/^rec_referendum\.campaign$/, 3], [/^rec_referendum\.out$/, 0.5],
     [/^rec_recall\.apologise$/, Q.capital >= 2 ? 4 : 1], [/^rec_recall\.campaign$/, 3], [/^rec_recall\.accept$/, 1],
     [/^sa_coalition\.mandate$/, (Q.cv_outlook || 0) >= 58 ? 6 : 0.1],
-    // lay charges only when the case should hold
-    [/^rec_case_ready\.charges$/, SW.chargesOdds(Q) >= 0.7 ? 8 : 0.3], [/^rec_case_ready\.wait$/, 2],
+    // the case: a player with no route waits (only the unmask strategist lays charges)
+    [/^rec_case_ready\.charges$/, 0], [/^rec_case_ready\.wait$/, 2],
     // mend the ties that block a coalition we could lead
     [/^ca_relations$/, (Q.bk_ok || Q.sm_ok || Q.coal_all_blocked) ? 6 : 2], [/^ca_relations\.broker$/, 8], [/^ca_relations\.summit$/, Q.capital >= 3 ? 7 : 1]
   ];
@@ -310,8 +353,10 @@ function smartWeight(id, Q) {
 }
 function weightFor(id) {
   if (POLICY === 'smart' && curEngine) {
-    const st = STRAT ? strategyWeight(id, curEngine.state.qualities) : null;
+    const st0 = STRAT ? strategyWeight(id, curEngine.state.qualities) : null;
+    const st = st0 !== null && STRAT && roadSaving(curEngine.state.qualities, id) ? st0 * 0.1 : st0;
     if (st !== null) return st;
+    if (STRAT && roadSaving(curEngine.state.qualities, id)) { const sw0 = smartWeight(id, curEngine.state.qualities); return (sw0 === null ? 1 : sw0) * 0.1; }
     const sw = smartWeight(id, curEngine.state.qualities);
     if (sw !== null) return sw;
     if (curEngine.state.qualities.pl_no_powers && /(powers_yes|^sa_emergency\.(request|martial))$/.test(id)) return 0.05;
@@ -566,7 +611,7 @@ function checkPremises(id, Q, game, out) {
   if (Q.started && !(Q.csf_loyalty >= 0 && Q.csf_loyalty <= 1)) out['Security Force loyalty outside 0-1'] = (out['Security Force loyalty outside 0-1'] || 0) + 1;
   if ((Q.csc_govt || []).some(b => Q.parties.indexOf(b) < 0) && Q.time !== Q._csc_t) { Q._csc_t = Q.time; out['a Coruscant government with a bloc that is gone'] = (out['a Coruscant government with a bloc that is gone'] || 0) + 1; }
   for (const tid of SW.termsOpen(Q)) if (!(Q.govt_blocs || []).includes(SW.COALITION_TERMS[tid].bloc) || !(Q.govt_blocs || []).includes('rc')) { out['coalition terms open for a partner out of government'] = (out['coalition terms open for a partner out of government'] || 0) + 1; break; }
-  { const m = /^ca_road_(inst|rimward|pacifist|hawk)$/.exec(id); if (m && Q.rc_lead !== m[1]) out['a road card under another wing'] = (out['a road card under another wing'] || 0) + 1; }
+  { const m = /^ca_road_(inst|rimward|pacifist|hawk)$/.exec(id); if (m && Q.road_lead !== m[1]) out['a road card for a road we are not on'] = (out['a road card for a road we are not on'] || 0) + 1; }
   for (const k in Q) if (/^(inst|rimward|pacifist|hawk)_dissent$/.test(k) && Q[k] !== undefined) { out['faction dissent written'] = (out['faction dissent written'] || 0) + 1; delete Q[k]; break; }
   if (/^sa_\w+\.(patronage_\d|demobilise)$/.test(id)) { const k = id.replace(/_\d$/, ''); COMMITTEE_HITS[k] = (COMMITTEE_HITS[k] || 0) + 1; PORK_KINDS[id] = 1; }
   const g = (Q.govt_blocs || []).slice();
@@ -654,7 +699,7 @@ function checkPremises(id, Q, game, out) {
 function playOne(gameIndex) {
   globalThis.SIM_GAME = gameIndex;
   // nothing carries over from the game before, so that a game plays the same alone or in a longer run
-  lastGovt = []; ROAD_TRIES = {}; ROAD_FAILS = {}; ROAD_LOCKED = {};
+  lastGovt = []; ROAD_TRIES = {}; ROAD_FAILS = {}; ROAD_LOCKED = {}; ROAD_AT = {}; ROAD_MET = {};
   return new Promise((resolve) => {
     engineLib.convertJSONToGame(json, function (err, game) {
       if (err) throw err;
@@ -716,9 +761,13 @@ function playOne(gameIndex) {
         trace.maxDissent = Math.max(trace.maxDissent, Q.rad_inst || 0, Q.rad_rimward || 0, Q.rad_pacifist || 0, Q.rad_hawk || 0);
         if (Q.date >= 60 && !trace.lead60) trace.lead60 = Q.rc_lead || 'none';
         if (Q.war && !trace.leadWar) trace.leadWar = Q.rc_lead || 'none';
+        if (Q.road_lead && Q.road_card_ok) { trace.ours = trace.ours || {}; trace.ours[Q.road_lead] = 1; }
         if (Q.rc_lead) { trace.led = trace.led || {}; trace.led[Q.rc_lead] = 1; if (!Q.war && !Q.geonosis_seen) { trace.ledPre = trace.ledPre || {}; trace.ledPre[Q.rc_lead] = 1; } }
         if (Q.war && !trace.warSnap) trace.warSnap = {pal: Q.pal_wing || '', chanc: (Q.pal_chancellor || Q.puppet_chancellor) ? 1 : 0, rim: Q.rim_wing || ''};
         if (Q.date >= 60 && !trace.rim60) trace.rim60 = Q.rim_wing || '';
+        // each turn: which road step the leading wing waits at, and whether that step's own condition is met
+        if (Q.time !== trace._ltr && !Q.in_history && Q.road_card_ok && ROAD_NEEDS[Q.road_lead]) { const f = Q.road_lead, n = Q['road_' + f] || 0;
+          if (n < 3) { ROAD_AT[f + (n + 1)] = 1; if (ROAD_NEEDS[f][n](Q)) ROAD_MET[f + (n + 1)] = 1; } }
         if (Q.time !== trace._ltr) { trace._ltr = Q.time; for (const w in SW.WINGS) if (!(Q['rad_' + w] >= 0 && Q['rad_' + w] <= 100)) { premHit('radicalism outside 0-100'); break; } if (Q.date !== undefined) budgetPremises(Q); }
         if (game.scenes[eng.state.sceneId] && game.scenes[eng.state.sceneId].isCard) trace.cardPlays[eng.state.sceneId] = (trace.cardPlays[eng.state.sceneId] || 0) + 1;
         if (process.env.FORCE_MERGERS && Q.date >= 30 && !Q.union_done && Q.parties.includes('ind') && !Q.finale) { SW.unionVote(Q, 'stay'); if (!Q.union_passed) SW.blocJoin(Q, 'ind', 'mod', 'Republic Union'); }
@@ -728,9 +777,21 @@ function playOne(gameIndex) {
           const hand = eng.state.currentHands[eng.state.sceneId] || [];
           const decks = (eng.getCurrentChoices() || []).filter(c => game.scenes[c.id].isDeck && c.canChoose);
           const pinned = (eng.getCurrentChoices() || []).filter(c => game.scenes[c.id].isPinnedCard);
-          const usablePinned = pinned.filter(c => c.id === 'chancellery' ? (Q.rc_chancellor && Q.chan_powers > 0 && Math.random() < (POLICY === 'smart' ? 0.25 : 0.15)) :
+          // the leading wing's road card: opened only when its next step can be taken (a wing strategist always plays its own then)
+          // (a careful player with no route never opens it for the last step)
+          // (a wing strategist leaves other wings' roads alone, since a road partway done keeps its wing in the lead)
+          const roadPin = pinned.find(c => /^ca_road_/.test(c.id) && roadUsable(Q, c.id.slice(8)) && !(POLICY === 'smart' && c.id !== 'ca_road_' + STRAT && (ROAD_COST[STRAT] || (Q['road_' + c.id.slice(8)] || 0) >= 2)));
+          if (roadPin && POLICY === 'smart' && roadPin.id === 'ca_road_' + STRAT) { eng.playPinnedCard(roadPin.id); continue; }
+          // the Shadow Investigation: open whenever the investigators are free (the unmask strategist always investigates then)
+          const invPin = pinned.find(c => c.id === 'ca_investigate' && !(Q.investigate_timer > 0));
+          if (invPin && POLICY === 'smart' && STRAT === 'unmask') { eng.playPinnedCard(invPin.id); continue; }
+          const usablePinned = pinned.filter(c => /^ca_road_/.test(c.id) ? c === roadPin : c.id === 'ca_investigate' ? c === invPin : c.id === 'chancellery' ? (Q.rc_chancellor && Q.chan_powers > 0 && Math.random() < (POLICY === 'smart' ? 0.25 : 0.15)) :
             ((c.id.indexOf('shuffle') >= 0) ? Math.random() < (POLICY === 'smart' && (Q.n_advisors || 0) < 3 ? 0.6 : 0.15) : Q.advisor_action_timer <= 0));
           if (usablePinned.length && Math.random() < (POLICY === 'passive' ? 0 : (POLICY === 'smart' ? 0.8 : 0.35))) { eng.playPinnedCard(pick(usablePinned, c => c.id).id); continue; }
+          if (process.env.ROADTRACE && STRAT && Q.time !== trace._lrt) { trace._lrt = Q.time;
+            origLog('ROAD ' + [Q.date, 'lead=' + (Q.rc_lead || '-'), 'card_ok=' + Q.road_card_ok, 'timer=' + Q.wroad_timer, 'road=' + (Q['road_' + STRAT] || 0), 'cap=' + Q.capital, 'ready=' + roadReady(Q, STRAT),
+              'roadw=' + (Q.road_lead || '-') + ' plat=' + (Q.platform || '-') + ' gw=' + (Q['road_gw_' + STRAT] || 0) + '/' + (Q['road_gw_goal_' + STRAT] || 0) + ' war=' + (Q.war || 0) + ' accord=' + Q.road_accord_ok + ' strike=' + Q.road_strike_ok, 'sith=' + Q.sith_stage + '/' + (Q.suspects_open || 0) + ' ev=' + Math.round(Q.evidence * 10) / 10 + ' inv_t=' + Q.investigate_timer + ' cardok_inv=' + Q.cardok_investigate + ' brief=' + (Q.case_briefed || 0) + ' cw=' + (Q.case_work || 0) + ' built=' + (Q.case_built || 0) + ' ready=' + (Q.case_ready || 0) + ' ct=' + (Q.case_timer || 0),
+              'hand=' + hand.map(c => c.id).join(','), 'decks=' + decks.map(d => d.id + ':' + weightFor(d.id)).join(',')].join(' ')); }
           if (hand.length < sc.maxCards && decks.length && (hand.length === 0 || Math.random() < 0.6)) {
             const d = pick(decks, c => c.id);
             const res = eng.drawCard(d.id);
@@ -757,12 +818,16 @@ function playOne(gameIndex) {
         for (const c of (eng.getCurrentChoices() || [])) { const m = /\.idea_(\w+)$/.exec(c.id); if (m && !SW.ideaReady(Q, m[1])) PREMISE_HITS['an idea offered before it is ready'] = (PREMISE_HITS['an idea offered before it is ready'] || 0) + 1; }
         // a road's next step, shown on its card but locked
         { const m = /^ca_road_(inst|rimward|pacifist|hawk)$/.exec(eng.state.sceneId);
-          if (m && !Q.in_history) for (const c of (eng.getCurrentChoices() || [])) { const s = ROAD_STEP_OF(m[1], c.id.split('.')[1]); if (s && c.canChoose === false) ROAD_LOCKED[m[1] + s] = (ROAD_LOCKED[m[1] + s] || 0) + 1; } }
+          if (m && !Q.in_history) for (const c of (eng.getCurrentChoices() || [])) { const s = ROAD_STEP_OF(m[1], c.id.split('.')[1]); if (s && c.canChoose === false) ROAD_LOCKED[m[1] + s] = (ROAD_LOCKED[m[1] + s] || 0) + 1;
+            // the route bots' reading of the next step (roadReady) must match the card
+            if (s && s === (Q['road_' + m[1]] || 0) + 1 && (c.canChoose !== false) !== roadReady(Q, m[1])) premHit('the sim\'s roadReady disagrees with the road card'); } }
         const choices = (eng.getCurrentChoices() || []).map((c, i) => ({c, i})).filter(x => x.c.canChoose);
         if (!choices.length) { resolve({stuck: 'no choices at ' + eng.state.sceneId, Q, steps, visits}); return; }
         // avoid undo and back in automated play
         let pool = choices.filter(x => x.c.id !== 'easy_discard' && x.c.id !== 'go_back');
         if (!pool.length) pool = choices;
+        // a careful player goes back rather than take a step it would never choose
+        if (POLICY === 'smart' && pool.length < choices.length && pool.every(x => weightFor(x.c.id) === 0)) pool = choices.filter(x => pool.indexOf(x) < 0);
         const ch = pick(pool, x => x.c.id);
         {
           const m = /^chancellery\.(d_|dr_|rv_)(\w+)$/.exec(ch.c.id);
@@ -978,7 +1043,7 @@ function playOne(gameIndex) {
     }
     // the game's record, once every check on it has run
     if (JSON_OUT) rows.push(METRICS.gameRow(SW, Q, r, {g, errors: errors.length - before.errors, nan: nanHere,
-      premise: hitCount(false) - before.premise, text: hitCount(true) - before.text, roadTry: ROAD_TRIES, roadFail: ROAD_FAILS, roadLocked: ROAD_LOCKED}));
+      premise: hitCount(false) - before.premise, text: hitCount(true) - before.text, roadTry: ROAD_TRIES, roadFail: ROAD_FAILS, roadLocked: ROAD_LOCKED, roadAt: ROAD_AT, roadMet: ROAD_MET}));
     if (VERBOSE) origLog(g, e, Q.date_label, 'steps', r.steps, r.stuck || '', 'ep', Q.emergency_powers, 'ev', (Q.evidence || 0).toFixed(1), 'gp', Math.round(Q.grand_plan), 'rc', Q.rc_r, 'pal', Q.pal_r, 'ch', Q.chancellor);
   }
   origLog('policy', POLICY_ARG, 'games', GAMES);

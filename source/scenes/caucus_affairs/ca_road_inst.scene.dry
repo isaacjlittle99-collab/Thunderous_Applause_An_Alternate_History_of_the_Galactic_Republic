@@ -1,28 +1,32 @@
 title: The Constitutional Convention
 subtitle: Our Institutionalists' road: bind the office, whoever holds it.
-is-card: true
-tags: caucus_affairs
+is-pinned-card: true
+tags: advisor
 card-image: img/card_law.svg
-view-if: wroad_timer <= 0 and road_card_ok and rc_lead = "inst"
-on-arrival: turn_actions += 1; wroad_timer = 2; last_card_timer = "wroad"
+view-if: road_card_ok and road_lead = "inst"
 new-page: true
-on-display: {! SW.cardStuck(Q, this); !}
 
 = The Constitutional Convention
 
 Our Institutionalists do not expect the Republic to be saved by unmasking one man. Their remedy is to make the office itself too small to be dangerous, whoever holds it. A thousand years after Ruusan, they mean to give the Republic a second charter.
 
+[? if road_gw_open_inst : [? if not road_laid_inst : The next step needs [+ road_gw_left_inst +] of groundwork. ?][? if road_laid_inst : Our jurists have the groundwork for the next step, and [+ road_gw_togo_inst +] of their work would stand in for what it still lacks. ?] If our jurists are ready and we give them nothing to do, each idle turn costs a season of their drafting. ?]
+
+[? if road_gw_lost : Our jurists sat idle last turn, and a season of their drafting is lost. ?]
+
 - @convene: Call a Constitutional Convention.
 - @charter: Put the Second Ruusan Charter to the Senate.
 - @ratify: Send the Charter to the member worlds.
-- @easy_discard
-- @set_aside
+- @drafts: Have our jurists draft the Convention's reforms.
+- @whips: Win senators over to the Charter.
+- @assemblies: Take the Charter to the member worlds' assemblies.
+- @go_back: Back.
 
 @convene
 view-if: road_inst = 0
 subtitle: −1 political capital. The first step towards a second charter.
-choose-if: capital >= 1 and road_inst_ok
-unavailable-subtitle: [? if not road_inst_ok : Needs two constitutional or anti-corruption reforms in force. ?][? if road_inst_ok : Needs 1 political capital. ?]
+choose-if: wroad_timer <= 0 and road_laid_inst and capital >= 1 and road_inst_ok
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_inst : Needs [+ road_gw_left_inst +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_inst : [? if not road_inst_ok : Needs two constitutional or anti-corruption reforms in force. Our jurists' drafts can stand in for them, given [+ road_gw_togo_inst +]. ?][? if road_inst_ok : Needs 1 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'inst', 1); !}
 
 Jurists, clerks and senators of every bloc gather in the old Ruusan chamber beneath the Senate. The bureaucrats, who have waited a generation for someone to tidy the constitution, are delighted.
@@ -30,8 +34,8 @@ Jurists, clerks and senators of every bloc gather in the old Ruusan chamber bene
 @charter
 view-if: road_inst = 1
 subtitle: −2 political capital. Needs three fifths of the Senate, and would make every emergency power lapse after two years.
-choose-if: capital >= 2 and date >= road_wait_inst
-unavailable-subtitle: [? if date < road_wait_inst : The Senate turned the Charter down too recently to hear it again. ?][? if date >= road_wait_inst : Needs 2 political capital. ?]
+choose-if: wroad_timer <= 0 and road_laid_inst and capital >= 2 and date >= road_wait_inst
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_inst : Needs [+ road_gw_left_inst +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_inst : [? if date < road_wait_inst : The Senate turned the Charter down too recently to hear it again. ?][? if date >= road_wait_inst : Needs 2 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'inst', 2); !}
 
 [+ vote_html +]
@@ -41,10 +45,37 @@ on-arrival: {! SW.roadStep(Q, 'inst', 2); !}
 @ratify
 view-if: road_inst = 2
 subtitle: −1 political capital. If the member worlds ratify it, any move against the Charter becomes unconstitutional.
-choose-if: capital >= 1 and date >= road_wait_inst
-unavailable-subtitle: [? if date < road_wait_inst : The member worlds turned it down too recently. ?][? if date >= road_wait_inst : Needs 1 political capital. ?]
+choose-if: wroad_timer <= 0 and road_laid_inst and capital >= 1 and date >= road_wait_inst
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_inst : Needs [+ road_gw_left_inst +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_inst : [? if date < road_wait_inst : The member worlds turned it down too recently. ?][? if date >= road_wait_inst : Needs 1 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'inst', 3); !}
 
 [+ vote_html +]
 
 [? if road_ok : The member worlds ratify the Charter one by one, until it is the supreme law of the Republic. Any Chancellor who tries to rule beyond it will be acting outside the law, and every guard and governor will know it. ?][? if not road_ok : Too many member worlds hold back, waiting to see which way the Core goes. The Charter stands unratified, and the Convention will have to ask again. ?]
+
+@drafts
+view-if: road_gw_open_inst and road_inst = 0
+subtitle: A season of groundwork for the Convention, which needs [+ road_gw_togo_inst +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'inst'); !}
+
+[? if road_gw_open_inst : Our jurists spend the season drafting the reforms a Convention would open with, from a sunset on emergency powers to an honest register of what senators own. The drafts are good, and there are not yet enough of them. It will take [+ road_gw_togo_inst +] of this work before the Convention can open. ?][? if not road_gw_open_inst : The last drafts are finished and bound, enough of them to fill the Convention's first session. The Convention can open whenever we call it. Our jurists are already arguing over the order of business, and the clerks of the old Ruusan chamber have been told to air it out. ?]
+
+@whips
+view-if: road_gw_open_inst and road_inst = 1
+subtitle: A season of groundwork for the Charter vote, which needs [+ road_gw_togo_inst +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'inst'); !}
+
+[? if road_gw_open_inst : Our Institutionalists spend the season in senators' offices, one bloc at a time, explaining what the Charter would take from the Chancellery and what it would leave. Most senators want to see the final text before they promise anything. It will take [+ road_gw_togo_inst +] of this before the Charter is ready for the Senate. ?][? if not road_gw_open_inst : Enough senators have read the Charter, and argued with it, for it to go to the vote. Our whips think three fifths is within reach, though nobody on our benches will promise it until the roll is called. ?]
+
+@assemblies
+view-if: road_gw_open_inst and road_inst = 2
+subtitle: A season of groundwork for ratification, which needs [+ road_gw_togo_inst +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'inst'); !}
+
+[? if road_gw_open_inst : Our jurists travel from one member world's assembly to the next, answering the same questions about the Charter in a different chamber each week. Some assemblies are already persuaded, and others want more time. It will take [+ road_gw_togo_inst +] of this before enough worlds are ready to ratify. ?][? if not road_gw_open_inst : The member worlds' assemblies have heard the case for the Charter, most of them twice. Our jurists come home hoarse, with a count of enough assemblies to ratify it. Most of them are waiting for the Core worlds to vote first, and the Core worlds are waiting for us to ask. ?]

@@ -112,7 +112,7 @@ function summarise(rows, cfg) {
 // the metrics that are a yes or no for each game, shown as a share of games
 const RATES = new Set(['good', 'beaten', 'restored', 'finale', 'first_win', 'rc_chancellor_ever', 'rc_chancellor_end', 'pal_chancellor', 'war',
   'path_done', 'good_without_path', 'good_own_path', 'charges_ok', 'case_ready_seen', 'stuck']);
-const isRate = (m, k) => RATES.has(k) || /^(ending:|route:|path_|led_)/.test(k);
+const isRate = (m, k) => RATES.has(k) || /^(ending:|route:|path_|led_|ours_)/.test(k);
 // a 95% interval: Wilson's for a rate, the normal one for a mean
 function interval(m, n, rate) {
   if (!n) return [0, 0];
@@ -189,10 +189,12 @@ function funnel(cfg, rows) {
   } else {
     const f = cfg.path;
     out.push(line('the wing led the Caucus', count(r => r['led_' + f])));
+    out.push(line('its road was ours', count(r => r['ours_' + f])));
     out.push(line('its road card was played', count(r => r['card_' + f] > 0), 'plays per game: ' + (n ? (sum(r => r['card_' + f]) / n).toFixed(1) : 0)));
     for (let s = 1; s <= 3; s++) {
       const tried = sum(r => r['try_' + f + s]), failed = sum(r => r['fail_' + f + s]), locked = sum(r => r['locked_' + f + s] || 0);
-      const notes = [locked ? 'shown locked ' + locked + ' times in ' + count(r => r['locked_' + f + s] > 0) + ' games' : '', tried ? 'tried ' + tried + ' times, failed ' + failed : ''].filter(Boolean);
+      const at = count(r => r['at_' + f + s]), met = count(r => r['met_' + f + s]);
+      const notes = [at ? 'waited at in ' + at + ' games, its condition met in ' + met : '', locked ? 'shown locked ' + locked + ' times in ' + count(r => r['locked_' + f + s] > 0) + ' games' : '', tried ? 'tried ' + tried + ' times, failed ' + failed : ''].filter(Boolean);
       out.push(line('step ' + s + ' taken', count(r => r['road_' + f] >= s), notes.join('; ')));
     }
   }
