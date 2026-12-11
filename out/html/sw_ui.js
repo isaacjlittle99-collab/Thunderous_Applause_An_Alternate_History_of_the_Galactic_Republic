@@ -406,7 +406,7 @@
     h += row('Mid Rim separatism', SW.label('sep', Q.midrim_sep));
     h += row('Corporate separatism', SW.label('sep', Q.corporate_sep));
     h += head('Who would stand with the Senate?');
-    h += row('Jedi Order', SW.label('strength', Q.jedi_strength) + ' · public trust ' + SW.label('level', Q.jedi_standing));
+    h += row('Jedi Order', SW.label('strength', Q.jedi_strength) + ' · ' + tip('trust ' + SW.label('level', Q.jedi_standing), 'The public’s trust in the Order, which sets how much the Jedi count for if it comes to force.'));
     h += row('Judicial Forces', SW.label('strength', Q.judicial_forces));
     h += row('Member-world forces', SW.label('strength', Q.member_forces) + (Q.pact_formed ? ' (Defence Pact)' : ''));
     if (Q.clones > 0) h += row('Clone army', SW.label('strength', Q.clones) + (Q.army_oversight ? ' · Senate oversight' : ''));

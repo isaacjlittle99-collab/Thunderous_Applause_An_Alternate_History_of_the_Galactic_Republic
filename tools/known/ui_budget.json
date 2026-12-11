@@ -5,23 +5,23 @@
     "notes": 2
   },
   "senate": {
-    "words": 134,
+    "words": 132,
     "rows": 34,
     "notes": 4
   },
   "shadow": {
-    "words": 117,
-    "rows": 9,
+    "words": 73,
+    "rows": 10,
     "notes": 3
   },
   "forces": {
-    "words": 113,
-    "rows": 22,
+    "words": 86,
+    "rows": 20,
     "notes": 2
   },
   "economy": {
-    "words": 104,
-    "rows": 14,
+    "words": 84,
+    "rows": 12,
     "notes": 3
   },
   "polls": {
