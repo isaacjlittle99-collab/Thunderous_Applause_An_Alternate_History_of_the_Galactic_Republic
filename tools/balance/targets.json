@@ -1,0 +1,52 @@
+{
+  "about": "Which simulated players tools/balance.js runs, how many games each, and the rules their results must meet. A config id is ep<episode>:<policy>. In rules, * matches anything.",
+  "seed": 41,
+  "shard": 25,
+  "matrix": [
+    {"id": "ep1:random", "episode": 1, "policy": "random", "full": 500, "quick": 150},
+    {"id": "ep1:passive", "episode": 1, "policy": "passive", "full": 500, "quick": 100},
+    {"id": "ep1:reform", "episode": 1, "policy": "reform", "full": 500, "quick": 100},
+    {"id": "ep1:smart", "episode": 1, "policy": "smart", "full": 500, "quick": 150},
+    {"id": "ep1:smart:inst", "episode": 1, "policy": "smart:inst", "path": "inst", "full": 300, "quick": 60},
+    {"id": "ep1:smart:rimward", "episode": 1, "policy": "smart:rimward", "path": "rimward", "full": 300, "quick": 60},
+    {"id": "ep1:smart:pacifist", "episode": 1, "policy": "smart:pacifist", "path": "pacifist", "full": 300, "quick": 60},
+    {"id": "ep1:smart:hawk", "episode": 1, "policy": "smart:hawk", "path": "hawk", "full": 300, "quick": 60},
+    {"id": "ep1:smart:unmask", "episode": 1, "policy": "smart:unmask", "path": "unmask", "full": 300, "quick": 60},
+    {"id": "ep2:random", "episode": 2, "policy": "random", "full": 200, "quick": 0},
+    {"id": "ep2:smart", "episode": 2, "policy": "smart", "full": 200, "quick": 50},
+    {"id": "ep3:random", "episode": 3, "policy": "random", "full": 200, "quick": 0},
+    {"id": "ep3:smart", "episode": 3, "policy": "smart", "full": 200, "quick": 50}
+  ],
+  "headline": ["good", "beaten", "path_done", "first_win", "rc_chancellor_end", "debt", "crises_bacta", "crises_tibanna", "crises_spice", "worlds_lost", "budget_defeats", "core_revolts", "corruption", "faith"],
+  "rules": [
+    {
+      "id": "no-unfocused-wins",
+      "why": "A player who follows no path, whether random, passive, reform-minded or careful, never saves the Republic.",
+      "configs": ["ep*:random", "ep*:passive", "ep*:reform", "ep*:smart"],
+      "metric": "good", "max": 0, "level": "fail"
+    },
+    {
+      "id": "wins-need-a-path",
+      "why": "Every good ending is won by carrying one path through: a wing's road, or charges that stick.",
+      "configs": ["*"],
+      "metric": "good_without_path", "max": 0, "level": "fail"
+    },
+    {
+      "id": "routes-win-one-in-four",
+      "why": "A careful player committed to one path wins about one game in four.",
+      "configs": ["ep1:smart:*"],
+      "metric": "good", "min": 0.2, "max": 0.35, "level": "fail-full"
+    },
+    {
+      "id": "routes-win-by-their-own-path",
+      "why": "A committed player wins through the path it chose, not another.",
+      "configs": ["ep1:smart:*"],
+      "metric": "good_own_path", "min": 0.15, "level": "fail-full"
+    },
+    {"id": "no-script-errors", "why": "Scripts never throw.", "configs": ["*"], "metric": "errors", "max": 0, "level": "fail"},
+    {"id": "no-stuck-games", "why": "Every game reaches an ending.", "configs": ["*"], "metric": "stuck", "max": 0, "level": "fail"},
+    {"id": "no-nan", "why": "No quality ends a game as NaN.", "configs": ["*"], "metric": "nan", "max": 0, "level": "fail"},
+    {"id": "no-premise-violations", "why": "No event or card appears after an outcome has made it impossible.", "configs": ["*"], "metric": "premise", "max": 0, "level": "fail"},
+    {"id": "no-broken-text", "why": "No rendered text is broken or contradicts the state of the game.", "configs": ["*"], "metric": "text", "max": 0, "level": "fail"}
+  ]
+}

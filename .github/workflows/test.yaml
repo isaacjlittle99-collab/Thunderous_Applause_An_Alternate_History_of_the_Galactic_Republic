@@ -1,0 +1,87 @@
+# Checks every pull request, and every push to main: the fast checks, a quick balance run against the base
+# branch's baseline, and the browser tests. The balance report appears in the run's summary and as an artifact.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a new push to a pull request cancels the run still going for the last one
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install
+      - name: Build
+        run: npm run build
+      - name: Checks
+        run: npm test
+
+  balance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the base branch is needed for its baseline
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install
+      - name: Build
+        run: npm run build
+      - name: Find the base branch's baseline
+        run: |
+          BASE_REF="${{ github.base_ref || 'main' }}"
+          if git show "origin/$BASE_REF:tools/balance/baseline.json" > "$RUNNER_TEMP/base.json" 2>/dev/null; then
+            echo "BASE_ARG=--base $RUNNER_TEMP/base.json" >> "$GITHUB_ENV"
+            echo "Comparing with the baseline on $BASE_REF."
+          else
+            echo "BASE_ARG=--no-base" >> "$GITHUB_ENV"
+            echo "$BASE_REF has no baseline yet: checking the rules only."
+          fi
+      - name: Quick balance run
+        run: node tools/balance.js run --quick $BASE_ARG --out reports/balance/ci
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: balance-report
+          path: reports/balance/ci
+          if-no-files-found: ignore
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Browser tests
+        run: npm run test:browser

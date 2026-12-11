@@ -74,8 +74,10 @@ artwork, music or footage is included; all images are original abstract art.*
   their bloc's ideology at the time. Four of them can also hand out patronage, in six forms each, one offered at random
   whenever a committee's card is played, until the Senate expels its corrupt senators.
 - **Our own wings.** The Caucus's Institutionalists, Rimward wing, Pacifists and Hawks grow with what we do, turn radical
-  with the galaxy and with our choices, and contest our congress. Each, when it leads, has its own road to victory, its
-  own events, its own use of the Chancellery and its own ending.
+  with the galaxy and with our choices, and contest our congress. Each has its own road to victory, which the Caucus
+  follows once it adopts that wing's platform, and its own events, use of the Chancellery and ending. A road is built
+  from seasons of groundwork that is lost if the wing is left waiting. Saving the Republic needs one road carried
+  through, or charges against Palpatine that stick in the Senate.
 - **Backlash.** A wing turns radical when its own bloc backs what it opposes, and radical wings split off, sometimes
   forcing an emergency congress first. Palpatine's agents and the guilds' money work the grievances, anti-reform
   ministries can repeal reforms, the Rim starts under the Hutt-space Machine, and Palpatine's own bloc drifts to its
@@ -270,71 +272,76 @@ any new `*_timer` must be listed in `SW.TIMERS`.
 
 ## Testing tools
 
-Build first, then run the tools from the repository root.
+Build first (`npm run build`), then run everything from the repository root. Every pull request runs all three
+commands below on GitHub Actions (`.github/workflows/test.yaml`), and the balance report appears in the run's summary.
 
-1. Static checks: missing defaults, timers and suspicious names.
+```bash
+npm test
+```
 
-   ```bash
-   node tools/check.js "$PWD"
-   ```
+The fast checks, in about half a minute, with a table of what passed. Any failure prints that check's output and
+makes the command fail:
 
-2. Headless simulation: 200 seeded games with the `random` policy (`passive` and `reform` also exist).
-   It reports the ending distribution, soft-locks, `NaN` qualities and swallowed script errors.
-   Set `EPISODE=2` or `EPISODE=3` to start every game in a later episode.
+- `static`: qualities changed in scripts with no default in `SW.DEFAULTS` (they would become `NaN`), and timers
+  missing from `SW.TIMERS` (`tools/check.js`);
+- `scenarios`: crafted states and short playthroughs for the ideas, the episodes and the history before them, the
+  epilogues, old saves and the standing budget (`tools/scenarios.js`);
+- `state-sweep`: every card and event rendered under each government, for wording that is wrong for who governs
+  (`tools/state_sweep.js`);
+- `text-sweep`: Palpatine in office where he may not be (`tools/text_sweep.py`);
+- `style` and `text-clash`: the style guide's checks (see [Writing the game's text](#writing-the-games-text));
+- `render`: text that renders wrongly in four states of the game. The problems already known are listed in
+  `tools/known/render_text.txt`, and only new ones fail. When you fix one, take its line out of the file;
+- `editor`: the card and event editor reads, writes and compiles every scene exactly (`tools/check_editor.js`).
 
-   ```bash
-   node tools/sim.js "$PWD" 200 random 1
-   ```
+`--only render,static` runs some of them, and `--verbose` prints every check's output.
 
-3. Browser smoke test with Playwright: plays 3 full games through the real UI, one in each episode, and saves
-   screenshots.
+```bash
+npm run test:browser
+```
 
-   ```bash
-   node tools/smoke.js "$PWD" /tmp/shots 3
-   ```
+The browser tests, with Playwright: three full games through the real interface, one in each episode
+(`tools/smoke.js`); editing, playtesting and exporting a mod in the editor (`tools/editor_smoke.js`); and offline
+play and updates, served the way GitHub Pages serves them (`tools/offline_smoke.js`). Screenshots go to a
+temporary folder.
 
-4. Editor checks: every scene file reads and writes back exactly, edits compile to the same game, a mod spliced
-   into the game equals a full compile, and the out-of-date check picks out exactly the files the game has changed.
+```bash
+npm run balance
+```
 
-   ```bash
-   node tools/check_editor.js
-   ```
+The balance checks: simulated players by the hundred, checked against the rules in `tools/balance/targets.json`
+and compared with the baseline in `tools/balance/baseline.json`. A quick run takes about 5 minutes on four cores,
+and `npm run balance:full` about 25.
 
-5. Editor browser test: edits, adds and removes choices, creates a card and an event, playtests them, switches a card
-   off, exports and imports the mod, and checks the warning for a mod made for an older version.
+- **The players.** `random` picks at random, `passive` tables and supports, `reform` leans towards reform without a
+  plan, `smart` plays carefully, and `smart:<path>` is a careful player committed to one path to victory (a wing's
+  road, or `unmask`). Each config is an episode and a player, such as `ep1:smart:hawk`. Game *n* of a config is
+  always the same game, so runs can be compared directly.
+- **The rules.** Players who follow no path never reach a good ending; every good ending completes a path; a
+  committed player wins about one game in four, mostly through its own path; and no game has a script error, gets
+  stuck, ends with a `NaN` quality, breaks a premise or shows broken text. A rule at level `fail` fails the run.
+  One at `fail-full` fails a full run and only warns in a quick one, since a quick run's error bars are too wide
+  for it.
+- **The report** is written to `reports/balance/<time>-<mode>/report.md`. It gives the verdict, failures in play,
+  each rule with its 95% interval, the headline numbers beside the baseline's, and how far each committed player
+  got along its path. Last comes every change from the baseline, by Welch's z. A change with |z| of 3 or more is a
+  **shift**, and one of 2 or more is **possible**. By chance alone, about 1 comparison in 370 is a shift and 1 in 22
+  is a possible change, and the report says how many to expect.
+- **Options.** `--only 'ep1:smart:*'` runs some configs, `--games 40` sets the number of games, `--jobs 2` limits
+  the processes, and `--base <file or run folder>` compares with something other than the baseline. To compare two
+  finished runs, use `node tools/balance.js compare <run folder> --base <other run folder>`.
+- **The baseline.** `npm run balance:baseline` makes a full run and writes it as the new baseline. Refresh it in
+  the same pull request as a change meant to move the balance, so that the diff and the report show what moved.
+  Pull requests are compared with the baseline on their base branch.
 
-   ```bash
-   node tools/editor_smoke.js "$PWD" /tmp/editor-shots
-   ```
+The simulator behind the balance checks can also be run alone, for its long text audit of one config:
 
-6. Wording sweep: renders every card and event with the Caucus as Chancellor, in Palpatine's government, in another
-   bloc's government, and in opposition to each. It reports what a player should never read in that state:
-   - opposition-style options (blaming or warning about the Chancellery) while the Caucus governs;
-   - Palpatine's bloc name used as if it were a person;
-   - "Chancellor Palpatine" while he is out of office;
-   - leftover template text.
+```bash
+node tools/sim.js "$PWD" 200 random 1
+```
 
-   It exits with status 1 if it finds anything.
-
-   ```bash
-   node tools/state_sweep.js "$PWD"
-   ```
-
-7. Scenario checks: crafted states and short playthroughs for the ideas, the episodes and the history before them,
-   the epilogues and old saves, with regression checks for the politics between blocs, Coruscant and his circle.
-   It exits with status 1 if any check fails.
-
-   ```bash
-   node tools/scenarios.js "$PWD"
-   ```
-
-8. Offline and update test: serves a copy of `out/html` the way GitHub Pages does (browsers may keep each file for
-   10 minutes), publishes new versions while the browser holds the old one, and checks that the game still opens
-   offline, offers a reload, reloads into the new version, and keeps the autosave.
-
-   ```bash
-   node tools/offline_smoke.js "$PWD" /tmp/offline-shots
-   ```
+Its arguments are the number of games, the player and the seed. Set `EPISODE=2` or `EPISODE=3` to start every game
+in a later episode. `--from <n>` starts at game *n*, and `--json <file>` writes one record per game.
 
 ## Writing the game's text
 

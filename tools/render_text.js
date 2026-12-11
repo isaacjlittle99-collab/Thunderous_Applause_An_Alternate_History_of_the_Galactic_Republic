@@ -18,7 +18,9 @@
 // engine did not read ([+, [?, ?]), a space before punctuation, empty brackets, a doubled word, and passages
 // or choices that fail to render. Spaces are collapsed as the browser does. Some events take names from the
 // code that fires them, so opened alone they show gaps: compare problems.txt (in the outdir) with the same
-// run on main, not with nothing. Without an outdir, only the report is printed.
+// run on main, not with nothing. Without an outdir, only the report is printed. With --known <file>, the problems
+// listed there are expected and only new ones fail (npm test uses tools/known/render_text.txt); --update-known
+// rewrites the file with the problems found now.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -36,6 +38,9 @@ if (require.main !== module) { module.exports = {STATE_D: STATE_D}; return; }
 
 const args = process.argv.slice(2);
 const k0 = args.indexOf('--only'); const ONLY = k0 >= 0 ? args.splice(k0, 2)[1] : null;
+// --known <file>: the problems already known, one per line; only new ones fail. --update-known rewrites the file.
+const k1 = args.indexOf('--known'); const KNOWN = k1 >= 0 ? path.resolve(args.splice(k1, 2)[1]) : null;
+const k2 = args.indexOf('--update-known'); const UPDATE_KNOWN = k2 >= 0 ? !!args.splice(k2, 1) : false;
 const repo = path.resolve(args[0] || path.join(__dirname, '..'));
 const outDir = args[1] ? path.resolve(args[1]) : null;
 globalThis.window = undefined;
@@ -149,7 +154,27 @@ E.convertJSONToGame(fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8'), (
     fs.writeFileSync(path.join(outDir, 'problems.txt'), uniq.join('\n') + '\n');
     say('wrote ' + Object.keys(pages).length + ' areas and problems.txt to ' + outDir);
   }
-  uniq.forEach((f) => say('  ' + f.slice(0, 260)));
-  say('render: ' + uniq.length + ' problem(s) in ' + ids.length + ' passages, 4 states each');
-  process.exitCode = uniq.length ? 1 : 0;
+  if (KNOWN && UPDATE_KNOWN && !ONLY) {
+    fs.mkdirSync(path.dirname(KNOWN), {recursive: true});
+    fs.writeFileSync(KNOWN, uniq.join('\n') + (uniq.length ? '\n' : ''));
+    say('wrote ' + uniq.length + ' known problem(s) to ' + path.relative(process.cwd(), KNOWN));
+  }
+  if (KNOWN) {
+    const known = fs.existsSync(KNOWN) ? fs.readFileSync(KNOWN, 'utf8').split('\n').filter(Boolean) : [];
+    const knownSet = new Set(known), found = new Set(uniq);
+    const fresh = uniq.filter((f) => !knownSet.has(f));
+    // with --only, problems outside the chosen scenes are not looked for, so none can be called fixed
+    const fixed = ONLY ? [] : known.filter((f) => !found.has(f));
+    fresh.forEach((f) => say('  NEW ' + f.slice(0, 260)));
+    if (fixed.length) {
+      say(fixed.length + ' known problem(s) no longer found; take them out of ' + path.relative(process.cwd(), KNOWN) + ' (or run with --update-known):');
+      fixed.forEach((f) => say('  FIXED ' + f.slice(0, 260)));
+    }
+    say('render: ' + uniq.length + ' problem(s) in ' + ids.length + ' passages, 4 states each; ' + fresh.length + ' new, ' + (uniq.length - fresh.length) + ' known');
+    process.exitCode = fresh.length ? 1 : 0;
+  } else {
+    uniq.forEach((f) => say('  ' + f.slice(0, 260)));
+    say('render: ' + uniq.length + ' problem(s) in ' + ids.length + ' passages, 4 states each');
+    process.exitCode = uniq.length ? 1 : 0;
+  }
 });

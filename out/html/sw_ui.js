@@ -536,6 +536,7 @@
     ['ending_divided', 'The Galaxy Divided', 'Keep a Free Republic alive against the Empire.'],
     ['ending_protectorate', 'The Jedi Protectorate', 'See the Jedi rule the Republic.'],
     ['ending_admirals', 'The Admirals\' Republic', 'Destroy the Sith Lord but not his powers.'],
+    ['ending_unchanged', 'The Republic Unchanged', 'Stop the Sith with no path carried through.'],
     ['ending_hollow_crown', 'The Hollow Crown', 'Become what you fought.'],
     ['ending_confederacy', 'Confederacy Triumphant', 'Lose the Clone Wars.'],
     ['ending_endless_war', 'The Endless War', 'End the game with the Clone Wars still raging and neither side able to win.'],

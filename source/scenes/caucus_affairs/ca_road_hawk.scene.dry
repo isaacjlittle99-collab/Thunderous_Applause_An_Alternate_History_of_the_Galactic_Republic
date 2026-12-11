@@ -1,28 +1,32 @@
 title: The Senate's Sword
 subtitle: Our Hawks' road: an army that answers to the Senate, and the will to use it.
-is-card: true
-tags: caucus_affairs
+is-pinned-card: true
+tags: advisor
 card-image: img/card_forces.svg
-view-if: wroad_timer <= 0 and road_card_ok and rc_lead = "hawk"
-on-arrival: turn_actions += 1; wroad_timer = 2; last_card_timer = "wroad"
+view-if: road_card_ok and road_lead = "hawk"
 new-page: true
-on-display: {! SW.cardStuck(Q, this); !}
 
 = The Senate's Sword
 
 Our Hawks trust no Chancellor, and least of all one who keeps asking for more powers. If the Republic's enemy sits in its own government, they argue, the Senate will need soldiers of its own to remove him, and it should start recruiting them now.
 
+[? if road_gw_open_hawk : [? if not road_laid_hawk : The next step needs [+ road_gw_left_hawk +] of groundwork. ?] If our Hawks are ready and we give them no orders, each turn costs a season of the officers they have won. ?]
+
+[? if road_gw_lost : Our Hawks waited for orders last turn, and a season of their work is lost. ?]
+
 - @raise: Raise a Senate army.
 - @oath: Bind the officer corps by oath to the Senate.
 - @seize: Send the Senate's forces to seize [+ pal_title +].
-- @easy_discard
-- @set_aside
+- @volunteers: Recruit volunteers for the Judicial Forces.
+- @officers: Sound out the officer corps.
+- @testimony: Take the officers' testimony against [+ pal_title +].
+- @go_back: Back.
 
 @raise
 view-if: road_hawk = 0
 subtitle: −1 political capital. Stronger Judicial Forces, and a Navy more loyal to the Senate.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
+choose-if: wroad_timer <= 0 and road_laid_hawk and capital >= 1
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_hawk : Needs [+ road_gw_left_hawk +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_hawk : Needs 1 political capital. ?]
 on-arrival: {! SW.roadStep(Q, 'hawk', 1); !}
 
 Two new squadrons of Judicial cruisers are commissioned in orbit over Coruscant. Their crews are volunteers, and they swear to the Senate and to nobody else.
@@ -30,8 +34,8 @@ Two new squadrons of Judicial cruisers are commissioned in orbit over Coruscant.
 @oath
 view-if: road_hawk = 1
 subtitle: The Navy's officers will answer to the Senate before any Chancellor.
-choose-if: judicial_forces >= 4
-unavailable-subtitle: Needs Judicial Forces of substantial strength. The officers will not swear to a Senate with no forces of its own.
+choose-if: wroad_timer <= 0 and road_laid_hawk and judicial_forces >= 4
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_hawk : Needs [+ road_gw_left_hawk +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_hawk : Needs Judicial Forces of substantial strength. The officers will not swear to a Senate with no forces of its own. ?]
 on-arrival: {! SW.roadStep(Q, 'hawk', 2); !}
 
 On the parade ground before the Senate, the Republic's officers swear a new oath, to the Senate and its laws before any Chancellor. The ceremony takes an hour, and the Chancellery sends nobody to watch it. [? if clones > 0 : The clone commanders swear it too, in perfect unison. ?]
@@ -39,7 +43,34 @@ On the parade ground before the Senate, the Republic's officers swear a new oath
 @seize
 view-if: road_hawk = 2
 subtitle: −2 political capital. The Senate's forces move before he does.
-choose-if: capital >= 2 and road_strike_ok
-unavailable-subtitle: [? if not road_strike_ok : Needs the Sith Lord named, or a Chancellor holding six emergency powers or more. ?][? if road_strike_ok : Needs 2 political capital. ?]
+choose-if: wroad_timer <= 0 and road_laid_hawk and capital >= 2 and road_strike_ok
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_hawk : Needs [+ road_gw_left_hawk +] of groundwork. [? if not road_strike_ok : It also needs the Sith Lord named, or a Chancellor holding three emergency powers or more. ?] ?][? if wroad_timer <= 0 and road_laid_hawk : [? if not road_strike_ok : Needs the Sith Lord named, or a Chancellor holding three emergency powers or more. ?][? if road_strike_ok : Needs 2 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'hawk', 3); !}
 go-to: rec_senate_sword
+
+@volunteers
+view-if: road_gw_open_hawk and road_hawk = 0
+subtitle: A season of groundwork for a Senate army, which needs [+ road_gw_togo_hawk +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'hawk'); !}
+
+[? if road_gw_open_hawk : Our Hawks spend the season recruiting for the Judicial Forces in the veterans' halls of the Core, looking for officers who would serve the Senate before any Chancellor. They find some, and turn more away. It will take [+ road_gw_togo_hawk +] of this before there are crews enough for new squadrons. ?][? if not road_gw_open_hawk : Our Hawks have crews enough for two new squadrons of Judicial cruisers, every one of them a volunteer. The Senate can commission the squadrons whenever we ask it to, and the shipyards over Coruscant have the hulls ready. ?]
+
+@officers
+view-if: road_gw_open_hawk and road_hawk = 1
+subtitle: A season of groundwork for the officers' oath, which needs [+ road_gw_togo_hawk +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'hawk'); !}
+
+[? if road_gw_open_hawk : Our Hawks spend the season dining with the Navy's captains and the Judicial Forces' commanders, one table at a time, asking each of them whether they would swear to the Senate before any Chancellor. Most of them say they would, in private. It will take [+ road_gw_togo_hawk +] of this before enough of them will say it on a parade ground. ?][? if not road_gw_open_hawk : Enough of the officer corps has promised, in private, to swear the Senate's oath in public. Our Hawks have the names, and the parade ground before the Senate is free on the first day of the next season. ?]
+
+@testimony
+view-if: road_gw_open_hawk and road_hawk = 2
+subtitle: A season of groundwork for a move against [+ pal_title +], which needs [+ road_gw_togo_hawk +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'hawk'); !}
+
+[? if road_gw_open_hawk : Officers who have served in the Chancellery's guard come to us one at a time, at night, and say what they have seen. Our lawyers write it down. It will take [+ road_gw_togo_hawk +] of this before the officers named in it are ready to move against him. ?][? if not road_gw_open_hawk : The officers' statements fill a locked case in the Security committee's vault. They prove nothing a court would call a crime, but the officers named in them are ready to move on the day the Senate has cause. ?]

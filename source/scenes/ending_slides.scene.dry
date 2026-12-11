@@ -22,7 +22,7 @@ Q.epilogue_shape = SW.epilogueShape(Q);
 Q.epilogue_html = SW.epilogueHtml(Q);
 Q.game_over_reached = 1;
 !}
-go-to: ep_reborn if ending = "reborn"; ep_endures if ending = "endures"; ep_second_reformation if ending = "second_reformation"; ep_republic_whole if ending = "republic_whole"; ep_long_peace if ending = "long_peace"; ep_senate_sword if ending = "senate_sword"; ep_blood if ending = "blood"; ep_divided if ending = "divided"; ep_protectorate if ending = "protectorate"; ep_admirals if ending = "admirals"; ep_hollow if ending = "hollow_crown"; ep_confederacy if ending = "confederacy"; ep_sith_confederacy if ending = "sith_confederacy"; ep_republic_falls if ending = "republic_falls"; ep_dissolved if ending = "dissolved"; ep_endless if ending = "endless_war"; ep_empire if ending = "empire"
+go-to: ep_reborn if ending = "reborn"; ep_endures if ending = "endures"; ep_second_reformation if ending = "second_reformation"; ep_republic_whole if ending = "republic_whole"; ep_long_peace if ending = "long_peace"; ep_senate_sword if ending = "senate_sword"; ep_blood if ending = "blood"; ep_divided if ending = "divided"; ep_protectorate if ending = "protectorate"; ep_admirals if ending = "admirals"; ep_unchanged if ending = "unchanged"; ep_hollow if ending = "hollow_crown"; ep_confederacy if ending = "confederacy"; ep_sith_confederacy if ending = "sith_confederacy"; ep_republic_falls if ending = "republic_falls"; ep_dissolved if ending = "dissolved"; ep_endless if ending = "endless_war"; ep_empire if ending = "empire"
 
 @ep_reborn
 go-to: legacy
@@ -83,6 +83,15 @@ go-to: legacy
 [? if admirals_strike : The Sith Lord has fallen, and the admirals have not. In the weeks after his arrest they take the Republic, with the emergency powers he left behind and the human-first officers he promoted. ?][? if admirals_coup and not admirals_strike : Wilhuff Tarkin's Council of Admirals rules "until victory", and victory keeps receding. The Senate is suspended, then recalled as an advisory chamber. In the Chancellery district, a retired senator from Naboo offers the admirals his advice, and they have the sense to take it. ?][? if not admirals_coup : Darth Sidious is gone, but the machine he built runs on without him. The emergency powers, the sector governors and the security services pass to the men who served him: [? if not amedda_arrested and not amedda_removed : Vice Chair Mas Amedda, ?]Governor Tarkin, and the admirals of the Grand Army. They talk of order, of stability, and of the danger the Jedi pose. ?]
 
 The Republic survives in name. The Senate meets when it is permitted to. It is not the Empire, and it is not the Republic the Caucus fought for.
+
+@ep_unchanged
+go-to: legacy
+
+= The Republic Unchanged
+
+[? if not shadow_remains : Darth Sidious is gone, and the Republic that let him rise stands exactly as he found it. ?][? if shadow_remains : Chancellor Palpatine leaves office at the end of his term, stripped of his powers, and he is never charged. He retires to Naboo, and the Jedi never learn what he is. ?] The Caucus has spent these years fighting one man, and it has nothing ready for the morning after.
+
+[? if emergency_powers >= 3 : The next Chancellor inherits the emergency powers whole. ?][? if corruption >= 60 : The guilds go back to buying votes. ?] The Senate returns to its old business. No charter binds the office, and the Rim's grievances wait where they were. Every gap in the constitution that let him climb to the top is still open.
 
 @ep_hollow
 go-to: legacy
