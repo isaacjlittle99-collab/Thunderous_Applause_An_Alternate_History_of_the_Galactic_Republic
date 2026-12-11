@@ -10,7 +10,8 @@
     "test:browser": "node tools/test.js --browser",
     "balance": "node tools/balance.js run --quick",
     "balance:full": "node tools/balance.js run --full",
-    "balance:baseline": "node tools/balance.js baseline"
+    "balance:baseline": "node tools/balance.js baseline",
+    "influence": "node tools/influence.js"
   },
   "repository": {
     "type": "git",
