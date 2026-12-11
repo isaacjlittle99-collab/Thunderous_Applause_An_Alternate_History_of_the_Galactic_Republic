@@ -244,8 +244,11 @@
       h += head('Coruscant');
       var yrs = Math.max(0, Math.ceil(((Q.csc_next || 0) - Q.date) / 12));
       var seats = (Q.csc_parties || []).length ? 'Council seats: ' + Q.csc_parties.map(function (x) { return SW.name(Q, x) + ' ' + (Q['csc_' + x] || 0); }).join(', ') + '. Next election in ' + yrs + ' year' + (yrs === 1 ? '' : 's') + '.' : '';
-      var council = SW.cscName(Q, Q.csc_govt || []);
-      h += row('Planetary Council', tip((Q.csc_govt || []).indexOf('rc') >= 0 ? '<b class="good">' + council + '</b>' : council, seats));
+      // the leading party, and how many govern with it; the whole council on hover
+      var cg = Q.csc_govt || [], council = SW.cscName(Q, cg);
+      var top = cg.slice().sort(function (a, b) { return (Q['csc_' + b] || 0) - (Q['csc_' + a] || 0); })[0];
+      var lead = cg.length ? SW.name(Q, top) + (cg.length > 1 ? ' + ' + (cg.length - 1) : '') : council;
+      h += row('Planetary Council', tip(cg.indexOf('rc') >= 0 ? '<b class="good">' + lead + '</b>' : lead, (cg.length > 1 ? 'Governed by ' + council + '. ' : '') + seats));
       var csf = Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5;
       h += row('Security Force', '<span class="' + (csf >= 0.54 ? 'good' : (csf < 0.41 ? 'bad' : 'warn')) + '">' + SW.csfWord(csf) + '</span>');
     }
@@ -375,7 +378,10 @@
   function forcesTab(Q) {
     var h = head(Q.war ? 'The ' + (Q.war_name || 'Clone Wars') : 'Peace and its enemies');
     if (Q.war) {
-      h += row('The war as a whole', SW.label('war', Q.war_balance));
+      // one headline for the war, which decides how it ends; the measures behind it on hover
+      var ws = Q.war_state || (SW.warStateWord ? SW.warStateWord(Q) : '');
+      var wsWord = ws === 'won' ? '<span class="good">being won</span>' : (ws === 'lost' ? '<b class="bad">being lost</b>' : '<span class="warn">in the balance</span>');
+      h += row(tip('How the war stands', 'The war as a whole: ' + plain(SW.label('war', Q.war_balance)) + '. The Republic against the Confederacy: ' + plain(SW.label('ratio', Q.war_ratio)) + '.'), wsWord);
       if (SW.FRONTS) {
         for (var fi = 0; fi < SW.FRONTS.length; fi++) {
           var fr = SW.FRONTS[fi];
@@ -383,12 +389,9 @@
         }
       }
       if (Q.war_aim_text) h += row('War aim', Q.war_aim_text);
-      h += row('Strategy set by', SW.warCommand && SW.warCommand(Q) ? '<span class="good">the Caucus</span>' : 'the Chancellor\'s War Council');
+      h += row('Strategy', SW.warCommand && SW.warCommand(Q) ? '<span class="good">ours</span>' : 'the War Council\'s');
       h += row('War-weariness', SW.label('level', Q.war_weariness)) + bar(Q.war_weariness, 100, 'bad-fill');
-      var ws = Q.war_state || (SW.warStateWord ? SW.warStateWord(Q) : '');
-      if (ws) h += row('How the war stands', ws === 'won' ? '<span class="good">being won</span>' : (ws === 'lost' ? '<b class="bad">being lost</b>' : '<span class="warn">in the balance</span>'));
-      h += row('Republic against Confederacy', SW.label('ratio', Q.war_ratio));
-      if (Q.worlds_lost_list) h += row('Worlds held by the Separatists', '<span class="bad">' + Q.worlds_lost_list + '</span>');
+      if (Q.worlds_lost_list) h += row('Worlds lost', '<span class="bad">' + Q.worlds_lost_list + '</span>');
     }
     if (Q.date >= 24 && !Q.war_won && !Q.federal_compact) h += row('The Separatist cause', Q.sep_growing ? '<span class="warn">gathering strength</span>' : '<span class="good">held back</span>');
     if (Q.sidious_fled) h += row('The Confederacy\'s master', '<b class="bad">Darth Sidious</b>');
@@ -400,13 +403,14 @@
     h += row('Judicial Forces', SW.label('strength', Q.judicial_forces));
     h += row('Member-world forces', SW.label('strength', Q.member_forces) + (Q.pact_formed ? ' (Defence Pact)' : ''));
     if (Q.clones > 0) h += row('Clone army', SW.label('strength', Q.clones) + (Q.army_oversight ? ' · Senate oversight' : ''));
-    if (Q.clones > 0) h += row('Navy loyalty to the Senate', SW.label('level', Q.navy_loyalty));
-    h += row('Senate Guard', Q.senate_guard_reformed ? '<span class="good">loyal to the Senate</span>' : 'answers to the Chancellor');
-    h += row(tip('Balance, if it came to it', 'A rough estimate of loyal forces against everyone who might obey the Chancellor alone.'), SW.label('ratio', Q.force_ratio));
+    if (Q.clones > 0) h += row(tip('Navy loyalty', 'How far the Navy would obey the Senate against the Chancellor.'), SW.label('level', Q.navy_loyalty));
+    h += row('Senate Guard', Q.senate_guard_reformed ? '<span class="good">the Senate’s</span>' : 'the Chancellor’s');
+    h += row(tip('Balance', 'If it came to force: a rough estimate of loyal forces against everyone who might obey the Chancellor alone.'), SW.label('ratio', Q.force_ratio));
     return h;
   }
 
   // the standing budget, one row a line, as the Economy tab shows it (the budget's own pages show more)
+  var SHORT_LINE = {subsidies: 'Subsidies', repay: 'Debt repayment', tariffs: 'Tariffs', levy: 'Core levy', spice: 'Spice duty'};
   function budgetRows(Q) {
     var plan = SW.budgetPlan(Q, ''), out = '';
     var lines = SW.BL_PROG.concat(SW.BL_TAX, SW.BL_EM);
@@ -414,8 +418,9 @@
       var id = lines[i], L = SW.BUDGET_LINES[id], lv = plan.lv[id], was = Q['bl_' + id] || 0;
       if (!lv && !was) continue;
       var amt = L.kind === 'spend' ? SW.round1(SW.lineCost(Q, id, lv)) : SW.round1(lv * L.yield(Q));
-      var nm = L.em ? SW.cap(L.name) : (id === 'defence' && (Q.clones || 0) > 0 ? (Q.army_oversight ? 'Defence and the Senate\'s army' : 'Defence and the Grand Army') : SW.cap(L.name));
-      var v = L.em ? (lv ? 'for the ' + SW.name(Q, L.em) : 'ended') : SW.LEVEL_WORDS[L.kind][lv];
+      // a short name, and the full one on hover
+      var nm = L.em ? tip('Earmark', SW.cap(L.name)) : (SHORT_LINE[id] ? tip(SHORT_LINE[id], SW.cap(L.name)) : SW.cap(L.name));
+      var v = L.em ? (lv ? SW.span(Q, L.em) : 'ended') : SW.LEVEL_WORDS[L.kind][lv];
       if (lv) v += ' · ' + (L.kind === 'spend' ? '−' : '+') + amt;
       out += row(nm, v);
     }
@@ -446,7 +451,7 @@
     if (gp < 60 && Q.guild_patience_why) h += warn('Angered by ' + Q.guild_patience_why + '. ' + SW.guildNextStep(Q) + (Q.guild_lobby ? ' Guild lobbyists are working against our bills.' : ''), gp < 35 ? 'bad' : 'warn');
     var pg = Q.patrons_goodwill === undefined ? 60 : Q.patrons_goodwill;
     h += row('Our Core patrons', SW.patronsLabel(pg) + (Q.patron_adj ? ' · ' + (Q.patron_adj > 0 ? '+' : '') + Q.patron_adj + ' capital a year' : ''));
-    if ((Q.rim_donors || 0) >= 1) h += row('Rim grassroots donors', '+' + Math.floor(Q.rim_donors) + ' capital a year');
+    if ((Q.rim_donors || 0) >= 1) h += row(tip('Rim donors', 'Grassroots donors on the Rim.'), '+' + Math.floor(Q.rim_donors) + ' capital a year');
     var tired = [];
     for (var mi = 0; mi < SW.BL_MEASURE_IDS.length; mi++) { var src = SW.BL_MEASURE_IDS[mi]; if ((Q['rev_streak_' + src] || 0) >= 2) tired.push(SW.BUDGET_MEASURES[src].name + ' (' + Q['rev_streak_' + src] + ' years running)'); }
     if (tired.length) h += warn('Tax fatigue: ' + tired.join(', ') + '.');
