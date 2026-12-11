@@ -248,9 +248,11 @@
       var cg = Q.csc_govt || [], council = SW.cscName(Q, cg);
       var top = cg.slice().sort(function (a, b) { return (Q['csc_' + b] || 0) - (Q['csc_' + a] || 0); })[0];
       var lead = cg.length ? SW.name(Q, top) + (cg.length > 1 ? ' + ' + (cg.length - 1) : '') : council;
-      h += row('Planetary Council', tip(cg.indexOf('rc') >= 0 ? '<b class="good">' + lead + '</b>' : lead, (cg.length > 1 ? 'Governed by ' + council + '. ' : '') + seats));
+      // the Security Force follows the council: on hover, with a row of its own only once it turns against the Senate
       var csf = Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5;
-      h += row(tip('Security Force', 'Coruscant’s police. A loyal Force helps any arrest of the Chancellor and a disloyal one hinders it, and it counts in the final reckoning.'), '<span class="' + (csf >= 0.54 ? 'good' : (csf < 0.41 ? 'bad' : 'warn')) + '">' + SW.csfWord(csf) + '</span>');
+      h += row('Planetary Council', tip(cg.indexOf('rc') >= 0 ? '<b class="good">' + lead + '</b>' : lead, [cg.length > 1 ? 'Governed by ' + council + '.' : '', seats,
+        'Its Security Force is ' + SW.csfWord(csf) + '.'].filter(Boolean).join(' ')));
+      if (csf < 0.41) h += row(tip('Security Force', 'Coruscant’s police, set against the Senate by the council. A disloyal Force hinders any arrest of the Chancellor and counts for him in the final reckoning.'), '<span class="bad">' + SW.csfWord(csf) + '</span>');
     }
     h += head('Our relations', 'Hover over a bloc for how firmly its leader holds the line, what it needs from us to govern with us, and whom it will not govern with.');
     var partyOk = function (x) { return Q.parties.indexOf(x) >= 0; };

@@ -17,7 +17,7 @@
     {"id": "ideas", "tab": "Status", "label": "Ideas", "kind": "structural", "qualities": ["ideas"], "why": "ideas open bills on the committee cards", "holocron": "idea"},
     {"id": "seats", "tab": "Senate", "label": "Senate composition", "kind": "structural", "qualities": ["rc_r", "pal_r", "mod_r"], "why": "seats decide every vote and the elections for Chancellor", "holocron": "seats"},
     {"id": "coruscant", "tab": "Senate", "label": "Coruscant's Planetary Council", "kind": "structural", "qualities": ["csc_govt", "csc_next"], "why": "the council's government moves the Security Force", "holocron": "Planetary Council"},
-    {"id": "csf", "tab": "Senate", "label": "Coruscant Security Force", "kind": "meter", "push": "csf_loyalty=0.15@132+", "qualities": ["csf_loyalty", "csc_govt"], "why": "it drifts each turn towards a level set by the Planetary Council, so the push is held; the council's government is its lever", "holocron": "Security Force"},
+    {"id": "csf", "tab": "Senate", "label": "Coruscant Security Force", "kind": "readout", "qualities": ["csf_loyalty", "csc_govt"], "why": "shown on the Planetary Council's hover, and as a warning row once disloyal: held disloyal from the war on, it changes about one game in a hundred", "holocron": "Security Force"},
     {"id": "rel_pal", "tab": "Senate", "label": "Relations: the Chancellor's bloc", "kind": "meter", "push": "pal_relation:-20@48", "holocron": "relations"},
     {"id": "rel_mod", "tab": "Senate", "label": "Relations: the Core Moderates", "kind": "meter", "push": "mod_relation:-20@48", "holocron": "relations"},
     {"id": "rel_guild", "tab": "Senate", "label": "Relations: the Commerce Guilds", "kind": "meter", "push": "guild_relation:20@48", "holocron": "relations"},
