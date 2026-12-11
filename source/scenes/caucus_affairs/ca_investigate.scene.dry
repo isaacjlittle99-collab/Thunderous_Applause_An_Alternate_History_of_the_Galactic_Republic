@@ -25,6 +25,7 @@ Our evidence amounts to **[+ evidence : evidence +]**. The people behind these e
 - @share: Share our findings with the Jedi Council.
 - @archives: Pursue the gap in the Jedi Archives.
 - @brief: Brief trusted senators and justices in confidence.
+- @watch: Watch the ways off Coruscant.
 - @charges: Lay charges before the Senate.
 - @records: Comb through public records.
 - @go_back: Back.
@@ -127,6 +128,15 @@ unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not re
 on-arrival: capital -= 1; case_briefed = 1; senate_resolve += 0.3; turn_actions += 1; investigate_timer = 2; investigated_at = time
 
 [+ rc_leader +] invites a handful of senators and two justices of the Supreme Court to dinner in a private room at the Galaxies Opera House, and passes them part of the file between courses. Nobody says anything aloud about what is in it. By the time the plates are cleared, everybody at the table understands what they have been shown.
+
+@watch
+view-if: sith_named and not hunt_routes and not sidious_known and not finale
+subtitle: −1 political capital. If he runs when the charges are laid, he will not get off Coruscant. The investigators stay free for their own work.
+choose-if: capital >= 1
+unavailable-subtitle: Needs 1 political capital.
+on-arrival: {! Q.turn_actions = (Q.turn_actions || 0) + 1; Q.capital -= 1; Q.hunt_routes = 1; !}
+
+Our investigators know his habits better than his own staff do. They turn that knowledge to his private landing platform and to every captain he has ever chartered, and friends in the Coruscant traffic authority add a few names to their lists. If he tries to leave the planet, someone of ours will see it first.
 
 @charges
 view-if: sith_named and evidence >= 7 and not sidious_known and not finale

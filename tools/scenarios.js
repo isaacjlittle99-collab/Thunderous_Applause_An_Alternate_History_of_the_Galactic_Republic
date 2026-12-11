@@ -421,6 +421,16 @@ E.convertJSONToGame(json, (err, G) => {
     const {eng: ge} = fresh(Q => { Q.date = 150; Q.dooku_movement = 1; Q.seceded_total = 12; });
     const open = viewable(ge, 'a3_geonosis'); ge.state.qualities.disarm_peace = 2;
     expect('after the Accord, Geonosis never comes', [open, viewable(ge, 'a3_geonosis')], [true, false]);
+    // the Hawks' strike: the Sith Lord named, or a Chancellor of his holding three powers
+    expect('the Hawks can strike once he is named, or once his Chancellor holds three powers',
+      [fresh(Q => { Q.sith_named = 1; }).Q.road_strike_ok, fresh(Q => { Q.chancellor = 'Palpatine'; Q.emergency_powers = 3; }).Q.road_strike_ok, fresh(Q => { Q.chancellor = 'Palpatine'; Q.emergency_powers = 2; }).Q.road_strike_ok], [1, 1, 0]);
+    // the investigation can watch the ways off Coruscant once he is named, while the investigators rest
+    { const {eng, Q} = fresh(Q => { Q.sith_named = 1; Q.sith_stage = 4; Q.evidence = 12; Q.investigate_timer = 2; Q.capital = 3; });
+      const before = [Q.cardok_investigate, viewable(eng, 'ca_investigate.watch'), chooseable(eng, 'ca_investigate.watch')];
+      eng.goToScene('ca_investigate.watch');
+      expect('once he is named, the investigation can watch the ways off Coruscant, leaving the investigators free', [before, Q.hunt_routes, Q.investigate_timer, Q.capital, bad(text(eng))], [[1, true, true], 1, 2, 2, false]);
+      SW.everyVisit(Q);
+      expect('and then the option, and the Hunt\'s, are gone', [viewable(eng, 'ca_investigate.watch'), viewable(eng, 'ca_hunt.routes')], [false, false]); }
     // the case: briefed to friends in the Senate and worked on once
     expect('the case is built once briefed and worked on', [SW.caseBuilt(fresh(Q => { Q.case_briefed = 1; }).Q), SW.caseBuilt(fresh(Q => { Q.case_briefed = 1; Q.case_work = 1; }).Q)], [false, true]);
   }

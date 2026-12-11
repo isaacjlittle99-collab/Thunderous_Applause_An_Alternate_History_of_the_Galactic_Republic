@@ -3192,7 +3192,7 @@
     Q.road_rim_home_ok = (Q.rim_charter && (Q.slavery_abolished || sub('rimward', 3))) ? 1 : 0;
     Q.road_satine_ok = (Q.satine_friend || Q.rfc_kind === 'neutralists' || (SW.wingActive && SW.wingActive(Q, 'neutralists') && (Q.dooku_movement || Q.war)) || sub('pacifist', 2)) ? 1 : 0;
     Q.road_accord_ok = ((Q.geonosis_seen && !Q.war) || Q.chan_ceasefire || sub('pacifist', 3)) ? 1 : 0;
-    Q.road_strike_ok = (Q.sith_named || (Q.pal_chancellor && Q.emergency_powers >= 4)) && !Q.sidious_defeated && !Q.cha_arrest_done ? 1 : 0;
+    Q.road_strike_ok = (Q.sith_named || (Q.pal_chancellor && Q.emergency_powers >= 3)) && !Q.sidious_defeated && !Q.cha_arrest_done ? 1 : 0;
     // each step's own condition, met or not
     var met = {inst: [Q.road_inst_ok, 1, 1], rimward: [1, Q.road_rim_charter_ok, Q.road_rim_home_ok || !Q.rim_charter], pacifist: [1, Q.road_satine_ok, Q.road_accord_ok], hawk: [1, 1, Q.road_strike_ok || Q.sidious_defeated || Q.cha_arrest_done]};
     for (var f in SW.ROAD_STAND_IN) {
@@ -8142,7 +8142,7 @@
       (Q.jedi_reformed && Q.anakin_light && !Q.new_jedi_order) || !Q.jedi_independence || (Q.jedi_independence && !Q.jedi_service_act) ||
       (Q.jedi_service_act && !Q.jedi_compact);
     c.media = Q.corruption > 20 || Q.faith < 85 || (!Q.rc_chancellor && Q.senate_resolve < 10);
-    c.investigate = !Q.sidious_known && !Q.sidious_defeated && (Q.evidence < 11.5 || (Q.archive_gap_known && !Q.kamino_known) || (Q.sith_stage === 3 && SW.openSuspects(Q).length > 0));
+    c.investigate = !Q.sidious_known && !Q.sidious_defeated && (Q.evidence < 11.5 || (Q.archive_gap_known && !Q.kamino_known) || (Q.sith_stage === 3 && SW.openSuspects(Q).length > 0) || (Q.sith_named && !Q.hunt_routes));
     c.hunt = Q.sith_named && !Q.sidious_defeated && !Q.sidious_fled && !Q.finale;
     c.confront = !Q.rc_chancellor && !Q.rc_in_govt && Q.senate_resolve < 9.5;
     c.pact = !Q.pact_formed || Q.member_forces < 8;

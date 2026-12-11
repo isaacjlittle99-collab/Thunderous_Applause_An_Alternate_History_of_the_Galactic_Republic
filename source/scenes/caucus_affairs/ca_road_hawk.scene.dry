@@ -44,7 +44,7 @@ On the parade ground before the Senate, the Republic's officers swear a new oath
 view-if: road_hawk = 2
 subtitle: −2 political capital. The Senate's forces move before he does.
 choose-if: wroad_timer <= 0 and road_laid_hawk and capital >= 2 and road_strike_ok
-unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_hawk : Needs [+ road_gw_left_hawk +] of groundwork. [? if not road_strike_ok : It also needs the Sith Lord named, or a Chancellor holding four emergency powers or more. ?] ?][? if wroad_timer <= 0 and road_laid_hawk : [? if not road_strike_ok : Needs the Sith Lord named, or a Chancellor holding four emergency powers or more. ?][? if road_strike_ok : Needs 2 political capital. ?] ?]
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_hawk : Needs [+ road_gw_left_hawk +] of groundwork. [? if not road_strike_ok : It also needs the Sith Lord named, or a Chancellor holding three emergency powers or more. ?] ?][? if wroad_timer <= 0 and road_laid_hawk : [? if not road_strike_ok : Needs the Sith Lord named, or a Chancellor holding three emergency powers or more. ?][? if road_strike_ok : Needs 2 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'hawk', 3); !}
 go-to: rec_senate_sword
 

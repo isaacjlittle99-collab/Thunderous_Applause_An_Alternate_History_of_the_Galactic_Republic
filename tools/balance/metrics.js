@@ -75,6 +75,8 @@ function gameRow(SW, Q, r, extra) {
     case_ready_seen: flag(visits.rec_case_ready),
     charges_laid: num(visits.fin_charges || 0),
     charges_ok: flag(Q.charges_ok),
+    hunt_routes: flag(Q.hunt_routes),
+    hunted: num(visits.ca_hunt || 0),
     // the finale's verdicts: the Jedi's arrest, our own forces' arrest, and the fight for the capital
     arrest_score: num(Q.arrest_score || 0),
     cha_score: num(Q.cha_arrest_score || 0),

@@ -116,6 +116,8 @@ function capCost(id) {
 const ROAD_COST = {inst: [1, 2, 1], rimward: [1, 2, 1], pacifist: [1, 0, 2], hawk: [1, 0, 2]};
 function roadSaving(Q, id) {
   // the unmask strategist keeps two capital in hand for its investigators (a lookup, the brief, the slicer or the charges)
+  // (watching the ways off Coruscant is part of either path once he is named)
+  if (id === 'ca_hunt.routes') return false;
   if (STRAT === 'unmask') return !!capCost(id) && id.indexOf('ca_investigate.') !== 0 && !/^(rec_caucus_congress|rec_case_ready)\./.test(id) && Q.capital - capCost(id) < 2;
   const f = STRAT, n = Q['road_' + f] || 0;
   if (!ROAD_COST[f] || Q.road_lead !== f || n >= 3 || !capCost(id)) return false;
@@ -150,7 +152,7 @@ const STRATEGIES = {
     [/^sa_security\.demobilise$/, Q => (Q.judicial_forces || 0) > 0 ? 8 : null], [/^a2_satine\.welcome$/, () => 20], [/^a4_war_aims\.peace$/, () => 9]]),
   hawk: wingStrat('hawk', 'raise|oath|seize', 'w_navy', [[/^sa_security$/, () => 14], [/^sa_security\.(judicials|navy|charter|command|patrols|pirate_campaign)$/, () => 12],
     [/^sa_security\.demobilise$/, () => 0.01], [/^ca_pact$/, () => 12], [/^ca_pact\.(form|train|exercise|talks)$/, () => 6], [/\.db_security$/, () => 12], [/^sa_emergency\.request$/, () => 4],
-    [/powers_yes$/, () => 8], [/^rec_budget\.defence_up$/, () => 14]]),
+    [/powers_yes$/, () => 8], [/^rec_budget\.defence_up$/, () => 14], [/^ca_hunt$/, () => 14], [/^ca_hunt\.routes$/, () => 40]]),
   // a player who campaigns whenever the card comes up, and raises the capital to do it
   campaign: [[/^ca_campaign$/, () => 25], [/^ca_contributions$/, Q => Q.capital <= 1 ? 12 : 2], [/^ca_campaign\.shoestring$/, Q => Q.capital < 1 ? 5 : 0.2]],
   keep: [[/el_back_pal$/, () => 0.01], [/\.el_run$/, () => 12], [/\.el_court_\w+$/, () => 6], [/\.el_pledge$/, () => 5], [/\.el_expose$/, () => 12],
@@ -158,7 +160,9 @@ const STRATEGIES = {
     [/^ca_confront$/, () => 7], [/^ca_confront\.vonc$/, Q => Q.pal_chancellor ? 12 : 0.5], [/^ca_confront\.(alarm|crossbloc)$/, Q => Q.senate_resolve < 3 ? 9 : 1],
     [/^sa_constitution$/, () => 9], [/^sa_constitution\.terms$/, () => 14], [/^a3_term_limit\.oppose$/, () => 12], [/^a4_indefinite_term\.oppose$/, () => 12], [/\.el_tally$/, Q => Q.capital >= 1 ? 0.3 : 5], [/\.el_join$/, Q => Q.el_pal_won ? 0.3 : null]],
   unmask: [[/^rec_case_ready\.charges$/, Q => SW.chargesOdds(Q) >= 0.55 ? 30 : 0.5], [/^ca_investigate\.brief$/, () => 30], [/^ca_investigate\.look_\w+$/, () => 25], [/^ca_investigate$/, () => 10], [/^ca_investigate\.charges$/, Q => (Q.dooku_turned || Q.evidence >= 9) ? 60 : (Q.date >= 162 && Q.evidence >= 8 ? 15 : 0.01)],
-    [/^ca_investigate\.(money|slicer)$/, (Q, id) => Q.sith_named ? (Q.case_built ? 6 : 20) : (/slicer$/.test(id) ? ((Q.sith_stage || 0) === 2 && (Q.slicer_runs || 0) < 2 ? 15 : 6) : ((Q.sith_stage || 0) <= 2 && (Q.money_trail || 0) < 2 ? 12 : 6))], [/^sa_judiciary$/, () => 9], [/^ca_jedi$/, () => 6]],
+    [/^ca_investigate\.(money|slicer)$/, (Q, id) => Q.sith_named ? (Q.case_built ? 6 : 20) : (/slicer$/.test(id) ? ((Q.sith_stage || 0) === 2 && (Q.slicer_runs || 0) < 2 ? 15 : 6) : ((Q.sith_stage || 0) <= 2 && (Q.money_trail || 0) < 2 ? 12 : 6))], [/^sa_judiciary$/, () => 9], [/^ca_jedi$/, () => 6],
+    // once he is named, watch the ways off Coruscant so that he cannot flee when exposed
+    [/^ca_hunt$/, () => 20], [/^ca_hunt\.routes$/, () => 40], [/^ca_investigate\.watch$/, Q => Q.case_built ? 40 : 15]],
   peace: [[/^sa_diplomacy$/, () => 14], [/^sa_diplomacy\.(talks|neutrals)$/, () => 8], [/\.compact$/, () => 20], [/^sa_diplomacy\.recognise$/, () => 0.01],
     [/^ca_peace$/, () => 10], [/^ca_peace\.channel$/, Q => Q.peace_talks < 3 ? 8 : 0.5], [/^a4_war_aims\.peace$/, () => 9], [/\.dialogue$/, () => 6], [/\.grievances$/, () => 6],
     [/^a3_bonteri\.answer$/, () => 9], [/^a1_dooku_leaves\.meet$/, () => 9], [/^a4_dooku_doubt\.accept$/, () => 20], [/^ca_rim$/, () => 5]]
@@ -351,6 +355,8 @@ function smartWeight(id, Q) {
   }
   return null;
 }
+// the last step of each path: a player with no route never takes one
+const NO_ROUTE_END = /^ca_road_\w+\.(ratify|homecoming|accord|seize)$|^(ca_investigate|rec_case_ready)\.charges$/;
 function weightFor(id) {
   if (POLICY === 'smart' && curEngine) {
     const st0 = STRAT ? strategyWeight(id, curEngine.state.qualities) : null;
@@ -366,6 +372,8 @@ function weightFor(id) {
     return w;
   }
   if (POLICY !== 'reform') return 1;
+  // a reform-minded player with no route never carries a path through
+  if (NO_ROUTE_END.test(id)) return 0;
   let w = 1;
   for (const [k, v] of REFORM_PREFS) if (id.indexOf(k) >= 0) w = Math.max(w, v);
   if (id.indexOf('easy_discard') >= 0 || id.indexOf('go_back') >= 0) w = 0.05;
@@ -390,6 +398,7 @@ function pick(list, idf) {
   }
   const ws = list.map(x => weightFor(idf(x)));
   const tot = ws.reduce((a, b) => a + b, 0);
+  if (!(tot > 0)) { const rest = list.filter(x => !NO_ROUTE_END.test(idf(x))); return rest.length ? rest[Math.floor(Math.random() * rest.length)] : list[0]; }
   let r = Math.random() * tot;
   for (let i = 0; i < list.length; i++) { r -= ws[i]; if (r <= 0) return list[i]; }
   return list[list.length - 1];
@@ -783,7 +792,15 @@ function playOne(gameIndex) {
           const roadPin = pinned.find(c => /^ca_road_/.test(c.id) && roadUsable(Q, c.id.slice(8)) && !(POLICY === 'smart' && c.id !== 'ca_road_' + STRAT && (ROAD_COST[STRAT] || (Q['road_' + c.id.slice(8)] || 0) >= 2)));
           if (roadPin && POLICY === 'smart' && roadPin.id === 'ca_road_' + STRAT) { eng.playPinnedCard(roadPin.id); continue; }
           // the Shadow Investigation: open whenever the investigators are free (the unmask strategist always investigates then)
-          const invPin = pinned.find(c => c.id === 'ca_investigate' && !(Q.investigate_timer > 0));
+          // a strategist who has named him watches the ways off Coruscant before going on: from the hand, or by drawing for the Hunt
+          if (POLICY === 'smart' && (STRAT === 'unmask' || STRAT === 'hawk') && Q.cardok_hunt && !Q.hunt_routes && Q.capital >= 1) {
+            if (hand.some(c => c.id === 'ca_hunt') && !(Q.hunt_timer > 0)) { eng.playCard('ca_hunt'); continue; }
+            const cd = decks.find(d => d.id.indexOf('caucus') >= 0);
+            if (cd && hand.length < sc.maxCards && Math.random() < 0.5) { const res = eng.drawCard(cd.id); if (res && res.id) continue; }
+          }
+          // (the ways off Coruscant can be watched while the investigators rest)
+          const watchOpen = STRAT === 'unmask' && Q.sith_named && !Q.hunt_routes && !Q.sidious_known && !Q.finale && Q.capital >= 1;
+          const invPin = pinned.find(c => c.id === 'ca_investigate' && (!(Q.investigate_timer > 0) || watchOpen));
           if (invPin && POLICY === 'smart' && STRAT === 'unmask') { eng.playPinnedCard(invPin.id); continue; }
           const usablePinned = pinned.filter(c => /^ca_road_/.test(c.id) ? c === roadPin : c.id === 'ca_investigate' ? c === invPin : c.id === 'chancellery' ? (Q.rc_chancellor && Q.chan_powers > 0 && Math.random() < (POLICY === 'smart' ? 0.25 : 0.15)) :
             ((c.id.indexOf('shuffle') >= 0) ? Math.random() < (POLICY === 'smart' && (Q.n_advisors || 0) < 3 ? 0.6 : 0.15) : Q.advisor_action_timer <= 0));
