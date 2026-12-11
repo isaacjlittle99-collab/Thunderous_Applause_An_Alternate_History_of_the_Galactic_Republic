@@ -319,7 +319,8 @@ and `npm run balance:full` about 25.
 - **The players.** `random` picks at random, `passive` tables and supports, `reform` leans towards reform without a
   plan, `smart` plays carefully, and `smart:<path>` is a careful player committed to one path to victory (a wing's
   road, or `unmask`). Each config is an episode and a player, such as `ep1:smart:hawk`. Game *n* of a config is
-  always the same game, so runs can be compared directly.
+  always the same game, in any checkout and on CI, so runs can be compared directly. (The build sorts the compiled
+  game's scenes, with `tools/sort_game.js`, because the order of the scenes decides which card a random draw finds.)
 - **The rules.** Players who follow no path never reach a good ending; every good ending completes a path; a
   committed player wins about one game in four, mostly through its own path; and no game has a script error, gets
   stuck, ends with a `NaN` quality, breaks a premise or shows broken text. A rule at level `fail` fails the run.

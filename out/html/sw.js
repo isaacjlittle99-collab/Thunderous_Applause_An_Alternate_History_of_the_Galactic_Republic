@@ -9049,6 +9049,7 @@
   // warrant, a disloyal one takes as much away
   SW.csfArrest = function (Q) {
     var c = Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5;
+    if (SW.off('csf_arrest')) return {score: 0, note: ''};
     return c >= 0.6 ? {score: 0.5, note: ''} : (c < 0.4 ? {score: -0.5, note: 'Coruscant\'s Security Force held the streets for him'} : {score: 0, note: ''});
   };
   SW.arrestForces = function (Q) {
