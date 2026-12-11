@@ -292,6 +292,9 @@ makes the command fail:
 - `style` and `text-clash`: the style guide's checks (see [Writing the game's text](#writing-the-games-text));
 - `render`: text that renders wrongly in four states of the game. The problems already known are listed in
   `tools/known/render_text.txt`, and only new ones fail. When you fix one, take its line out of the file;
+- `ui-budget`: keeps the sidebars terse (`tools/ui_budget.js`). Each tab has a budget of words, rows and notes in
+  `tools/known/ui_budget.json`; a row's value runs to eight words at most; and a fact appears on one tab only.
+  After a deliberate change to a tab, `node tools/ui_budget.js --update` sets the budgets to the new size plus 15%, with room for two more warnings;
 - `editor`: the card and event editor reads, writes and compiles every scene exactly (`tools/check_editor.js`).
 
 `--only render,static` runs some of them, and `--verbose` prints every check's output.
@@ -316,9 +319,11 @@ and `npm run balance:full` about 25.
 - **The players.** `random` picks at random, `passive` tables and supports, `reform` leans towards reform without a
   plan, `smart` plays carefully, and `smart:<path>` is a careful player committed to one path to victory (a wing's
   road, or `unmask`). Each config is an episode and a player, such as `ep1:smart:hawk`. Game *n* of a config is
-  always the same game, so runs can be compared directly.
+  always the same game, in any checkout and on CI, so runs can be compared directly. (The build sorts the compiled
+  game's scenes, with `tools/sort_game.js`, because the order of the scenes decides which card a random draw finds.)
 - **The rules.** Players who follow no path never reach a good ending; every good ending completes a path; a
-  committed player wins about one game in four, mostly through its own path; and no game has a script error, gets
+  committed player wins about one game in five, mostly through its own path, and loses the rest to a spread of
+  endings; and no game has a script error, gets
   stuck, ends with a `NaN` quality, breaks a premise or shows broken text. A rule at level `fail` fails the run.
   One at `fail-full` fails a full run and only warns in a quick one, since a quick run's error bars are too wide
   for it.
@@ -342,6 +347,22 @@ node tools/sim.js "$PWD" 200 random 1
 
 Its arguments are the number of games, the player and the seed. Set `EPISODE=2` or `EPISODE=3` to start every game
 in a later episode. `--from <n>` starts at game *n*, and `--json <file>` writes one record per game.
+
+```bash
+npm run influence
+```
+
+The influence audit asks whether each system the player can see changes the game. For every entry in
+`tools/influence/mechanics.json`, it plays pairs of identical games, one with the system pushed a notch early on and
+one without, then compares what happens next and how the games end. It grades each system *strong* (it moves an
+outcome), *indirect* (it moves another measure), *flavour* (it changes events but nothing measured) or *dead*, and
+marks one with fewer than three levers as *unsteerable*. The report goes to `reports/influence/<time>/report.md`.
+A full run plays about 23,000 games, two hours on four cores; `--quick` plays a third as many, and
+`--only faith,spice` audits some systems.
+
+Each entry's `push` is `quality:delta@month` (added once, at the first turn from that month) or `quality=value@month`
+(set once). A trailing `+`, as in `csf_loyalty=0.15@132+`, holds the value at the start of every later turn: use it
+for a quality the game pulls back each turn towards a level of its own. The same form works with `tools/sim.js --push`.
 
 ## Writing the game's text
 

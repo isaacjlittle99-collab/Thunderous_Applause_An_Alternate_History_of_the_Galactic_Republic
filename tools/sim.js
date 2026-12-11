@@ -2,12 +2,29 @@
 // Usage: node sim.js <repo> [games=200] [policy=random|reform|passive] [seed=1] [verbose] [--from n] [--json file]
 //   --from n     start at game n, so that a long run can be split into shards that play the same games
 //   --json file  also write one record per game (tools/balance/metrics.js) for tools/balance.js
+//   --push spec  for tools/influence.js: on the first turn at or after a date, move some qualities once, and record the
+//                scenes of the next 8 turns. spec is q:delta[,q:delta...]@date, with q=value to set; date in months from 32 BBY.
+//                A delta of 0 records the same scenes without moving anything, for the unpushed half of a pair.
 const path = require('path');
 const fs = require('fs');
 const ARGV = process.argv.slice();
 const option = name => { const i = ARGV.indexOf(name); if (i < 0) return undefined; const v = ARGV[i + 1]; ARGV.splice(i, 2); return v; };
 const JSON_OUT = option('--json');
 const FROM = +(option('--from') || 0);
+const PUSH = (function (s) {
+  if (!s) return null;
+  // q:delta adds, q=value sets; a trailing + on the date holds the set values at the start of every later turn,
+  // for a quality the game pulls back towards a level of its own each turn
+  const at = s.lastIndexOf('@'), hold = /\+$/.test(s), date = parseFloat(s.slice(at + 1)), moves = [];
+  for (const part of s.slice(0, at).split(',')) {
+    const m = /^(\w+)([:=])([-+]?[\d.]+)$/.exec(part.trim());
+    if (!m) throw new Error('bad --push part: ' + part);
+    if (hold && m[2] !== '=') throw new Error('a held --push sets its qualities (q=value): ' + part);
+    moves.push({q: m[1], set: m[2] === '=', v: +m[3]});
+  }
+  return {date, moves, hold};
+}(option('--push')));
+const PUSH_TURNS = 8;
 const repo = ARGV[2];
 const GAMES = +(ARGV[3] || 200);
 // a policy is random, reform, passive or smart; smart:<route> is a careful player committed to one way through the crisis
@@ -782,6 +799,19 @@ function playOne(gameIndex) {
         if (process.env.FORCE_MERGERS && Q.date >= 30 && !Q.union_done && Q.parties.includes('ind') && !Q.finale) { SW.unionVote(Q, 'stay'); if (!Q.union_passed) SW.blocJoin(Q, 'ind', 'mod', 'Republic Union'); }
         if (Q.time === lastTime) sameTimeSteps++; else { sameTimeSteps = 0; lastTime = Q.time; }
         if (sameTimeSteps > 400) { resolve({stuck: 'loop at ' + eng.state.sceneId, Q, steps, visits}); return; }
+        // --push: the move, once, at the start of a turn; then the scenes of the next turns
+        if (PUSH && !trace.push && sc.isHand && Q.started && !Q.in_history && Q.date >= PUSH.date) {
+          trace.push = {time: Q.time, trail: [], hash: 2166136261, last: ''};
+          for (const m of PUSH.moves) { if (m.set) Q[m.q] = m.v; else if (m.v) Q[m.q] = (+Q[m.q] || 0) + m.v; }
+        } else if (PUSH && PUSH.hold && trace.push && sc.isHand && !Q.in_history) for (const m of PUSH.moves) Q[m.q] = m.v;
+        // the next turns' scenes in full, and every later scene as a hash (FNV-1a), to tell whether the rest of the game differs
+        if (trace.push && trace.push.last !== eng.state.sceneId) {
+          const tp = trace.push, id = eng.state.sceneId;
+          tp.last = id;
+          if (Q.time < tp.time + PUSH_TURNS) tp.trail.push(id);
+          for (let k = 0; k < id.length; k++) tp.hash = Math.imul(tp.hash ^ id.charCodeAt(k), 16777619) >>> 0;
+          tp.hash = Math.imul(tp.hash ^ 32, 16777619) >>> 0;
+        }
         if (sc.isHand) {
           const hand = eng.state.currentHands[eng.state.sceneId] || [];
           const decks = (eng.getCurrentChoices() || []).filter(c => game.scenes[c.id].isDeck && c.canChoose);
@@ -1061,6 +1091,8 @@ function playOne(gameIndex) {
     // the game's record, once every check on it has run
     if (JSON_OUT) rows.push(METRICS.gameRow(SW, Q, r, {g, errors: errors.length - before.errors, nan: nanHere,
       premise: hitCount(false) - before.premise, text: hitCount(true) - before.text, roadTry: ROAD_TRIES, roadFail: ROAD_FAILS, roadLocked: ROAD_LOCKED, roadAt: ROAD_AT, roadMet: ROAD_MET}));
+    // --push: whether the game reached the date, and the scenes that followed (compared between the two halves of a pair)
+    if (JSON_OUT && PUSH) { const p = r.trace && r.trace.push; Object.assign(rows[rows.length - 1], {pushed: p ? 1 : 0, trail: p ? p.trail.join(' ') : '', rest: p ? p.hash : 0}); }
     if (VERBOSE) origLog(g, e, Q.date_label, 'steps', r.steps, r.stuck || '', 'ep', Q.emergency_powers, 'ev', (Q.evidence || 0).toFixed(1), 'gp', Math.round(Q.grand_plan), 'rc', Q.rc_r, 'pal', Q.pal_r, 'ch', Q.chancellor);
   }
   origLog('policy', POLICY_ARG, 'games', GAMES);

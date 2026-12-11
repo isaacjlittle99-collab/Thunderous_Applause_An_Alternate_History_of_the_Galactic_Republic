@@ -33,11 +33,13 @@ if (choices && choices.length && choices[0].title !== 'Continue...') {
 // 5. ui strings
 var t = Q.advisor_action_timer;
 var unit = Q.finale ? 'day' : 'turn';
-Q.pinnedCardsDescription = 'Advisors and the Chancellery. The advisors share one action: ' +
-    (t <= 0 ? 'it is available now.' : 'the next comes in ' + t + ' ' + unit + (t === 1 ? '' : 's') + '.') +
-    (Q.shuffle_timer <= 0 ? ' The Caucus leadership can be reshuffled.' : '');
-Q.handDescription = 'Your hand. Play one card to end the turn.';
-Q.deckDescription = 'Decks. Click a deck to draw a card (your hand holds ' + (Q.difficulty < 0 ? 'four' : 'three') + ').';
+// the full instructions in the first year; after that, short labels
+var learning = (Q.time || 0) <= 4;
+var next = t <= 0 ? (learning ? 'it is available now.' : 'ready') : (learning ? 'the next comes in ' : 'next in ') + t + ' ' + unit + (t === 1 ? '' : 's') + (learning ? '.' : '');
+Q.pinnedCardsDescription = learning ? 'Advisors and the Chancellery. The advisors share one action: ' + next + (Q.shuffle_timer <= 0 ? ' The Caucus leadership can be reshuffled.' : '') :
+    'Advisors: ' + next + (Q.shuffle_timer <= 0 ? ' · leadership can be reshuffled' : '');
+Q.handDescription = learning ? 'Your hand. Play one card to end the turn.' : 'Your hand';
+Q.deckDescription = learning ? 'Decks. Click a deck to draw a card (your hand holds ' + (Q.difficulty < 0 ? 'four' : 'three') + ').' : 'Decks';
 !}
 go-to: ending_router if force_end = 1 or game_ending = 1; events_choice if has_event = 1 and not force_end and not game_ending; main if has_event = 0 and not force_end and not game_ending and difficulty >= 0; main_story if has_event = 0 and not force_end and not game_ending and difficulty < 0
 

@@ -7787,7 +7787,8 @@
   SW.interestDue = function (Q) { return SW.round1((Q.debt || 0) * SW.interestRate(Q)); };
   // the fixed cost of running the Republic and keeping its forces
   SW.upkeep = function (Q) { return SW.round1(1.5 + (Q.judicial_forces || 0) * 0.15 + (Q.member_forces || 0) * 0.15); };
-  SW.baseIncome = function (Q) { return SW.round1(2 + (Q.trade || 60) / 30 - Q.guild_embargo / 3); };
+  // taxes paid in a debased credit buy less: inflation takes its share of the income, up to half
+  SW.baseIncome = function (Q) { return SW.round1((2 + (Q.trade || 60) / 30 - Q.guild_embargo / 3) * (1 - Math.min(0.5, (Q.inflation || 0) / 100))); };
   SW.budgetWriter = function (Q) { return (Q.rc_chancellor || Q.chair_finance === 'rc') ? 1 : 0; };
   // What each bloc's government wants from the standing budget: the programmes it funds, the tax it prefers
   // ('' borrows instead) and the programme it cuts first when the books run short.
@@ -8036,12 +8037,13 @@
     if (Q.debt > 20) { var dcor = f * (Q.debt - 20) / 100 * (Q.banking_dereg ? 1.5 : 1); Q.corruption += dcor; Q.debt_corruption = (Q.debt_corruption || 0) + dcor; }
     SW.borrow(Q);
     SW.guildTick(Q, f);
-    // a debased credit: prices rise, the Rim suffers first, Core savers lose faith
-    Q.inflation = Math.max(0, (Q.inflation || 0) - 2 * f);
-    if (Q.inflation > 25) { var inf = Q.inflation - 25; Q.rim_hardship += f * inf / 40; Q.faith -= f * inf / 300; Q.patrons_goodwill -= f * inf / 50; }
-    // Core patrons drift back toward their usual generosity
-    var pg = Q.patrons_goodwill === undefined ? 60 : Q.patrons_goodwill;
-    Q.patrons_goodwill = pg + (pg < 60 ? Math.min(0.5 * f, 60 - pg) : -Math.min(0.5 * f, pg - 60));
+    // a debased credit: prices rise from the first credit printed, the Rim suffers first, trade slows and Core savers
+    // lose faith; it fades over about three years (and the treasury's income shrinks with it, in SW.baseIncome)
+    Q.inflation = Math.max(0, (Q.inflation || 0) - 1.25 * f);
+    if (Q.inflation > 0) { var inf = Q.inflation; Q.rim_hardship += f * inf / 40; Q.faith -= f * inf / 300; Q.trade -= f * inf / 60; }
+    // Core patrons drift back toward their usual generosity, less of it while their savings lose value
+    var pg = Q.patrons_goodwill === undefined ? 60 : Q.patrons_goodwill, pt = 60 - (Q.inflation || 0) / 2;
+    Q.patrons_goodwill = pg + (pg < pt ? Math.min(0.5 * f, pt - pg) : -Math.min(0.5 * f, pg - pt));
     if (Q.patrons_goodwill < 30) Q.core_rc -= 0.1 * f;
   };
 
@@ -9043,6 +9045,13 @@
     return a >= 8 ? 'He is moving' : (a >= 5 ? 'He knows we are close' : (a >= 2 ? 'He is watchful' : 'He suspects nothing'));
   };
   // How the balance of forces weighs on an arrest: everyone who would answer to him against everyone who would answer to us.
+  // Coruscant's own police hold the streets around the Senate when he is arrested: a loyal Force adds as much as a
+  // warrant, a disloyal one takes as much away
+  SW.csfArrest = function (Q) {
+    var c = Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5;
+    if (SW.off('csf_arrest')) return {score: 0, note: ''};
+    return c >= 0.6 ? {score: 0.5, note: ''} : (c < 0.4 ? {score: -0.5, note: 'Coruscant\'s Security Force held the streets for him'} : {score: 0, note: ''});
+  };
   SW.arrestForces = function (Q) {
     var r = SW.forces(Q).ratio, sc, note = '';
     if (r >= 1) sc = 1;
@@ -9077,8 +9086,8 @@
     if (SW.pathDone(Q)) s += 3; else if (!Q.sword_strike) miss.push(SW.PATH_MISSING);
     if (Q.anakin_found && Q.anakin_fall <= 4) s += 1.5;
     else if (Q.anakin_found && Q.anakin_fall >= 6.5) { s -= 2; miss.push('Anakin Skywalker had already gone over to him'); }
-    var af = SW.arrestForces(Q);
-    s += af.score; if (af.note) miss.push(af.note);
+    var af = SW.arrestForces(Q), cf = SW.csfArrest(Q);
+    s += af.score + cf.score; if (af.note) miss.push(af.note); if (cf.note) miss.push(cf.note);
     // the Senate's own forces moving on a sitting Chancellor: much of the Republic sees a coup, fewer with the officers sworn to the Senate
     if (Q.sword_strike) { s -= Q.officer_oath ? 1 : 2; miss.push('much of the Republic took the Senate\'s own forces for a coup'); }
     s -= (Q.sith_alarm || 0) * 0.3;

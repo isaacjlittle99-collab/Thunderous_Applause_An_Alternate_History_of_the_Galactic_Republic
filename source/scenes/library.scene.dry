@@ -125,7 +125,7 @@ Each wing's share of the delegates drifts every season towards where these thing
 
 **Radicalism.** A wing turns radical when the Caucus backs a bill it opposes, when we govern beside a partner it rejects, and with the state of the galaxy described above. The Institutionalists reject Palpatine's bloc, the Rimward wing rejects Palpatine's bloc and the guilds, the Pacifists reject the Security Bloc, and the Hawks reject the Rimward Coalition. Radicalism fades slowly, season by season, and drops sharply when the wing wins our congress.
 
-The Senate tab marks a radical wing as *restless*, then *furious* (when *A Divided Caucus* appears), then *on the brink*, when it forces our congress to meet. Making one of the wing's senators a committee minister calms it, and making one of our advisors a minister calms it more. The Caucus's unity, the average calm of its delegates, sets the yearly bonus to our political capital, our natural size and the reach of our campaigns.
+The Status tab marks a radical wing as *restless*, then *furious* (when *A Divided Caucus* appears), then *on the brink*, when it forces our congress to meet. Making one of the wing's senators a committee minister calms it, and making one of our advisors a minister calms it more. The Caucus's unity, the average calm of its delegates, sets the yearly bonus to our political capital, our natural size and the reach of our campaigns.
 
 **Walkouts.** After our congress, a defeated wing that has turned radical, is far from the winner and is angry may walk out, if it is large enough: a fifth of our delegates, or an eighth if it is furious. The Hawks go to the Security Bloc, the Pacifists to the Independents, the Institutionalists (rarely) to the Core Moderates, and the Rimward wing to the Rimward Coalition. A wing led by Bail Organa, Mon Mothma, Garm Bel Iblis or Onaconda Farr founds a party of its own instead, if no other breakaway party exists. The Rimward wing founds the Rim Freedom Caucus, and the others the Ruusan Loyalists, the Peace Caucus or the Free Worlds League.
 
@@ -188,7 +188,7 @@ Every bloc in the Senate and every wing of the Caucus has a leader, and leaders 
 
 • *Partners.* Some leaders refuse to govern beside certain blocs, which can rule out a coalition altogether.
 
-• *Demands.* Each leader of a Caucus wing has demands of their own, which the Status panel shows while they are unmet.
+• *Demands.* Each leader of a Caucus wing has demands of their own. While they are unmet, the Status tab names them beside a *furious* wing, and over a *restless* one's name.
 
 • *The galaxy.* Radical leaders on the Rim feed separatism, and a hardliner from the Banking Clan pushes the guilds towards the Confederacy. Pragmatists calm both.
 
@@ -588,7 +588,7 @@ The Republic's purse is the treasury, the debt and the trade that pays for both.
 
 • *War bonds* sell only while faith in the Republic is high, and a failed bond drive is a public humiliation.
 
-• *Debasing the credit* raises the most money and causes inflation. Prices rise and the Rim suffers first. Savers in the Core turn on us, and in the end Rim worlds stop taking Republic credits at all.
+• *Debasing the credit* raises the most money and causes inflation, from the first credit printed. Taxes paid in a debased credit buy less, and trade slows. The Rim suffers first, and savers in the Core turn on us. Inflation fades over about three years, but printing year after year piles it up, until Rim worlds stop taking Republic credits at all.
 
 **Projects for the blocs.** A budget we write can fund a project for one bloc's worlds, such as a medcenter on Ryloth for the Rimward Coalition or a cruiser contract at Kuat for the Security Bloc. A project wins that bloc's votes for the bill and its goodwill after. It costs money every year and adds a little corruption. No more than three projects stand at once, and cancelling one angers the bloc that had it.
 
@@ -606,7 +606,7 @@ The Republic's purse is the treasury, the debt and the trade that pays for both.
 
 **Trade.** Hyperlane trade feeds the budget. Piracy, the guilds' embargo, hardship on the Rim and the war on the Hydian Way choke it, and patrols, the Rim's representation and peace revive it. When trade is strangled, hardship on the Rim grows.
 
-**Markets.** *Bacta* from Thyferra runs short when the war fills the field hospitals. *Tibanna gas* from Bespin, which powers blasters and hyperdrives, grows dear as the Republic arms. *Spice* from Kessel flourishes when the Rim suffers and the Senate is corrupt, and the Pyke Syndicate and the Hutts fight over it. When a market reaches crisis, the Senate must choose who pays: the treasury, the guilds, the front or the poor. The Finance & Commerce Committee can act early with patrols, bacta stockpiles and a refinanced debt.
+**Markets.** *Bacta* from Thyferra runs short when the war fills the field hospitals. *Tibanna gas* from Bespin, which powers blasters and hyperdrives, grows dear as the Republic arms. *Spice* from Kessel flourishes when the Rim suffers and the Senate is corrupt, and the Pyke Syndicate and the Hutts fight over it. The Economy tab lists a market once it runs tight, before the crisis comes. When a market reaches crisis, the Senate must choose who pays: the treasury, the guilds, the front or the poor. The Finance & Commerce Committee can act early with patrols, bacta stockpiles and a refinanced debt.
 
 @lib_coruscant
 is-special: true
@@ -623,9 +623,9 @@ The capital world governs itself through the **Coruscant Planetary Council**, a 
 
 **Falling apart.** If a governing coalition's partners grow too cold towards each other, it falls, and the Council votes again within three months.
 
-**The Coruscant Security Force.** Its loyalty runs from *completely disloyal* to *completely loyal*, and it starts *mostly loyal*. Each quarter it drifts towards what its government makes of it. From *divided*, a government we sit in pulls it towards loyalty, and further if we lead it; the Core Moderates under the Ruusan Republicans, or the Independents, pull it a little the same way. Palpatine's bloc and the Security Bloc pull it towards disloyalty, the Security Bloc more under the Human-Firsters. Under the Chancellor's administrator it sinks to *very disloyal* if Palpatine or his man holds the Chancellery.
+**The Coruscant Security Force.** Hover over the Planetary Council on the Senate tab to see it. Once it turns disloyal, it has a row of its own. Its loyalty runs from *completely disloyal* to *completely loyal*, and it starts *mostly loyal*. Each quarter it drifts towards what its government makes of it. From *divided*, a government we sit in pulls it towards loyalty, and further if we lead it; the Core Moderates under the Ruusan Republicans, or the Independents, pull it a little the same way. Palpatine's bloc and the Security Bloc pull it towards disloyalty, the Security Bloc more under the Human-Firsters. Under the Chancellor's administrator it sinks to *very disloyal* if Palpatine or his man holds the Chancellery.
 
-**What it does.** The Force counts among the forces each side can call on: for the Senate when it is loyal, for him when it is not, and for more the further it leans. It counts when he makes his final move, when the Senate's Sword strikes, and when our Chancellor orders his arrest. A loyal Force also makes our rallies in the Core safer and stronger.
+**What it does.** The Force counts among the forces each side can call on: for the Senate when it is loyal, for him when it is not, and for more the further it leans. It counts when he makes his final move, when the Senate's Sword strikes, and when our Chancellor orders his arrest. Any arrest of him also turns on who holds Coruscant's streets: a loyal Force adds as much as a warrant, and a disloyal one takes as much away. A loyal Force also makes our rallies in the Core safer and stronger.
 
 @lib_circle
 is-special: true
@@ -677,7 +677,7 @@ go-to: menu
 
 Senators answer to their home worlds, and the Caucus's fortunes rise and fall with the galaxy's mood.
 
-**Momentum.** The Polls tab shows whether the Caucus is surging, rising, steady, falling or collapsing, and why. Momentum lifts our support in every region and sways every bloc at an election for Chancellor. Reforms, good campaigns, debates, endorsements and contests won build it. Scandals, gaffes, broken pledges, contests lost and rallies broken up drain it. It fades every quarter unless something renews it.
+**Momentum.** The Polls tab shows whether the Caucus is surging, rising, steady, falling or collapsing, and, over the word, why. Momentum lifts our support in every region and sways every bloc at an election for Chancellor. Reforms, good campaigns, debates, endorsements and contests won build it. Scandals, gaffes, broken pledges, contests lost and rallies broken up drain it. It fades every quarter unless something renews it.
 
 **Campaigning.** A campaign chooses a region and then a message.
 
@@ -790,7 +790,7 @@ The game ends in 19 BBY, after the Last Days, unless it ends sooner. This entry 
 
 • at least one lasting safeguard in place.
 
-**The arrest** needs preparation (see *The war, Anakin and the final reckoning*). Above all it needs a path of ours carried through, and without one it rarely succeeds. A warrant, a loyal Senate Guard, the Judicial Forces, conclusive evidence and a strong Jedi Order each add a little more. Only a warrant prepared beforehand, at Judiciary & Intelligence, counts. There is no rushing one through in the Last Days.
+**The arrest** needs preparation (see *The war, Anakin and the final reckoning*). Above all it needs a path of ours carried through, and without one it rarely succeeds. A warrant, a loyal Senate Guard, a loyal Coruscant Security Force, the Judicial Forces, conclusive evidence and a strong Jedi Order each add a little more. Only a warrant prepared beforehand, at Judiciary & Intelligence, counts. There is no rushing one through in the Last Days.
 
 **The Last Days draw only on what was built.** Each Last Days card needs its groundwork.
 
@@ -959,7 +959,7 @@ This entry explains how the blocs' support moves, how the Senate votes, and how 
 
 **Relations** with the other blocs drift each quarter back towards each bloc's natural attitude to the Caucus, which depends on its leader. The Core Moderates are usually the friendliest, and the guilds and the Separatists the coldest. Relations sway votes and elections, and they decide coalitions.
 
-**Relations between the blocs.** Every pair of blocs has a relationship of its own, shown on the Senate tab. The Rim and the Core Moderates start *cold*, the Rim and the Security Bloc *hostile*, the Moderates and the guilds *cordial*. Each pair drifts towards a level set by what the two blocs stand for and what their leaders think of each other. Governing together warms a pair, and running rival candidates for Chancellor cools it.
+**Relations between the blocs.** Every pair of blocs has a relationship of its own. On the Senate tab, each bloc under *Our relations* names, over its name, the blocs it is too cold towards to govern with. The Rim and the Core Moderates start *cold*, the Rim and the Security Bloc *hostile*, the Moderates and the guilds *cordial*. Each pair drifts towards a level set by what the two blocs stand for and what their leaders think of each other. Governing together warms a pair, and running rival candidates for Chancellor cools it.
 
 **Who will govern with whom.** No bloc will sit in a government beside a partner it is too cold towards, and each leader sets the bar. A hardliner needs *cordial* relations, a firm leader *cool* ones, and a flexible leader will sit even beside a bloc they are *cold* towards, though never a hostile one. A new Chancellor builds a coalition in order of their relations with each bloc, the Caucus included, until it holds a majority. Every partner in a coalition the Caucus leads must clear the bar with us and with each other.
 
@@ -1005,7 +1005,7 @@ go-to: lib_sys_menu
 
 This entry explains how the war moves, what decides Anakin Skywalker's fate, and how the last confrontation is weighed.
 
-**The front** is shown on the Forces tab, from *catastrophic* to *nearly won*. Sidious wants a long war, so while he rules the Republic, the front drifts towards a slow Republic advance if nobody pushes. Out of office he no longer holds the droid armies back, and once he is gone, the strength of each side alone decides. Paying for the front, Jedi generals and a turned Dooku push it forward. Every quarter of war drains the treasury and adds corruption, hardship on the Rim and war weariness, and it wears down the Jedi. The war ends with the Federal Compact, or with victory once it is all but won. It can also end in a Treaty of Separation, if the front is going badly or war weariness fills three fifths of its bar. If the front collapses entirely, the Confederacy wins. If the game ends with the war still raging, the war as a whole decides (see *How the game ends*).
+**The front** is shown on the Forces tab, front by front, from *catastrophic* to *nearly won*. Hover over *How the war stands* for the war as a whole. Sidious wants a long war, so while he rules the Republic, the front drifts towards a slow Republic advance if nobody pushes. Out of office he no longer holds the droid armies back, and once he is gone, the strength of each side alone decides. Paying for the front, Jedi generals and a turned Dooku push it forward. Every quarter of war drains the treasury and adds corruption, hardship on the Rim and war weariness, and it wears down the Jedi. The war ends with the Federal Compact, or with victory once it is all but won. It can also end in a Treaty of Separation, if the front is going badly or war weariness fills three fifths of its bar. If the front collapses entirely, the Confederacy wins. If the game ends with the war still raging, the war as a whole decides (see *How the game ends*).
 
 **Anakin falls unless something holds him.** Left alone, he goes the way he went in the films. From 25 BBY the dark side gains on him, and by 19 BBY he is as good as Palpatine's. Padmé, honesty from the Jedi, *Reach Out to Anakin* and every step against slavery still pull him back, but never below that rising line. Only three things lift the line itself, and the *People* panel shows which one holds him, under *Persons of interest*.
 

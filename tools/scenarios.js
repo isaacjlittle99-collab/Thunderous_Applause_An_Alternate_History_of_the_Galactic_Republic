@@ -646,6 +646,14 @@ E.convertJSONToGame(json, (err, G) => {
     d1.debt = 40; d2.debt = 15; d3.debt = 40; d3.banking_dereg = 1;
     for (const q of [d1, d2, d3]) { q.debt_corruption = 0; SW.economyTick(q, 1); }
     expect('debt above 20 breeds corruption, faster once the banks are deregulated', [r1(d1.debt_corruption), r1(d2.debt_corruption), r1(d3.debt_corruption)], [0.2, 0, 0.3]);
+    const i0 = fresh().Q, i1 = fresh().Q;
+    i0.inflation = 0; i1.inflation = 15;
+    const inc0 = SW.baseIncome(i0), inc1 = SW.baseIncome(i1);
+    SW.economyTick(i0, 1); SW.economyTick(i1, 1);
+    expect('one printing of credits costs from the first: income buys less, trade slows, the Rim and the Core\'s patrons suffer',
+      [inc1 < inc0, i1.trade < i0.trade, i1.rim_hardship > i0.rim_hardship, i1.patrons_goodwill < i0.patrons_goodwill], [true, true, true, true]);
+    for (let t = 0; t < 11; t++) SW.economyTick(i1, 1);
+    expect('and it fades within three years', i1.inflation, 0);
   }
   section('The standing budget: partners\' demands and projects');
   {
@@ -762,6 +770,11 @@ E.convertJSONToGame(json, (err, G) => {
     expect('his circle forms at three powers, each figure steady', [k.circle_formed, SW.CIRCLE_IDS.map(x => k['cir_' + x])], [1, [3.5, 3.5, 3.5, 3.5]]);
     k.cir_tarkin = 4.5; k.cir_hill = 0.5;
     expect('an unwavering ally counts for him, a lost one for us', SW.circleForces(k), {his: 0.5, ours: 0.5});
+    const ok = fresh().Q, bad = fresh().Q;
+    for (const q of [ok, bad]) { q.war = 0; q.chancellor_bloc = 'pal'; q.chancellor = 'Palpatine'; }
+    ok.csf_loyalty = 0.8; bad.csf_loyalty = 0.2;
+    fixed(); SW.chancellorArrest(ok); fixed(); SW.chancellorArrest(bad);
+    expect('Coruscant\'s Security Force holds the streets in an arrest', [r1(ok.cha_arrest_score - bad.cha_arrest_score), /Security Force/.test(bad.cha_arrest_missing)], [1, true]);
   }
 
   out('\n' + (n - fails) + '/' + n + ' checks pass' + (engineErrors.length ? '; engine errors: ' + engineErrors.length : ''));

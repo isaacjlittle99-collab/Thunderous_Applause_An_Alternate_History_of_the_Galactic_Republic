@@ -100,8 +100,14 @@
     return t[t.length - 1][1];
   };
 
-  function row(k, v) { return '<div class="sb-row"><span class="sb-k">' + k + '</span><span class="sb-v">' + v + '</span></div>'; }
-  function head(t) { return '<h1>' + t + '</h1>'; }
+  // The sidebars follow Social Democracy's: one fact per row, a label and a short value. A sentence appears only as a
+  // warning the player can act on; explanations go in a hover title (and in the Holocron), and each fact has one tab.
+  function row(k, v, cls) { return '<div class="sb-row' + (cls ? ' ' + cls : '') + '"><span class="sb-k">' + k + '</span><span class="sb-v">' + v + '</span></div>'; }
+  function plain(t) { return String(t || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+  // text with its detail on hover, as Social Democracy marks its own (a dotted underline)
+  function tip(text, detail) { return detail ? '<span class="tooltip-text" title="' + escAttr(plain(detail)) + '">' + text + '</span>' : text; }
+  function head(t, detail) { return '<h1' + (detail ? ' title="' + escAttr(plain(detail)) + '"' : '') + '>' + t + '</h1>'; }
+  function warn(t, cls) { return '<div class="sb-note ' + (cls || 'warn') + '">' + t + '</div>'; }
   function bar(v, max, cls) {
     var w = Math.max(0, Math.min(100, Math.round(100 * v / max)));
     return '<div class="meter"><div class="meter-fill ' + (cls || '') + '" style="width:' + w + '%"></div></div>';
@@ -133,20 +139,29 @@
     return h;
   };
 
+  // the next election for Chancellor, as a short value
+  function nextElection(Q) {
+    var v = Q.election_suspended ? '<span class="warn">suspended</span>' : (Q.next_election_date > Q.date ? 'in ' + (Q.next_election_date - Q.date) + ' months' : 'due');
+    return v + (Q.election_season ? ' · <span class="good">season</span>' : '');
+  }
+  var lcFirst = function (s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
+
   function mainTab(Q) {
     var h = head(Q.date_label);
     h += row('Political capital', '<b>' + Q.capital + '</b>');
     var pos = Q.rc_chancellor ? '<b class="good">holds the Chancellery</b>' : (Q.rc_in_govt ? 'in government' : 'in opposition');
     h += row(bloc(Q, 'rc'), pos);
-    if (Q.rc_in_govt) h += row('Coalition', Q.coalition_name + (Q.minority_govt && !/minority/i.test(Q.coalition_name || '') ? ' (minority)' : ''));
-    if (Q.rc_in_govt) h += row(SW.isCaucusMinority(Q) ? 'Supporters\u2019 patience' : 'Coalition mood', SW.label('cdissent', Q.coalition_mood_v !== undefined ? Q.coalition_mood_v : Q.coalition_dissent));
-    if (SW.isCaucusMinority(Q)) h += '<div class="sb-note">' + (Q.minority_support_n ? 'Relying on ' + Q.minority_support_names + '.' : 'No bloc has promised its support.') + '</div>';
-    if (Q.rc_in_govt && SW.termsOpen && SW.termsOpen(Q).length) h += '<div class="sb-note">Partners’ terms: ' + SW.termsHTML(Q) + '</div>';
-    if (Q.rc_in_govt) h += row('Republic treasury', SW.round1(Q.treasury) + ' · debt ' + SW.round1(Q.debt || 0) + ' · next year ' + SW.forecastText(SW.budgetForecast(Q)));
-    var chairs = [];
-    for (var i = 0; i < SW.COMMITTEES.length; i++) if (Q['chair_' + SW.COMMITTEES[i]] === 'rc') chairs.push(SW.COMMITTEE_NAMES[SW.COMMITTEES[i]]);
-    if (chairs.length) h += row('Our chairs', chairs.join(', '));
+    if (Q.rc_in_govt) {
+      var minority = SW.isCaucusMinority(Q);
+      var cname = Q.coalition_name + (Q.minority_govt && !/minority/i.test(Q.coalition_name || '') ? ' (minority)' : '');
+      h += row(minority ? 'Supporters’ patience' : 'Coalition', tip(SW.label('cdissent', Q.coalition_mood_v !== undefined ? Q.coalition_mood_v : Q.coalition_dissent),
+        cname + (minority && Q.minority_support_n ? '. Relying on ' + Q.minority_support_names : '') + '.'));
+      if (minority && !Q.minority_support_n) h += warn('No bloc has promised its support.');
+      var terms = SW.termsOpen ? SW.termsOpen(Q).length : 0;
+      if (terms) h += row('Partners’ terms', tip(terms + ' open', SW.termsHTML(Q)));
+    }
     h += row('Caucus mood', SW.label('dissent', Q.unrest_percent || 0));
+    h += row('Next election', nextElection(Q));
     h += head('The Republic');
     h += row('Chancellor', '<span style="color:' + SW.textColor(Q.chancellor_bloc) + '">' + Q.chancellor + '</span>');
     h += row('Faith in the Republic', SW.label('faith', Q.faith)) + bar(Q.faith, 100, 'good-fill');
@@ -154,137 +169,132 @@
     h += row('Fear', SW.label('level', Q.fear)) + bar(Q.fear, 100, 'bad-fill');
     h += row('Outer Rim hardship', SW.label('level', Q.rim_hardship)) + bar(Q.rim_hardship, 100, 'bad-fill');
     h += row('Emergency powers', SW.label('powers', Q.emergency_powers)) + bar(Q.emergency_powers, 10, 'bad-fill');
-    h += head('The Caucus');
-    if (SW.rcLead && SW.rcLead(Q)) {
-      h += row('Leading faction', SW.factionSpan(SW.rcLead(Q), SW.FACTION_NAMES[SW.rcLead(Q)]) + (Q.rc_chair ? ' <span class="sb-tag">chaired by ' + Q.rc_chair + '</span>' : ''));
-      h += '<div class="sb-note">Our programme: ' + SW.PROGRAMME_TEXT[SW.rcLead(Q)] + '.</div>';
+    h += head('The Caucus', 'Each wing’s share of our delegates, with its mood and how far its road has gone. Hover over a wing for its leaders.');
+    var lead = SW.rcLead && SW.rcLead(Q);
+    if (lead) {
       var cid = Q.rc_chair_id, CL = SW.LEADERS[cid];
-      if (Q.rc_acting_id && Q.rc_acting_id !== cid && SW.LEADERS[Q.rc_acting_id]) h += '<div class="sb-note warn">Standing for Chancellor in the chair\'s place: ' + SW.LEADERS[Q.rc_acting_id].name + '.</div>';
-      if (SW.chairPledge && SW.chairPledge(Q)) h += '<div class="sb-note">The chair\'s pledge: ' + Q.cp_name + '.</div>';
-      else if (Q.cp_state === 'broken' && Q.cp_by === cid && Q.cp_name) h += '<div class="sb-note bad">The chair has broken the pledge: ' + Q.cp_name + '.</div>';
-      if (CL && SW.isUnifier && SW.isUnifier(Q, cid)) h += '<div class="sb-note">' + CL.name + ' holds our wings together.</div>';
-      else if (Q.rival_id && SW.LEADERS[Q.rival_id]) h += '<div class="sb-note' + ((Q.rival_heat || 0) >= 3 ? ' warn' : '') + '">The chair\'s rival: ' + Q.rival_name + ', of the ' + SW.FACTION_NAMES[SW.LEADERS[Q.rival_id].group] +
-        (SW.rivalSeated && SW.rivalSeated(Q, Q.rival_id) ? ', who sits in our circle' : '') + '.</div>';
-      if (CL && SW.STORIES && SW.STORIES[cid]) { var lst = Q['ls_' + cid] || 0; h += row('The chair\'s storyline', lst >= 3 ? 'complete' : lst + ' of 3 events'); }
+      h += row('Chair', (Q.rc_chair || '—') + ' · ' + tip(SW.factionSpan(lead, SW.FACTION_NAMES[lead]), 'Our programme: ' + SW.PROGRAMME_TEXT[lead] + '.'));
+      if (Q.rc_acting_id && Q.rc_acting_id !== cid && SW.LEADERS[Q.rc_acting_id]) h += warn('Standing for Chancellor in the chair\'s place: ' + SW.LEADERS[Q.rc_acting_id].name + '.');
+      if (SW.chairPledge && SW.chairPledge(Q)) h += row('Pledge', Q.cp_name);
+      else if (Q.cp_state === 'broken' && Q.cp_by === cid && Q.cp_name) h += warn('The chair has broken the pledge: ' + Q.cp_name + '.', 'bad');
+      if (CL && SW.isUnifier && SW.isUnifier(Q, cid)) h += row('Rival', tip('none', CL.name + ' holds our wings together.'));
+      else if (Q.rival_id && SW.LEADERS[Q.rival_id]) {
+        var rname = (Q.rival_heat || 0) >= 3 ? '<span class="warn">' + Q.rival_name + '</span>' : Q.rival_name;
+        h += row('Rival', tip(rname, 'Of the ' + SW.FACTION_NAMES[SW.LEADERS[Q.rival_id].group] + (SW.rivalSeated && SW.rivalSeated(Q, Q.rival_id) ? ', and sits in our circle' : '') + '.'));
+      }
+      if (CL && SW.STORIES && SW.STORIES[cid]) { var lst = Q['ls_' + cid] || 0; h += row('Storyline', lst >= 3 ? 'complete' : lst + ' of 3 events'); }
     }
     for (var j = 0; j < SW.FACTIONS.length; j++) {
       var f = SW.FACTIONS[j];
       var rv = Q['rad_' + f] || 0, rt = rv >= 80 ? 3 : (rv >= 65 ? 2 : (rv >= 35 ? 1 : 0)), gone = SW.factionActive && !SW.factionActive(Q, f);
-      h += row(SW.factionSpan ? SW.factionSpan(f, SW.FACTION_NAMES[f]) : SW.FACTION_NAMES[f], Math.round(Q[f + '_strength']) + '% of delegates' +
-        (rt && !gone ? ' <span class="sb-tag rad' + rt + '">' + SW.RAD_WORDS[rt - 1] + '</span>' : '') + (SW.roadWord && SW.roadWord(Q, f) ? ' · ' + SW.roadWord(Q, f) : ''));
-      var led = (Q[f + '_leader'] && SW.firmLabel && !gone) ? 'Led by ' + Q[f + '_leader'] + ' (' + SW.firmLabel(Q, f) + ').' : '';
+      var detail = (Q[f + '_leader'] && SW.firmLabel && !gone) ? 'Led by ' + Q[f + '_leader'] + ' (' + SW.firmLabel(Q, f) + ').' : '';
       var also = !gone && SW.leaderPool ? SW.leaderPool(Q, f).filter(function (x) { return x !== Q[f + '_leader_id'] && !(Q.rc_chancellor && Q.rc_chancellor_id === x); }).map(function (x) { return SW.LEADERS[x].name; }) : [];
-      if (led && also.length) led += ' Also in the wing: ' + (also.length > 1 ? also.slice(0, -1).join(', ') + ' and ' + also[also.length - 1] : also[0]) + '.';
-      if (!gone && (Q['ousted_' + f] || 0) >= 1) led += (led ? ' ' : '') + 'Still weakened since our Chancellor was forced from office.';
+      if (detail && also.length) detail += ' Also in the wing: ' + andList(also) + '.';
+      if (!gone && (Q['ousted_' + f] || 0) >= 1) detail += ' Still weakened since our Chancellor was forced from office.';
       var gr = rt && SW.caucusGrievance ? SW.caucusGrievance(Q, f) : '';
-      if (rt >= 2 && !gone) h += '<div class="sb-note warn">' + led + (gr ? ' Furious ' + gr + '.' : '') + '</div>';
-      else if (rt && !gone) h += '<div class="sb-note">' + led + (gr ? ' Restless ' + gr + '.' : '') + '</div>';
-      else if (led) h += '<div class="sb-note">' + led + '</div>';
-      if (f === 'rimward' && Q.rim_radical_word && !Q.rimward_split) h += '<div class="sb-note ' + ((Q.rim_radical || 0) >= 2 ? 'bad' : 'warn') + '">' + Q.rim_radical_word + '.</div>';
+      if (rt === 1 && gr) detail += ' Restless ' + gr + '.';
+      var road = SW.roadWord ? SW.roadWord(Q, f) : '';
+      h += row(tip(SW.factionSpan ? SW.factionSpan(f, SW.FACTION_NAMES[f]) : SW.FACTION_NAMES[f], detail), Math.round(Q[f + '_strength']) + '%' +
+        (rt && !gone ? ' <span class="sb-tag rad' + rt + '">' + SW.RAD_WORDS[rt - 1] + '</span>' : '') + (road ? ' · ' + road : ''));
+      if (rt >= 2 && !gone && gr) h += warn('Furious ' + gr + '.');
     }
-    if (SW.ideasHTML && SW.ideasHTML(Q)) h += '<div class="sb-note">Ideas: ' + SW.ideasHTML(Q) + '</div>';
+    // the Rim's politicians, in our wing and in the Rimward Coalition alike
+    if (Q.rim_radical_word && !Q.rimward_defected) h += row('Rim politicians', '<span class="' + ((Q.rim_radical || 0) >= 2 ? 'bad' : 'warn') + '">' + lcFirst(Q.rim_radical_word) + '</span>');
+    if (SW.IDEA_IDS && SW.ideaStage) {
+      var nReady = 0, nShape = 0;
+      for (var ii = 0; ii < SW.IDEA_IDS.length; ii++) {
+        var st = SW.ideaStage(Q, SW.IDEA_IDS[ii]);
+        if (!st || st >= 3 || !SW.factionActive(Q, SW.IDEAS[SW.IDEA_IDS[ii]].wing)) continue;
+        if (st === 2) nReady++; else nShape++;
+      }
+      if (nReady || nShape) h += row('Ideas', tip([nReady ? '<span class="good">' + nReady + ' ready</span>' : '', nShape ? nShape + ' taking shape' : ''].filter(Boolean).join(' · '), SW.ideasHTML(Q)));
+    }
     if (Q.hawks_split) h += '<p class="sb-note">Our Hawks have gone over to the Security Bloc.</p>';
     if (Q.rimward_defected) h += '<p class="sb-note warn">Our Rimward wing has gone over to the Separatists.</p>';
     else if (Q.rimward_split) h += '<p class="sb-note">The Rimward wing has split off' + (Q.rfc_kind === 'rimward' ? ' as the ' + (Q.rfc_name || 'Rim Freedom Caucus') : ' to the Rimward Coalition') + '.</p>';
     if (SW.TRACKS) {
-      h += head('Reforms');
-      // each committee's reform paths, then those that cross the committees
-      var groups = SW.COMMITTEES.concat(['']);
-      for (var gi = 0; gi < groups.length; gi++) {
-        var gc = groups[gi], first = true;
-        for (var tk in SW.TRACKS) {
-          var T = SW.TRACKS[tk];
-          if ((T.committee || '') !== gc) continue;
-          if (first) { h += '<div class="sb-note"><b>' + (gc ? SW.COMMITTEE_NAMES[gc] : 'Across the committees') + '</b>' + (gc && Q['chair_' + gc] === 'rc' ? ' (our chair)' : '') + '</div>'; first = false; }
-          var lv = T.level(Q);
-          var v = lv > 0 ? '<span class="good">' + (T.label ? T.label(Q) : T.steps[Math.min(lv, T.steps.length) - 1]) + '</span>' : '<span class="sb-dim">not begun</span>';
-          h += row(T.name, v + ' · ' + lv + '/' + T.steps.length);
-        }
+      // only the reforms under way; the Holocron lists every track
+      var begun = [], total = 0;
+      for (var tk in SW.TRACKS) {
+        var T = SW.TRACKS[tk], lv = T.level(Q);
+        total++;
+        if (lv > 0) begun.push(row(T.name, '<span class="good">' + (T.label ? T.label(Q) : T.steps[Math.min(lv, T.steps.length) - 1]) + '</span> · ' + lv + '/' + T.steps.length));
       }
+      h += head('Reforms', 'Every reform, step by step, is in the Holocron under Reforms in steps.');
+      h += row('Under way', begun.length + ' of ' + total) + begun.join('');
       if (Q.hutt_deal) h += '<p class="sb-note">The Hutt treaty puts the syndicates beyond the law.</p>';
     }
     return h;
   }
 
   function senateTab(Q) {
-    var h = head('Senate composition');
-    h += '<p class="sb-note">Seats as of the last session. ' + (Q.seceded_total ? Q.seceded_total + '% of delegations have seceded.' : '') + '</p>';
+    var h = head('Senate composition', 'Seats as of the last count, each January and at elections for Chancellor. The Polls tab shows where they are heading.');
+    if (Q.seceded_total) h += row('Seceded', '<span class="warn">' + Q.seceded_total + '% of delegations</span>');
     var list = Q.parties.slice().sort(function (a, b) { return (Q[b + '_r'] || 0) - (Q[a + '_r'] || 0); });
     for (var i = 0; i < list.length; i++) {
       var b = list[i];
       var mark = (Q.govt_blocs || []).indexOf(b) >= 0 ? ' ★' : ((Q.minority_support || []).indexOf(b) >= 0 ? ' ☆' : '');
       h += row(bloc(Q, b) + mark, (Q[b + '_r'] || 0).toFixed(1) + '%');
     }
-    h += '<p class="sb-note">★ in the governing coalition (' + Q.govt_seats + '%).' + ((Q.minority_support || []).length ? ' ☆ supporting our minority government from outside it (' + SW.round1(SW.seats(Q, (Q.govt_blocs || []).concat(Q.minority_support))) + '% together).' : '') + '</p>';
-    if (Q.merged_sec === 'pal') h += '<p class="sb-note warn">The Security Bloc has folded into the ' + SW.name(Q, 'pal') + '.</p>';
-    if (Q.merged_rim === 'cis') h += '<p class="sb-note warn">The Rimward Coalition has gone over to the Separatists.</p>';
-    if (Q.merged_rfc === 'cis') h += '<p class="sb-note warn">The ' + (Q.rfc_name || 'breakaway party') + ' has gone over to the Separatists.</p>';
+    h += '<p class="sb-note">★ the government, ' + Q.govt_seats + '%' + ((Q.minority_support || []).length ? ' · ☆ supporting it, ' + SW.round1(SW.seats(Q, (Q.govt_blocs || []).concat(Q.minority_support))) + '% together' : '') + '</p>';
+    if (Q.merged_sec === 'pal') h += warn('The Security Bloc has folded into the ' + SW.name(Q, 'pal') + '.');
+    if (Q.merged_rim === 'cis') h += warn('The Rimward Coalition has gone over to the Separatists.');
+    if (Q.merged_rfc === 'cis') h += warn('The ' + (Q.rfc_name || 'breakaway party') + ' has gone over to the Separatists.');
     if (SW.cscName) {
       h += head('Coruscant');
-      h += row('Planetary Council', (Q.csc_govt || []).indexOf('rc') >= 0 ? '<b class="good">' + SW.cscName(Q, Q.csc_govt || []) + '</b>' : SW.cscName(Q, Q.csc_govt || []));
+      var yrs = Math.max(0, Math.ceil(((Q.csc_next || 0) - Q.date) / 12));
+      var seats = (Q.csc_parties || []).length ? 'Council seats: ' + Q.csc_parties.map(function (x) { return SW.name(Q, x) + ' ' + (Q['csc_' + x] || 0); }).join(', ') + '. Next election in ' + yrs + ' year' + (yrs === 1 ? '' : 's') + '.' : '';
+      // the leading party, and how many govern with it; the whole council on hover
+      var cg = Q.csc_govt || [], council = SW.cscName(Q, cg);
+      var top = cg.slice().sort(function (a, b) { return (Q['csc_' + b] || 0) - (Q['csc_' + a] || 0); })[0];
+      var lead = cg.length ? SW.name(Q, top) + (cg.length > 1 ? ' + ' + (cg.length - 1) : '') : council;
+      // the Security Force follows the council: on hover, with a row of its own only once it turns against the Senate
       var csf = Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5;
-      h += row('Security Force', '<span class="' + (csf >= 0.54 ? 'good' : (csf < 0.41 ? 'bad' : 'warn')) + '">' + SW.csfWord(csf) + '</span>');
-      if ((Q.csc_parties || []).length) h += '<div class="sb-note">Council seats: ' + Q.csc_parties.map(function (b) { return SW.name(Q, b) + ' ' + (Q['csc_' + b] || 0); }).join(', ') + '. Next election in ' + Math.max(0, Math.ceil(((Q.csc_next || 0) - Q.date) / 12)) + ' year' + (Math.ceil(((Q.csc_next || 0) - Q.date) / 12) === 1 ? '' : 's') + '.</div>';
+      h += row('Planetary Council', tip(cg.indexOf('rc') >= 0 ? '<b class="good">' + lead + '</b>' : lead, [cg.length > 1 ? 'Governed by ' + council + '.' : '', seats,
+        'Its Security Force is ' + SW.csfWord(csf) + '.'].filter(Boolean).join(' ')));
+      if (csf < 0.41) h += row(tip('Security Force', 'Coruscant’s police, set against the Senate by the council. A disloyal Force hinders any arrest of the Chancellor and counts for him in the final reckoning.'), '<span class="bad">' + SW.csfWord(csf) + '</span>');
     }
-    h += head('Our relations');
+    h += head('Our relations', 'Hover over a bloc for how firmly its leader holds the line, what it needs from us to govern with us, and whom it will not govern with.');
+    var partyOk = function (x) { return Q.parties.indexOf(x) >= 0; };
     for (var k = 0; k < Q.parties.length; k++) {
       var bb = Q.parties[k];
       if (bb === 'rc') continue;
-      h += row(bloc(Q, bb), SW.label('relation', Q[bb + '_relation']));
-      var ref = SW.leader ? (SW.leader(Q, bb).refuses || []).filter(function (x) { return Q.parties.indexOf(x) >= 0; }) : [];
-      if (ref.length) h += '<div class="sb-note">' + Q[bb + '_leader'] + ' will not govern with the ' + ref.map(function (x) { return SW.name(Q, x); }).join(' or the ') + '.</div>';
-      if ((bb === 'rim' || (bb === 'rfc' && Q.rfc_kind === 'rimward')) && Q.rim_radical_word) h += '<div class="sb-note ' + ((Q.rim_radical || 0) >= 2 ? 'bad' : 'warn') + '">' + Q.rim_radical_word + '.</div>';
-      if (bb === 'pal' && SW.jediTies && SW.jediTies(Q) >= 0.3 && !Q.order66) h += '<div class="sb-note warn">Wary of our ties to the Jedi.</div>';
+      var why = [];
+      if (SW.REL_BLOCS && SW.REL_BLOCS.indexOf(bb) >= 0 && SW.firm) why.push(SW.cap(SW.stanceWord(SW.firm(Q, bb))) + '. Governs with us from ' + SW.joinWord(Q, bb) + ' relations.');
+      var refuse = SW.leader ? (SW.leader(Q, bb).refuses || []).filter(partyOk) : [];
+      if (SW.relOk && SW.REL_BLOCS) Q.parties.forEach(function (o) { if (o !== bb && o !== 'rc' && refuse.indexOf(o) < 0 && SW.REL_BLOCS.indexOf(o) >= 0 && SW.REL_BLOCS.indexOf(bb) >= 0 && !SW.relOk(Q, bb, o)) refuse.push(o); });
+      if (refuse.length) why.push('Will not govern with the ' + refuse.map(function (x) { return SW.name(Q, x); }).join(' or the ') + '.');
+      h += row(tip(bloc(Q, bb), why.join(' ')), SW.label('relation', Q[bb + '_relation']));
+      if (bb === 'pal' && SW.jediTies && SW.jediTies(Q) >= 0.3 && !Q.order66) h += warn('Wary of our ties to the Jedi.');
     }
     // the Senate's permanent staff, shown like a bloc ("the true rulers of the Republic")
     h += row('The Senate bureaucracy', SW.label('relation', Q.bureau_relation));
-    if (Q.bureau_relation < 25 && (Q.rc_in_govt || Q.rc_chairs > 0)) h += '<div class="sb-note warn">Our bills are being lost in committee.</div>';
+    if (Q.bureau_relation < 25 && (Q.rc_in_govt || Q.rc_chairs > 0)) h += warn('Our bills are being lost in committee.');
     var dos = Q.bureau_dossier || 0;
-    if (dos >= 0.5 && (Q.rc_in_govt || Q.rc_chairs > 0)) h += '<div class="sb-note ' + (dos >= 3 ? 'bad' : 'warn') + '">Their case against us: ' + (dos >= 5 ? '<b>ready to strike</b>' : (dos >= 3 ? 'half built' : 'gathering files')) + '.</div>';
+    if (dos >= 0.5 && (Q.rc_in_govt || Q.rc_chairs > 0)) h += warn('Their case against us: ' + (dos >= 5 ? '<b>ready to strike</b>' : (dos >= 3 ? 'half built' : 'gathering files')) + '.', dos >= 3 ? 'bad' : 'warn');
     // the Jedi Council, shown like a bloc: its warmth fades, it remembers grievances, and closeness has a price
     if (!Q.order66 && SW.jediBase) {
-      h += row('The Jedi Council', SW.label('relation', Q.jedi_relation));
-      if (Q.jedi_relation > SW.jediBase(Q) + 1) h += '<div class="sb-note">Fading: the Council keeps every senator at a distance.</div>';
-      if (Q.jedi_why && Q.date - (Q.jedi_why_date || 0) < 24) h += '<div class="sb-note warn">The Council resents ' + Q.jedi_why + '.</div>';
-      if ((Q.jedi_exposure || 0) > 0.2) h += '<div class="sb-note ' + (Q.jedi_exposure >= 0.5 ? 'bad' : 'warn') + '">Our closeness to the Order costs us while the public distrusts it.</div>';
-    }
-    // relations between the other blocs: who will not sit together, and each bloc's closest ally
-    if (SW.rel) {
-      h += head('Between the blocs');
-      var others = Q.parties.filter(function (b) { return b !== 'rc' && SW.REL_BLOCS.indexOf(b) >= 0; });
-      var cold = [], warm = [];
-      for (var ia = 0; ia < others.length; ia++) {
-        var a = others[ia];
-        h += row(bloc(Q, a), SW.stanceWord(SW.firm(Q, a)) + ', needs ' + SW.joinWord(Q, a));
-        for (var ib = ia + 1; ib < others.length; ib++) {
-          var bb2 = others[ib], v = SW.rel(Q, a, bb2);
-          var pair = SW.name(Q, a) + ' and ' + SW.name(Q, bb2) + ' (' + SW.relWord(v) + ')';
-          if (!SW.relOk(Q, a, bb2)) cold.push(pair); else warm.push({t: pair, v: v});
-        }
-      }
-      warm.sort(function (x, y) { return y.v - x.v; });
-      if (warm.length) h += '<div class="sb-note"><b>Warmest ties:</b> ' + warm.slice(0, 3).map(function (x) { return x.t; }).join('; ') + '.</div>';
-      h += '<div class="sb-note' + (cold.length ? ' warn' : '') + '">' + (cold.length ? '<b>Will not govern together:</b> ' + cold.join('; ') + '.' : 'Every pair of blocs could, in principle, govern together.') + '</div>';
+      h += row(tip('The Jedi Council', Q.jedi_relation > SW.jediBase(Q) + 1 ? 'Fading: the Council keeps every senator at a distance.' : ''), SW.label('relation', Q.jedi_relation));
+      if (Q.jedi_why && Q.date - (Q.jedi_why_date || 0) < 24) h += warn('The Council resents ' + Q.jedi_why + '.');
+      if ((Q.jedi_exposure || 0) > 0.2) h += warn('Our closeness to the Order costs us while the public distrusts it.', Q.jedi_exposure >= 0.5 ? 'bad' : 'warn');
     }
     if (SW.BLOC_WINGS) {
-      h += head('Party wings');
+      h += head('Party wings', 'Each bloc’s ruling wing, which chooses its leader. Hover over a bloc for the strength of each wing and its next congress.');
       for (var wi = 0; wi < SW.CONGRESS_BLOCS.length; wi++) {
         var wb = SW.CONGRESS_BLOCS[wi];
         if (!SW.hasWings(Q, wb)) continue;
         var rw = Q[wb + '_wing'], ws = SW.blocWings(Q, wb).slice().sort(function (x, y) { return SW.wingShare(Q, y) - SW.wingShare(Q, x); });
-        var who = wb === 'pal' && !Q.pal_leader_id ? 'Palpatine' + (Q.pal_lieutenant ? ', with ' + Q.pal_lieutenant : '') : (Q[wb + '_leader'] || '');
-        h += row(bloc(Q, wb), (rw ? SW.wingSpan(rw) : '—') + (who ? ' <span class="sb-tag">' + who + '</span>' : ''));
-        h += '<div class="sb-note">' + ws.map(function (w) {
-          var s = SW.wingShare(Q, w);
-          var rt = SW.radTier ? SW.radTier(Q, w) : 0, rc = rt ? SW.radClauses(Q, w) : '';
-          return SW.wingSpan(w) + ' ' + (s >= 45 ? 'dominant' : (s >= 30 ? 'strong' : (s >= 15 ? 'middling' : 'weak'))) + (w === rw ? ' (ruling)' : '') +
-            (rt ? ' <span class="sb-tag rad' + rt + '"' + (rc ? ' title="The bloc has ' + rc + '"' : '') + '>' + SW.RAD_WORDS[rt - 1] + '</span>' : '');
-        }).join(' · ') + '.' + (Q[wb + '_congress_quiet'] ? ' Its last congress re-elected its leader unopposed.' : '') +
-          ' Next congress ' + (Q[wb + '_congress_due'] > Q.date ? 'in ' + (33 - Math.floor(Q[wb + '_congress_due'] / 12)) + ' BBY' : 'soon') + '.</div>';
+        var shares = ws.map(function (w) {
+          var s = SW.wingShare(Q, w), rt = SW.radTier ? SW.radTier(Q, w) : 0;
+          return SW.wingName(w) + ' ' + (s >= 45 ? 'dominant' : (s >= 30 ? 'strong' : (s >= 15 ? 'middling' : 'weak'))) + (rt ? ' (' + SW.RAD_WORDS[rt - 1] + ')' : '');
+        }).join(', ') + '.' + (Q[wb + '_congress_quiet'] ? ' Its last congress re-elected its leader unopposed.' : '') +
+          ' Next congress ' + (Q[wb + '_congress_due'] > Q.date ? 'in ' + (33 - Math.floor(Q[wb + '_congress_due'] / 12)) + ' BBY' : 'soon') + '.';
+        var rrt = rw && SW.radTier ? SW.radTier(Q, rw) : 0;
+        h += row(tip(bloc(Q, wb), shares), (rw ? SW.wingSpan(rw) : '—') + (rrt ? ' <span class="sb-tag rad' + rrt + '">' + SW.RAD_WORDS[rrt - 1] + '</span>' : ''));
         var angry = SW.radTier ? ws.filter(function (w) { return SW.radTier(Q, w) >= 2 && SW.radClauses(Q, w); }) : [];
-        if (angry.length) h += '<div class="sb-note warn">' + angry.map(function (w) {
+        if (angry.length) h += warn(angry.map(function (w) {
           return 'The ' + SW.wingName(w) + ' are ' + SW.RAD_WORDS[SW.radTier(Q, w) - 1] + ': the bloc has ' + SW.radClauses(Q, w);
-        }).join('. ') + '.</div>';
+        }).join('. ') + '.');
         var gone = (SW.BLOC_WINGS[wb] || []).filter(function (w) { return SW.wingGone(Q, w); });
         if (gone.length) h += '<div class="sb-note warn">' + gone.map(function (w) {
           var d = Q['wing_left_' + w];
@@ -295,14 +305,14 @@
     h += head('Committee chairs');
     for (var c = 0; c < SW.COMMITTEES.length; c++) {
       var cm = SW.COMMITTEES[c];
-      h += row(SW.COMMITTEE_NAMES[cm], bloc(Q, Q['chair_' + cm]) + (Q['chair_res_' + cm] ? ' <span class="sb-tag">promised</span>' : ''));
       var mn = Q['minister_' + cm + '_name'], act = Q['chair_' + cm] !== 'rc' && Q['ministry_act_by_' + cm] === Q['chair_' + cm] ? Q['ministry_act_' + cm] : '';
-      if (mn) h += '<div class="sb-note">Chaired by ' + mn + (act ? '. Lately, it ' + act : '') + '.</div>';
+      h += row(tip(SW.COMMITTEE_NAMES[cm], mn ? 'Chaired by ' + mn + (act ? '. Lately, it ' + act : '') + '.' : ''), bloc(Q, Q['chair_' + cm]) + (Q['chair_res_' + cm] ? ' <span class="sb-tag">promised</span>' : ''));
     }
     var pls = SW.pledgeList ? SW.pledgeList(Q) : [];
-    h += head('Our pledges');
-    if (pls.length) for (var pi = 0; pi < pls.length; pi++) h += '<div class="sb-note">' + pls[pi] + '</div>';
-    else h += '<p class="sb-note">None.</p>';
+    if (pls.length) {
+      h += head('Our pledges');
+      for (var pi = 0; pi < pls.length; pi++) h += '<div class="sb-note">' + pls[pi] + '</div>';
+    }
     return h;
   }
 
@@ -338,14 +348,16 @@
     }
     h += row('Jedi suspicion', SW.label('resolve', Q.jedi_suspicion)) + bar(Q.jedi_suspicion, 10, 'good-fill');
     h += row('Senate resolve', SW.label('resolve', Q.senate_resolve)) + bar(Q.senate_resolve, 10, 'good-fill');
-    h += row('Emergency powers', SW.label('powers', Q.emergency_powers)) + bar(Q.emergency_powers, 10, 'bad-fill');
-    if (Q.misfortunes && Q.misfortunes.length) {
-      h += head('Recent misfortunes');
-      for (var mf = Q.misfortunes.length - 1; mf >= 0; mf--) h += '<div class="sb-note">' + Q.misfortunes[mf] + '.</div>';
-    }
     if (Q.evidence >= 6 && Q.bureau_captured > 0) h += '<p class="sb-note warn">The bureaucracy\'s payroll leads to ' + (Q.sith_named ? (Q.pal_office || 'the Chancellery') : 'someone in the Senate\'s inner circle') + '.</p>';
     else if (Q.evidence >= 6) h += '<p class="sb-note">The bureaucracy\'s payroll leads to the Trade Federation, and through it to someone else.</p>';
-    h += head('Safeguards');
+    // the latest misfortune in full; the earlier ones on hover
+    var mfs = Q.misfortunes && Q.misfortunes.length ? Q.misfortunes : [];
+    if (mfs.length) {
+      h += head('Misfortunes');
+      h += '<div class="sb-note">' + mfs[mfs.length - 1] + '.</div>';
+      if (mfs.length > 1) h += row(tip('Earlier', mfs.slice(0, -1).reverse().join('. ') + '.'), mfs.length - 1);
+    }
+    h += head('Safeguards', 'Each safeguard, and how to win it, is in the Holocron under Safeguards and how to win them.');
     var reforms = [
       ['emergency_sunset', 'Sunset clauses on emergency powers'],
       ['term_limits_protected', 'Chancellor\'s term limit entrenched'],
@@ -357,98 +369,116 @@
       ['anti_corruption', 'Senate Ethics Commission'],
       ['chips_removed', 'Clone inhibitor chips removed']
     ];
+    // the count, then only the safeguards in place; the ones still to win on hover
+    var won = [], todo = [];
     for (var i = 0; i < reforms.length; i++) {
       var on = Q[reforms[i][0]];
       var label = reforms[i][1];
       // with no clone army there is nothing to oversee and no chips to remove
       if (!Q.kamino_army && reforms[i][0] === 'army_oversight') { on = 1; label = 'The clone army was disbanded'; }
       if (!Q.kamino_army && reforms[i][0] === 'chips_removed') continue;
-      h += '<div class="sb-check ' + (on ? 'on' : 'off') + '">' + (on ? '✔ ' : '○ ') + label + '</div>';
+      (on ? won : todo).push(label);
     }
+    h += row(tip('In place', todo.length ? 'Still to win: ' + todo.join(', ') + '.' : ''), won.length + ' of ' + (won.length + todo.length));
+    for (var wi = 0; wi < won.length; wi++) h += '<div class="sb-check on">✔ ' + won[wi] + '</div>';
     return h;
   }
 
   function forcesTab(Q) {
     var h = head(Q.war ? 'The ' + (Q.war_name || 'Clone Wars') : 'Peace and its enemies');
     if (Q.war) {
-      h += row('The war as a whole', SW.label('war', Q.war_balance));
+      // one headline for the war, which decides how it ends; the measures behind it on hover
+      var ws = Q.war_state || (SW.warStateWord ? SW.warStateWord(Q) : '');
+      var wsWord = ws === 'won' ? '<span class="good">being won</span>' : (ws === 'lost' ? '<b class="bad">being lost</b>' : '<span class="warn">in the balance</span>');
+      h += row(tip('How the war stands', 'The war as a whole: ' + plain(SW.label('war', Q.war_balance)) + '. The Republic against the Confederacy: ' + plain(SW.label('ratio', Q.war_ratio)) + '.'), wsWord);
       if (SW.FRONTS) {
         for (var fi = 0; fi < SW.FRONTS.length; fi++) {
           var fr = SW.FRONTS[fi];
-          h += row(SW.FRONT_SHORT[fr], SW.label('war', SW.front(Q, fr)) + (Q.war_priority === fr ? ' ★' : ''));
+          h += row(SW.FRONT_SHORT[fr], SW.label('war', SW.front(Q, fr)) + (Q.war_priority === fr ? ' ' + tip('★', 'This season’s priority.') : ''));
         }
-        h += '<p class="sb-note">★ marks this season\'s priority.</p>';
       }
       if (Q.war_aim_text) h += row('War aim', Q.war_aim_text);
-      h += row('Strategy set by', SW.warCommand && SW.warCommand(Q) ? '<span class="good">the Caucus</span>' : 'the Chancellor\'s War Council');
+      h += row('Strategy', SW.warCommand && SW.warCommand(Q) ? '<span class="good">ours</span>' : 'the War Council\'s');
       h += row('War-weariness', SW.label('level', Q.war_weariness)) + bar(Q.war_weariness, 100, 'bad-fill');
-    }
-    if (Q.war) {
-      var ws = Q.war_state || (SW.warStateWord ? SW.warStateWord(Q) : '');
-      if (ws) h += row('How the war stands', ws === 'won' ? '<span class="good">being won</span>' : (ws === 'lost' ? '<b class="bad">being lost</b>' : '<span class="warn">in the balance</span>'));
-      h += row('Republic against Confederacy', SW.label('ratio', Q.war_ratio));
-      if (Q.worlds_lost_list) h += row('Worlds held by the Separatists', '<span class="bad">' + Q.worlds_lost_list + '</span>');
+      if (Q.worlds_lost_list) h += row('Worlds lost', '<span class="bad">' + Q.worlds_lost_list + '</span>');
     }
     if (Q.date >= 24 && !Q.war_won && !Q.federal_compact) h += row('The Separatist cause', Q.sep_growing ? '<span class="warn">gathering strength</span>' : '<span class="good">held back</span>');
     if (Q.sidious_fled) h += row('The Confederacy\'s master', '<b class="bad">Darth Sidious</b>');
     h += row('Outer Rim separatism', SW.label('sep', Q.outer_sep));
     h += row('Mid Rim separatism', SW.label('sep', Q.midrim_sep));
     h += row('Corporate separatism', SW.label('sep', Q.corporate_sep));
-    if (Q.seceded_total) h += row('Delegations seceded', Q.seceded_total + '%');
     h += head('Who would stand with the Senate?');
-    h += row('Jedi Order', SW.label('strength', Q.jedi_strength) + ' · public trust ' + SW.label('level', Q.jedi_standing));
+    h += row('Jedi Order', SW.label('strength', Q.jedi_strength) + ' · ' + tip('trust ' + SW.label('level', Q.jedi_standing), 'The public’s trust in the Order, which sets how much the Jedi count for if it comes to force.'));
     h += row('Judicial Forces', SW.label('strength', Q.judicial_forces));
     h += row('Member-world forces', SW.label('strength', Q.member_forces) + (Q.pact_formed ? ' (Defence Pact)' : ''));
     if (Q.clones > 0) h += row('Clone army', SW.label('strength', Q.clones) + (Q.army_oversight ? ' · Senate oversight' : ''));
-    if (Q.clones > 0) h += row('Navy loyalty to the Senate', SW.label('level', Q.navy_loyalty));
-    h += row('Senate Guard', Q.senate_guard_reformed ? '<span class="good">loyal to the Senate</span>' : 'answers to the Chancellor');
-    h += row('Balance, if it came to it', SW.label('ratio', Q.force_ratio));
-    h += '<p class="sb-note">A rough estimate of loyal forces against everyone who might obey the Chancellor alone.</p>';
+    if (Q.clones > 0) h += row(tip('Navy loyalty', 'How far the Navy would obey the Senate against the Chancellor.'), SW.label('level', Q.navy_loyalty));
+    h += row('Senate Guard', Q.senate_guard_reformed ? '<span class="good">the Senate’s</span>' : 'the Chancellor’s');
+    h += row(tip('Balance', 'If it came to force: a rough estimate of loyal forces against everyone who might obey the Chancellor alone.'), SW.label('ratio', Q.force_ratio));
     return h;
+  }
+
+  // the standing budget, one row a line, as the Economy tab shows it (the budget's own pages show more)
+  var SHORT_LINE = {subsidies: 'Subsidies', repay: 'Debt repayment', tariffs: 'Tariffs', levy: 'Core levy', spice: 'Spice duty'};
+  function budgetRows(Q) {
+    var plan = SW.budgetPlan(Q, ''), out = '';
+    var lines = SW.BL_PROG.concat(SW.BL_TAX, SW.BL_EM);
+    for (var i = 0; i < lines.length; i++) {
+      var id = lines[i], L = SW.BUDGET_LINES[id], lv = plan.lv[id], was = Q['bl_' + id] || 0;
+      if (!lv && !was) continue;
+      var amt = L.kind === 'spend' ? SW.round1(SW.lineCost(Q, id, lv)) : SW.round1(lv * L.yield(Q));
+      // a short name, and the full one on hover
+      var nm = L.em ? tip('Earmark', SW.cap(L.name)) : (SHORT_LINE[id] ? tip(SHORT_LINE[id], SW.cap(L.name)) : SW.cap(L.name));
+      var v = L.em ? (lv ? SW.span(Q, L.em) : 'ended') : SW.LEVEL_WORDS[L.kind][lv];
+      if (lv) v += ' · ' + (L.kind === 'spend' ? '−' : '+') + amt;
+      out += row(nm, v);
+    }
+    return out || '<p class="sb-note">No programmes and no new taxes.</p>';
   }
 
   function economyTab(Q) {
     var h = head('The Republic\'s purse');
     h += row('Treasury', SW.round1(Q.treasury));
-    h += row('Debt to the Banking Clan', SW.round1(Q.debt || 0) + ' · ' + SW.debtLabel(Q.debt || 0));
-    h += row('Interest a year', SW.interestDue(Q));
+    h += row('Debt', tip(SW.round1(Q.debt || 0) + ' · ' + SW.debtLabel(Q.debt || 0), 'Owed to the Banking Clan. The interest comes to ' + SW.interestDue(Q) + ' a year.'));
     h += row('Hyperlane trade', SW.tradeLabel(Q.trade || 60)) + bar(Q.trade || 60, 100, 'good-fill');
-    h += head('The standing budget');
-    h += SW.budgetLinesHtml(Q);
+    h += head('The standing budget', 'What each programme costs and each tax raises in a year.');
+    h += budgetRows(Q);
     var bf = SW.budgetForecast(Q);
-    h += row('Next year', '<span class="' + (bf.net < -0.3 ? 'warn' : 'good') + '">' + SW.cap(SW.forecastText(bf)) + '</span>');
-    var bn = SW.budgetNotes(Q);
-    if (bn) h += '<div class="sb-note">' + bn + '</div>';
-    if (SW.budgetPartners(Q).length) h += '<div class="sb-note">Our partners\u2019 demands: ' + SW.demandsText(Q, SW.budgetPlan(Q, ''), 'The standing budget') + '</div>';
+    var how = 'Trade and the old taxes bring in ' + SW.round1(bf.income) + '. Running the Republic and its forces costs ' + bf.upkeep + ', and the interest comes to ' + bf.interest + '.' +
+      (bf.war ? ' The war costs about ' + SW.round1(bf.war) + ' more over the year.' : '') + ' ' + SW.budgetNotes(Q);
+    h += row(tip('Next year', how), '<span class="' + (bf.net < -0.3 ? 'warn' : 'good') + '">' + SW.forecastText(bf) + '</span>');
+    if (SW.budgetPartners(Q).length) h += '<div class="sb-note">Our partners’ demands: ' + SW.demandsText(Q, SW.budgetPlan(Q, ''), 'The standing budget') + '</div>';
     if (Q.rc_chancellor && !Q.finale && !SW.emergencyWhy(Q)) h += '<div class="sb-note good">Our Chancellor can call an emergency budget from the Chancellery.</div>';
-    if ((Q.inflation || 0) >= 5) h += row('Inflation', SW.inflationLabel(Q.inflation)) + bar(Q.inflation, 100, 'bad-fill');
+    var last = Q.budgets ? 'Last budget: ' + (Q.bd_last_text || '') + '. ' + Q.bd_summary + '.' : '';
+    h += row(tip('Next budget', last), SW.budgetWriter(Q) ? '<span class="good">ours to write</span>' : tip('the government’s', 'The Caucus can support it or oppose it, and can amend it if we are in government.'));
+    if (Q.budget_defeats) h += warn('Our last budget was defeated. Another defeat ' + (Q.rc_chancellor && !Q.constructive_vonc ? 'would bring the government down.' : 'would shake the coalition again.'), 'bad');
+    if ((Q.inflation || 0) >= 5) h += row(tip('Inflation', 'It takes ' + Math.round(Math.min(50, Q.inflation)) + '% of the Republic’s income, slows trade and adds to the Rim’s hardship.'), SW.inflationLabel(Q.inflation)) + bar(Q.inflation, 100, 'bad-fill');
     h += head('Who pays, and who pays back');
     var gp = Q.guild_patience === undefined ? 60 : Q.guild_patience;
     h += row('The guilds\' patience', SW.guildPatienceLabel(gp)) + bar(gp, 100, gp < 35 ? 'bad-fill' : 'good-fill');
     if (Q.guild_hold > 0) h += row('Debts to guild donors', '<span class="warn">' + Q.guild_hold + '</span>');
-    if (gp < 60 && Q.guild_patience_why) h += '<div class="sb-note' + (gp < 35 ? ' bad' : ' warn') + '">Angered by ' + Q.guild_patience_why + '. ' + SW.guildNextStep(Q) + (Q.guild_lobby ? ' Guild lobbyists are working against our bills.' : '') + '</div>';
+    if (gp < 60 && Q.guild_patience_why) h += warn('Angered by ' + Q.guild_patience_why + '. ' + SW.guildNextStep(Q) + (Q.guild_lobby ? ' Guild lobbyists are working against our bills.' : ''), gp < 35 ? 'bad' : 'warn');
     var pg = Q.patrons_goodwill === undefined ? 60 : Q.patrons_goodwill;
     h += row('Our Core patrons', SW.patronsLabel(pg) + (Q.patron_adj ? ' · ' + (Q.patron_adj > 0 ? '+' : '') + Q.patron_adj + ' capital a year' : ''));
-    if ((Q.rim_donors || 0) >= 1) h += row('Rim grassroots donors', '+' + Math.floor(Q.rim_donors) + ' capital a year');
+    if ((Q.rim_donors || 0) >= 1) h += row(tip('Rim donors', 'Grassroots donors on the Rim.'), '+' + Math.floor(Q.rim_donors) + ' capital a year');
     var tired = [];
     for (var mi = 0; mi < SW.BL_MEASURE_IDS.length; mi++) { var src = SW.BL_MEASURE_IDS[mi]; if ((Q['rev_streak_' + src] || 0) >= 2) tired.push(SW.BUDGET_MEASURES[src].name + ' (' + Q['rev_streak_' + src] + ' years running)'); }
-    if (tired.length) h += '<div class="sb-note warn">Tax fatigue: ' + tired.join(', ') + '.</div>';
-    if (Q.budget_defeats) h += '<div class="sb-note bad">Our last budget was defeated. Another defeat ' + (Q.rc_chancellor && !Q.constructive_vonc ? 'would bring the government down.' : 'would shake the coalition again.') + '</div>';
-    if (Q.budgets) {
-      h += head('Last budget');
-      h += '<div class="sb-note">' + SW.cap(Q.bd_last_text || '') + '. ' + Q.bd_summary + '.</div>';
+    if (tired.length) h += warn('Tax fatigue: ' + tired.join(', ') + '.');
+    // a market shows once it tightens, when a crisis is coming; while all are steady, one row says so
+    h += head('Markets', 'A market that runs short brings a crisis, and a choice of who pays for it. The Holocron explains what moves each one.');
+    var mk = [['bacta', 'Bacta (Thyferra)'], ['tibanna', 'Tibanna gas (Bespin)'], ['spice', 'Spice (Kessel)']], tight = 0;
+    for (var mi2 = 0; mi2 < mk.length; mi2++) {
+      var mv = Q[mk[mi2][0]] || 0;
+      if (mv < 30) continue;
+      tight++;
+      h += row(mk[mi2][1], SW.marketLabel(mv) + (mk[mi2][0] === 'spice' && Q.spice_legal ? ' · legal' : '')) + bar(mv, 100, 'bad-fill');
     }
-    h += '<div class="sb-note">' + (SW.budgetWriter(Q) ? '<span class="good">The Caucus writes the next budget.</span>' : 'The government writes the next budget. The Caucus can support it or oppose it, and can amend it if we are in government.') + '</div>';
-    h += head('Markets');
-    h += row('Bacta (Thyferra)', SW.marketLabel(Q.bacta || 0)) + bar(Q.bacta || 0, 100, 'bad-fill');
-    h += row('Tibanna gas (Bespin)', SW.marketLabel(Q.tibanna || 0)) + bar(Q.tibanna || 0, 100, 'bad-fill');
-    h += row('Spice (Kessel)', SW.marketLabel(Q.spice || 0) + (Q.spice_legal ? ' · legal' : '')) + bar(Q.spice || 0, 100, 'bad-fill');
+    if (!tight) h += row('All markets', 'steady' + (Q.spice_legal ? ' · spice legal' : ''));
     return h;
   }
 
   function pollsTab(Q) {
-    var h = head('Delegation alignment');
-    h += '<p class="sb-note">Current alignment if the Senate sat today.</p>';
+    var h = head('Delegation alignment', 'How the Senate would sit if it were counted today. Seats are counted each January and at elections for Chancellor.');
     var list = Q.parties.slice().sort(function (a, b) { return (Q[b + '_votes'] || 0) - (Q[a + '_votes'] || 0); });
     for (var i = 0; i < list.length; i++) {
       var b = list[i];
@@ -472,10 +502,7 @@
       var spark = vals.map(function (v) { return ticks.charAt(hi - lo < 0.5 ? 3 : Math.round(7 * (v - lo) / (hi - lo))); }).join('');
       h += row('Our trend (two years)', '<span class="spark">' + spark + '</span> ' + vals[0].toFixed(1) + '% → ' + vals[vals.length - 1].toFixed(1) + '%');
     }
-    h += row('Momentum', SW.momentumLabel(Q.rc_momentum || 0));
-    if (Q.momentum_why) h += '<div class="sb-note' + (Q.momentum_why_sign < 0 ? ' warn' : '') + '">Last: ' + Q.momentum_why + '.</div>';
-    var nextE = Q.election_suspended ? 'suspended' : (Q.next_election_date > Q.date ? 'in ' + (Q.next_election_date - Q.date) + ' months' : 'due');
-    h += row('Next Chancellor election', nextE + (Q.election_season ? ' · <span class="good">election season</span>' : ''));
+    h += row('Momentum', tip(SW.momentumLabel(Q.rc_momentum || 0), Q.momentum_why ? 'Last: ' + Q.momentum_why + '.' : ''));
     if (Q.election_season && SW.whipText) h += SW.whipText(Q);
     if (Q.wv_ready && Q.wv_name) h += row('Coming vote', Q.wv_name);
     if (Q.ref_ready && Q.ref_world) h += row('Referendum', Q.ref_world + ': ' + (Q.ref_poll_word || ''));
@@ -493,20 +520,19 @@
       h += row('Our Chancellor\'s ability', AB.label.replace(/\.$/, ''));
       h += '<div class="sb-note' + (Q.ab_can ? ' good' : '') + '">' + (Q.ab_can ? 'Ready, on the Chancellery card. ' + Q.ab_sub : Q.ab_locked) + '</div>';
     }
-    h += head('Bloc leaders');
+    h += head('Bloc leaders', 'Each leader’s stance, and what pleases or angers them now. Hover over a leader for more; the Holocron lists what moves each one.');
     for (var i = 0; i < Q.parties.length; i++) {
       var b = Q.parties[i];
-      var tag = (SW.CONTEST_BLOCS && SW.CONTEST_BLOCS.indexOf(b) >= 0 && SW.firmLabel) ? ' <span class="sb-tag">' + SW.firmLabel(Q, b) + '</span>' : '';
-      var wingTag = SW.wingLine && SW.wingLine(Q, b) ? ' · ' + SW.wingSpan(Q[b + '_wing']) : '';
       var nm = b === 'pal' && !Q.pal_leader_id ? 'Palpatine' : (Q[b + '_leader'] || '—');
-      h += row(bloc(Q, b), nm + wingTag + tag);
-      if (b === 'pal' && !Q.pal_leader_id && Q.pal_lieutenant) h += '<div class="sb-note">His lieutenant: ' + Q.pal_lieutenant + '.</div>';
+      var more = [];
+      if (SW.CONTEST_BLOCS && SW.CONTEST_BLOCS.indexOf(b) >= 0 && SW.firmLabel) more.push(SW.cap(SW.firmLabel(Q, b)) + '.');
+      if (b === 'pal' && !Q.pal_leader_id && Q.pal_lieutenant) more.push('His lieutenant: ' + Q.pal_lieutenant + '.');
+      h += row(bloc(Q, b), tip(nm, more.join(' ')));
       if (SW.CONTEST_BLOCS && SW.CONTEST_BLOCS.indexOf(b) >= 0 && SW.leaderLine) {
         var mood = SW.leaderMood(Q, b).score;
         h += '<div class="sb-note' + (mood <= -3 ? ' bad' : (mood <= -1 ? ' warn' : '')) + '">' + SW.leaderLine(Q, b) + '</div>';
       }
     }
-    if (SW.rcLead && SW.rcLead(Q) && Q.rc_chair) h += row('Caucus chair', Q.rc_chair + ' · ' + SW.factionSpan(SW.rcLead(Q), SW.FACTION_NAMES[SW.rcLead(Q)]));
     h += head('Our advisors');
     var any = false;
     for (var a in SW.ADVISOR_NAMES) {

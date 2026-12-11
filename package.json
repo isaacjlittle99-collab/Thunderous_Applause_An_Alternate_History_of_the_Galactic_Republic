@@ -5,12 +5,13 @@
   "main": "out/html/index.html",
   "scripts": {
     "dendrynexus": "dendrynexus",
-    "build": "dendrynexus make-html && node tools/build_editor.js",
+    "build": "dendrynexus compile && node tools/sort_game.js && dendrynexus make-html && node tools/build_editor.js",
     "test": "node tools/test.js",
     "test:browser": "node tools/test.js --browser",
     "balance": "node tools/balance.js run --quick",
     "balance:full": "node tools/balance.js run --full",
-    "balance:baseline": "node tools/balance.js baseline"
+    "balance:baseline": "node tools/balance.js baseline",
+    "influence": "node tools/influence.js"
   },
   "repository": {
     "type": "git",

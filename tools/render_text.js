@@ -34,7 +34,24 @@ function STATE_D(SW, Q) {
   SW.mergeBloc(Q, 'sec', 'pal'); Q.sec_folded = 1;
   Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; SW.setGovt(Q, ['pal', 'guild', 'mod']);
 }
-if (require.main !== module) { module.exports = {STATE_D: STATE_D}; return; }
+// the four states, shared with ui_budget.js
+function STATES_FOR(SW) {
+  return {
+    A: (Q) => { Q.date = 0; Q.bby = 32; Q.chancellor = 'Valorum'; Q.chancellor_bloc = 'mod'; SW.setGovt(Q, ['mod', 'pal', 'guild']); },
+    B: (Q) => {
+      Q.date = 120; Q.bby = 22; Q.elections_held = 2; Q.war = 1; Q.war_begins_seen = 1; Q.dooku_movement = 1; Q.cis_formed = 1;
+      Q.kamino_army = 1; Q.clones = 4; Q.emergency_powers = 3; Q.anakin_found = 1; Q.evidence = 3; Q.capital = 5;
+      Q.chancellor_bloc = 'rc'; Q.chancellor = 'Bail Organa'; SW.setGovt(Q, ['rc', 'mod', 'ind']);
+    },
+    C: (Q) => {
+      Q.date = 160; Q.bby = 20; Q.elections_held = 3; Q.war = 1; Q.war_begins_seen = 1; Q.dooku_movement = 1; Q.cis_formed = 1;
+      Q.kamino_army = 1; Q.clones = 6; Q.emergency_powers = 5; Q.anakin_found = 1; Q.evidence = 6; Q.capital = 5; Q.sith_named = 1;
+      Q.grand_plan = 60; Q.pal_r = 12; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; SW.setGovt(Q, ['pal', 'sec', 'guild']);
+    },
+    D: (Q) => { STATE_D(SW, Q); }
+  };
+}
+if (require.main !== module) { module.exports = {STATE_D: STATE_D, STATES_FOR: STATES_FOR}; return; }
 
 const args = process.argv.slice(2);
 const k0 = args.indexOf('--only'); const ONLY = k0 >= 0 ? args.splice(k0, 2)[1] : null;
@@ -56,21 +73,8 @@ E.UserInterface.makeParentOf(UI);
 let seed = 1;
 Math.random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 SW.rnd = () => 0.5;
+const STATES = STATES_FOR(SW);
 
-const STATES = {
-  A: (Q) => { Q.date = 0; Q.bby = 32; Q.chancellor = 'Valorum'; Q.chancellor_bloc = 'mod'; SW.setGovt(Q, ['mod', 'pal', 'guild']); },
-  B: (Q) => {
-    Q.date = 120; Q.bby = 22; Q.elections_held = 2; Q.war = 1; Q.war_begins_seen = 1; Q.dooku_movement = 1; Q.cis_formed = 1;
-    Q.kamino_army = 1; Q.clones = 4; Q.emergency_powers = 3; Q.anakin_found = 1; Q.evidence = 3; Q.capital = 5;
-    Q.chancellor_bloc = 'rc'; Q.chancellor = 'Bail Organa'; SW.setGovt(Q, ['rc', 'mod', 'ind']);
-  },
-  C: (Q) => {
-    Q.date = 160; Q.bby = 20; Q.elections_held = 3; Q.war = 1; Q.war_begins_seen = 1; Q.dooku_movement = 1; Q.cis_formed = 1;
-    Q.kamino_army = 1; Q.clones = 6; Q.emergency_powers = 5; Q.anakin_found = 1; Q.evidence = 6; Q.capital = 5; Q.sith_named = 1;
-    Q.grand_plan = 60; Q.pal_r = 12; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; SW.setGovt(Q, ['pal', 'sec', 'guild']);
-  },
-  D: (Q) => { STATE_D(SW, Q); }
-};
 
 // a scene id's file, for grouping by area
 const AREA = {};
