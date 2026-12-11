@@ -11,10 +11,6 @@ Q.coalition_label = Q.coalition_name + (Q.minority_govt && !/minority/i.test(Q.c
 
 [? if finale : {!<div class="alert">!}**The Last Days.** Each card you play now takes a day, and events move quickly.{!</div>!} ?]
 
-Supreme Chancellor **[+ chancellor +]** leads the [+ coalition_label +][? if rc_in_govt : , and the Caucus sits in government?][? if not rc_in_govt : . The Caucus is in opposition?]. [? if rc_chairs = 1 : The Caucus chairs one Senate committee. ?][? if rc_chairs > 1 : The Caucus chairs [+ rc_chairs +] Senate committees. ?]
-
-[? if war : The [+ war_name +] grind[? if not kamino_army : s ?] on, and the front is [+ war_balance : war +]. ?][? if not war and dooku_movement : The Separatist crisis deepens. [+ seceded_total +]% of the Senate's delegations have walked out. ?][? if emergency_powers > 0 : The Chancellor holds [+ emergency_powers : powers +] emergency powers. ?]
-
 [? if capital <= 0 : The Caucus has no political capital left. Patron Contributions or Routine Senate Business will bring some in. ?]
 
 - @caucus_deck

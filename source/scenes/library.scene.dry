@@ -125,7 +125,7 @@ Each wing's share of the delegates drifts every season towards where these thing
 
 **Radicalism.** A wing turns radical when the Caucus backs a bill it opposes, when we govern beside a partner it rejects, and with the state of the galaxy described above. The Institutionalists reject Palpatine's bloc, the Rimward wing rejects Palpatine's bloc and the guilds, the Pacifists reject the Security Bloc, and the Hawks reject the Rimward Coalition. Radicalism fades slowly, season by season, and drops sharply when the wing wins our congress.
 
-The Senate tab marks a radical wing as *restless*, then *furious* (when *A Divided Caucus* appears), then *on the brink*, when it forces our congress to meet. Making one of the wing's senators a committee minister calms it, and making one of our advisors a minister calms it more. The Caucus's unity, the average calm of its delegates, sets the yearly bonus to our political capital, our natural size and the reach of our campaigns.
+The Status tab marks a radical wing as *restless*, then *furious* (when *A Divided Caucus* appears), then *on the brink*, when it forces our congress to meet. Making one of the wing's senators a committee minister calms it, and making one of our advisors a minister calms it more. The Caucus's unity, the average calm of its delegates, sets the yearly bonus to our political capital, our natural size and the reach of our campaigns.
 
 **Walkouts.** After our congress, a defeated wing that has turned radical, is far from the winner and is angry may walk out, if it is large enough: a fifth of our delegates, or an eighth if it is furious. The Hawks go to the Security Bloc, the Pacifists to the Independents, the Institutionalists (rarely) to the Core Moderates, and the Rimward wing to the Rimward Coalition. A wing led by Bail Organa, Mon Mothma, Garm Bel Iblis or Onaconda Farr founds a party of its own instead, if no other breakaway party exists. The Rimward wing founds the Rim Freedom Caucus, and the others the Ruusan Loyalists, the Peace Caucus or the Free Worlds League.
 
@@ -188,7 +188,7 @@ Every bloc in the Senate and every wing of the Caucus has a leader, and leaders 
 
 • *Partners.* Some leaders refuse to govern beside certain blocs, which can rule out a coalition altogether.
 
-• *Demands.* Each leader of a Caucus wing has demands of their own, which the Status panel shows while they are unmet.
+• *Demands.* Each leader of a Caucus wing has demands of their own. While they are unmet, the Status tab names them beside a *furious* wing, and over a *restless* one's name.
 
 • *The galaxy.* Radical leaders on the Rim feed separatism, and a hardliner from the Banking Clan pushes the guilds towards the Confederacy. Pragmatists calm both.
 
@@ -677,7 +677,7 @@ go-to: menu
 
 Senators answer to their home worlds, and the Caucus's fortunes rise and fall with the galaxy's mood.
 
-**Momentum.** The Polls tab shows whether the Caucus is surging, rising, steady, falling or collapsing, and why. Momentum lifts our support in every region and sways every bloc at an election for Chancellor. Reforms, good campaigns, debates, endorsements and contests won build it. Scandals, gaffes, broken pledges, contests lost and rallies broken up drain it. It fades every quarter unless something renews it.
+**Momentum.** The Polls tab shows whether the Caucus is surging, rising, steady, falling or collapsing, and, over the word, why. Momentum lifts our support in every region and sways every bloc at an election for Chancellor. Reforms, good campaigns, debates, endorsements and contests won build it. Scandals, gaffes, broken pledges, contests lost and rallies broken up drain it. It fades every quarter unless something renews it.
 
 **Campaigning.** A campaign chooses a region and then a message.
 
@@ -959,7 +959,7 @@ This entry explains how the blocs' support moves, how the Senate votes, and how 
 
 **Relations** with the other blocs drift each quarter back towards each bloc's natural attitude to the Caucus, which depends on its leader. The Core Moderates are usually the friendliest, and the guilds and the Separatists the coldest. Relations sway votes and elections, and they decide coalitions.
 
-**Relations between the blocs.** Every pair of blocs has a relationship of its own, shown on the Senate tab. The Rim and the Core Moderates start *cold*, the Rim and the Security Bloc *hostile*, the Moderates and the guilds *cordial*. Each pair drifts towards a level set by what the two blocs stand for and what their leaders think of each other. Governing together warms a pair, and running rival candidates for Chancellor cools it.
+**Relations between the blocs.** Every pair of blocs has a relationship of its own. On the Senate tab, each bloc under *Our relations* names, over its name, the blocs it is too cold towards to govern with. The Rim and the Core Moderates start *cold*, the Rim and the Security Bloc *hostile*, the Moderates and the guilds *cordial*. Each pair drifts towards a level set by what the two blocs stand for and what their leaders think of each other. Governing together warms a pair, and running rival candidates for Chancellor cools it.
 
 **Who will govern with whom.** No bloc will sit in a government beside a partner it is too cold towards, and each leader sets the bar. A hardliner needs *cordial* relations, a firm leader *cool* ones, and a flexible leader will sit even beside a bloc they are *cold* towards, though never a hostile one. A new Chancellor builds a coalition in order of their relations with each bloc, the Caucus included, until it holds a majority. Every partner in a coalition the Caucus leads must clear the bar with us and with each other.
 
