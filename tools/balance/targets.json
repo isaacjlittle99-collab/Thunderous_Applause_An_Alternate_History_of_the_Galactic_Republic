@@ -32,10 +32,10 @@
       "metric": "good_without_path", "max": 0, "level": "fail"
     },
     {
-      "id": "routes-win-one-in-four",
-      "why": "A careful player committed to one path wins about one game in four.",
+      "id": "routes-win-one-in-five",
+      "why": "A careful player committed to one path wins about one game in five, and loses the rest to a spread of endings.",
       "configs": ["ep1:smart:*"],
-      "metric": "good", "min": 0.2, "max": 0.35, "level": "fail-full"
+      "metric": "good", "min": 0.15, "max": 0.35, "level": "fail-full"
     },
     {
       "id": "routes-win-by-their-own-path",

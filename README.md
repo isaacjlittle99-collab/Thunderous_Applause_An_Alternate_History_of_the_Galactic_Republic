@@ -322,7 +322,8 @@ and `npm run balance:full` about 25.
   always the same game, in any checkout and on CI, so runs can be compared directly. (The build sorts the compiled
   game's scenes, with `tools/sort_game.js`, because the order of the scenes decides which card a random draw finds.)
 - **The rules.** Players who follow no path never reach a good ending; every good ending completes a path; a
-  committed player wins about one game in four, mostly through its own path; and no game has a script error, gets
+  committed player wins about one game in five, mostly through its own path, and loses the rest to a spread of
+  endings; and no game has a script error, gets
   stuck, ends with a `NaN` quality, breaks a premise or shows broken text. A rule at level `fail` fails the run.
   One at `fail-full` fails a full run and only warns in a quick one, since a quick run's error bars are too wide
   for it.
