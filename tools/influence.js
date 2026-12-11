@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Influence audit for Thunderous Applause: does every mechanic the player can see change the game?
 //
-//   node tools/influence.js [--games n] [--quick] [--jobs n] [--only id,...] [--out dir]
+//   node tools/influence.js [--games n] [--quick] [--jobs n] [--only id,...] [--out dir] [--static]
 //
 // Three tests, the usual ones for a strategy game's systems:
 //   agency       the player can move it: the choices that write it (scene effects, and the option data in sw.js);
@@ -98,6 +98,12 @@ let DRY = '';
 const SWJS = fs.readFileSync(path.join(ROOT, 'out', 'html', 'sw.js'), 'utf8');
 const LIBRARY = fs.readFileSync(path.join(ROOT, 'source', 'scenes', 'library.scene.dry'), 'utf8').toLowerCase();
 const DRY_LINES = DRY.split('\n'), SW_LINES = SWJS.split('\n');
+// the budget's lines and measures, and the Chancellor's abilities, run on the player's choice, so their writes are levers
+const CHOICE_BLOCK = new Array(SW_LINES.length).fill(false);
+for (const start of [/^  SW\.BUDGET_LINES = \{/, /^  SW\.BUDGET_MEASURES = \{/, /^  SW\.ABILITIES = \{/]) {
+  const i0 = SW_LINES.findIndex(l => start.test(l));
+  for (let i = i0; i0 >= 0 && i < SW_LINES.length; i++) { CHOICE_BLOCK[i] = true; if (i > i0 && /^  \};?\s*$/.test(SW_LINES[i])) break; }
+}
 const COND = /^\s*(view-if|choose-if|go-to|order|priority|frequency|max-visits|min-choices|unavailable-subtitle)\s*:|\[\?\s*if/;
 // an option in the script's own data: ['label', 'subtitle', function (Q) {...}], or a branch on the player's answer
 const OPTION = /\[\s*'[^']*',\s*'[^']*',\s*function|\b(choice|how|act|answer|pick|which)\s*===\s*'/;
@@ -113,8 +119,9 @@ function statics(qs) {
       if (COND.test(l)) readers++;
       else if (writeDry.test(l) && (/on-arrival|on-departure|\{!/.test(l) || /Q\./.test(l) || /^\s*[\w ]+\s*[-+*/]?=/.test(l))) levers++;
     }
-    for (const l of SW_LINES) {
-      if (OPTION.test(l) && writeSw.test(l)) levers++;
+    for (let i = 0; i < SW_LINES.length; i++) {
+      const l = SW_LINES[i];
+      if ((OPTION.test(l) || CHOICE_BLOCK[i]) && writeSw.test(l)) levers++;
       readers += (l.match(readSw) || []).length;
     }
   }
@@ -199,6 +206,14 @@ function report(rows, crashes, secs) {
 }
 
 (async function () {
+  // --static: the counts alone, with no games played
+  if (args.includes('--static')) {
+    for (const m of chosen) {
+      const st = statics(m.qualities || (m.push ? pushQualities(m.push) : []));
+      console.log([m.id, st.levers + ' levers', st.readers + ' readers', (!m.holocron || LIBRARY.indexOf(m.holocron.toLowerCase()) >= 0) ? 'Holocron' : 'NO HOLOCRON'].join('  '));
+    }
+    return;
+  }
   fs.mkdirSync(OUT, {recursive: true});
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'influence-'));
   const t0 = Date.now();
