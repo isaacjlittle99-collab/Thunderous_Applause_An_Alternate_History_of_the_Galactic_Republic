@@ -1,28 +1,32 @@
 title: Bring the Rim Home
 subtitle: Our Rimward wing's road: keep the Rim inside the Republic by keeping the Republic's promises.
-is-card: true
-tags: caucus_affairs
+is-pinned-card: true
+tags: advisor
 card-image: img/card_rim.svg
-view-if: wroad_timer <= 0 and road_card_ok and rc_lead = "rimward"
-on-arrival: turn_actions += 1; wroad_timer = 2; last_card_timer = "wroad"
+view-if: road_card_ok and road_lead = "rimward"
 new-page: true
-on-display: {! SW.cardStuck(Q, this); !}
 
 = Bring the Rim Home
 
 [? if dooku_movement or war : Our Rimward wing thinks of Count Dooku's cause as a promise, and a hollow one: that the Rim will be heard at last, by anyone except Coruscant. If the Republic keeps its own promises instead, the cause can be emptied world by world. ?][? if not dooku_movement and not war : Our Rimward wing thinks the Rim's loyalty is being spent faster than the Senate can earn it back. If the Republic keeps its promises to the Rim now, no movement for secession will find much to build on. ?]
 
+[? if road_gw_open_rimward : [? if not road_laid_rimward : The next step needs [+ road_gw_left_rimward +] of groundwork. ?][? if road_laid_rimward : The Rim's groundwork for the next step is done, and [+ road_gw_togo_rimward +] of it would stand in for what the step still lacks. ?] If the Rim's delegates are ready and we leave them waiting, each turn costs a season of the work they have done. ?]
+
+[? if road_gw_lost : The Rim's delegates waited on us last turn, and a season of their work is lost. ?]
+
 - @congress: Convene an Outer Rim Congress.
 - @charter: Put the Rim Charter to the Senate.
 - @homecoming: Invite the seceded worlds home.
-- @easy_discard
-- @set_aside
+- @organise: Organise the Rim's worlds for a congress.
+- @petition: Gather the Rim's petition for its rights.
+- @courts: Send the Charter's courts after the slavers.
+- @go_back: Back.
 
 @congress
 view-if: road_rimward = 0
 subtitle: −1 political capital. The Rim will be grateful, and its separatism will cool.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
+choose-if: wroad_timer <= 0 and road_laid_rimward and capital >= 1
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_rimward : Needs [+ road_gw_left_rimward +] of groundwork. ?][? if wroad_timer <= 0 and road_laid_rimward : Needs 1 political capital. ?]
 on-arrival: {! SW.roadStep(Q, 'rimward', 1); !}
 
 Delegates from four hundred Rim worlds meet on Ord Mantell, in a hall where the Republic's senators have come to listen. They leave with a list of demands, and with the sense that someone wrote them down.
@@ -30,8 +34,8 @@ Delegates from four hundred Rim worlds meet on Ord Mantell, in a hall where the 
 @charter
 view-if: road_rimward = 1
 subtitle: −2 political capital. The Rim's rights, written into law where the next Chancellor cannot reach them.
-choose-if: capital >= 2 and (rim_enfranchised or rim_relief_act) and date >= road_wait_rimward
-unavailable-subtitle: [? if not rim_enfranchised and not rim_relief_act : Needs the Rim enfranchised, or the Rim Relief Act passed. ?][? if rim_enfranchised or rim_relief_act : [? if date < road_wait_rimward : The Senate voted it down too recently. ?][? if date >= road_wait_rimward : Needs 2 political capital. ?] ?]
+choose-if: wroad_timer <= 0 and road_laid_rimward and capital >= 2 and road_rim_charter_ok and date >= road_wait_rimward
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_rimward : Needs [+ road_gw_left_rimward +] of groundwork. [? if not road_rim_charter_ok : It also needs the Rim enfranchised, or the Rim Relief Act passed. The Rim's own petition can stand in for either, given [+ road_gw_togo_rimward +]. ?] ?][? if wroad_timer <= 0 and road_laid_rimward : [? if not road_rim_charter_ok : Needs the Rim enfranchised, or the Rim Relief Act passed. The Rim's own petition can stand in for either, given [+ road_gw_togo_rimward +]. ?][? if road_rim_charter_ok : [? if date < road_wait_rimward : The Senate voted it down too recently. ?][? if date >= road_wait_rimward : Needs 2 political capital. ?] ?] ?]
 on-arrival: {! SW.roadStep(Q, 'rimward', 2); !}
 
 [+ vote_html +]
@@ -41,8 +45,35 @@ on-arrival: {! SW.roadStep(Q, 'rimward', 2); !}
 @homecoming
 view-if: road_rimward = 2
 subtitle: −1 political capital. The seceded worlds return over a year.
-choose-if: capital >= 1 and rim_charter and slavery_abolished
-unavailable-subtitle: [? if not slavery_abolished : Needs slavery abolished. No world will come home to a Republic that still tolerates it. ?][? if slavery_abolished : Needs 1 political capital. ?]
+choose-if: wroad_timer <= 0 and road_laid_rimward and capital >= 1 and road_rim_home_ok
+unavailable-subtitle: [? if wroad_timer > 0 : The wing is not ready to move again yet. ?][? if wroad_timer <= 0 and not road_laid_rimward : Needs [+ road_gw_left_rimward +] of groundwork. [? if not road_rim_home_ok : It also needs slavery abolished, or [+ road_gw_togo_rimward +] of the Charter's courts breaking the slavers. No world will come home to a Republic that still tolerates it. ?] ?][? if wroad_timer <= 0 and road_laid_rimward : [? if not road_rim_home_ok : Needs slavery abolished, or [+ road_gw_togo_rimward +] of the Charter's courts breaking the slavers. No world will come home to a Republic that still tolerates it. ?][? if road_rim_home_ok : Needs 1 political capital. ?] ?]
 on-arrival: {! SW.roadStep(Q, 'rimward', 3); !}
 
 The Caucus sends envoys to every world that left, with three promises: no reprisals, the Charter's rights and a seat waiting in the Senate. [? if war : Some answer within the week, and the Confederacy's fleets begin to lose their harbours. ?][? if not war : Some answer within the week, and by the end of the month Dooku's movement is thinner than it has been since it began. ?]
+
+@organise
+view-if: road_gw_open_rimward and road_rimward = 0
+subtitle: A season of groundwork for the Outer Rim Congress, which needs [+ road_gw_togo_rimward +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'rimward'); !}
+
+[? if road_gw_open_rimward : Our Rimward delegates spend the season travelling the Rim, persuading world after world to send someone to a congress that Coruscant might ignore. The answers come slowly, and the Hutts' worlds do not answer at all. It will take [+ road_gw_togo_rimward +] of this before enough worlds agree to come. ?][? if not road_gw_open_rimward : Enough of the Rim has agreed to come. Four hundred worlds have named their delegates, and Ord Mantell has offered its old assembly hall. The Outer Rim Congress can meet whenever we call it, and our Rimward wing means to call it soon. ?]
+
+@petition
+view-if: road_gw_open_rimward and road_rimward = 1
+subtitle: A season of groundwork for the Rim Charter, which needs [+ road_gw_togo_rimward +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'rimward'); !}
+
+[? if road_gw_open_rimward : Our volunteers carry the petition from world to world along the Rimma Trade Route, and the signatures come back by the crate. The Senate can still ignore a petition this size. It will take [+ road_gw_togo_rimward +] of this before the Charter's mandate is too large for the Senate to ignore. ?][? if not road_gw_open_rimward : The petition reaches Coruscant with more names on it than some sectors have voters. The Rim has asked for its Charter in its own name, and the Charter can go to the Senate whenever we put it there. ?]
+
+@courts
+view-if: road_gw_open_rimward and road_rimward = 2
+subtitle: A season of groundwork for the Homecoming, which needs [+ road_gw_togo_rimward +].
+choose-if: wroad_timer <= 0
+unavailable-subtitle: The wing is not ready to move again yet.
+on-arrival: {! SW.roadGroundwork(Q, 'rimward'); !}
+
+[? if road_gw_open_rimward : Under the Rim Charter, a slave who reaches a Republic court is free. Our lawyers spend the season making sure the slaves of the Rim know it, and the courts on Ord Mantell hear case after case. It will take [+ road_gw_togo_rimward +] of this before the seceded worlds believe we mean it. ?][? if not road_gw_open_rimward : The Charter's courts have freed so many of the Rim's slaves that the markets on the trade routes are closing for want of trade. The seceded worlds can be asked home to a Republic that no longer tolerates slavery in practice. ?]

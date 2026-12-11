@@ -1,12 +1,10 @@
 title: Shadow Investigation
 subtitle: Follow the money and the timing behind the Republic's crises.
-is-card: true
-tags: caucus_affairs
+is-pinned-card: true
+tags: advisor
 card-image: img/card_shadow.svg
-view-if: investigate_timer <= 0 and date >= 12 and cardok_investigate
-on-arrival: turn_actions += 1; investigate_timer = 2; last_card_timer = "investigate"; investigated_at = time
+view-if: date >= 12 and cardok_investigate
 new-page: true
-on-display: {! SW.cardStuck(Q, this); !}
 
 = Shadow Investigation
 
@@ -15,6 +13,8 @@ on-display: {! SW.cardStuck(Q, this); !}
 Our evidence amounts to **[+ evidence : evidence +]**. The people behind these events do not like being looked at, and every investigation carries a risk.
 
 [? if investigators_lost = 1 : We have already lost one investigator. ?][? if investigators_lost > 1 : We have already lost [+ investigators_lost +] investigators. ?]
+
+[? if investigate_timer = 1 : Our investigators can move again next turn. ?][? if investigate_timer > 1 : Our investigators can move again in [+ investigate_timer +] turns. ?]
 
 - @look_amedda: Look into Mas Amedda.
 - @look_pestage: Look into Sate Pestage.
@@ -25,41 +25,41 @@ Our evidence amounts to **[+ evidence : evidence +]**. The people behind these e
 - @share: Share our findings with the Jedi Council.
 - @archives: Pursue the gap in the Jedi Archives.
 - @brief: Brief trusted senators and justices in confidence.
+- @watch: Watch the ways off Coruscant.
 - @charges: Lay charges before the Senate.
 - @records: Comb through public records.
-- @easy_discard
-- @set_aside
+- @go_back: Back.
 
 @look_amedda
 view-if: sith_stage = 3 and not suspect_amedda
 subtitle: −1 political capital. The Vice Chair controls the Senate's agenda, and nobody knows who controls him.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
-on-arrival: {! Q.capital -= 1; SW.clearSuspect(Q, 'amedda', 'look'); !}
+choose-if: investigate_timer <= 0 and capital >= 1
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 1 political capital. ?]
+on-arrival: {! SW.investigateAct(Q); Q.capital -= 1; SW.clearSuspect(Q, 'amedda', 'look'); !}
 go-to: look_result
 
 @look_pestage
 view-if: sith_stage = 3 and not suspect_pestage
 subtitle: −1 political capital. Half the Senate's appointments pass through his hands.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
-on-arrival: {! Q.capital -= 1; SW.clearSuspect(Q, 'pestage', 'look'); !}
+choose-if: investigate_timer <= 0 and capital >= 1
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 1 political capital. ?]
+on-arrival: {! SW.investigateAct(Q); Q.capital -= 1; SW.clearSuspect(Q, 'pestage', 'look'); !}
 go-to: look_result
 
 @look_free_taa
 view-if: sith_stage = 3 and not suspect_free_taa
 subtitle: −1 political capital. Rich, unscrupulous, and everywhere the money is.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
-on-arrival: {! Q.capital -= 1; SW.clearSuspect(Q, 'free_taa', 'look'); !}
+choose-if: investigate_timer <= 0 and capital >= 1
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 1 political capital. ?]
+on-arrival: {! SW.investigateAct(Q); Q.capital -= 1; SW.clearSuspect(Q, 'free_taa', 'look'); !}
 go-to: look_result
 
 @look_dod
 view-if: sith_stage = 3 and not suspect_dod
 subtitle: −1 political capital. The Trade Federation's man, and the Damask money ran through the Federation.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
-on-arrival: {! Q.capital -= 1; SW.clearSuspect(Q, 'dod', 'look'); !}
+choose-if: investigate_timer <= 0 and capital >= 1
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 1 political capital. ?]
+on-arrival: {! SW.investigateAct(Q); Q.capital -= 1; SW.clearSuspect(Q, 'dod', 'look'); !}
 go-to: look_result
 
 @look_result
@@ -71,10 +71,11 @@ Whatever else [+ suspect_last_name +] may be guilty of, the Sith Lord is someone
 @money
 count-visits-max: 9
 subtitle: −1 political capital. Slow but fairly safe.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
+choose-if: investigate_timer <= 0 and capital >= 1
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 1 political capital. ?]
 on-arrival: {!
-Q.capital -= 1;
+SW.investigateAct(Q); SW.caseWork(Q);
+Q.capital -= 1; Q.money_trail = (Q.money_trail || 0) + 1;
 var gain = 0.35 + (Q.tf_probe ? 0.15 : 0) + (Q.chair_finance === 'rc' ? 0.25 : 0) + (Q.banking_audit ? 0.2 : 0);
 Q.evidence += gain;
 Q.inv_result = 'It runs through shell companies and a bank on Muunilinst, and ends at Damask Holdings, the investment house of the late Hego Damask.';
@@ -85,14 +86,16 @@ if (Math.random() < 0.08 + Q.grand_plan / 600) { Q.leak_pending = 1; Q.inv_resul
 
 @slicer
 subtitle: −2 political capital. Faster, but riskier.
-choose-if: capital >= 2
-unavailable-subtitle: Needs 2 political capital.
+choose-if: investigate_timer <= 0 and capital >= 2
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 2 political capital. ?]
 on-arrival: {!
-Q.capital -= 2;
+SW.investigateAct(Q); SW.caseWork(Q);
+Q.capital -= 2; Q.slicer_runs = (Q.slicer_runs || 0) + 1;
 Q.evidence += 0.8 + (Q.chair_judiciary === 'rc' ? 0.3 : 0);
 var target = Q.sith_named ? (Q.chancellor_bloc === 'pal' ? 'Chancellery correspondence' : 'correspondence from Senator Palpatine\'s office') :
   (Q.sith_stage >= 3 ? 'sealed records from the Senate\'s inner circle' : 'sealed records from the companies that profited from the crises');
 Q.inv_result = 'Our slicer opens an archive of ' + target + '. Most of it is routine. A few pages are not, and our people read them twice.';
+if (Q.slicer_runs >= 2 && !Q.sith_named && Q.sith_stage < 3) Q.inv_result += ' The payments in them were approved by someone on Coruscant, close to the Chancellery.';
 if (Math.random() < 0.2 + Q.grand_plan / 400) { Q.leak_pending = 1; Q.inv_result += ' Then the slicer stops answering her comlink.'; }
 !}
 
@@ -102,38 +105,51 @@ if (Math.random() < 0.2 + Q.grand_plan / 400) { Q.leak_pending = 1; Q.inv_result
 view-if: evidence >= 2
 count-visits-max: 9
 subtitle: The Jedi will grow more suspicious, and closer to us.
-on-arrival: jedi_suspicion += 1; jedi_relation += 2; evidence += 0.2
+choose-if: investigate_timer <= 0
+unavailable-subtitle: Our investigators are not ready to move again yet.
+on-arrival: jedi_suspicion += 1; jedi_relation += 2; evidence += 0.2; turn_actions += 1; investigate_timer = 2; investigated_at = time
 
 [? if @ca_investigate.share <= 1 : Master Windu reads our dossier in silence, in a small room off the Council chamber. "This is not proof," he says at last. "But it is not nothing." ?][? if @ca_investigate.share > 1 : Master Windu reads the new pages of our dossier and adds them to the Council's own file, which is thicker than ours. He asks us to keep sending them, by hand. ?]
 
 @archives
 view-if: archive_gap_known and not kamino_known
 subtitle: −1 political capital. Someone erased a star system from the Archives.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
-on-arrival: capital -= 1; kamino_hunt += 1; evidence += 0.3
+choose-if: investigate_timer <= 0 and capital >= 1
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 1 political capital. ?]
+on-arrival: capital -= 1; kamino_hunt += 1; evidence += 0.3; turn_actions += 1; investigate_timer = 2; investigated_at = time
 
 [? if kamino_hunt < 2 : Our people work through old hyperspace charts, cargo manifests and the travel logs of a dead Jedi Master named Sifo-Dyas. The charts have been altered with care, and the manifests have not. ?][? if kamino_hunt >= 2 : The manifests narrow the gap to a few parsecs beyond the Rishi Maze, where the charts show empty space and the cargo logs show deliveries. One more search and we will have the missing world. ?]
 
 @brief
 view-if: evidence >= 6 and not case_briefed and not sidious_known and not finale
 subtitle: −1 political capital. When the case is ready, it will have friends waiting in the Senate and the courts.
-choose-if: capital >= 1
-unavailable-subtitle: Needs 1 political capital.
-on-arrival: capital -= 1; case_briefed = 1; senate_resolve += 0.3
+choose-if: investigate_timer <= 0 and capital >= 1
+unavailable-subtitle: [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 1 political capital. ?]
+on-arrival: capital -= 1; case_briefed = 1; senate_resolve += 0.3; turn_actions += 1; investigate_timer = 2; investigated_at = time
 
 [+ rc_leader +] invites a handful of senators and two justices of the Supreme Court to dinner in a private room at the Galaxies Opera House, and passes them part of the file between courses. Nobody says anything aloud about what is in it. By the time the plates are cleared, everybody at the table understands what they have been shown.
+
+@watch
+view-if: sith_named and not hunt_routes and not sidious_known and not finale
+subtitle: −1 political capital. If he runs when the charges are laid, he will not get off Coruscant. The investigators stay free for their own work.
+choose-if: capital >= 1
+unavailable-subtitle: Needs 1 political capital.
+on-arrival: {! Q.turn_actions = (Q.turn_actions || 0) + 1; Q.capital -= 1; Q.hunt_routes = 1; !}
+
+Our investigators know his habits better than his own staff do. They turn that knowledge to his private landing platform and to every captain he has ever chartered, and friends in the Coruscant traffic authority add a few names to their lists. If he tries to leave the planet, someone of ours will see it first.
 
 @charges
 view-if: sith_named and evidence >= 7 and not sidious_known and not finale
 subtitle: −2 political capital. [? if dooku_turned or evidence >= 10 : Our case is conclusive, and this is the moment. ?][? if not dooku_turned and evidence >= 9 and evidence < 10 : Our case is strong. It will probably hold, but not certainly. ?][? if not dooku_turned and evidence < 9 : Our case is not yet strong enough, and it will probably fail. If it fails, the Caucus may not survive. ?]
-choose-if: capital >= 2
-unavailable-subtitle: Needs 2 political capital.
-on-arrival: {! Q.capital -= 2; !}
+choose-if: investigate_timer <= 0 and capital >= 2 and case_built
+unavailable-subtitle: [? if not case_built : Needs the case built: senators and justices briefed, and the money or his sealed records followed again since he was named. ?][? if case_built : [? if investigate_timer > 0 : Our investigators are not ready to move again yet. ?][? if investigate_timer <= 0 : Needs 2 political capital. ?] ?]
+on-arrival: {! SW.investigateAct(Q); Q.capital -= 2; !}
 go-to: fin_charges
 
 @records
 subtitle: Free. Slow, safe work.
-on-arrival: evidence += 0.15
+choose-if: investigate_timer <= 0
+unavailable-subtitle: Our investigators are not ready to move again yet.
+on-arrival: evidence += 0.15; turn_actions += 1; investigate_timer = 2; investigated_at = time
 
 Caucus researchers read shipping registries and committee minutes until the small hours. Now and then a date or a sum does not add up, and they mark it for someone to look at again.

@@ -75,6 +75,16 @@ function gameRow(SW, Q, r, extra) {
     case_ready_seen: flag(visits.rec_case_ready),
     charges_laid: num(visits.fin_charges || 0),
     charges_ok: flag(Q.charges_ok),
+    hunt_routes: flag(Q.hunt_routes),
+    hunted: num(visits.ca_hunt || 0),
+    // the finale's verdicts: the Jedi's arrest, our own forces' arrest, and the fight for the capital
+    arrest_score: num(Q.arrest_score || 0),
+    cha_score: num(Q.cha_arrest_score || 0),
+    gb_ratio: num(Q.gb_ratio || 0),
+    anakin_fall: num(Q.anakin_fall),
+    // how the war stood at the end (the war score is 9 in peacetime)
+    war_balance: num(Q.war_balance || 0),
+    war_score: num(SW.warScore ? SW.warScore(Q) : 0),
     // failures, counted for this game alone
     errors: extra.errors || 0,
     stuck: flag(r.stuck),
@@ -83,16 +93,20 @@ function gameRow(SW, Q, r, extra) {
     text: extra.text || 0
   };
   for (const p of PATH_IDS) row['path_' + p] = flag(done.indexOf(p) >= 0);
-  // each wing's road: whether the wing ever led the Caucus, how often its card was played, the level reached, and for each
+  // each wing's road: whether the wing ever led the Caucus, whether its road was ever ours, how often its card was played, the level reached, and for each
   // step how often it was shown but locked, tried, and failed
   for (const f of WINGS) {
     row['led_' + f] = flag(t.led && t.led[f]);
+    row['ours_' + f] = flag(t.ours && t.ours[f]);
     row['card_' + f] = num(visits['ca_road_' + f] || 0);
     row['road_' + f] = num(Q['road_' + f] || 0);
     for (let s = 1; s <= 3; s++) {
       row['locked_' + f + s] = num((extra.roadLocked || {})[f + s] || 0);
       row['try_' + f + s] = num((extra.roadTry || {})[f + s] || 0);
       row['fail_' + f + s] = num((extra.roadFail || {})[f + s] || 0);
+      // whether the wing, leading, ever waited at this step, and whether the step's own condition was ever met then
+      row['at_' + f + s] = flag((extra.roadAt || {})[f + s]);
+      row['met_' + f + s] = flag((extra.roadMet || {})[f + s]);
     }
   }
   return row;

@@ -303,7 +303,7 @@
     D.stoke_target = '';
     for (var cwf = 0; cwf < SW.FACTIONS.length; cwf++) { var cwx = SW.FACTIONS[cwf]; D['rad_why_' + cwx] = ''; D['rad_why2_' + cwx] = ''; D['cpush_' + cwx] = 0; D['cstr_prev_' + cwx] = -1; D['ousted_' + cwx] = 0; }
     D.el_ousted = 0; D.el_ousted_f = ''; D.el_ousted_text = ' '; D.ousters = 0;
-    D.road_inst = 0; D.road_rimward = 0; D.road_pacifist = 0; D.road_hawk = 0; D.road_ok = 0; D.road_lead = ''; D.road_card_ok = 0; D.road_inst_ok = 0; D.road_satine_ok = 0; D.road_accord_ok = 0; D.road_strike_ok = 0;
+    D.road_inst = 0; D.road_rimward = 0; D.road_pacifist = 0; D.road_hawk = 0; D.road_ok = 0; D.road_lead = ''; D.road_card_ok = 0; D.road_inst_ok = 0; D.road_satine_ok = 0; D.road_accord_ok = 0; D.road_strike_ok = 0; D.road_rim_charter_ok = 0; D.road_rim_home_ok = 0; D.road_acted = 0; D.road_gw_lost = 0; D.disarm_peace = 0; D.road_gw_inst = 0; D.road_gw_goal_inst = 0; D.road_laid_inst = 0; D.road_gw_open_inst = 0; D.road_gw_left_inst = ''; D.road_gw_togo_inst = ''; D.road_gw_rimward = 0; D.road_gw_goal_rimward = 0; D.road_laid_rimward = 0; D.road_gw_open_rimward = 0; D.road_gw_left_rimward = ''; D.road_gw_togo_rimward = ''; D.road_gw_pacifist = 0; D.road_gw_goal_pacifist = 0; D.road_laid_pacifist = 0; D.road_gw_open_pacifist = 0; D.road_gw_left_pacifist = ''; D.road_gw_togo_pacifist = ''; D.road_gw_hawk = 0; D.road_gw_goal_hawk = 0; D.road_laid_hawk = 0; D.road_gw_open_hawk = 0; D.road_gw_left_hawk = ''; D.road_gw_togo_hawk = '';
     D.road_wait_inst = -99; D.road_wait_rimward = -99; D.road_wait_pacifist = -99; D.road_wait_hawk = -99; D.road_event_ready = ''; D.road_events = 0; D.road_event_timer = 0;
     D.charter_passed = 0; D.charter_ratified = 0; D.charter_lapse = 0; D.charter_lapsed = 0; D.rim_charter = 0; D.homecoming = 0; D.homecoming_from = -1; D.worlds_home = 0; D.rim_home_peace = 0;
     D.disarm_date = -1; D.disarm_cap = 0; D.officer_oath = 0; D.sword_strike = 0; D.sword_success = 0; D.w_review_done = 0; D.w_council_done = 0; D.w_navy_done = 0;
@@ -438,7 +438,7 @@
     D.trial_cleanup = 0; D.force_war = SW.off('war') ? 0 : 1; D.amend_threshold = 66.7; D.gavel_date = -99; D.gavels = 0; D.vote_tabled = 0;
     D.scheme_pending = ''; D.scheme_due = 0; D.scheme_countered = 0; D.scheme_warned = 0; D.scheme_foreseen = 0;
     D.scheme_foresee = ''; D.scheme_counter = ''; D.scheme_text = ''; D.scheme_was_foiled = 0; D.schemes_total = 0; D.schemes_foiled = 0;
-    D.scheme_timer = 4; D.misfortunes = []; D.investigated_at = -99; D.contest_rigged = 0;
+    D.scheme_timer = 4; D.misfortunes = []; D.investigated_at = -99; D.case_work = 0; D.case_built = 0; D.contest_rigged = 0;
     D.empire_warned = 0; D.early_empire = 0; D.arrests_warned = 0; D.arrests_tamed = 0; D.arrests_hedged = 0; D.arrests_done = 0;
     D.arrests_survived = 0; D.arrests_broke = 0; D.coup_warned = 0; D.coup_done = 0;
     D.rfc_kind = ''; D.split_own = 0; D.split_dest_name = ''; D.split_faction_name = ''; D.split_leader = ''; D.split_seats = 0;
@@ -498,7 +498,7 @@
     D.navy_vetted = 0; D.evidence_secured = 0;
     D.sith_presence = 0; D.sith_stage = 0; D.sith_stage_max = 0; D.sith_stage_name = 'Rumours'; D.sith_named = 0; D.sith_named_by = ''; D.sith_name_ready = 0;
     D.suspect_amedda = 0; D.suspect_pestage = 0; D.suspect_free_taa = 0; D.suspect_dod = 0; D.suspects_open = 4;
-    D.suspect_last = ''; D.suspect_last_name = ''; D.suspect_last_finding = ''; D.kamino_traced = 0; D.valorum_networks_used = 0;
+    D.suspect_last = ''; D.suspect_last_name = ''; D.suspect_last_finding = ''; D.kamino_traced = 0; D.valorum_networks_used = 0; D.money_trail = 0; D.slicer_runs = 0;
     D.amedda_files_ready = 0; D.amedda_removed = 0; D.amedda_files_seen = 0;
     D.sith_alarm = 0; D.sith_alarm_word = 'He suspects nothing'; D.sith_forward = 0; D.sith_moving = 0; D.sith_alarm_ready = 0; D.finale_date = 171;
     D.hunt_informant = 0; D.hunt_frozen = 0; D.hunt_mapped = 0; D.hunt_chips = 0; D.hunt_routes = 0; D.hunt_jedi = 0; D.hunt_witnesses = 0;
@@ -3137,6 +3137,23 @@
     pacifist: {name: 'Stand Down the Armies', ending: 'long_peace'},
     hawk: {name: 'The Senate\'s Sword', ending: 'senate_sword'}
   };
+  // The paths to victory. Stopping the Sith Lord saves the Republic only when one of them has been carried through:
+  // a wing's road to its third step, or charges against him that stick in the Senate. Without one, his fall leaves the
+  // Republic as it was (SW.routeEnding).
+  SW.PATHS = {
+    inst: {name: 'The Constitutional Convention', done: function (Q) { return !!Q.charter_ratified; }},
+    rimward: {name: 'Bring the Rim Home', done: function (Q) { return (Q.road_rimward || 0) >= 3; }},
+    pacifist: {name: 'Stand Down the Armies', done: function (Q) { return (Q.road_pacifist || 0) >= 3; }},
+    hawk: {name: 'The Senate\'s Sword', done: function (Q) { return (Q.road_hawk || 0) >= 3; }},
+    unmask: {name: 'Charges before the Senate', done: function (Q) { return !!Q.charges_ok; }}
+  };
+  // what the finale's verdicts say when none was carried through
+  SW.PATH_MISSING = 'the Caucus had finished neither a wing\'s road nor a case against him, and the Senate had nothing of ours to rally to';
+  // the first path carried through, or ''
+  SW.pathDone = function (Q) {
+    for (var p in SW.PATHS) if (SW.PATHS[p].done(Q)) return p;
+    return '';
+  };
   SW.roadWord = function (Q, f) {
     var n = Q['road_' + f] || 0;
     return n ? SW.ROADS[f].name + (n >= 3 ? ', complete' : ', ' + n + ' of 3') : '';
@@ -3148,6 +3165,58 @@
     var v = SW.vote(Q, SW.stance(Q, base, true), 1, topics);
     Q.vote_html = SW.voteBanner(label, v, need || 50);
     return v >= (need || 50);
+  };
+  // The road the Caucus is on: the wing whose platform we adopted, or, before any platform, the wing that leads.
+  SW.PLATFORM_WING = {clean: 'inst', rim: 'rimward', peace: 'pacifist', defence: 'hawk'};
+  SW.roadWing = function (Q) {
+    var p = SW.PLATFORM_WING[Q.platform];
+    return p && SW.factionActive(Q, p) ? p : SW.rcLead(Q);
+  };
+  // Each step needs seasons of the wing's own groundwork first (SW.roadGroundwork): three before the first step, four before
+  // the second and five before the last. Where a step's own condition is missing, two more seasons stand in for it, at the
+  // steps listed in ROAD_STAND_IN. A turn the wing is ready to move and we leave it waiting costs a season laid
+  // (SW.roadNeglect), and the groundwork for a road we leave is lost.
+  SW.ROAD_SEASONS = [3, 4, 5];
+  SW.ROAD_STAND_IN = {inst: [1], rimward: [2, 3], pacifist: [2, 3], hawk: []};
+  SW.ROAD_STAND_IN_SEASONS = 2;
+  SW.seasonsWord = function (n) {
+    var w = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][Math.max(0, Math.min(9, n))];
+    return w + ' more season' + (n === 1 ? '' : 's');
+  };
+  SW.roadConditions = function (Q) {
+    var laid = function (f) { return Q['road_gw_' + f] || 0; };
+    var base = function (f) { return SW.ROAD_SEASONS[Math.min(2, Q['road_' + f] || 0)]; };
+    var sub = function (f, step) { return (Q['road_' + f] || 0) === step - 1 && laid(f) >= base(f) + SW.ROAD_STAND_IN_SEASONS; };
+    Q.road_inst_ok = (SW.instReforms(Q) >= 2 || sub('inst', 1)) ? 1 : 0;
+    Q.road_rim_charter_ok = (Q.rim_enfranchised || Q.rim_relief_act || sub('rimward', 2)) ? 1 : 0;
+    Q.road_rim_home_ok = (Q.rim_charter && (Q.slavery_abolished || sub('rimward', 3))) ? 1 : 0;
+    Q.road_satine_ok = (Q.satine_friend || Q.rfc_kind === 'neutralists' || (SW.wingActive && SW.wingActive(Q, 'neutralists') && (Q.dooku_movement || Q.war)) || sub('pacifist', 2)) ? 1 : 0;
+    Q.road_accord_ok = ((Q.geonosis_seen && !Q.war) || Q.chan_ceasefire || sub('pacifist', 3)) ? 1 : 0;
+    Q.road_strike_ok = (Q.sith_named || (Q.pal_chancellor && Q.emergency_powers >= 3)) && !Q.sidious_defeated && !Q.cha_arrest_done ? 1 : 0;
+    // each step's own condition, met or not
+    var met = {inst: [Q.road_inst_ok, 1, 1], rimward: [1, Q.road_rim_charter_ok, Q.road_rim_home_ok || !Q.rim_charter], pacifist: [1, Q.road_satine_ok, Q.road_accord_ok], hawk: [1, 1, Q.road_strike_ok || Q.sidious_defeated || Q.cha_arrest_done]};
+    for (var f in SW.ROAD_STAND_IN) {
+      var n = Q['road_' + f] || 0, open = n < 3;
+      var goal = open ? base(f) + (SW.ROAD_STAND_IN[f].indexOf(n + 1) >= 0 && !met[f][n] ? SW.ROAD_STAND_IN_SEASONS : 0) : 0;
+      Q['road_gw_goal_' + f] = goal;
+      // the step's own seasons laid; groundwork still to lay; what is left, in words, before the step and to the goal
+      Q['road_laid_' + f] = open && laid(f) >= base(f) ? 1 : 0;
+      Q['road_gw_open_' + f] = open && laid(f) < goal ? 1 : 0;
+      Q['road_gw_left_' + f] = SW.seasonsWord(Math.max(0, (open ? base(f) : 0) - laid(f)));
+      Q['road_gw_togo_' + f] = SW.seasonsWord(Math.max(0, goal - laid(f)));
+    }
+  };
+  SW.roadGroundwork = function (Q, f) {
+    Q['road_gw_' + f] = (Q['road_gw_' + f] || 0) + 1; Q.wroad_timer = 1; Q.road_acted = 1;
+    if (!(Q.turn_actions >= 1)) Q.turn_actions = 1;
+    SW.roadConditions(Q);
+  };
+  // at the turn's end: a wing left waiting while its groundwork is unfinished loses a season of it
+  SW.roadNeglect = function (Q) {
+    var f = Q.road_lead;
+    Q.road_gw_lost = 0;
+    if (f && Q.road_card_ok && !(Q.wroad_timer > 0) && !Q.road_acted && (Q['road_gw_' + f] || 0) > 0 && Q['road_gw_open_' + f]) { Q['road_gw_' + f] -= 1; Q.road_gw_lost = 1; }
+    Q.road_acted = 0;
   };
   // the steps: each needs the one before, and the card's own conditions
   SW.roadStep = function (Q, f, step) {
@@ -3171,15 +3240,21 @@
       if (step === 1) { Q.capital -= 1; Q.faith += 2; SW.momentum(Q, 0.5, 'the peace movement'); Q.peace_talks = (Q.peace_talks || 0) + 1; ok = 1; }
       if (step === 2) { Q.peace_talks = (Q.peace_talks || 0) + 1; Q.outer_sep = Math.max(0, Q.outer_sep - 3); Q.war_weariness = Math.max(0, Q.war_weariness - 3); ok = 1; }
       if (step === 3) { Q.capital -= 2; ok = SW.roadVote(Q, 'The Disarmament Accord', {mod: 0.55, guild: 0.6, rim: 0.6, sec: 0.15, ind: 0.75, pal: 0.1, rfc: 0.6, cis: 0}, ['peace', '-army']);
-        if (ok) { Q.disarm_date = Q.date; Q.disarm_cap = Math.round((Q.clones || 0) * 5) / 10; Q.clones = Math.min(Q.clones || 0, Q.disarm_cap); } }
+        if (ok) { Q.disarm_date = Q.date; Q.disarm_cap = Math.round((Q.clones || 0) * 5) / 10; Q.clones = Math.min(Q.clones || 0, Q.disarm_cap);
+          // both sides stand down under the Accord: a war still being fought ends with it
+          if (Q.war) { Q.disarm_peace = 1; Q.war = 0; Q.peace_achieved = 1; Q.outer_sep -= 15; Q.midrim_sep -= 10; Q.corporate_sep -= 10; Q.fear -= 6; }
+          // before the war, the guilds' droid armies are broken up with the rest, and the war is never fought
+          else if (!Q.geonosis_seen) { Q.disarm_peace = 2; Q.outer_sep -= 10; Q.midrim_sep -= 5; } } }
     }
     if (f === 'hawk') {
       if (step === 1) { Q.capital -= 1; Q.judicial_forces += 2; Q.navy_loyalty += 5; Q.mil_invest = (Q.mil_invest || 0) + 1; ok = 1; }
       if (step === 2) { Q.navy_loyalty += 10; Q.officer_oath = 1; ok = 1; }
       if (step === 3) { Q.capital -= 2; Q.sword_strike = 1; SW.chancellorArrest(Q); ok = 1; }
     }
-    if (ok) Q['road_' + f] = step; else Q['road_wait_' + f] = Q.date + 12;
+    if (ok) { Q['road_' + f] = step; Q['road_gw_' + f] = 0; } else Q['road_wait_' + f] = Q.date + 12;
     Q.road_ok = ok ? 1 : 0;
+    // the road card is always on the table while the road is ours; each step takes the turn, and the wing needs two more before it moves again
+    Q.wroad_timer = 2; Q.road_acted = 1;
     if (!(Q.turn_actions >= 1)) Q.turn_actions = 1;
   };
   // what the roads do over time
@@ -8033,7 +8108,9 @@
       navy: Q.clones > 0 ? Q.navy_loyalty / 100 * 4 : 0,
       anakin: anakinGood ? 3 : 0,
       corporate: Q.corporate_forces || 0,
-      hawks: Q.hawks_fleets || 0
+      hawks: Q.hawks_fleets || 0,
+      // a Republic made whole: the worlds that came home stand with the Senate
+      returned: (Q.road_rimward || 0) >= 3 ? (Q.member_forces || 0) * 0.5 + 1 : 0
     };
     var sith = {
       clones: Q.clones * ((Q.senate_command || Q.officer_oath) ? (chips ? 0.1 : 0.6) : (chips ? (oversight ? 0.2 : 0.4) : (oversight ? 0.85 : 0.95))),
@@ -8065,7 +8142,7 @@
       (Q.jedi_reformed && Q.anakin_light && !Q.new_jedi_order) || !Q.jedi_independence || (Q.jedi_independence && !Q.jedi_service_act) ||
       (Q.jedi_service_act && !Q.jedi_compact);
     c.media = Q.corruption > 20 || Q.faith < 85 || (!Q.rc_chancellor && Q.senate_resolve < 10);
-    c.investigate = !Q.sidious_known && !Q.sidious_defeated && (Q.evidence < 11.5 || (Q.archive_gap_known && !Q.kamino_known) || (Q.sith_stage === 3 && SW.openSuspects(Q).length > 0));
+    c.investigate = !Q.sidious_known && !Q.sidious_defeated && (Q.evidence < 11.5 || (Q.archive_gap_known && !Q.kamino_known) || (Q.sith_stage === 3 && SW.openSuspects(Q).length > 0) || (Q.sith_named && !Q.hunt_routes));
     c.hunt = Q.sith_named && !Q.sidious_defeated && !Q.sidious_fled && !Q.finale;
     c.confront = !Q.rc_chancellor && !Q.rc_in_govt && Q.senate_resolve < 9.5;
     c.pact = !Q.pact_formed || Q.member_forces < 8;
@@ -8159,7 +8236,7 @@
     SW.recallCheck(Q);
     SW.updateSithStage(Q); Q.sith_alarm_word = SW.alarmWord(Q);
     var groundwork = (Q.warrant ? 1 : 0) + (Q.chair_judiciary === 'rc' ? 1 : 0) + (Q.dooku_turned ? 1 : 0) + ((Q.evidence_public || 0) >= 2 ? 1 : 0) + (Q.case_briefed ? 1 : 0);
-    Q.case_ready = (((Q.evidence >= 9 && groundwork >= 1) || (Q.evidence >= 8.5 && groundwork >= 2)) && Q.sith_named && !Q.sidious_known && !Q.finale && !Q.game_ending && !(Q.case_timer > 0) && Q.date >= 60 && !Q.sidious_defeated) ? 1 : 0;
+    Q.case_ready = (((Q.evidence >= 9 && groundwork >= 1) || (Q.evidence >= 8.5 && groundwork >= 2)) && SW.caseBuilt(Q) && Q.sith_named && !Q.sidious_known && !Q.finale && !Q.game_ending && !(Q.case_timer > 0) && Q.date >= 60 && !Q.sidious_defeated) ? 1 : 0;
     Q.mandate_ok = (Q.rc_chancellor && Q.mandate_term !== Q.elections_held && !Q.election_due && !Q.election_suspended && Q.next_election_date - Q.date > 12) ? 1 : 0;
     SW.cardAvailability(Q);
     SW.grievances(Q);
@@ -8170,15 +8247,16 @@
     SW.storyTick(Q);
     SW.caucusCongressCheck(Q);
     SW.wingState(Q);
-    // a Republic made whole gives no cause for more than two emergency powers without a war; a disarmed Republic keeps no clone army
-    if ((Q.road_rimward || 0) >= 3 && !Q.war && Q.emergency_powers > 2) Q.emergency_powers = 2;
+    // a Republic made whole gives no cause for more than two emergency powers without a war, or four with one; a disarmed Republic keeps no clone army
+    if ((Q.road_rimward || 0) >= 3 && Q.emergency_powers > (Q.war ? 4 : 2)) Q.emergency_powers = Q.war ? 4 : 2;
     if (Q.disarm_date >= 0) Q.clones = Q.date >= Q.disarm_date + 12 ? 0 : Math.min(Q.clones || 0, Q.disarm_cap || 0);
-    Q.road_inst_ok = SW.instReforms(Q) >= 2 ? 1 : 0;
-    Q.road_lead = SW.rcLead(Q) || '';
+    SW.roadConditions(Q);
+    // changing roads loses the groundwork laid for the old one
+    var rw = SW.roadWing(Q) || '';
+    if (Q.road_lead && rw !== Q.road_lead) Q['road_gw_' + Q.road_lead] = 0;
+    Q.road_lead = rw;
     Q.road_card_ok = (Q.road_lead && (Q['road_' + Q.road_lead] || 0) < 3 && !Q.finale && !Q.game_ending) ? 1 : 0;
-    Q.road_satine_ok = (Q.satine_friend || Q.rfc_kind === 'neutralists' || (SW.wingActive && SW.wingActive(Q, 'neutralists') && (Q.dooku_movement || Q.war))) ? 1 : 0;
-    Q.road_accord_ok = ((Q.geonosis_seen && !Q.war) || Q.chan_ceasefire) ? 1 : 0;
-    Q.road_strike_ok = (Q.sith_named || (Q.pal_chancellor && Q.emergency_powers >= 6)) && !Q.sidious_defeated && !Q.cha_arrest_done ? 1 : 0;
+
     // our wings' mood, for A Divided Caucus
     var cwAngry = SW.FACTIONS.filter(function (f) { return SW.factionActive(Q, f) && (Q['rad_' + f] || 0) >= 35; }).sort(function (a, b) { return Q['rad_' + b] - Q['rad_' + a]; });
     Q.cw_furious = cwAngry.some(function (f) { return Q['rad_' + f] >= 65; }) ? 1 : 0;
@@ -8226,6 +8304,7 @@
     SW.advanceCalendar(Q);
     // how long Palpatine (or his puppet) has held the Chancellery: the longer, the deeper his grip on the state
     if (Q.pal_chancellor || Q.puppet_chancellor) Q.pal_office_months = (Q.pal_office_months || 0) + (Q.months_per_turn > 0 ? Q.months_per_turn : 0);
+    SW.roadNeglect(Q);
     for (var i = 0; i < Q.timers.length; i++) {
       var key = Q.timers[i] + '_timer';
       if (Q[key] > 0) Q[key] -= 1;
@@ -8892,9 +8971,9 @@
       finding: 'Lott Dod\'s accounts show money from Damask Holdings arriving every quarter for years, in sums that rose with every Trade Federation vote he delivered. He was being paid. Whoever paid him is still at the other end of the transfers.'}
   };
   SW.sithPresence = function (Q) { return !!(Q.sith_presence || Q.sith_told || Q.gunray_testified || Q.gunray_convicted || Q.jedi_suspicion >= 3 || Q.dooku_turned); };
-  SW.sithPattern = function (Q) { return !!(Q.damask_seen || Q.gunray_testified || Q.gunray_convicted || Q.tf_probe || Q.banking_audit || Q.ff_exposed); };
+  SW.sithPattern = function (Q) { return !!(Q.damask_seen || (Q.money_trail || 0) >= 2 || Q.gunray_testified || Q.gunray_convicted || Q.tf_probe || Q.banking_audit || Q.ff_exposed); };
   SW.sithCoruscant = function (Q) {
-    return !!(Q.labyrinth_seen || Q.kamino_traced || Q.intel_runs >= 1 || Q.valorum_networks_used || Q.gunray_result === 'talked' ||
+    return !!(Q.labyrinth_seen || Q.kamino_traced || (Q.slicer_runs || 0) >= 2 || Q.intel_runs >= 1 || Q.valorum_networks_used || Q.gunray_result === 'talked' ||
       (Q.geonosis_seen && Q.jedi_relation >= 50) || Q.jedi_suspicion >= 6);
   };
   SW.sithStage = function (Q) {
@@ -8929,6 +9008,11 @@
     Q.suspects_open = SW.openSuspects(Q).length;
     return true;
   };
+  // the Shadow Investigation is always on the table once it is open: each line of inquiry takes the turn, and the investigators need two more
+  SW.investigateAct = function (Q) { Q.turn_actions = (Q.turn_actions || 0) + 1; Q.investigate_timer = 2; Q.investigated_at = Q.time; };
+  // after he is named, the case against him: briefed to senators and justices, and the money or his records followed once more
+  SW.caseWork = function (Q) { if (Q.sith_named) Q.case_work = (Q.case_work || 0) + 1; SW.caseBuilt(Q); };
+  SW.caseBuilt = function (Q) { Q.case_built = (Q.case_briefed && (Q.case_work || 0) >= 1) ? 1 : 0; return !!Q.case_built; };
   SW.nameSith = function (Q, how) {
     Q.sith_named = 1; Q.sith_named_by = how || 'elimination'; Q.sith_name_ready = 0;
     for (var i = 0; i < SW.SUSPECT_IDS.length; i++) Q['suspect_' + SW.SUSPECT_IDS[i]] = 1;
@@ -8983,17 +9067,20 @@
     }
     // the Last Days begin with the order: everyone who still answers to him, Black Sun included, is called out
     Q.finale = 1; Q.finale_day = 1; Q.months_per_turn = 0; Q.clear_hand = 1;
-    var s = 1.5 + 1, miss = [];
-    if (Q.warrant) s += 1; else miss.push('there was no warrant');
-    if (Q.judicial_forces >= 4) s += 1; else miss.push('the Judicial Forces were too weak');
-    if (Q.senate_jedi_pact || Q.jedi_relation >= 60) s += 1; else miss.push('the Jedi were not with us');
-    if (Q.evidence >= 10) s += 1;
-    if (Q.hunt_informant) s += 1;
+    // as with the Jedi's arrest, a path carried through counts for more than any one preparation (the Hawks' strike is its own)
+    var s = 1.5, miss = [];
+    if (Q.warrant) s += 0.5; else miss.push('there was no warrant');
+    if (Q.judicial_forces >= 4) s += 0.5; else miss.push('the Judicial Forces were too weak');
+    if (Q.senate_jedi_pact || Q.jedi_relation >= 60) s += 0.5; else miss.push('the Jedi were not with us');
+    if (Q.evidence >= 10) s += 0.5;
+    if (Q.hunt_informant) s += 0.5;
+    if (SW.pathDone(Q)) s += 3; else if (!Q.sword_strike) miss.push(SW.PATH_MISSING);
     if (Q.anakin_found && Q.anakin_fall <= 4) s += 1.5;
     else if (Q.anakin_found && Q.anakin_fall >= 6.5) { s -= 2; miss.push('Anakin Skywalker had already gone over to him'); }
     var af = SW.arrestForces(Q);
     s += af.score; if (af.note) miss.push(af.note);
-    if (Q.sword_strike && Q.officer_oath) s += 1;
+    // the Senate's own forces moving on a sitting Chancellor: much of the Republic sees a coup, fewer with the officers sworn to the Senate
+    if (Q.sword_strike) { s -= Q.officer_oath ? 1 : 2; miss.push('much of the Republic took the Senate\'s own forces for a coup'); }
     s -= (Q.sith_alarm || 0) * 0.3;
     if (Q.grand_plan >= 80) s -= 1;
     s += SW.rnd() * 1.5;
@@ -9107,15 +9194,22 @@
     var score = SW.warScore(Q);
     if (Q.war && Q.sidious_fled) return score < SW.SITH_SCORE ? 'sith_confederacy' : 'endless_war';
     // with the Sith Lord gone, a Republic far weaker than the Confederacy still loses the war
-    if (Q.war && Q.sidious_defeated && score <= SW.FALL_SCORE && !SW.off('fall')) return 'republic_falls';
+    // (worlds that have just ratified a new Charter hold to the Republic until the war is lost badly)
+    if (Q.war && Q.sidious_defeated && score <= SW.FALL_SCORE - (Q.charter_ratified ? 2 : 0) && !SW.off('fall')) return 'republic_falls';
     if (Q.war && !(Q.sidious_defeated && Q.war_balance >= -2)) {
       // a Confederacy far stronger than the Republic does not negotiate: it conquers
       if (Q.war_balance <= -7 || (Q.war_balance <= -4 && SW.warStrength(Q).ratio < 0.7)) return 'republic_falls';
       if (Q.war_balance <= -4) { Q.cis_negotiated = 1; return 'confederacy'; }
       return 'endless_war';
     }
-    if (Q.sidious_defeated && !Q.restoration_passed && Q.emergency_powers >= 5) return 'admirals';
+    // (a ratified Charter outlaws the powers he left behind, and officers sworn to the Senate will not take them up)
+    if (Q.sidious_defeated && !Q.restoration_passed && !Q.charter_ratified && !Q.officer_oath && Q.emergency_powers >= 5) return 'admirals';
     if (Q.civil_war_result === 'won') return 'blood';
+    // the Sith Lord was never stopped: only a stripped, exposed Chancellery leaves the Republic standing
+    var contained = !Q.sidious_defeated && Q.emergency_powers <= 2 && Q.evidence_public >= 4 && Q.term_limits_protected;
+    if (contained) Q.shadow_remains = 1;
+    // saving the Republic takes a path carried through: without one, his fall changes nothing that lasts
+    if ((Q.sidious_defeated || contained) && !SW.pathDone(Q)) return 'unchanged';
     if (Q.sidious_defeated && Q.restoration_passed && Q.faith >= 50 && (Q.corruption < 65 || Q.anti_corruption) &&
         Q.sidious_method === 'trial' && SW.safeguardCount(Q) >= 1) return 'reborn';
     if (Q.sidious_defeated) {
@@ -9125,8 +9219,7 @@
       if ((Q.road_pacifist || 0) >= 3) return 'long_peace';
       return 'endures';
     }
-    // the Sith Lord was never stopped: only a stripped, exposed Chancellery leaves the Republic standing
-    if (Q.emergency_powers <= 2 && Q.evidence_public >= 4 && Q.term_limits_protected) { Q.shadow_remains = 1; return 'endures'; }
+    if (contained) return 'endures';
     return 'empire';
   };
 
@@ -9135,7 +9228,8 @@
     divided: 'The Galaxy Divided', protectorate: 'The Jedi Protectorate', admirals: 'The Admirals\' Republic',
     hollow_crown: 'The Hollow Crown', confederacy: 'Confederacy Triumphant', dissolved: 'A Republic Dissolved', endless_war: 'The Endless War',
     empire: 'The Galactic Empire', sith_confederacy: 'The Sith Confederacy', republic_falls: 'The Fall of the Republic',
-    second_reformation: 'The Second Reformation', republic_whole: 'The Republic Whole', long_peace: 'The Long Peace', senate_sword: 'The Senate\'s Sword'
+    second_reformation: 'The Second Reformation', republic_whole: 'The Republic Whole', long_peace: 'The Long Peace', senate_sword: 'The Senate\'s Sword',
+    unchanged: 'The Republic Unchanged'
   };
 
   // ------------------------------------------------------------------ ideas to imagine

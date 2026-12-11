@@ -320,6 +320,121 @@ E.convertJSONToGame(json, (err, G) => {
     expect('the achievements are listed', ['episode_aotc', 'episode_rots'].map(x => SW.ACHIEVEMENTS.some(y => y[0] === x)), [true, true]);
   }
 
+  section('Victory needs a path');
+  {
+    const PATH_FLAGS = {inst: Q => { Q.road_inst = 3; Q.charter_ratified = 1; }, rimward: Q => { Q.road_rimward = 3; }, pacifist: Q => { Q.road_pacifist = 3; },
+      hawk: Q => { Q.road_hawk = 3; Q.sword_success = 1; }, unmask: Q => { Q.charges_ok = 1; }};
+    expect('no path is done at the start', SW.pathDone(fresh().Q), '');
+    expect('each path is done once carried through', Object.keys(PATH_FLAGS).map(p => SW.pathDone(fresh(PATH_FLAGS[p]).Q)), Object.keys(PATH_FLAGS));
+    expect('two steps of a road are not a path', SW.pathDone(fresh(Q => { Q.road_rimward = 2; Q.road_hawk = 2; Q.road_inst = 2; Q.charter_passed = 1; }).Q), '');
+    // Sidious beaten and tried after the war, with the Restoration Act passed: everything the best ending needs but a path
+    const beaten = Q => { Q.war = 0; Q.sidious_defeated = 1; Q.sidious_gone = 1; Q.sidious_method = 'trial'; Q.restoration_passed = 1; Q.emergency_powers = 1;
+      Q.faith = 70; Q.corruption = 30; Q.term_limits_protected = 1; Q.emergency_sunset = 1; Q.army_oversight = 1; };
+    const ending = (...setups) => { const {Q} = fresh(Q => setups.forEach(s => s(Q))); return [SW.routeEnding(Q), SW.goodEnding(Object.assign({}, Q, {ending: SW.routeEnding(Q)}))]; };
+    expect('beating Sidious with no path leaves the Republic unchanged', ending(beaten), ['unchanged', false]);
+    expect('with a path, the same game is reborn', ending(beaten, PATH_FLAGS.unmask), ['reborn', true]);
+    const noRest = Q => { Q.restoration_passed = 0; };
+    expect('each road gives its own ending when the Republic is not reborn',
+      ['inst', 'rimward', 'pacifist', 'hawk', 'unmask'].map(p => ending(beaten, noRest, PATH_FLAGS[p])[0]),
+      ['second_reformation', 'republic_whole', 'long_peace', 'senate_sword', 'endures']);
+    const contained = Q => { Q.war = 0; Q.emergency_powers = 2; Q.evidence_public = 4; Q.term_limits_protected = 1; };
+    const c0 = fresh(contained).Q, e0 = SW.routeEnding(c0);
+    expect('a contained Sith Lord with no path leaves the Republic unchanged, with a shadow over it', [e0, c0.shadow_remains], ['unchanged', 1]);
+    expect('with a path, the Republic endures', ending(contained, PATH_FLAGS.rimward)[0], 'endures');
+    expect('an unstopped Sith Lord is still the Empire, path or not', [ending()[0], ending(PATH_FLAGS.inst)[0]], ['empire', 'empire']);
+    // the slide
+    for (const shadow of [0, 1]) {
+      const {eng, Q} = fresh(Q => { Q.episode = 2; Q.ending = 'unchanged'; Q.ending_title = SW.ENDING_TITLES.unchanged; Q.game_ending = 1; Q.shadow_remains = shadow;
+        Q.sidious_defeated = shadow ? 0 : 1; Q.emergency_powers = shadow ? 2 : 6; Q.corruption = 70; });
+      const got = []; eng.achieve = a => got.push(a);
+      eng.goToScene('ending_slides');
+      const t = text(eng);
+      expect('the unchanged slide' + (shadow ? ', with a shadow,' : '') + ' reads cleanly, earns its own achievement, and has no epilogue',
+        [t.indexOf('The Republic Unchanged') >= 0, t.indexOf(shadow ? 'retires to Naboo' : 'Darth Sidious is gone') >= 0, bad(t), got.indexOf('ending_unchanged') >= 0, got.indexOf('episode_aotc') >= 0, Q.epilogue_shape],
+        [true, true, false, true, false, '']);
+    }
+    expect('the unchanged ending is listed among the achievements', SW.ACHIEVEMENTS.some(y => y[0] === 'ending_unchanged'), true);
+    // the powers he leaves behind: admirals take them, unless officers are sworn to the Senate or a ratified Charter outlaws them
+    const left = Q => { Q.emergency_powers = 6; };
+    expect('admirals take the powers he leaves, unless officers are sworn to the Senate or the Charter is ratified',
+      [ending(beaten, noRest, left, PATH_FLAGS.unmask)[0], ending(beaten, noRest, left, PATH_FLAGS.unmask, Q => { Q.officer_oath = 1; })[0], ending(beaten, noRest, left, PATH_FLAGS.inst)[0]],
+      ['admirals', 'endures', 'second_reformation']);
+    expect('after the Homecoming no admirals rise, since the powers stop at two', ending(beaten, noRest, left, PATH_FLAGS.rimward)[0], 'republic_whole');
+    // a war going badly when he falls: the Republic falls, unless its worlds have just ratified the Charter
+    const ws = SW.warScore, atWar = Q => { Q.war = 1; Q.war_balance = 0; };
+    SW.warScore = () => -3;
+    const badly = [ending(beaten, atWar, PATH_FLAGS.unmask)[0], ending(beaten, atWar, PATH_FLAGS.inst)[0]];
+    SW.warScore = () => -5;
+    badly.push(ending(beaten, atWar, PATH_FLAGS.inst)[0]);
+    SW.warScore = ws;
+    expect('a ratified Charter holds the Republic through a war going badly, though not through one lost badly', badly, ['republic_falls', 'reborn', 'republic_falls']);
+    // the Jedi arrest weighs a path carried through above everything else
+    fixed();
+    const arrest = setup => { const {eng, Q} = fresh(Q => { Q.finale = 1; Q.finale_day = 6; Q.arrest_planned = 1; if (setup) setup(Q); }); eng.goToScene('fin_arrest'); return Q; };
+    const a0 = arrest(), a1 = arrest(PATH_FLAGS.rimward);
+    expect('a path adds three and a half to the Jedi arrest, and its absence is named', [r1(a1.arrest_score - a0.arrest_score), a0.arrest_missing.indexOf('neither a wing') >= 0, a1.arrest_missing.indexOf('neither a wing') >= 0], [3.5, true, false]);
+  }
+
+  section('Roads: the platform, groundwork and neglect');
+  {
+    const PLATFORM = {inst: 'clean', rimward: 'rim', pacifist: 'peace', hawk: 'defence'};
+    const onRoad = (f, setup) => fresh(Q => { Q.platform = PLATFORM[f]; if (setup) setup(Q); }).Q;
+    expect('the road follows the platform\'s wing', Object.keys(PLATFORM).map(f => onRoad(f).road_lead), Object.keys(PLATFORM));
+    const none = fresh(Q => { Q.platform = ''; }).Q;
+    expect('before a platform, the road is the leading wing\'s', none.road_lead, SW.rcLead(none) || '');
+    // three seasons before the first step
+    const r = onRoad('rimward');
+    expect('the first step needs three seasons of groundwork', [r.road_gw_goal_rimward, r.road_laid_rimward, r.road_gw_open_rimward, r.road_gw_left_rimward], [3, 0, 1, 'three more seasons']);
+    for (let i = 0; i < 3; i++) SW.roadGroundwork(r, 'rimward');
+    expect('three seasons lay it, and each takes the turn', [r.road_laid_rimward, r.road_gw_open_rimward, r.turn_actions >= 1, r.wroad_timer], [1, 0, true, 1]);
+    // a missing condition: two more seasons stand in for it
+    const n = onRoad('inst');
+    for (let i = 0; i < 3; i++) SW.roadGroundwork(n, 'inst');
+    const before = [SW.instReforms(n) >= 2, n.road_gw_goal_inst, n.road_laid_inst, n.road_gw_open_inst, n.road_inst_ok, n.road_gw_togo_inst];
+    SW.roadGroundwork(n, 'inst'); SW.roadGroundwork(n, 'inst');
+    expect('without its reforms the Convention needs two seasons more, which then stand in for them', [before, [n.road_gw_open_inst, n.road_inst_ok]], [[false, 5, 1, 1, 0, 'two more seasons'], [0, 1]]);
+    // the step clears the groundwork for the next one, which needs four
+    const st = onRoad('rimward', Q => { Q.road_gw_rimward = 3; });
+    SW.roadStep(st, 'rimward', 1); SW.roadConditions(st);
+    expect('a step taken starts the next one\'s groundwork from nothing, and the next needs four', [st.road_rimward, st.road_gw_rimward, st.road_gw_left_rimward], [1, 0, 'four more seasons']);
+    // neglect: a wing left waiting loses a season, but not in a turn we acted on the road or while it rests after a step
+    const g = onRoad('pacifist', Q => { Q.road_gw_pacifist = 2; });
+    g.wroad_timer = 0; g.road_acted = 1; SW.roadNeglect(g);
+    const acted = [g.road_gw_pacifist, g.road_gw_lost];
+    g.wroad_timer = 1; SW.roadNeglect(g);
+    const resting = [g.road_gw_pacifist, g.road_gw_lost];
+    g.wroad_timer = 0; SW.roadNeglect(g);
+    expect('a wing left waiting loses a season of groundwork, unless we acted on the road or it is resting', [acted, resting, [g.road_gw_pacifist, g.road_gw_lost]], [[2, 0], [2, 0], [1, 1]]);
+    // a new platform: a new road, and the old road's groundwork is lost
+    const c = onRoad('rimward', Q => { Q.road_gw_rimward = 2; });
+    c.platform = 'peace'; SW.everyVisit(c);
+    expect('changing the platform changes the road and loses its groundwork', [c.road_lead, c.road_gw_rimward], ['pacifist', 0]);
+    // the Homecoming caps the emergency powers
+    expect('after the Homecoming the emergency powers stop at two, or four in wartime',
+      [false, true].map(w => fresh(Q => { Q.road_rimward = 3; Q.emergency_powers = 6; Q.war = w ? 1 : 0; }).Q.emergency_powers), [2, 4]);
+    // the Disarmament Accord: a war ends with it, and before the war it stops the war being fought
+    const rv = SW.roadVote; SW.roadVote = () => true;
+    const dw = fresh(Q => { Q.road_pacifist = 2; Q.war = 1; }).Q; SW.roadStep(dw, 'pacifist', 3);
+    const dp = fresh(Q => { Q.road_pacifist = 2; Q.war = 0; }).Q; SW.roadStep(dp, 'pacifist', 3);
+    SW.roadVote = rv;
+    expect('the Accord ends a war, or before one stops it being fought', [[dw.road_pacifist, dw.war, dw.disarm_peace], [dp.road_pacifist, dp.disarm_peace]], [[3, 0, 1], [3, 2]]);
+    const {eng: ge} = fresh(Q => { Q.date = 150; Q.dooku_movement = 1; Q.seceded_total = 12; });
+    const open = viewable(ge, 'a3_geonosis'); ge.state.qualities.disarm_peace = 2;
+    expect('after the Accord, Geonosis never comes', [open, viewable(ge, 'a3_geonosis')], [true, false]);
+    // the Hawks' strike: the Sith Lord named, or a Chancellor of his holding three powers
+    expect('the Hawks can strike once he is named, or once his Chancellor holds three powers',
+      [fresh(Q => { Q.sith_named = 1; }).Q.road_strike_ok, fresh(Q => { Q.chancellor = 'Palpatine'; Q.emergency_powers = 3; }).Q.road_strike_ok, fresh(Q => { Q.chancellor = 'Palpatine'; Q.emergency_powers = 2; }).Q.road_strike_ok], [1, 1, 0]);
+    // the investigation can watch the ways off Coruscant once he is named, while the investigators rest
+    { const {eng, Q} = fresh(Q => { Q.sith_named = 1; Q.sith_stage = 4; Q.evidence = 12; Q.investigate_timer = 2; Q.capital = 3; });
+      const before = [Q.cardok_investigate, viewable(eng, 'ca_investigate.watch'), chooseable(eng, 'ca_investigate.watch')];
+      eng.goToScene('ca_investigate.watch');
+      expect('once he is named, the investigation can watch the ways off Coruscant, leaving the investigators free', [before, Q.hunt_routes, Q.investigate_timer, Q.capital, bad(text(eng))], [[1, true, true], 1, 2, 2, false]);
+      SW.everyVisit(Q);
+      expect('and then the option, and the Hunt\'s, are gone', [viewable(eng, 'ca_investigate.watch'), viewable(eng, 'ca_hunt.routes')], [false, false]); }
+    // the case: briefed to friends in the Senate and worked on once
+    expect('the case is built once briefed and worked on', [SW.caseBuilt(fresh(Q => { Q.case_briefed = 1; }).Q), SW.caseBuilt(fresh(Q => { Q.case_briefed = 1; Q.case_work = 1; }).Q)], [false, true]);
+  }
+
   // ------------------------------------------------------------------ the Caucus's leaders
   section('Leaders: the chair stands, and acting leaders');
   {
