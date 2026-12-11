@@ -48,7 +48,7 @@ const OUT = path.resolve(opt('--out', path.join(ROOT, 'reports', 'influence', st
 const configs = [{policy: 'random', n: Math.round(GAMES / 2)}].concat(ROUTES.map(r => ({policy: 'smart:' + r, n: Math.round(GAMES / 10)})));
 const chosen = MECH.filter(m => !ONLY || ONLY.includes(m.id));
 const pushed = chosen.filter(m => m.push);
-const dateOf = spec => +spec.slice(spec.lastIndexOf('@') + 1);
+const dateOf = spec => parseFloat(spec.slice(spec.lastIndexOf('@') + 1));
 const pushQualities = spec => spec.slice(0, spec.lastIndexOf('@')).split(',').map(p => p.split(/[:=]/)[0]);
 const baseSpec = d => 'capital:0@' + d;
 

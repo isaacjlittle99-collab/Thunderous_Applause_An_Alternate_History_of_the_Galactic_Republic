@@ -13,13 +13,16 @@ const JSON_OUT = option('--json');
 const FROM = +(option('--from') || 0);
 const PUSH = (function (s) {
   if (!s) return null;
-  const at = s.lastIndexOf('@'), date = +s.slice(at + 1), moves = [];
+  // q:delta adds, q=value sets; a trailing + on the date holds the set values at the start of every later turn,
+  // for a quality the game pulls back towards a level of its own each turn
+  const at = s.lastIndexOf('@'), hold = /\+$/.test(s), date = parseFloat(s.slice(at + 1)), moves = [];
   for (const part of s.slice(0, at).split(',')) {
     const m = /^(\w+)([:=])([-+]?[\d.]+)$/.exec(part.trim());
     if (!m) throw new Error('bad --push part: ' + part);
+    if (hold && m[2] !== '=') throw new Error('a held --push sets its qualities (q=value): ' + part);
     moves.push({q: m[1], set: m[2] === '=', v: +m[3]});
   }
-  return {date, moves};
+  return {date, moves, hold};
 }(option('--push')));
 const PUSH_TURNS = 8;
 const repo = ARGV[2];
@@ -800,7 +803,7 @@ function playOne(gameIndex) {
         if (PUSH && !trace.push && sc.isHand && Q.started && !Q.in_history && Q.date >= PUSH.date) {
           trace.push = {time: Q.time, trail: [], hash: 2166136261, last: ''};
           for (const m of PUSH.moves) { if (m.set) Q[m.q] = m.v; else if (m.v) Q[m.q] = (+Q[m.q] || 0) + m.v; }
-        }
+        } else if (PUSH && PUSH.hold && trace.push && sc.isHand && !Q.in_history) for (const m of PUSH.moves) Q[m.q] = m.v;
         // the next turns' scenes in full, and every later scene as a hash (FNV-1a), to tell whether the rest of the game differs
         if (trace.push && trace.push.last !== eng.state.sceneId) {
           const tp = trace.push, id = eng.state.sceneId;

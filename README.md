@@ -359,6 +359,10 @@ marks one with fewer than three levers as *unsteerable*. The report goes to `rep
 A full run plays about 23,000 games, two hours on four cores; `--quick` plays a third as many, and
 `--only faith,spice` audits some systems.
 
+Each entry's `push` is `quality:delta@month` (added once, at the first turn from that month) or `quality=value@month`
+(set once). A trailing `+`, as in `csf_loyalty=0.15@132+`, holds the value at the start of every later turn: use it
+for a quality the game pulls back each turn towards a level of its own. The same form works with `tools/sim.js --push`.
+
 ## Writing the game's text
 
 New and changed text follows the style guide, `docs/STYLE.md` (the voice, what the player is told, British
