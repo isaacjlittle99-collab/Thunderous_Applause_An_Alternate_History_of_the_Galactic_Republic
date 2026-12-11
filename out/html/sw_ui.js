@@ -348,11 +348,14 @@
     h += row('Senate resolve', SW.label('resolve', Q.senate_resolve)) + bar(Q.senate_resolve, 10, 'good-fill');
     if (Q.evidence >= 6 && Q.bureau_captured > 0) h += '<p class="sb-note warn">The bureaucracy\'s payroll leads to ' + (Q.sith_named ? (Q.pal_office || 'the Chancellery') : 'someone in the Senate\'s inner circle') + '.</p>';
     else if (Q.evidence >= 6) h += '<p class="sb-note">The bureaucracy\'s payroll leads to the Trade Federation, and through it to someone else.</p>';
-    if (Q.misfortunes && Q.misfortunes.length) {
-      h += head('Recent misfortunes');
-      for (var mf = Q.misfortunes.length - 1; mf >= 0; mf--) h += '<div class="sb-note">' + Q.misfortunes[mf] + '.</div>';
+    // the latest misfortune in full; the earlier ones on hover
+    var mfs = Q.misfortunes && Q.misfortunes.length ? Q.misfortunes : [];
+    if (mfs.length) {
+      h += head('Misfortunes');
+      h += '<div class="sb-note">' + mfs[mfs.length - 1] + '.</div>';
+      if (mfs.length > 1) h += row(tip('Earlier', mfs.slice(0, -1).reverse().join('. ') + '.'), mfs.length - 1);
     }
-    h += head('Safeguards');
+    h += head('Safeguards', 'Each safeguard, and how to win it, is in the Holocron under Safeguards and how to win them.');
     var reforms = [
       ['emergency_sunset', 'Sunset clauses on emergency powers'],
       ['term_limits_protected', 'Chancellor\'s term limit entrenched'],
@@ -364,14 +367,18 @@
       ['anti_corruption', 'Senate Ethics Commission'],
       ['chips_removed', 'Clone inhibitor chips removed']
     ];
+    // the count, then only the safeguards in place; the ones still to win on hover
+    var won = [], todo = [];
     for (var i = 0; i < reforms.length; i++) {
       var on = Q[reforms[i][0]];
       var label = reforms[i][1];
       // with no clone army there is nothing to oversee and no chips to remove
       if (!Q.kamino_army && reforms[i][0] === 'army_oversight') { on = 1; label = 'The clone army was disbanded'; }
       if (!Q.kamino_army && reforms[i][0] === 'chips_removed') continue;
-      h += '<div class="sb-check ' + (on ? 'on' : 'off') + '">' + (on ? '✔ ' : '○ ') + label + '</div>';
+      (on ? won : todo).push(label);
     }
+    h += row(tip('In place', todo.length ? 'Still to win: ' + todo.join(', ') + '.' : ''), won.length + ' of ' + (won.length + todo.length));
+    for (var wi = 0; wi < won.length; wi++) h += '<div class="sb-check on">✔ ' + won[wi] + '</div>';
     return h;
   }
 
