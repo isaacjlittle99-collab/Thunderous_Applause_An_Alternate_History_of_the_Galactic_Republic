@@ -12,8 +12,8 @@ Q.arrest_seen = 1;
 var s = 1.5, miss = [];
 if (Q.anakin_fall <= 4) s += 1.5; else if (Q.anakin_fall >= 6.5) { s -= 2; miss.push('Anakin Skywalker had already fallen'); }
 // everyone who would answer to him against everyone who would answer to us
-var af = SW.arrestForces(Q);
-s += af.score; if (af.note) miss.push(af.note);
+var af = SW.arrestForces(Q), cf = SW.csfArrest(Q);
+s += af.score + cf.score; if (af.note) miss.push(af.note); if (cf.note) miss.push(cf.note);
 if (Q.senate_guard_reformed) s += 0.5; else miss.push('the Senate Guard still answered to the Chancellor');
 if (Q.warrant) s += 0.5; else miss.push('there was no Senate warrant');
 if (Q.judicial_forces >= 4) s += 0.5; else miss.push('the Judicial Forces were too weak to back the Jedi');

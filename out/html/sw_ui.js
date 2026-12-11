@@ -250,7 +250,7 @@
       var lead = cg.length ? SW.name(Q, top) + (cg.length > 1 ? ' + ' + (cg.length - 1) : '') : council;
       h += row('Planetary Council', tip(cg.indexOf('rc') >= 0 ? '<b class="good">' + lead + '</b>' : lead, (cg.length > 1 ? 'Governed by ' + council + '. ' : '') + seats));
       var csf = Q.csf_loyalty >= 0 ? Q.csf_loyalty : 0.5;
-      h += row('Security Force', '<span class="' + (csf >= 0.54 ? 'good' : (csf < 0.41 ? 'bad' : 'warn')) + '">' + SW.csfWord(csf) + '</span>');
+      h += row(tip('Security Force', 'Coruscant’s police. A loyal Force helps any arrest of the Chancellor and a disloyal one hinders it, and it counts in the final reckoning.'), '<span class="' + (csf >= 0.54 ? 'good' : (csf < 0.41 ? 'bad' : 'warn')) + '">' + SW.csfWord(csf) + '</span>');
     }
     h += head('Our relations', 'Hover over a bloc for how firmly its leader holds the line, what it needs from us to govern with us, and whom it will not govern with.');
     var partyOk = function (x) { return Q.parties.indexOf(x) >= 0; };
@@ -450,7 +450,7 @@
     var last = Q.budgets ? 'Last budget: ' + (Q.bd_last_text || '') + '. ' + Q.bd_summary + '.' : '';
     h += row(tip('Next budget', last), SW.budgetWriter(Q) ? '<span class="good">ours to write</span>' : tip('the government’s', 'The Caucus can support it or oppose it, and can amend it if we are in government.'));
     if (Q.budget_defeats) h += warn('Our last budget was defeated. Another defeat ' + (Q.rc_chancellor && !Q.constructive_vonc ? 'would bring the government down.' : 'would shake the coalition again.'), 'bad');
-    if ((Q.inflation || 0) >= 5) h += row('Inflation', SW.inflationLabel(Q.inflation)) + bar(Q.inflation, 100, 'bad-fill');
+    if ((Q.inflation || 0) >= 5) h += row(tip('Inflation', 'It takes ' + Math.round(Math.min(50, Q.inflation)) + '% of the Republic’s income, slows trade and adds to the Rim’s hardship.'), SW.inflationLabel(Q.inflation)) + bar(Q.inflation, 100, 'bad-fill');
     h += head('Who pays, and who pays back');
     var gp = Q.guild_patience === undefined ? 60 : Q.guild_patience;
     h += row('The guilds\' patience', SW.guildPatienceLabel(gp)) + bar(gp, 100, gp < 35 ? 'bad-fill' : 'good-fill');
@@ -462,10 +462,16 @@
     var tired = [];
     for (var mi = 0; mi < SW.BL_MEASURE_IDS.length; mi++) { var src = SW.BL_MEASURE_IDS[mi]; if ((Q['rev_streak_' + src] || 0) >= 2) tired.push(SW.BUDGET_MEASURES[src].name + ' (' + Q['rev_streak_' + src] + ' years running)'); }
     if (tired.length) h += warn('Tax fatigue: ' + tired.join(', ') + '.');
-    h += head('Markets');
-    h += row('Bacta (Thyferra)', SW.marketLabel(Q.bacta || 0)) + bar(Q.bacta || 0, 100, 'bad-fill');
-    h += row('Tibanna gas (Bespin)', SW.marketLabel(Q.tibanna || 0)) + bar(Q.tibanna || 0, 100, 'bad-fill');
-    h += row('Spice (Kessel)', SW.marketLabel(Q.spice || 0) + (Q.spice_legal ? ' · legal' : '')) + bar(Q.spice || 0, 100, 'bad-fill');
+    // a market shows once it tightens, when a crisis is coming; while all are steady, one row says so
+    h += head('Markets', 'A market that runs short brings a crisis, and a choice of who pays for it. The Holocron explains what moves each one.');
+    var mk = [['bacta', 'Bacta (Thyferra)'], ['tibanna', 'Tibanna gas (Bespin)'], ['spice', 'Spice (Kessel)']], tight = 0;
+    for (var mi2 = 0; mi2 < mk.length; mi2++) {
+      var mv = Q[mk[mi2][0]] || 0;
+      if (mv < 30) continue;
+      tight++;
+      h += row(mk[mi2][1], SW.marketLabel(mv) + (mk[mi2][0] === 'spice' && Q.spice_legal ? ' · legal' : '')) + bar(mv, 100, 'bad-fill');
+    }
+    if (!tight) h += row('All markets', 'steady' + (Q.spice_legal ? ' · spice legal' : ''));
     return h;
   }
 

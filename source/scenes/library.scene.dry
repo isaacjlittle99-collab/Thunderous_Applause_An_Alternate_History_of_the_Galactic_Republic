@@ -588,7 +588,7 @@ The Republic's purse is the treasury, the debt and the trade that pays for both.
 
 • *War bonds* sell only while faith in the Republic is high, and a failed bond drive is a public humiliation.
 
-• *Debasing the credit* raises the most money and causes inflation. Prices rise and the Rim suffers first. Savers in the Core turn on us, and in the end Rim worlds stop taking Republic credits at all.
+• *Debasing the credit* raises the most money and causes inflation, from the first credit printed. Taxes paid in a debased credit buy less, and trade slows. The Rim suffers first, and savers in the Core turn on us. Inflation fades over about three years, but printing year after year piles it up, until Rim worlds stop taking Republic credits at all.
 
 **Projects for the blocs.** A budget we write can fund a project for one bloc's worlds, such as a medcenter on Ryloth for the Rimward Coalition or a cruiser contract at Kuat for the Security Bloc. A project wins that bloc's votes for the bill and its goodwill after. It costs money every year and adds a little corruption. No more than three projects stand at once, and cancelling one angers the bloc that had it.
 
@@ -606,7 +606,7 @@ The Republic's purse is the treasury, the debt and the trade that pays for both.
 
 **Trade.** Hyperlane trade feeds the budget. Piracy, the guilds' embargo, hardship on the Rim and the war on the Hydian Way choke it, and patrols, the Rim's representation and peace revive it. When trade is strangled, hardship on the Rim grows.
 
-**Markets.** *Bacta* from Thyferra runs short when the war fills the field hospitals. *Tibanna gas* from Bespin, which powers blasters and hyperdrives, grows dear as the Republic arms. *Spice* from Kessel flourishes when the Rim suffers and the Senate is corrupt, and the Pyke Syndicate and the Hutts fight over it. When a market reaches crisis, the Senate must choose who pays: the treasury, the guilds, the front or the poor. The Finance & Commerce Committee can act early with patrols, bacta stockpiles and a refinanced debt.
+**Markets.** *Bacta* from Thyferra runs short when the war fills the field hospitals. *Tibanna gas* from Bespin, which powers blasters and hyperdrives, grows dear as the Republic arms. *Spice* from Kessel flourishes when the Rim suffers and the Senate is corrupt, and the Pyke Syndicate and the Hutts fight over it. The Economy tab lists a market once it runs tight, before the crisis comes. When a market reaches crisis, the Senate must choose who pays: the treasury, the guilds, the front or the poor. The Finance & Commerce Committee can act early with patrols, bacta stockpiles and a refinanced debt.
 
 @lib_coruscant
 is-special: true
@@ -625,7 +625,7 @@ The capital world governs itself through the **Coruscant Planetary Council**, a 
 
 **The Coruscant Security Force.** Its loyalty runs from *completely disloyal* to *completely loyal*, and it starts *mostly loyal*. Each quarter it drifts towards what its government makes of it. From *divided*, a government we sit in pulls it towards loyalty, and further if we lead it; the Core Moderates under the Ruusan Republicans, or the Independents, pull it a little the same way. Palpatine's bloc and the Security Bloc pull it towards disloyalty, the Security Bloc more under the Human-Firsters. Under the Chancellor's administrator it sinks to *very disloyal* if Palpatine or his man holds the Chancellery.
 
-**What it does.** The Force counts among the forces each side can call on: for the Senate when it is loyal, for him when it is not, and for more the further it leans. It counts when he makes his final move, when the Senate's Sword strikes, and when our Chancellor orders his arrest. A loyal Force also makes our rallies in the Core safer and stronger.
+**What it does.** The Force counts among the forces each side can call on: for the Senate when it is loyal, for him when it is not, and for more the further it leans. It counts when he makes his final move, when the Senate's Sword strikes, and when our Chancellor orders his arrest. Any arrest of him also turns on who holds Coruscant's streets: a loyal Force adds as much as a warrant, and a disloyal one takes as much away. A loyal Force also makes our rallies in the Core safer and stronger.
 
 @lib_circle
 is-special: true
@@ -790,7 +790,7 @@ The game ends in 19 BBY, after the Last Days, unless it ends sooner. This entry 
 
 • at least one lasting safeguard in place.
 
-**The arrest** needs preparation (see *The war, Anakin and the final reckoning*). Above all it needs a path of ours carried through, and without one it rarely succeeds. A warrant, a loyal Senate Guard, the Judicial Forces, conclusive evidence and a strong Jedi Order each add a little more. Only a warrant prepared beforehand, at Judiciary & Intelligence, counts. There is no rushing one through in the Last Days.
+**The arrest** needs preparation (see *The war, Anakin and the final reckoning*). Above all it needs a path of ours carried through, and without one it rarely succeeds. A warrant, a loyal Senate Guard, a loyal Coruscant Security Force, the Judicial Forces, conclusive evidence and a strong Jedi Order each add a little more. Only a warrant prepared beforehand, at Judiciary & Intelligence, counts. There is no rushing one through in the Last Days.
 
 **The Last Days draw only on what was built.** Each Last Days card needs its groundwork.
 
