@@ -26,6 +26,7 @@ const FAST = [
   {name: 'style', what: 'phrases the style guide avoids, and American spellings', cmd: ['node', 'tools/style_lint.js']},
   {name: 'text-clash', what: 'one-off wording in repeatable text, and shared sentences', cmd: ['node', 'tools/text_clash.js']},
   {name: 'render', what: 'text that renders wrongly (new problems only)', cmd: ['node', 'tools/render_text.js', ROOT, '--known', 'tools/known/render_text.txt']},
+  {name: 'ui-budget', what: 'sidebars over their word budgets, sentences in rows, and facts on two tabs', cmd: ['node', 'tools/ui_budget.js', ROOT]},
   {name: 'editor', what: 'the editor reads, writes and compiles every scene', cmd: ['node', 'tools/check_editor.js', ROOT]}
 ];
 const SLOW = [

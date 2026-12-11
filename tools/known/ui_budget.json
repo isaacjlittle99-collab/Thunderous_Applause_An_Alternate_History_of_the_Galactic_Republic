@@ -1,0 +1,37 @@
+{
+  "main": {
+    "words": 86,
+    "rows": 22,
+    "notes": 2
+  },
+  "senate": {
+    "words": 134,
+    "rows": 34,
+    "notes": 4
+  },
+  "shadow": {
+    "words": 117,
+    "rows": 9,
+    "notes": 3
+  },
+  "forces": {
+    "words": 113,
+    "rows": 22,
+    "notes": 2
+  },
+  "economy": {
+    "words": 104,
+    "rows": 14,
+    "notes": 3
+  },
+  "polls": {
+    "words": 76,
+    "rows": 15,
+    "notes": 2
+  },
+  "chancellery": {
+    "words": 94,
+    "rows": 12,
+    "notes": 8
+  }
+}
