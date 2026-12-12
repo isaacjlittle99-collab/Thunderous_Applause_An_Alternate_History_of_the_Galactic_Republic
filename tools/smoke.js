@@ -1,6 +1,6 @@
 // Browser smoke test: play full games through the real UI and screenshot key screens.
 // Usage: node smoke.js <repo> <outdir> [games=3] [scale=1] [episodes=1,2,3]
-// Game g plays the g-th of the listed episodes, cycling; the later episodes wait for their history to play.
+// Game g plays the g-th of the listed episodes, cycling; the later episodes start from the set history.
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -36,11 +36,11 @@ fs.mkdirSync(outdir, { recursive: true });
     if (!await clickText(EP_TITLES[ep])) errors.push('no menu option for episode ' + ep);
     await page.waitForTimeout(150);
     if (ep >= 2) {
-      // history plays in a second engine, then the crawl offers the seat
+      // the set history loads, then the crawl offers the seat
       let waited = 0;
-      while (waited < 60000 && !await page.locator('ul.choices li a', { hasText: 'Take your seat' }).count()) { await page.waitForTimeout(250); waited += 250; }
-      if (waited >= 60000) errors.push('episode ' + ep + ': the history never handed over');
-      const h = await page.evaluate(() => { const Q = dendryUI.dendryEngine.state.qualities; return { scene: dendryUI.dendryEngine.state.sceneId, date: Q.date, episode: Q.episode, tries: Q.history_tries, forced: Q.history_forced }; });
+      while (waited < 10000 && !await page.locator('ul.choices li a', { hasText: 'Take your seat' }).count()) { await page.waitForTimeout(250); waited += 250; }
+      if (waited >= 10000) errors.push('episode ' + ep + ': the set history never loaded');
+      const h = await page.evaluate(() => { const Q = dendryUI.dendryEngine.state.qualities; return { scene: dendryUI.dendryEngine.state.sceneId, date: Q.date, episode: Q.episode, seed: SW.HISTORY_STATES && SW.HISTORY_STATES[Q.episode] && SW.HISTORY_STATES[Q.episode].seed, failed: Q.history_failed }; });
       console.log('game', g, 'episode', ep, 'history', JSON.stringify(h), 'in', waited, 'ms');
       if (h.episode !== ep || h.scene !== 'episode_crawl') errors.push('episode ' + ep + ' began at ' + h.scene + ' as episode ' + h.episode);
       await shot('02_crawl_episode' + ep, true);
