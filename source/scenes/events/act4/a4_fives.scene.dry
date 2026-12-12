@@ -1,7 +1,7 @@
 title: A Trooper's Warning
 subtitle: A clone trooper has a scan he needs a senator to see.
 tags: event
-view-if: war and clones >= 3 and date >= 156 and not chips_found and not fives_seen
+view-if: war and clones >= 3 and date >= 156 and not chips_found and not fives_seen and not in_history
 max-visits: 1
 priority: 3
 new-page: true

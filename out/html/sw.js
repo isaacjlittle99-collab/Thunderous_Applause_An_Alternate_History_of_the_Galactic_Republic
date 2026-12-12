@@ -429,7 +429,7 @@
     D.ideas_floor = 0; D.ideas_floor_html = ' '; D.idea_floor_bills = 0; D.idea_timer = 0;
     D.idea_news_ok = 0;
     // episodes
-    D.episode = 1; D.history_pending = 0; D.crawl_html = ' '; D.war_began = -1; D.chancellor_since = -12;
+    D.episode = 1; D.history_pending = 0; D.crawl_html = ' '; D.history_record_html = ' '; D.war_began = -1; D.chancellor_since = -12;
     D.epilogue_shape = ''; D.epilogue_html = ' ';
     D.union_ready = 0; D.union_done = 0; D.union_passed = 0; D.reunion_ready = 0; D.reunion_done = 0; D.reunion_to = ''; D.mergers = 0;
     D.card_stuck = 0; D.cards_set_aside = 0;
@@ -2257,7 +2257,8 @@
     var wc = SW.wingCandidate(Q, winner), was = Q[b + '_wing'], wasLeader = b === 'pal' ? (Q.pal_leader_id || '') : Q[b + '_leader_id'];
     var palFree = b === 'pal' && !SW.leaderOut(Q, 'pal') && !Q.pal_leader_id;
     Q[b + '_wing'] = winner;
-    Q[b + '_terms'] = terms || '';
+    // the wing that decided the congress (not '_terms': pal_terms counts Palpatine's terms as Chancellor)
+    Q[b + '_kingmaker'] = terms || '';
     if (palFree) { Q.pal_lieutenant_id = wc; Q.pal_lieutenant = SW.LEADERS[wc].name; }
     else if (wc !== wasLeader || SW.leaderOut(Q, b)) SW.setLeader(Q, b, wc);
     Q[b + '_wing'] = winner;
@@ -2866,6 +2867,7 @@
     SW.caucusCongressApply(Q, winner, backed);
   };
   SW.caucusCongressApply = function (Q, winner, backed) {
+    winner = SW.historyFix(Q, 'rc_lead', winner);
     var was = Q.rc_lead;
     Q.rc_lead = winner; Q.rc_lead_name = SW.FACTION_NAMES[winner];
     if (winner !== was) Q.lead_event_ready = '';
@@ -5760,6 +5762,7 @@
     SW.electionFinish(Q, r2[0].bloc);
   };
   SW.electionFinish = function (Q, winner) {
+    winner = SW.historyFix(Q, 'chancellor', winner);
     var cands = (Q.el_cands || []).filter(function (b) { return b !== 'rc'; });
     for (var ci = 0; ci < cands.length; ci++) for (var cj = ci + 1; cj < cands.length; cj++) SW.relAdd(Q, cands[ci], cands[cj], -4);
     Q.el_active = 0;
@@ -9423,43 +9426,44 @@
     2: {name: 'Attack of the Clones', numeral: 'II', date: 108, bby: 24},
     3: {name: 'Revenge of the Sith', numeral: 'III', date: 156, bby: 20}
   };
+  // While tools/build_history.js plays the set history (Q.in_history), a vote or roll the films settle takes its
+  // canon result from SW.HISTORY_PINS (history.js): a range clamps a vote's share, any other value replaces it.
+  // In play it returns the value unchanged.
+  SW.HISTORY_PINS = SW.HISTORY_PINS || {};
+  SW.historyFix = function (Q, key, value) {
+    if (!Q || !Q.in_history || !Object.prototype.hasOwnProperty.call(SW.HISTORY_PINS, key)) return value;
+    var pin = SW.HISTORY_PINS[key];
+    return Array.isArray(pin) ? Math.min(pin[1], Math.max(pin[0], value)) : pin;
+  };
   SW.NUM_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   SW.numWord = function (n) { n = Math.round(n); return SW.NUM_WORDS[n] || String(n); };
 
-  // The opening crawl of a later episode: the galaxy as history left it.
+  // The opening crawl of a later episode: the set history (history.js) as it stands at the start. Palpatine is in
+  // office, his term nearly over in 24 BBY and extended by 20 BBY, and the war stands close to even.
   SW.crawlHtml = function (Q) {
     var ep = SW.EPISODES[Q.episode] || SW.EPISODES[1];
     var years = function (m) { var y = Math.max(1, Math.round(m / 12)); return SW.numWord(y) + (y === 1 ? ' year' : ' years'); };
-    var pal = Q.chancellor_bloc === 'pal' && Q.chancellor === 'Palpatine';
     var since = Q.chancellor_since !== undefined && Q.chancellor_since > -12 ? Q.chancellor_since : 12;
-    var powers = Q.emergency_powers || 0;
     var h = '<div class="crawl episode-crawl"><p class="crawl-intro"><i>A long time ago in a galaxy far, far away…</i></p>' +
       '<p class="crawl-title">Episode ' + ep.numeral + '<br><b>' + ep.name.toUpperCase() + '</b></p>';
     var p = [];
     if (Q.episode === 2) {
-      p.push('<b>The Separatist Crisis.</b> ' + (pal ? 'Supreme Chancellor Palpatine has governed the Republic for ' + years(Q.date - since) +
-        (powers > 0 ? ', and holds ' + SW.numWord(powers) + ' emergency power' + (powers === 1 ? '' : 's') : '') + '.' :
-        'Supreme Chancellor ' + Q.chancellor + ' governs a Republic that is coming apart.') +
-        ' Count Dooku, once a Jedi Master, is calling on the worlds the Republic has neglected to leave it, and' +
-        ((Q.seceded_total || 0) >= 1 ? ' ' + Math.round(Q.seceded_total) + '% of the Senate\'s delegations have already walked out.' : ' system after system is listening.'));
+      p.push('<b>The Separatist Crisis.</b> Supreme Chancellor Palpatine has governed the Republic for ' + years(Q.date - since) + ', and his second term is nearly over.' +
+        ' Count Dooku, once a Jedi Master, is calling on the worlds the Republic has neglected to leave it, and system after system is listening.');
       p.push('The Jedi are too few to keep the peace, and the Military Creation Act divides the Senate more bitterly every month. ' +
-        (Q.kamino_known ? 'The Ruusan Caucus knows what the rotunda does not. On Kamino, a world missing from the Jedi Archives, an army is already being grown for the Republic, and no one will say who ordered it.' :
-          'There are rumours that beyond the edge of the charts, someone has already begun to build one.'));
+        'There are rumours that beyond the edge of the charts, someone has already begun to build one.');
     } else {
       var wm = Q.war_began >= 0 ? Q.date - Q.war_began : 18;
-      var wb = Q.war_balance || 0;
-      var ww = wb < -7 ? 'facing catastrophe' : (wb < -3 ? 'losing ground' : (wb < -1 ? 'faltering' : (wb < 1 ? 'holding the line, no more' : (wb < 4 ? 'gaining ground' : (wb < 7 ? 'winning' : 'close to victory')))));
-      p.push('<b>War!</b> The ' + (Q.war_name || 'Clone Wars') + ' have raged for ' + years(wm) + ', and the Republic is ' + ww + '. ' +
-        (Q.kamino_army ? 'The clone army grown on Kamino fights on a thousand worlds, led by Jedi generals and answerable to the Chancellor.' : 'The Republic fights with the forces it has.'));
-      p.push(pal ? 'Supreme Chancellor Palpatine has held office for ' + years(Q.date - since) + (Q.election_suspended ? ', long past the end of his term,' : '') + ' and holds ' + SW.numWord(powers) + ' emergency powers. ' +
-        'No Chancellor before him has held so many.' :
-        'Supreme Chancellor ' + Q.chancellor + ' governs a Republic at war, with ' + SW.numWord(powers) + ' emergency powers.');
+      p.push('<b>War!</b> The Clone Wars have raged for ' + years(wm) + ', and the Republic is ' + ((Q.war_balance || 0) < 1 ? 'holding the line, no more' : 'gaining ground') + '. ' +
+        'The clone army grown on Kamino fights on a thousand worlds, led by Jedi generals and answerable to the Chancellor.');
+      p.push('Supreme Chancellor Palpatine has held office for ' + years(Q.date - since) + ', long past the end of his term, and holds ' + SW.numWord(Q.emergency_powers || 0) + ' emergency powers. ' +
+        'No Chancellor before him has held so many.');
     }
     var lead = Q.rc_lead && Q.rc_chair && SW.FACTION_NAMES[Q.rc_lead] ? Q.rc_chair + ' of the ' + SW.FACTION_NAMES[Q.rc_lead] : '';
     var blocs = (Q.parties || []).filter(function (b) { return b !== 'rc' && (Q[b + '_r'] || 0) >= 1; })
       .sort(function (a, b) { return (Q[b + '_r'] || 0) - (Q[a + '_r'] || 0); }).slice(0, 3)
       .map(function (b) { return 'the ' + SW.name(Q, b) + ' (' + Math.round(Q[b + '_r']) + '%)'; });
-    p.push('The Ruusan Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in ' + (Q.rc_in_govt ? 'government' : 'opposition') +
+    p.push('The Ruusan Caucus holds ' + Math.round(Q.rc_r || 0) + '% of the Senate\'s seats and sits in opposition' +
       (lead ? ', with ' + lead + ' in the chair' : '') + '.' + (blocs.length ? ' The largest blocs are ' + (blocs.length > 1 ? blocs.slice(0, -1).join(', ') + ' and ' + blocs[blocs.length - 1] : blocs[0]) + '.' : ''));
     p.push(Q.episode === 2 ? 'And on Coruscant, the Sith Lord who arranged all of this is waiting for the war he has prepared.' :
       'In the city below the Senate, the Sith Lord who arranged all of this is preparing his last move. No one in the Senate knows his name.');

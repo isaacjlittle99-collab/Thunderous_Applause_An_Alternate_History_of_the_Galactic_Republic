@@ -93,8 +93,9 @@ artwork, music or footage is included; all images are original abstract art.*
   Outer Rim Development Bank, the Hawks' War Production Board, the Institutionalists' Open Senate Act). Each grows
   quietly with what it answers to, is announced when it takes shape, and can then be put to the Senate.
 - **Three episodes.** Begin in *The Phantom Menace* (33 BBY), *Attack of the Clones* (24 BBY, hard) or *Revenge of the
-  Sith* (20 BBY, very hard, no undo). The later episodes start with history already played: the years before them play
-  themselves out much as in the films, and you take over the Senate they leave.
+  Sith* (20 BBY, very hard, no undo). In the later episodes history has already been written: the years before them
+  are the same in every game, follow the films and *The Clone Wars*, and are on the record in the Holocron's *The
+  years before*. You take over the Senate they leave. See [`docs/HISTORY.md`](docs/HISTORY.md).
 - **Epilogues.** When the Republic survives, its ending says what kind of Senate it is left with: a Caucus majority,
   a Senate of blocs, a fragile Republic or the most unstable Republic of all.
 - **The Chancellery** is an office of its own, with its own screen. It gathers twelve named powers over the game, from
@@ -232,15 +233,18 @@ Cards display at 4:5 (for example 240×300), event pictures at 5:6 (300×360), a
    npm install
    ```
 
-2. Compile the game into `out/game.json` and `out/html/core.js`, and build the editor's files
-   (`out/html/editor/compiler.js`, `out/html/editor/sources.js`, and `out/html/editor/hashes.js`, which the game
-   uses to spot an out-of-date mod):
+2. Compile the game into `out/game.json` and `out/html/core.js`, play the set history into
+   `out/html/history_states.js`, and build the editor's files (`out/html/editor/compiler.js`,
+   `out/html/editor/sources.js`, and `out/html/editor/hashes.js`, which the game uses to spot an out-of-date mod):
 
    ```bash
    npm run build
    ```
 
    `npm run dendrynexus make-html` compiles the game alone; `node tools/build_editor.js` builds the editor's files alone.
+   `node tools/build_history.js` plays the set history alone (after compiling): it finds the first seed whose history
+   meets every check in [`docs/HISTORY.md`](docs/HISTORY.md), and fails if none does in 500.
+   `node tools/build_history.js --survey 60` reports how many of sixty seeds pass and which checks fail.
 
 3. Open `out/html/index.html` in a browser. For the deployed site, CI also copies `out/game.json`
    into `out/html/`.
@@ -251,7 +255,9 @@ Cards display at 4:5 (for example 240×300), event pictures at 5:6 (300×360), a
 |---|---|
 | `source/scenes/root.scene.dry` | Start menu, episodes, intro |
 | `source/scenes/episode_crawl.scene.dry` | The opening crawl of a later episode |
-| `out/html/history.js` | Plays history to a later episode's start (`SW.playHistory`) |
+| `out/html/history.js` | The set history: the script, the pins, the checks, and loading a later episode (`SW.historyHandoff`) |
+| `tools/build_history.js` | Plays the set history at build time into `out/html/history_states.js` |
+| `docs/HISTORY.md` | The set history: the timeline, the canon each beat rests on, and the starting conditions |
 | `source/scenes/post_event.scene.dry` | Turn processor: advances time, then routes to events or the hand |
 | `source/scenes/main.scene.dry` | The hand, decks and pinned advisor cards |
 | `source/scenes/caucus_affairs/`, `senate_affairs/`, `last_days/`, `advisors/` | Cards |
@@ -284,7 +290,7 @@ makes the command fail:
 
 - `static`: qualities changed in scripts with no default in `SW.DEFAULTS` (they would become `NaN`), and timers
   missing from `SW.TIMERS` (`tools/check.js`);
-- `scenarios`: crafted states and short playthroughs for the ideas, the episodes and the history before them, the
+- `scenarios`: crafted states and short playthroughs for the ideas, the episodes and the set history before them, the
   epilogues, old saves and the standing budget (`tools/scenarios.js`);
 - `state-sweep`: every card and event rendered under each government, for wording that is wrong for who governs
   (`tools/state_sweep.js`);
@@ -346,7 +352,7 @@ node tools/sim.js "$PWD" 200 random 1
 ```
 
 Its arguments are the number of games, the player and the seed. Set `EPISODE=2` or `EPISODE=3` to start every game
-in a later episode. `--from <n>` starts at game *n*, and `--json <file>` writes one record per game.
+in a later episode, from the set history (build first). `--from <n>` starts at game *n*, and `--json <file>` writes one record per game.
 
 ```bash
 npm run influence

@@ -9,7 +9,7 @@
  * mixed with files the browser kept from before (GitHub Pages lets browsers keep them 10 minutes).
  * Bump CACHE when the list of files changes.
  */
-var CACHE = 'thunderous-applause-v8';
+var CACHE = 'thunderous-applause-v9';
 var SHELL = [
   "./",
   "index.html",
@@ -20,6 +20,7 @@ var SHELL = [
   "sw.js",
   "sw_ui.js",
   "history.js",
+  "history_states.js",
   "jquery-1.11.1.min.js",
   "d3.v7.min.js",
   "d3-parliament.js",

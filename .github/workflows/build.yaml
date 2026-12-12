@@ -40,6 +40,7 @@ jobs:
         run: |
           npm run dendrynexus compile
           node tools/sort_game.js
+          node tools/build_history.js
           npm run dendrynexus make-html -- --pretty
       - name: Copy game.json to output
         run: cp out/game.json out/html/

@@ -1,7 +1,7 @@
 title: The Temple Bombing
 subtitle: A bomb goes off inside the Jedi Temple.
 tags: event
-view-if: war and date >= 156 and not temple_bombing_seen
+view-if: war and date >= 156 and not temple_bombing_seen and not in_history
 max-visits: 1
 new-page: true
 face-image: img/ev_jedi.svg

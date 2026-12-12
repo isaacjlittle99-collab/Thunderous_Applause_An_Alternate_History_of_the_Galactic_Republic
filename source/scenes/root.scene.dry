@@ -33,9 +33,9 @@ You lead the **Ruusan Caucus**, a loose alliance of reform-minded senators from 
 
 • *Attack of the Clones* (hard) starts in 24 BBY. Palpatine is already Chancellor, and Count Dooku's movement is spreading.
 
-• *Revenge of the Sith* (very hard) starts in 20 BBY, in the middle of the Clone Wars. The clone army is in the field, and Palpatine holds at least four emergency powers.
+• *Revenge of the Sith* (very hard) starts in 20 BBY, in the middle of the Clone Wars. The clone army is in the field, and Palpatine holds sweeping emergency powers.
 
-In the later episodes the years before your start play out first, much as they did in the films, with a Caucus that kept its head down. What happened along the way is on the record, and you start with little political capital. Undo is available in every episode but *Revenge of the Sith*.
+In the later episodes history has already been written. The years before your start are the same in every game and follow the films, and the Holocron's *The years before* keeps the record. You start with little political capital. Undo is available in every episode but *Revenge of the Sith*.
 
 **Turns.** Each turn you play **one card** from your hand. You draw cards from the *Caucus Affairs* deck, which is your own bloc's work, and, once the Caucus holds a seat in the government or a committee chair, from the *Senate Affairs* deck. Your **advisors** are pinned cards, and each can act once every few turns without using up your turn. Beside them, *The Chancellery* shows the Chancellor's office and its powers. If nothing on a card can be done, usually for want of political capital, you can set it aside, and the turn still passes. Most turns cover a quarter of a year, and in the quiet years from 31 to 25 BBY half a year. In a crisis they shrink to months, and in the final hours to days.
 
@@ -449,7 +449,7 @@ new-page: true
 
 = Choose your episode
 
-Each episode begins at a later moment in the Republic's decline, and each is harder than the one before. In the later episodes history has already been written. The years before them play out much as they did in the films, and you take your seat in the Senate those years leave behind.
+Each episode begins at a later moment in the Republic's decline, and each is harder than the one before. In the later episodes history has already been written. The years before them are the same in every game and follow the films, and you take your seat in the Senate they leave behind.
 
 - @ep_tpm: Episode I: The Phantom Menace
 - @ep_aotc: Episode II: Attack of the Clones
@@ -478,7 +478,7 @@ set-bg: img/bg_galaxy.jpg
 
 = A long time ago…
 
-The years before your episode are playing out, much as they did in the films. This takes a few moments.
+History has already been written. The Senate of your episode is gathering in the rotunda.
 
 - @history_wait: The years pass…
 

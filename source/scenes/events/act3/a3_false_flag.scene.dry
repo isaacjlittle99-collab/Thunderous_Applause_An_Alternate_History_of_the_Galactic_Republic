@@ -1,7 +1,7 @@
 title: Fire on Coruscant
 subtitle: A terrible attack has struck the heart of the Republic.
 tags: event
-view-if: date >= 138 and not war and not geonosis_seen and not false_flag_seen and (kamino_army or grand_plan >= 50) and not finale
+view-if: (date >= 138 and not war and not geonosis_seen and not false_flag_seen and (kamino_army or grand_plan >= 50) and not finale) and not in_history
 max-visits: 1
 priority: 5
 new-page: true
