@@ -64,6 +64,7 @@ These set flags without making a beat of their own. Each is the most passive opt
 | `a2_ruusan_day` | celebrate | G. |
 | the Chancellor elections | tally only | The Caucus ran nobody and backed nobody. |
 | the coalition talks | remain in opposition | G. Palpatine governed without the Caucus. |
+| the Caucus's congress | let the delegates decide | The pin then gives the congress to the Institutionalists, so Organa keeps the chair. |
 | `a2_mothma_arrives` | (no choice) | The game brings Mon Mothma to the Senate in 30 BBY. Canon has her there by 32 BBY, so the record leaves it out. |
 
 ### Starting conditions
