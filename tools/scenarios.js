@@ -1,6 +1,6 @@
 // Scenario checks: crafted states and short real playthroughs that check the rules do what the
 // How to play and the Holocron say they do. Covers the wings' ideas, the three episodes (with the
-// history that plays before the later two), the epilogues and old saves, with a short regression set
+// set history the later two start from), the epilogues and old saves, with a short regression set
 // for the politics between blocs, Coruscant's government and Palpatine's circle, and the Caucus's leaders.
 // Usage: node tools/scenarios.js [repo]   (build first: npm run build). Exits 1 if any check fails.
 const fs = require('fs');
@@ -10,6 +10,8 @@ globalThis.window = undefined;
 const SW = require(path.join(repo, 'out/html/sw.js')); globalThis.SW = SW;
 require(path.join(repo, 'out/html/sw_ui.js'));
 require(path.join(repo, 'out/html/history.js'));
+const STATES_FILE = path.join(repo, 'out/html/history_states.js');
+if (fs.existsSync(STATES_FILE)) require(STATES_FILE);
 const E = require(path.join(repo, 'node_modules/dendrynexus/lib/engine.js'));
 const json = fs.readFileSync(path.join(repo, 'out/game.json'), 'utf8');
 
@@ -222,7 +224,8 @@ E.convertJSONToGame(json, (err, G) => {
     expect('undo is allowed', viewable(eng, 'easy_discard'), true);
   }
 
-  const later = {};
+  const later = {}, starts = {};
+  expect('the build saved both histories, from one seed', [!!(SW.HISTORY_STATES && SW.HISTORY_STATES[2] && SW.HISTORY_STATES[3]), SW.HISTORY_STATES && SW.HISTORY_STATES[2].seed === SW.HISTORY_STATES[3].seed], [true, true]);
   for (const [ep, id] of [[2, 'ep_aotc'], [3, 'ep_rots']]) {
     section('Episodes: ' + SW.EPISODES[ep].name);
     seeded(100 + ep);
@@ -230,17 +233,17 @@ E.convertJSONToGame(json, (err, G) => {
     let Q = eng.state.qualities;
     expect('choosing it waits for history', [eng.state.sceneId, Q.history_pending, Q.episode], ['root.history_wait', ep, ep]);
     const t0 = Date.now();
-    const res = SW.historyHandoff(eng, {seeds: [70 + ep]});
+    const res = SW.historyHandoff(eng);
     Q = eng.state.qualities;
-    out('  (history: ' + res.tries + ' tries, ' + (Date.now() - t0) + ' ms' + (res.forced.length ? ', forced ' + res.forced.join(', ') : '') + ')');
-    expect('the game continues at the crawl', eng.state.sceneId, 'episode_crawl');
-    expect('as episode ' + ep + ', from ' + SW.EPISODES[ep].bby + ' BBY', [Q.episode, Q.date >= SW.EPISODES[ep].date && Q.date < SW.EPISODES[ep].date + 12, Q.history_pending], [ep, true, 0]);
-    expect('the galaxy is as the films have it', SW.historyMissing(Q, ep, false), []);
+    expect('the game continues at the crawl at once, from the set history', [res.ok, eng.state.sceneId, Date.now() - t0 < 1000], [true, 'episode_crawl', true]);
+    expect('as episode ' + ep + ', from ' + SW.EPISODES[ep].bby + ' BBY', [Q.episode, Q.date, Q.history_pending, Q.in_history], [ep, SW.EPISODES[ep].date, 0, 0]);
+    expect('the history meets every check of docs/HISTORY.md', SW.historyMissing(Q, ep, eng.state.visits), []);
     expect('capital is capped at ' + (ep === 2 ? 4 : 3), Q.capital <= (ep === 2 ? 4 : 3), true);
-    expect('the run is on the record', [Q.history_tries === res.tries, typeof Q.history_forced], [true, 'string']);
     const t = text(eng);
-    expect('the crawl names the episode and reads cleanly', [t.indexOf(SW.EPISODES[ep].name.toUpperCase()) >= 0, /The Ruusan Caucus holds \d+%/.test(t), bad(t)], [true, true, false]);
+    expect('the crawl names the episode and reads cleanly', [t.indexOf(SW.EPISODES[ep].name.toUpperCase()) >= 0, /The Ruusan Caucus holds \d+%/.test(t), /Bail Organa of the Institutionalists/.test(t), bad(t)], [true, true, true, false]);
     expect(ep === 3 ? 'no undo in Revenge of the Sith' : 'undo is allowed', viewable(eng, 'easy_discard'), ep !== 3);
+    expect('the Holocron has The years before', viewable(eng, 'library.lib_years_before'), true);
+    starts[ep] = {qualities: JSON.stringify(Q), visits: JSON.stringify(eng.state.visits), dice: JSON.stringify(eng.random.getState())};
     chooseId(eng, /take_seat$/);
     const d0 = Q.date, why = playOn(eng, 250, mulberry(ep));
     Q = eng.state.qualities;
@@ -249,42 +252,57 @@ E.convertJSONToGame(json, (err, G) => {
     fixed();
   }
 
-  section('Episodes: reruns, forcing and the fallback');
+  section('Episodes: one history, every game');
   {
-    seeded(7);
-    const {eng} = fromMenu('ep_aotc', 9);
-    const miss = SW.historyMissing;
-    // every history misses a fact that can be forced: all tries are used, and the closest run is kept
-    SW.historyMissing = (Q, ep, over) => miss(Q, ep, over).concat(['a test fact']);
-    const res = SW.playHistory(eng.constructor, eng.game, 2, {tries: 2, seeds: [3]});
-    SW.historyMissing = miss;
-    expect('a history that misses is played again, up to the limit', [res.tries, res.log.filter(l => /a test fact/.test(l)).length, !!res.state], [2, 2, true]);
-    const f = fresh(Q => { Q.chancellor_bloc = 'mod'; Q.chancellor = 'Valorum'; Q.dooku_movement = 0; Q.war = 0; Q.geonosis_seen = 0; }).Q;
-    const forced2 = SW.historyForce(f, 2);
-    expect('forcing Attack of the Clones installs Palpatine and Dooku\'s movement', [forced2, SW.historyMissing(f, 2, false), f.parties.indexOf('cis') >= 0], [['Palpatine in office', "Dooku's movement"], [], true]);
-    const g = fresh(Q => { Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.war = 1; Q.geonosis_seen = 1; Q.kamino_army = 0; Q.clones = 0; Q.emergency_powers = 1; }).Q;
-    const forced3 = SW.historyForce(g, 3);
-    expect('forcing Revenge of the Sith adds the clone army and his powers', [forced3, SW.historyMissing(g, 3, false), g.clones > 0], [['the clone army', 'four emergency powers'], [], true]);
-    const run = SW.historyRun;
-    SW.historyRun = () => ({ok: false, missing: ['the story ended'], Q: {started: 1}, reason: 'the story ended'});
+    for (const [ep, id] of [[2, 'ep_aotc'], [3, 'ep_rots']]) {
+      seeded(200 + ep);
+      const {eng} = fromMenu(id, 90 + ep);
+      SW.historyHandoff(eng);
+      expect(SW.EPISODES[ep].name + ': another game starts from the same Senate and the same past', [JSON.stringify(eng.state.qualities) === starts[ep].qualities, JSON.stringify(eng.state.visits) === starts[ep].visits], [true, true]);
+      expect('with dice of its own', JSON.stringify(eng.random.getState()) !== starts[ep].dice, true);
+      fixed();
+    }
+    const q2 = SW.HISTORY_STATES[2].state.qualities, q3 = SW.HISTORY_STATES[3].state.qualities;
+    expect('Revenge of the Sith\'s past is Attack of the Clones\'', [q3.chancellor_since === q2.chancellor_since, q3.valorum_fell_date === q2.valorum_fell_date, q3.padme_senator === q2.padme_senator], [true, true, true]);
+    // the record the player reads is the list the build checked
+    const lines = ep => SW.HISTORY_CANON[ep].filter(c => c.line);
+    const rec3 = SW.historyRecordHtml({episode: 3});
+    expect('The years before lists every beat of the timeline', [(SW.historyRecordHtml({episode: 2}).match(/<li>/g) || []).length, (rec3.match(/<li>/g) || []).length, lines(3).every(c => rec3.indexOf(c.line.replace(/'/g, '\'')) >= 0)], [lines(2).length, lines(3).length, true]);
+    expect('and is not offered in The Phantom Menace', [SW.historyRecordHtml({episode: 1}), viewable(fromMenu('ep_tpm').eng, 'library.lib_years_before')], ['', false]);
+    // a history that strays fails the checks: here, 19 BBY arriving early
+    const stray = JSON.parse(JSON.stringify(q3)); stray.temple_bombing_seen = 1; stray.farr_dead = 0;
+    expect('a history that strays is caught', SW.historyMissing(stray, 3, SW.HISTORY_STATES[3].state.visits).filter(m => /19 BBY|Farr/.test(m)).length, 2);
+    // the pins act only while the history plays
+    const play = {in_history: 0}, hist = {in_history: 1};
+    expect('SW.historyFix: unchanged in play, canon in the history', [SW.historyFix(play, 'mca_vote', 62), SW.historyFix(hist, 'mca_vote', 62), SW.historyFix(hist, 'tl_vote', 30), SW.historyFix(hist, 'tl_vote', 80), SW.historyFix(hist, 'chancellor', 'mod'), SW.historyFix(hist, 'no_such_pin', 7)], [62, 45, 55, 80, 'pal', 7]);
+    // the build is reproducible: the same game gives the same file
+    const tmp = path.join(require('os').tmpdir(), 'history_states_check_' + process.pid + '.js');
+    require('child_process').execFileSync(process.execPath, [path.join(repo, 'tools/build_history.js'), '--quiet', '--out', tmp], {cwd: repo});
+    expect('build_history writes the same file twice', fs.readFileSync(tmp, 'utf8') === fs.readFileSync(STATES_FILE, 'utf8'), true);
+    fs.unlinkSync(tmp);
+  }
+
+  section('Episodes: without the saved history');
+  {
+    const saved = SW.HISTORY_STATES;
+    SW.HISTORY_STATES = undefined;
     const fb = fromMenu('ep_rots', 13);
-    const r = SW.historyHandoff(fb.eng, {tries: 2});
-    SW.historyRun = run;
+    const r = SW.historyHandoff(fb.eng);
+    SW.HISTORY_STATES = saved;
     const Q = fb.eng.state.qualities;
-    expect('if no history reaches the episode, the game begins at the beginning', [r.state, fb.eng.state.sceneId, Q.episode, Q.history_failed, Q.history_pending, Q.date], [null, 'root.setup', 1, 3, 0, 0]);
-    fixed();
+    expect('the game begins at the beginning', [r.ok, fb.eng.state.sceneId, Q.episode, Q.history_failed, Q.history_pending, Q.date], [false, 'root.setup', 1, 3, 0, 0]);
   }
 
   section('Episodes: the crawl\'s words');
   {
-    const a = fresh(Q => { Q.episode = 2; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.chancellor_since = Q.date - 36; Q.kamino_known = 1; Q.seceded_total = 12; }).Q;
+    const a = fresh(Q => { Q.episode = 2; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.chancellor_since = Q.date - 96; }).Q;
     const h = SW.crawlHtml(a).replace(/<[^>]+>/g, ' ');
-    expect('Attack of the Clones: his years in office, the walkouts, and what we know of Kamino', [/for three years/.test(h), /12% of the Senate/.test(h), /The Ruusan Caucus knows what the rotunda does not/.test(h), bad(h)], [true, true, true, false]);
-    a.kamino_known = 0;
-    expect('without the Caucus\'s own finding, only rumours', /There are rumours/.test(SW.crawlHtml(a)), true);
-    const b = fresh(Q => { Q.episode = 3; Q.war = 1; Q.war_began = Q.date - 24; Q.war_balance = -5; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.emergency_powers = 5; }).Q;
+    expect('Attack of the Clones: his years in office, his term nearly over, the rumoured army', [/for eight years, and his second term is nearly over/.test(h), /There are rumours/.test(h), / in opposition/.test(h), bad(h)], [true, true, true, false]);
+    const b = fresh(Q => { Q.episode = 3; Q.war = 1; Q.war_began = Q.date - 24; Q.war_balance = 2; Q.chancellor_bloc = 'pal'; Q.chancellor = 'Palpatine'; Q.emergency_powers = 5; }).Q;
     const k = SW.crawlHtml(b).replace(/<[^>]+>/g, ' ');
-    expect('Revenge of the Sith: the war\'s years, how it goes, his powers', [/raged for two years/.test(k), /losing ground/.test(k), /five emergency powers/.test(k), bad(k)], [true, true, true, false]);
+    expect('Revenge of the Sith: the war\'s years, how it goes, his powers', [/raged for two years/.test(k), /gaining ground/.test(k), /long past the end of his term/.test(k), /five emergency powers/.test(k), bad(k)], [true, true, true, true, false]);
+    b.war_balance = 0.5;
+    expect('a war at a standstill holds the line', /holding the line, no more/.test(SW.crawlHtml(b)), true);
   }
 
   // ------------------------------------------------------------------ epilogues and achievements
