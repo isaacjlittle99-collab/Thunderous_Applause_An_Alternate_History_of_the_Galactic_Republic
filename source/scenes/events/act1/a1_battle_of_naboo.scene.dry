@@ -8,7 +8,7 @@ new-page: true
 face-image: img/ev_naboo.svg
 on-arrival: {!
 var chance = (Q.naboo_jedi >= 2 ? 0.55 : 0.18) + (Q.relief_fleet && Q.vonc_failed ? 0.12 : 0);
-Q.quigon_alive = Math.random() < chance ? 1 : 0;
+Q.quigon_alive = SW.historyFix(Q, 'quigon_alive', Math.random() < chance ? 1 : 0);
 Q.anakin_found = 1;
 Q.anakin_fall = Q.quigon_alive ? 1 : 2;
 Q.jedi_suspicion += Q.quigon_alive ? 2 : 1.5;

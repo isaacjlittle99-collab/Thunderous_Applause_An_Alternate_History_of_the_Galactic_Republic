@@ -2257,7 +2257,8 @@
     var wc = SW.wingCandidate(Q, winner), was = Q[b + '_wing'], wasLeader = b === 'pal' ? (Q.pal_leader_id || '') : Q[b + '_leader_id'];
     var palFree = b === 'pal' && !SW.leaderOut(Q, 'pal') && !Q.pal_leader_id;
     Q[b + '_wing'] = winner;
-    Q[b + '_terms'] = terms || '';
+    // the wing that decided the congress (not '_terms': pal_terms counts Palpatine's terms as Chancellor)
+    Q[b + '_kingmaker'] = terms || '';
     if (palFree) { Q.pal_lieutenant_id = wc; Q.pal_lieutenant = SW.LEADERS[wc].name; }
     else if (wc !== wasLeader || SW.leaderOut(Q, b)) SW.setLeader(Q, b, wc);
     Q[b + '_wing'] = winner;
@@ -2866,6 +2867,7 @@
     SW.caucusCongressApply(Q, winner, backed);
   };
   SW.caucusCongressApply = function (Q, winner, backed) {
+    winner = SW.historyFix(Q, 'rc_lead', winner);
     var was = Q.rc_lead;
     Q.rc_lead = winner; Q.rc_lead_name = SW.FACTION_NAMES[winner];
     if (winner !== was) Q.lead_event_ready = '';
@@ -5760,6 +5762,7 @@
     SW.electionFinish(Q, r2[0].bloc);
   };
   SW.electionFinish = function (Q, winner) {
+    winner = SW.historyFix(Q, 'chancellor', winner);
     var cands = (Q.el_cands || []).filter(function (b) { return b !== 'rc'; });
     for (var ci = 0; ci < cands.length; ci++) for (var cj = ci + 1; cj < cands.length; cj++) SW.relAdd(Q, cands[ci], cands[cj], -4);
     Q.el_active = 0;
@@ -9422,6 +9425,15 @@
     1: {name: 'The Phantom Menace', numeral: 'I', date: 0, bby: 33},
     2: {name: 'Attack of the Clones', numeral: 'II', date: 108, bby: 24},
     3: {name: 'Revenge of the Sith', numeral: 'III', date: 156, bby: 20}
+  };
+  // While tools/build_history.js plays the set history (Q.in_history), a vote or roll the films settle takes its
+  // canon result from SW.HISTORY_PINS (history.js): a range clamps a vote's share, any other value replaces it.
+  // In play it returns the value unchanged.
+  SW.HISTORY_PINS = SW.HISTORY_PINS || {};
+  SW.historyFix = function (Q, key, value) {
+    if (!Q || !Q.in_history || !Object.prototype.hasOwnProperty.call(SW.HISTORY_PINS, key)) return value;
+    var pin = SW.HISTORY_PINS[key];
+    return Array.isArray(pin) ? Math.min(pin[1], Math.max(pin[0], value)) : pin;
   };
   SW.NUM_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   SW.numWord = function (n) { n = Math.round(n); return SW.NUM_WORDS[n] || String(n); };

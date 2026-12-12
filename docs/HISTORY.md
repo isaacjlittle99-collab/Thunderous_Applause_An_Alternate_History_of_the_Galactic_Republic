@@ -17,6 +17,8 @@ Read this with `docs/LORE.md`, which sets the labels and the rule of precedence:
 - **The pins** (`SW.HISTORY_PINS`) fix the votes and rolls that the films settle. Each pin is a single call to `SW.historyFix` in the scene or function that decides it, so the game's own code then sets every consequence.
 - **The checklist** (`SW.HISTORY_CANON`) is the list below. The build plays seeds 1, 2, 3… until one history meets every check. The first one that does is saved in `out/html/history_states.js`, and every later-episode game starts from that state. If no seed passes in 500 tries, the build fails and names the checks that never held. The fix is then a script entry or a pin, never a looser check.
 
+`node tools/build_history.js --survey 60` plays sixty seeds and reports how many pass and which checks fail; about two in five pass.
+
 The checklist's lines are also the record the player reads (the opening crawl and the Holocron's *The years before*), so what the player is told is always what was checked.
 
 ## Episode II: to 24 BBY
@@ -38,8 +40,9 @@ Months count from the start of 33 BBY (month 0). 32 BBY is months 12 to 23.
 | 32 to 28 BBY | Nute Gunray stood trial four times before the Supreme Court and kept his title and his fortune. | C | `a2_gunray_trial`: drop, every time |
 | 28 BBY | Padmé Amidala, her reign as Queen over, came to the Senate as the senator for Naboo. | C | `a2_padme_senator` |
 | 28 BBY | Palpatine won a second four-year term. | C (implied by the term rules) | the election is pinned to Palpatine |
-| 24 BBY | Palpatine's second term ran out, and the Senate let him stay in office for the duration of the crisis. Organa voted against. | C | `a3_term_limit`: oppose; the vote is pinned to pass |
 | 24 BBY | Count Dooku called on the neglected worlds to leave the Republic, and the Separatist Crisis began. | C | `a3_dooku_raxus`: dialogue |
+
+Palpatine's second term began at month 66 and ends at month 114, a few months into Episode II. In canon the Senate let him stay on in 24 BBY, but in the game that vote (`a3_term_limit`) is the player's.
 
 ### The other choices
 These set flags without making a beat of their own. Each is the most passive option that fits the films.
@@ -65,7 +68,7 @@ These set flags without making a beat of their own. Each is the most passive opt
 
 ### Starting conditions
 - The story has not ended, and Sidious is undiscovered.
-- The Chancellor is Palpatine. He took office in 32 BBY and has won two terms, and his term has been extended.
+- The Chancellor is Palpatine. He took office in 32 BBY and has won two terms.
 - The Vote of No Confidence carried, and Valorum has fallen.
 - Bail Antilles has left. The Caucus is led by the Institutionalists, with Bail Organa in the chair, and it sits in opposition.
 - Padmé Amidala is the senator for Naboo. Anakin Skywalker was found, and Qui-Gon Jinn is dead.
@@ -80,6 +83,7 @@ Everything above, then:
 
 | When | Beat | Label | Game event and option |
 |---|---|---|---|
+| 24 BBY | Palpatine's second term ran out, and the Senate let him stay in office for the duration of the crisis. Organa voted against. | C | `a3_term_limit`: oppose; the vote is pinned to pass |
 | 24 to 22 BBY | Senator Amidala led the opposition to the Military Creation Act, and it never passed. | C | `a3_mca`: oppose; the vote is pinned to fail |
 | 23 BBY | Amidala kept up a quiet friendship with Mina Bonteri of Onderon, who had gone over to the Separatists. | C (*Heroes on Both Sides*) | `a3_bonteri`: answer |
 | 22 BBY | Assassins tried twice to kill Senator Amidala on Coruscant, and the Jedi took over her protection. | C | `a3_padme_attack`: jedi |
@@ -121,5 +125,6 @@ These are 19 BBY in canon, or the game's own and against canon. Their scenes car
 - Padmé is married, in secret.
 - None of the 19 BBY events has happened, Dooku has not turned or died, and nobody has found the clones' chips.
 - At least 35% of the Senate has seceded, and the Separatists hold no seats.
+- Most of the Outer Rim's delegations have left (at least half). This is how the game shows canon's Rim Faction leaving the Senate before 22 BBY.
 - The war stands close to even, with the Republic slightly ahead (war balance between 0 and 4): the Outer Rim Sieges only begin in 19 BBY.
 - The Chancellor holds at least four emergency powers.

@@ -68,6 +68,8 @@ if (process.env.BUDTRACE) {
 }
 globalThis.SW = SW;
 require(path.join(repo, 'out/html/history.js'));
+// the set history the later episodes start from (npm run build writes it)
+{ const hs = path.join(repo, 'out/html/history_states.js'); if (fs.existsSync(hs)) require(hs); }
 // EPISODE=1|2|3 chooses the episode on the title menu (default: The Phantom Menace)
 const EPISODE = +(process.env.EPISODE || 1);
 const EP_IDS = {1: 'ep_tpm', 2: 'ep_aotc', 3: 'ep_rots'};
@@ -81,7 +83,7 @@ console.log = function () {
   if (s.startsWith('Error')) errors.push(s.slice(0, 300) + ' @' + (curEngine && curEngine.state.sceneId));
 };
 let curEngine = null;
-const HISTORY = {n: 0, tries: 0, forced: 0, what: {}, why: {}};
+const HISTORY = {n: 0, missing: 0, seed: 0};
 
 function StubUI() { this.choices = null; this.decks = []; this.hand = []; this.pinned = []; this.over = false; }
 engineLib.UserInterface.makeParentOf(StubUI);
@@ -430,7 +432,7 @@ const PREMISES = [
   [/^(ca_circle|rec_circle_\w+)(\.\w+)?$/, Q => Q.circle_formed, 'his circle before it formed'],
   [/^ca_circle\.court$/, Q => SW.circleTarget(Q, 'court') !== 'tarkin', 'courting Tarkin'],
   [/^rec_idea_shapes$/, Q => SW.IDEAS[Q.idea_news] && SW.factionActive(Q, SW.IDEAS[Q.idea_news].wing), 'an idea announced for a wing that is gone'],
-  [/^episode_crawl$/, Q => Q.episode >= 2 && !SW.historyMissing(Q, Q.episode, false).length, 'an episode begun off its canon'],
+  [/^episode_crawl$/, Q => Q.episode >= 2 && !SW.historyMissing(Q, Q.episode, curEngine && curEngine.state.visits).length, 'an episode begun off its canon'],
   [/^rec_coalition_terms$/, Q => Q.rc_in_govt || Q.terms_missed || Q.terms_met, 'coalition terms reported out of government'],
   [/^rec_republic_union(\.\w+)?$/, Q => Q.parties.indexOf('mod') >= 0 && (Q.parties.indexOf('ind') >= 0 || Q.union_done), 'a union of a bloc that is gone'],
   [/^rec_splinter_returns(\.\w+)?$/, Q => Q.parties.indexOf(SW.reunionParent(Q) || 'rim') >= 0 && (Q.parties.indexOf('rfc') >= 0 || Q.reunion_done), 'a splinter returning to a bloc that is gone'],
@@ -741,12 +743,11 @@ function playOne(gameIndex) {
       let lastScene = null;
       while (!eng.isGameOver() && steps < 6000) {
         steps++;
-        // a later episode: history plays itself, then the game continues from it
+        // a later episode: the game continues from the set history, with its own dice
         if (eng.state.sceneId === 'root.history_wait' && Q.history_pending) {
-          const h = SW.historyHandoff(eng, {seeds: [gameIndex * 7919 + SEED + 17]});
+          const h = SW.historyHandoff(eng);
           Q = eng.state.qualities;
-          HISTORY.n++; HISTORY.tries += h.tries; if (h.forced.length) { HISTORY.forced++; for (const f of h.forced) HISTORY.what[f] = (HISTORY.what[f] || 0) + 1; }
-          for (const l of h.log) if (l !== 'ok') HISTORY.why[l] = (HISTORY.why[l] || 0) + 1;
+          HISTORY.n++; if (!h.ok) HISTORY.missing++; HISTORY.seed = h.seed;
           continue;
         }
         const sc = eng.getCurrentScene();
@@ -1097,7 +1098,8 @@ function playOne(gameIndex) {
   }
   origLog('policy', POLICY_ARG, 'games', GAMES);
   origLog('endings', JSON.stringify(endings));
-  if (HISTORY.n) origLog('audit: episode ' + EPISODE + ' histories ' + HISTORY.n + ', tries ' + HISTORY.tries + ', forced ' + HISTORY.forced + ' ' + JSON.stringify(HISTORY.what) + '; reruns for ' + JSON.stringify(HISTORY.why));
+  if (HISTORY.n) origLog('audit: episode ' + EPISODE + ' began from the set history (seed ' + HISTORY.seed + ') in ' + (HISTORY.n - HISTORY.missing) + ' of ' + HISTORY.n + ' games' +
+    (HISTORY.missing ? '; history_states.js was missing, so ' + HISTORY.missing + ' began at 33 BBY' : ''));
   origLog('stuck', JSON.stringify(stucks));
   origLog('NaN qualities', JSON.stringify(nanKeys));
   origLog('premise violations', JSON.stringify(PREMISE_HITS));

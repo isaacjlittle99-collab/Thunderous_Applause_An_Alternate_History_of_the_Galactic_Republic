@@ -274,12 +274,13 @@ window.disableGrayMode = function() {
 
   // This function allows you to do something in response to signals.
   window.handleSignal = function(signal, event, scene_id) {
-    // a later episode was chosen: play the years before it out of sight, then continue from them
+    // a later episode was chosen: continue from the set history (history_states.js), outside the engine's own
+    // scene processing
     if (signal === 'history' && event === 'scene-display') {
       setTimeout(function () {
         var engine = window.dendryUI.dendryEngine;
         if (engine.state.qualities.history_pending && window.SW && SW.historyHandoff) SW.historyHandoff(engine);
-      }, 80);
+      }, 0);
     }
   };
   
