@@ -38,6 +38,7 @@ is-special: true
 - @lib_shadows: Guild money, the syndicates and High Human Culture
 - @lib_charts: The Senate in charts
 - @lib_timeline: Timeline of the Republic to 33 BBY
+- @lib_years_before: The years before
 - @lib_sources: Canon, Legends and invention
 - @backSpecialScene: Close the Holocron.
 
@@ -749,7 +750,11 @@ The game has three episodes, each beginning at a later moment in the Republic's 
 
 **The Phantom Menace** begins in 33 BBY, with the whole story ahead.
 
-**Attack of the Clones** (hard) begins in 24 BBY, in the Separatist Crisis. **Revenge of the Sith** (very hard) begins in 20 BBY, in the Clone Wars. Neither is a fixed scenario. When you choose one, the game plays the years before it out of sight, with a Caucus that keeps its head down and takes no risks. That history must arrive where the films did. In both, Palpatine is Chancellor and no one knows what he is. In *Attack of the Clones*, Dooku's movement is under way and there is no war yet. In *Revenge of the Sith*, the war is under way, a clone army is in the field and the Chancellor holds at least four emergency powers. A history that strays is played again, up to five times, and if every attempt strays, the missing facts are set directly. Everything those years decided stays decided: who leads each bloc, which reforms passed, who walked out. The Caucus starts with no more than 4 political capital, or 3 in *Revenge of the Sith*.
+**Attack of the Clones** (hard) begins in 24 BBY, in the Separatist Crisis. **Revenge of the Sith** (very hard) begins in 20 BBY, in the Clone Wars. In both, history has already been written: the years before the start are the same in every game, and *The years before*, in the Holocron, keeps the record.
+
+Those years follow the films and *The Clone Wars*. Where those say nothing, the game chose what leads into the films, with a Caucus that achieved little and a Senate drifting towards Palpatine. He is Chancellor at both starts, and no one knows what he is.
+
+In *Attack of the Clones*, Dooku's movement is under way and Palpatine's second term is nearly over. In *Revenge of the Sith*, the war is two years old and the Chancellor holds sweeping emergency powers. The Caucus starts with no more than 4 political capital, or 3 in *Revenge of the Sith*.
 
 All three episodes play by the same rules, with a hand of three cards, except that *Revenge of the Sith* has no undo. An achievement marks a good ending reached from each of the later episodes.
 
@@ -1369,6 +1374,18 @@ The Republic's history, as far as the people of 33 BBY know it.
 **About 40 BBY.** Finis Valorum, heir to the house of Tarsus Valorum, is elected Supreme Chancellor on a promise to clean up the Senate.
 
 **33 BBY.** The game begins. The Yinchorri are restless, the Trade Federation is arming under cover of its quarrels with the Senate, and Valorum's plan to tax the free-trade zones is before the Senate.
+
+@lib_years_before
+is-special: true
+view-if: episode >= 2
+go-to: menu
+on-arrival: {! Q.history_record_html = (typeof SW.historyRecordHtml === 'function') ? SW.historyRecordHtml(Q) || ' ' : ' '; !}
+
+= The years before
+
+The years between 33 BBY and the start of this episode. They are the same in every game, and they follow the films and *The Clone Wars*.
+
+[+ history_record_html +]
 
 @lib_sources
 is-special: true

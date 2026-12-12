@@ -436,6 +436,15 @@ body:not(.dark-mode) .crawl {
   border-color: #6d5410;
 }
 
+/* the Holocron's record of the years before a later episode */
+.history-record {
+  padding-left: 1.2em;
+}
+
+.history-record li {
+  margin: 0 0 0.5em;
+}
+
 .tutorial,
 .alert,
 .panel {
